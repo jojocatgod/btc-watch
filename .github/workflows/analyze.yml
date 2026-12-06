@@ -2,8 +2,7 @@ name: analyze
 
 on:
   schedule:
-    # DEBUG: every 5 minutes. Change back to "33 * * * *" (hourly; 23:33 UTC = 08:33 JST daily) after debugging.
-    - cron: "*/5 * * * *"
+    - cron: "33 * * * *"   # every hour at :33 (UTC); 23:33 UTC = 08:33 JST daily brief
   workflow_dispatch:
     inputs:
       mode:
