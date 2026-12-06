@@ -125,7 +125,7 @@ function renderTabs() {
 // ---------------------------------------------------------------- main view
 function renderPrice() {
   const w = S.web; if (!w) return;
-  $('price').textContent = '$' + num(w.price);
+  $('price').textContent = '$' + num(live.price && Date.now() / 1000 - live.ts < 120 ? live.price : w.price);
   $('ch24').textContent = sgn(w.ch24h) + ' 24h';
   $('ch24').style.color = (w.ch24h || 0) >= 0 ? '#3fb950' : '#f85149';
   const zc = { A: ['#0f1d33', '#79c0ff'], B: ['#1d1630', '#d2a8ff'], C: ['#2a1a10', '#ffa657'] };
@@ -284,6 +284,8 @@ async function loadCandles() {
   lastBars = bars;
   candleSeries.setData(bars.map((b) => ({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4] })));
   volSeries.setData(S.layers.vol ? bars.map((b) => ({ time: b[0], value: b[5], color: b[4] >= b[1] ? '#3fb95066' : '#f8514966' })) : []);
+  const lb = bars[bars.length - 1];
+  live.bar = { time: lb[0], open: lb[1], high: lb[2], low: lb[3], close: lb[4], vol: lb[5] };
   applyLines();
 }
 function applyLines() {
@@ -309,6 +311,45 @@ function drawOverlay() {
     html += `<div class="band" style="top:${y1}px;height:${Math.max(0, y2 - y1)}px;right:${w}px;background:${zc[z][0]}"><span style="color:${zc[z][1]}">${z} 区 ${num(lo)}–${num(hi)}</span></div>`;
   });
   if (ov.innerHTML !== html) ov.innerHTML = html;
+}
+// ---------------------------------------------------------------- live ticks (Coinbase WebSocket)
+const live = { ws: null, bar: null, price: null, ts: 0, retry: 0 };
+function connectLive() {
+  try {
+    const ws = new WebSocket('wss://ws-feed.exchange.coinbase.com');
+    live.ws = ws;
+    ws.onopen = () => { live.retry = 0; ws.send(JSON.stringify({ type: 'subscribe', product_ids: ['BTC-USD'], channels: ['ticker'] })); };
+    ws.onmessage = (m) => {
+      let d; try { d = JSON.parse(m.data); } catch (e) { return; }
+      if (d.type !== 'ticker' || !d.price) return;
+      onTick(parseFloat(d.price), d.time ? Date.parse(d.time) / 1000 : Date.now() / 1000, parseFloat(d.last_size || 0));
+    };
+    ws.onclose = () => { live.ws = null; setTimeout(connectLive, Math.min(30000, 2000 * 2 ** live.retry++)); };
+    ws.onerror = () => { try { ws.close(); } catch (e) { /* ignore */ } };
+  } catch (e) { setTimeout(connectLive, 30000); }
+}
+function onTick(price, t, size) {
+  live.price = price; live.ts = t;
+  if (candleSeries && live.bar) {
+    const g = IVS[S.set.iv] || 3600;
+    const bucket = Math.floor(t / g) * g;
+    if (bucket > live.bar.time) {
+      live.bar = { time: bucket, open: live.bar.close, high: price, low: price, close: price, vol: 0 };
+    } else if (bucket === live.bar.time) {
+      live.bar.high = Math.max(live.bar.high, price); live.bar.low = Math.min(live.bar.low, price); live.bar.close = price;
+    }
+    live.bar.vol += size;
+    candleSeries.update({ time: live.bar.time, open: live.bar.open, high: live.bar.high, low: live.bar.low, close: price });
+    if (S.layers.vol) volSeries.update({ time: live.bar.time, value: live.bar.vol, color: price >= live.bar.open ? '#3fb95066' : '#f8514966' });
+  }
+  const el = $('price');
+  if (el && S.tab === 'main') {
+    el.textContent = '$' + num(price);
+    const ref = S.web && S.web.price && S.web.ch24h != null ? S.web.price / (1 + S.web.ch24h / 100) : null;
+    if (ref) { const ch = pct(price, ref); $('ch24').textContent = sgn(ch) + ' 24h'; $('ch24').style.color = ch >= 0 ? '#3fb950' : '#f85149'; }
+  }
+  const ld = $('liveDot');
+  if (ld) { ld.style.background = '#3fb950'; ld.title = '实时 · ' + jst(t); }
 }
 function renderChartBar() {
   $('ivBtns').innerHTML = Object.keys(IVS).map((k) => `<button type="button" class="${S.set.iv === k ? 'on' : ''}" data-iv="${k}">${k}</button>`).join('');
@@ -497,6 +538,8 @@ function renderAll() {
 // ---------------------------------------------------------------- boot
 initChart();
 renderAll();
-poll().then(loadCandles);
+poll().then(loadCandles).then(connectLive);
+// if live ticks stall, fall back to re-reading candles every minute
+setInterval(() => { if (Date.now() / 1000 - live.ts > 90) { const ld = $('liveDot'); if (ld) ld.style.background = '#8b949e'; loadCandles(); } }, 60 * 1000);
 setInterval(() => { if (S.set.auto && Date.now() >= S.nextPoll) { poll(); } renderHeader(); }, 1000);
 setInterval(() => { if (S.set.auto) loadCandles(); }, 5 * 60 * 1000);
