@@ -34,7 +34,7 @@ t = t.replace("{{NOW_JST}}", os.environ["NOW_JST"]).replace("{{MODE}}", mode)
 t = t.replace("{{PLAN}}", os.environ["PLAN"])
 # inline the compact digest so the model spends no tool calls on it
 try:
-    digest = open("data/digest.txt", encoding="utf-8").read().strip()
+    digest = open(os.environ.get("DIGEST_FILE", "data/digest.txt"), encoding="utf-8").read().strip()
 except FileNotFoundError:
     digest = "（digest.txt 不存在）"
 # recent report log: last 4 entries from today/yesterday, already redacted
@@ -67,7 +67,17 @@ run_claude () {
   return $rc
 }
 
-export NOW_JST PLAN
+# Fresh data snapshot just before the analysis (does not touch the repo's data/ files,
+# and does not open alert issues - the collect workflow owns those).
+FRESH=/tmp/btcwatch_fresh
+mkdir -p "$FRESH"
+cp data/state.json "$FRESH/" 2>/dev/null || true
+if BTCWATCH_DATA_DIR="$FRESH" BTCWATCH_NO_ALERTS=1 python3 collector.py > out/fresh_collect.txt 2>&1; then
+  DIGEST_FILE="$FRESH/digest.txt"
+else
+  DIGEST_FILE="data/digest.txt"
+fi
+export NOW_JST PLAN DIGEST_FILE
 
 if [ "$MODE" = "daily" ]; then
   run_claude "$MODEL_DEEP" daily

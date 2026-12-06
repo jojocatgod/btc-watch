@@ -17,7 +17,7 @@ import urllib.error
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(ROOT, "data")
+DATA_DIR = os.environ.get("BTCWATCH_DATA_DIR") or os.path.join(ROOT, "data")
 STATE_PATH = os.path.join(DATA_DIR, "state.json")
 DIGEST_PATH = os.path.join(DATA_DIR, "digest.txt")
 LATEST_PATH = os.path.join(DATA_DIR, "latest.json")
@@ -187,6 +187,9 @@ def cooled(st, key, minutes, now_ts):
 
 # ---------------------------------------------------------------- github issue
 def open_issue(title, body):
+    if os.environ.get("BTCWATCH_NO_ALERTS"):
+        print(f"[alert-suppressed] {title}")
+        return None
     token = os.environ.get("GITHUB_TOKEN")
     repo = os.environ.get("GITHUB_REPOSITORY")
     if not token or not repo:

@@ -93,6 +93,14 @@ def main():
     for name in sorted(os.listdir(OUT)) if os.path.isdir(OUT) else []:
         if name.startswith("stderr_"):  # stdout holds the report text, keep it out of public logs
             logs += f"\n===== {name} =====\n" + tail(read(os.path.join(OUT, name)))
+    # for failed runs, stdout carries the error message (not a report): keep its first lines
+    for r in runs:
+        if r.get("rc", 0) != 0:
+            so = read(os.path.join(OUT, f"stdout_{r['mode']}.txt"))
+            logs += f"\n===== stdout_{r['mode']} (rc={r['rc']}, first lines) =====\n" + "\n".join(so.strip().splitlines()[:15])
+    fc = read(os.path.join(OUT, "fresh_collect.txt"))
+    if fc:
+        logs += "\n===== fresh_collect (last lines) =====\n" + tail(fc, 5)
 
     ok = bool(report) and kind in ("quiet", "action", "daily")
     status = {
@@ -119,7 +127,8 @@ def main():
 
     # append to the daily log (also serves as the AI's memory for the next run)
     report = redact(report)
-    model = runs[-1]["model"] if runs else "?"
+    good = [r for r in runs if r.get("rc") == 0]
+    model = (good[-1] if good else (runs[-1] if runs else {})).get("model", "?")
     log_path = os.path.join(REPORTS, f"{now:%Y-%m-%d}.md")
     with open(log_path, "a", encoding="utf-8") as f:
         f.write(f"\n## {now:%H:%M} · {kind} · {model}\n\n{report}\n")
