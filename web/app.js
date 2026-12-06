@@ -291,7 +291,7 @@ function drawOverlay() {
     if (y1 == null || y2 == null) return;
     y1 = Math.max(-2, y1); y2 = Math.min(H + 2, y2);
     if (y2 <= 0 || y1 >= H) return;
-    html += `<div class="band" style="top:${y1}px;height:${Math.max(0, y2 - y1)}px;right:${w}px;background:${zc[z][0]};border-color:${zc[z][1]}"><span style="color:${zc[z][1]}">${z} 区 ${num(lo)}–${num(hi)}</span></div>`;
+    html += `<div class="band" style="top:${y1}px;height:${Math.max(0, y2 - y1)}px;right:${w}px;background:${zc[z][0]}"><span style="color:${zc[z][1]}">${z} 区 ${num(lo)}–${num(hi)}</span></div>`;
   });
   if (ov.innerHTML !== html) ov.innerHTML = html;
 }

@@ -38,7 +38,7 @@ h2{margin:0;font-size:15px;font-weight:600}
 @media (max-width:760px){.chartWrap{height:380px}}
 #chart{position:absolute;inset:0}
 .overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
-.band{position:absolute;left:0;border-top:1px dashed;border-bottom:1px dashed}
+.band{position:absolute;left:0}
 .band span{position:absolute;left:10px;top:3px;font-size:12px;font-weight:600;white-space:nowrap}
 .chartMsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mut);font-size:13px}
 .feedCard{padding:0;gap:0}
