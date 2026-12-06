@@ -106,3 +106,9 @@ h2{margin:0;font-size:15px;font-weight:600}
 .oc{padding:12px 14px;border-radius:10px;background:#161b22;border:1px solid var(--line2);display:flex;flex-direction:column;gap:6px}
 .oc .top2{display:flex;align-items:center;gap:8px;white-space:nowrap}.oc .tm{font-size:15px;font-weight:700}
 .oc .amt{font-size:20px;font-weight:700}.oc .x{font-size:13px;line-height:1.55;color:var(--tx2)}
+.stickySide{position:sticky;top:64px}
+@media (max-width:960px){.stickySide{position:static}}
+.regRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid2[hidden]{display:none}
+.rb{padding:8px 10px;border-radius:8px}.rb .k{font-size:11px}.rb .v{font-size:15px;font-weight:700}

@@ -149,11 +149,27 @@ function renderPrice() {
     return `<div class="ev"><span class="t mono">${jst(e.ts)}</span><span class="dot" style="background:${c};margin-top:6px"></span><span>${esc(e.text)}</span></div>`;
   }).join('') : '<div class="small muted">24 小时内没有触发提醒。</div>';
 }
+const REGIMES = {
+  down: { label: '单边下跌', title: '止跌信号', hint: '看跌势是否衰竭', icon: 'M4 6l7 7 4-4 5 5M20 9v5h-5', tone: 'r' },
+  up: { label: '单边上涨', title: '止涨信号', hint: '看涨势是否见顶', icon: 'M4 18l7-7 4 4 5-5M20 15v-5h-5', tone: 'g' },
+  range: { label: '区间盘整', title: '突破信号', hint: '看往哪边突破', icon: 'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4', tone: 'y' },
+};
 function renderSignals() {
   const sig = (S.feed && S.feed.signals) || [];
+  const rg = REGIMES[S.feed && S.feed.regime] || null;
   const ok = sig.filter((s) => s.ok).length;
+  $('sigTitle').textContent = rg ? rg.title : '趋势信号';
   $('sigCount').textContent = sig.length ? `${ok} / ${sig.length}` : '— / 6';
   $('sigCount').style.color = ok >= 3 ? '#3fb950' : ok ? '#f2cc60' : '#f85149';
+  if (rg) {
+    const t = TONE[rg.tone];
+    $('regime').innerHTML = `<span class="small muted">当前趋势</span><span class="chip" style="background:${t[1]};color:${t[0]};font-weight:700"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${rg.icon}"></path></svg>${rg.label}</span><span class="small muted">${rg.hint}</span>`;
+  } else {
+    $('regime').innerHTML = '<span class="small muted">等待 AI 判断趋势</span>';
+  }
+  const rgRange = S.feed && S.feed.regime === 'range' && S.feed.range;
+  $('rangeBox').hidden = !rgRange;
+  $('rangeBox').innerHTML = rgRange ? `<div class="rb" style="background:#12261a"><div class="k" style="color:#56d364">区间上沿 · 向上突破</div><div class="v mono">${num(S.feed.range.hi)}</div></div><div class="rb" style="background:#2d1517"><div class="k" style="color:#ff7b72">区间下沿 · 向下跌破</div><div class="v mono">${num(S.feed.range.lo)}</div></div>` : '';
   $('signals').innerHTML = sig.length ? sig.map((s) => `<div class="sig"><span class="c ${s.ok ? 'ok' : ''}">${s.ok ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>' : ''}</span><span style="flex:1 1 auto;color:#c9d1d9">${esc(s.n)}</span><span class="mono small muted">${esc(s.v)}</span></div>`).join('')
     : '<div class="small muted">等待第一份带结构化卡片的 AI 分析。</div>';
   const r = S.feed && S.feed.reports && S.feed.reports[0];
@@ -172,7 +188,7 @@ function oldItems() {
     .sort((a, b) => (b.ts || 0) - (a.ts || 0));
 }
 function renderOldSide() {
-  const items = oldItems().slice(0, 5);
+  const all = oldItems(); const items = all.slice(0, S.oldShown);
   const [tone, st] = oldStatus();
   $('oldSideChip').innerHTML = chip(tone, st);
   $('oldSide').innerHTML = items.length ? items.map((n) => {
@@ -182,7 +198,7 @@ function renderOldSide() {
       ${n.amt ? `<span class="amt mono">${esc(n.amt)}</span>` : ''}
       <span class="x">${esc(n.text)}</span>
       ${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</article>`;
-  }).join('') : '<div class="small muted">30 天内没有远古币被花费。</div>';
+  }).join('') + (all.length > S.oldShown ? `<button type="button" class="more" data-more="old">更早消息（还有 ${all.length - S.oldShown} 条）</button>` : '') : '<div class="small muted">30 天内没有远古币被花费。</div>';
 }
 function cellColor(c) {
   if (/高于|距/.test(c.v)) return '#79c0ff';
@@ -351,12 +367,6 @@ function renderOld() {
     bars.push(`<span title="#${h}${sum ? ' · ' + num(sum, 2) + ' BTC' : ''}" style="height:${sum ? Math.max(12, Math.min(100, (sum / maxB) * 100)) + '%' : '3px'};background:${sum ? (red ? '#f85149' : '#f2cc60') : '#21262d'}"></span>`);
   }
   $('blockBars').innerHTML = c ? bars.join('') : '';
-  // list: chain events (non-sat) + AI old news
-  const items = nonSat.map((e) => ({ ts: e.ts, t: jst(e.ts, true), lv: e.color === '🔴' ? '高' : '中', text: `${e.label} ${num(e.btc, 2)} BTC · ${e.year} 年（来源区块 #${num(e.ph)}）于区块 #${num(e.h)} 被花费`, src: 'mempool.space', url: 'https://mempool.space/tx/' + e.txid }))
-    .concat(((S.feed && S.feed.old_news) || []).map((n) => Object.assign({}, n)))
-    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
-  $('oldList').innerHTML = newsHtml(items.slice(0, S.oldShown), '30 天内没有远古币被花费的记录。')
-    + (items.length > S.oldShown ? `<button type="button" class="more" data-more="old">更早消息（还有 ${items.length - S.oldShown} 条）</button>` : '');
   // Satoshi
   const sat = satEvents(); const ua = unackedSat();
   const sTone = ua.length ? 'r' : sat.length ? 'y' : 'g';
@@ -398,7 +408,7 @@ document.addEventListener('click', async (ev) => {
   else if (d.layer) { S.layers[d.layer] = !S.layers[d.layer]; store.set('layers', S.layers); renderChartBar(); loadCandles(); drawOverlay(); }
   else if (d.more === 'feed') { S.shown += 2; renderFeed(); }
   else if (d.more === 'usdt') { S.usdtShown += 4; renderUsdt(); }
-  else if (d.more === 'old') { S.oldShown += 6; renderOld(); }
+  else if (d.more === 'old') { S.oldShown += 6; renderOldSide(); }
   else if (d.tg) {
     S.set[d.tg] = !S.set[d.tg];
     if (d.tg === 'notify' && S.set.notify && 'Notification' in window && Notification.permission === 'default') {
@@ -451,9 +461,9 @@ async function poll() {
 }
 function renderAll() {
   renderHeader(); renderTabs(); renderChartBar();
-  if (S.tab === 'main') { renderPrice(); renderSignals(); renderOldSide(); renderFeed(); }
+  if (S.tab === 'main') { renderPrice(); renderSignals(); renderFeed(); }
   if (S.tab === 'usdt') renderUsdt();
-  if (S.tab === 'old') renderOld();
+  if (S.tab === 'old') { renderOld(); renderOldSide(); }
 }
 
 // ---------------------------------------------------------------- boot

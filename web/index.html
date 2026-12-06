@@ -60,18 +60,15 @@
         <div class="priceRow"><span id="price" class="mono big">—</span><span id="ch24" class="mono small"></span></div>
         <div id="zoneDist" class="grid3"></div>
       </section>
-      <section class="card" aria-label="企稳信号">
-        <div class="rowBetween"><h2>企稳信号</h2><span id="sigCount" class="mono"></span></div>
+      <section class="card" aria-label="趋势信号">
+        <div class="rowBetween"><h2 id="sigTitle">趋势信号</h2><span id="sigCount" class="mono"></span></div>
+        <div id="regime" class="regRow"></div>
+        <div id="rangeBox" class="grid2" hidden></div>
         <div id="signals" class="list"></div>
       </section>
       <section class="card" aria-label="资金流">
         <h2>资金流与情绪</h2>
         <div id="flows"></div>
-      </section>
-      <section class="card" aria-label="远古钱包异动">
-        <div class="rowBetween"><h2>远古钱包异动</h2><span id="oldSideChip"></span></div>
-        <div id="oldSide" class="list"></div>
-        <button type="button" class="more" data-go-old="1">查看中本聪 / 远古钱包页</button>
       </section>
       <section class="card" aria-label="24 小时事件">
         <h2>近 24 小时提醒</h2>
@@ -97,14 +94,15 @@
 </div>
 
 <!-- ================= 中本聪 / 远古钱包 ================= -->
-<div id="view-old" class="view pad" hidden>
+<div id="view-old" class="view" hidden>
+ <div class="cols">
+ <div class="colMain">
   <div id="scanInfo" class="scanInfo"></div>
   <section class="card" aria-label="远古钱包异动">
     <div class="secHead"><h2 class="h2big">远古钱包异动</h2><span id="oldChip"></span><span class="small muted">中本聪以外的 P2PK 约 60 万 BTC</span></div>
     <div id="oldCards" class="cardsGrid"></div>
     <div class="small muted rowBetween" style="margin-top:12px"><span>最近 24 小时 · 每根 = 1 个区块，高度 = 被花费的远古 BTC</span><span>现在</span></div>
     <div id="blockBars" class="blockBars"></div>
-    <div id="oldList" class="feedList"></div>
   </section>
   <section id="satCard" class="card" aria-label="中本聪钱包异动">
     <div class="secHead"><h2 class="h2big">中本聪钱包异动</h2><span id="satChip"></span></div>
@@ -121,6 +119,14 @@
     </div>
     <div id="satAlerts"></div>
   </section>
+ </div>
+ <aside class="colSide stickySide">
+  <section class="card" aria-label="远古钱包异动消息">
+    <div class="rowBetween"><h2>远古钱包异动 · 消息</h2><span id="oldSideChip"></span></div>
+    <div id="oldSide" class="list"></div>
+  </section>
+ </aside>
+ </div>
 </div>
 
 <!-- ================= 设置 ================= -->

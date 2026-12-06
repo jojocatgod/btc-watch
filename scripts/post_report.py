@@ -127,12 +127,20 @@ def _news(items):
     return out
 
 
+def _range(r):
+    try:
+        hi, lo = float(r["hi"]), float(r["lo"])
+        return {"hi": hi, "lo": lo} if 1000 < lo < hi < 10_000_000 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def build_card(report, kind):
     """Validate out/card.json; fall back to a minimal card built from the report."""
     fl = first_line(report)
     lv = "高" if "🔴" in fl else "中" if "🟡" in fl else "低"
     fallback = {"level": lv, "cells": [{"k": "摘要", "v": _s(fl, 60), "sub": ""}],
-                "signals": [], "usdt": {"level": None, "news": []}, "old": {"news": []}, "flow": {"news": []}, "fallback": True}
+                "signals": [], "regime": None, "range": None, "usdt": {"level": None, "news": []}, "old": {"news": []}, "flow": {"news": []}, "fallback": True}
     raw = read(os.path.join(OUT, "card.json")).strip()
     if raw.startswith("```"):
         raw = raw.strip("`").split("\n", 1)[-1]
@@ -147,6 +155,8 @@ def build_card(report, kind):
             "level": c.get("level") if c.get("level") in LEVELS else lv,
             "cells": [{"k": _s(x.get("k"), 8), "v": _s(x.get("v"), 24), "sub": _s(x.get("sub"), 30)}
                       for x in c.get("cells", [])[:4]],
+            "regime": c.get("regime") if c.get("regime") in ("down", "up", "range") else None,
+            "range": _range(c.get("range")) if c.get("regime") == "range" else None,
             "signals": [{"n": _s(x.get("n"), 8), "ok": bool(x.get("ok")), "v": _s(x.get("v"), 24)}
                         for x in c.get("signals", [])[:6]],
             "usdt": {"level": (c.get("usdt") or {}).get("level") if (c.get("usdt") or {}).get("level") in LEVELS else None,
@@ -176,6 +186,8 @@ def update_feed(card, kind, model, now, report):
         feed["usdt_level"] = card["usdt"]["level"]
     if card["signals"]:
         feed["signals"] = card["signals"]
+        feed["regime"] = card["regime"]
+        feed["range"] = card["range"]
     feed["updated"] = now.isoformat()
     with open(path, "w", encoding="utf-8") as f:
         json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
