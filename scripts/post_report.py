@@ -11,6 +11,10 @@ import sys
 import time
 import urllib.request
 import urllib.error
+import glob
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pretty import to_markdown  # noqa: E402
 from datetime import datetime, timezone, timedelta
 
 JST = timezone(timedelta(hours=9))
@@ -135,11 +139,28 @@ def main():
 
     if kind in ("action", "daily"):
         title = re.sub(r"\s+", " ", first_line(report))
-        body = report + "\n\n—— btc-watch AI 巡检（模型：" + model + "）"
+        body = to_markdown(report) + "\n---\n<sub>btc-watch AI 巡检 · 模型：" + model + "</sub>\n"
         open_issue(title, body, "report")
     print(report)
     return 0
 
 
+def resend_latest():
+    """Re-post the newest logged report as an Issue (format preview / test)."""
+    logs = sorted(glob.glob(os.path.join(REPORTS, "*.md")))
+    if not logs:
+        print("no reports"); return 0
+    text = read(logs[-1])
+    entries = re.split(r"\n(?=## \d\d:\d\d )", text)
+    last = entries[-1].strip()
+    header, _, report = last.partition("\n")
+    title = "【预览】" + re.sub(r"\s+", " ", first_line(report))
+    body = to_markdown(report) + "\n---\n<sub>格式预览（重新发送最近一份报告：" + header.lstrip("# ") + "）</sub>\n"
+    open_issue(title, body, "test")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--resend-latest" in sys.argv:
+        sys.exit(resend_latest())
     sys.exit(main())
