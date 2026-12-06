@@ -14,6 +14,8 @@ import sys
 import time
 import urllib.request
 import urllib.error
+
+import chainscan
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -326,6 +328,14 @@ def main():
     if us.get("d1") is not None and us["d1"] <= -th["usdt_daily_drop_pct"]:
         ev("U", f"USDT 24h 市值 {us['d1']:+.2f}%（大额赎回）", True, "usdtd1", cd["usdt"], "🔴")
 
+    # old-coin (P2PK) block scan
+    old = safe("chainscan", lambda: chainscan.run(os.path.join(ROOT, "data"), now_ts,
+                                                readonly=bool(os.environ.get("BTCWATCH_NO_ALERTS"))), errors)
+    if old:
+        for color, text in old["alerts"]:
+            events.append({"ts": now_ts, "code": "W", "text": text})
+            alerts.append((color, text))
+
     st["events"].extend(events)
     st["events"] = [e for e in st["events"] if e["ts"] >= now_ts - 86400]
 
@@ -362,6 +372,7 @@ def main():
         (f"USDT px{us['px']:.4f} mc{us['mc']/1e9:.2f}B d1{fmt_pct(us['d1'], 2)} d7{fmt_pct(us['d7'], 2)}"
          if us.get("mc") else "USDT na"),
         f"CBP~ {fmt_pct(cbp, 3)}",
+        old["line"] if old else "OLD na",
     ]
     e1 = evt_line(3600)
     if e1:
@@ -374,13 +385,15 @@ def main():
         f.write(digest)
     with open(LATEST_PATH, "w", encoding="utf-8") as f:
         json.dump({"updated": jst.isoformat(), "sample": sample, "zone": zone,
-                   "errors": errors, "events_1h": [e for e in st["events"]
+                   "errors": errors, "old": old and {k: old[k] for k in ("height", "n24", "btc24", "sat30")},
+                   "events_1h": [e for e in st["events"]
                                                    if e["ts"] >= now_ts - 3600]},
                   f, ensure_ascii=False, indent=1)
 
     # ------------------------------------------------------------ alerts -> issues
     for color, text in alerts:
-        title = f"{color} BTC 提醒｜{text}｜{jst:%m/%d %H:%M}"
+        kind = "远古币" if "P2PK" in text or "中本聪" in text else "BTC 提醒"
+        title = f"{color} {kind}｜{text}｜{jst:%m/%d %H:%M}"
         body = ("自动提醒（btc-watch 每 5 分钟检测）。\n\n"
                 "```\n" + digest + "```\n"
                 "下一次 AI 巡检会做完整判断。")

@@ -9,6 +9,8 @@
 | 文件 | 作用 |
 |---|---|
 | `collector.py` | 抓数据、算指标、检测异常、写摘要、开提醒 Issue（只用 Python 标准库） |
+| `chainscan.py` | 远古币扫描：解析每个新区块，识别 P2PK 花费（中本聪时代和其他早期币），由 collector 调用 |
+| `data/chain.json` | 扫描进度（已扫到的区块高度）和 30 天内的远古币花费记录 |
 | `config.json` | 支撑区、提醒价位、各种门槛和冷却时间，改这里就能调整 |
 | `.github/workflows/collect.yml` | 每 5 分钟执行一次 |
 | `data/digest.txt` | 给 AI 读的精简摘要 |
@@ -23,6 +25,7 @@
 - 恐惧贪婪指数：alternative.me
 - USDT 价格与市值：DefiLlama
 - Coinbase 溢价（近似）：Coinbase BTC-USD 对比 Kraken BTC-USDT
+- 区块原始数据：mempool.space（备用 blockstream.info）
 
 ## 会提醒（开 Issue）的情况
 
@@ -33,7 +36,9 @@
 - DVOL 24 小时变化超过 15
 - USDT 价格低于 $0.995，或 24 小时市值减少超过 1.2%
 
-同一类提醒有冷却时间，不会连续轰炸。
+- 远古币被花费（每个新区块都检查）：🔴 中本聪时代（区块 ≤ 54,316）的 P2PK 挖矿奖励、2009 年的 P2PK、单笔 ≥ 1,000 BTC；🟡 2013 年以前的其他 P2PK，或较新但 ≥ 10 BTC 的 P2PK
+
+同一类提醒有冷却时间（远古币提醒每笔都发，没有冷却），不会连续轰炸。
 
 ## 摘要格式（data/digest.txt）
 

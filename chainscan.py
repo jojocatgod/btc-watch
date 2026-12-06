@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Old-coin scanner: watches every new Bitcoin block for spends of P2PK outputs.
+
+Why blocks instead of addresses: Satoshi-era coins sit in ~22k P2PK addresses
+(plus ~600k BTC of other early P2PK). Polling them one by one is impractical,
+but Bitcoin only produces ~144 blocks a day. A P2PK spend is recognisable from
+the raw transaction alone: its scriptSig is a single push of a DER signature
+(no public key, no witness). So each run downloads the new raw blocks, parses
+them with the standard library, and looks up only the few candidate inputs.
+
+State lives in data/chain.json. Called from collector.py every 5 minutes.
+"""
+
+import hashlib
+import json
+import os
+import sys
+import time
+import urllib.request
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+UA = {"User-Agent": "btc-watch/1.0 (+github actions)"}
+APIS = ["https://mempool.space/api", "https://blockstream.info/api"]
+
+SAT_ERA_MAX_HEIGHT = 54316      # last block of the Patoshi mining period (2010-05)
+Y2009_MAX_HEIGHT = 32489        # last block of 2009
+EARLY_MAX_HEIGHT = 250000       # ~2013; newer P2PK outputs are ignored unless large
+MIN_BTC_NEW = 10.0              # P2PK outputs newer than EARLY_MAX_HEIGHT need this much
+RED_BTC = 1000.0
+MAX_BLOCKS_PER_RUN = 6
+MAX_LOOKUPS_PER_RUN = 40
+KEEP_DAYS = 30
+
+
+# ---------------------------------------------------------------- http
+def _get(path, binary=False, timeout=30):
+    last = None
+    for base in APIS:
+        try:
+            req = urllib.request.Request(base + path, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read()
+            return data if binary else data.decode()
+        except Exception as e:  # noqa: BLE001 - try the next provider
+            last = e
+    raise last
+
+
+# ---------------------------------------------------------------- raw block parsing
+def _varint(b, i):
+    n = b[i]
+    if n < 0xfd:
+        return n, i + 1
+    if n == 0xfd:
+        return int.from_bytes(b[i + 1:i + 3], "little"), i + 3
+    if n == 0xfe:
+        return int.from_bytes(b[i + 1:i + 5], "little"), i + 5
+    return int.from_bytes(b[i + 1:i + 9], "little"), i + 9
+
+
+def _pushes(script):
+    """Split a script into data pushes. Returns None if it contains non-push opcodes."""
+    out, i = [], 0
+    while i < len(script):
+        op = script[i]
+        i += 1
+        if 1 <= op <= 75:
+            n = op
+        elif op == 76:
+            n, i = script[i], i + 1
+        elif op == 77:
+            n, i = int.from_bytes(script[i:i + 2], "little"), i + 2
+        elif op == 78:
+            n, i = int.from_bytes(script[i:i + 4], "little"), i + 4
+        else:
+            return None
+        if i + n > len(script):
+            return None
+        out.append(script[i:i + n])
+        i += n
+    return out
+
+
+def is_p2pk_spend(script_sig, witness):
+    """A P2PK spend: no witness, scriptSig = exactly one push of a DER signature."""
+    if witness:
+        return False
+    p = _pushes(script_sig)
+    if not p or len(p) != 1:
+        return False
+    sig = p[0]
+    return 9 <= len(sig) <= 74 and sig[0] == 0x30
+
+
+def parse_block(raw):
+    """Yield (txid, [(prev_txid, vout), ...]) for P2PK-looking inputs in a raw block."""
+    i = 80
+    ntx, i = _varint(raw, i)
+    for t in range(ntx):
+        start = i
+        i += 4
+        segwit = raw[i] == 0 and raw[i + 1] == 1
+        if segwit:
+            i += 2
+        body_start = i
+        nin, i = _varint(raw, i)
+        ins = []
+        for _ in range(nin):
+            prev = raw[i:i + 32][::-1].hex()
+            vout = int.from_bytes(raw[i + 32:i + 36], "little")
+            i += 36
+            slen, i = _varint(raw, i)
+            ss = raw[i:i + slen]
+            i += slen + 4
+            ins.append([prev, vout, ss, []])
+        nout, i = _varint(raw, i)
+        for _ in range(nout):
+            i += 8
+            plen, i = _varint(raw, i)
+            i += plen
+        body_end = i
+        if segwit:
+            for k in range(nin):
+                nitems, i = _varint(raw, i)
+                for _ in range(nitems):
+                    ln, i = _varint(raw, i)
+                    ins[k][3].append(raw[i:i + ln])
+                    i += ln
+        i += 4  # locktime
+        if t == 0:
+            continue  # coinbase
+        hits = [(p, v) for p, v, ss, w in ins if is_p2pk_spend(ss, w)]
+        if hits:
+            stripped = raw[start:start + 4] + raw[body_start:body_end] + raw[i - 4:i]
+            txid = hashlib.sha256(hashlib.sha256(stripped).digest()).digest()[::-1].hex()
+            yield txid, hits
+
+
+# ---------------------------------------------------------------- classification
+def classify(height, coinbase, btc):
+    """Return (color, label) or None if not interesting."""
+    if coinbase and height <= SAT_ERA_MAX_HEIGHT:
+        return "🔴", "中本聪时代挖矿奖励（疑似中本聪）"
+    if height <= Y2009_MAX_HEIGHT:
+        return "🔴", "2009 年 P2PK"
+    if btc >= RED_BTC:
+        return "🔴", "大额早期 P2PK"
+    if height <= EARLY_MAX_HEIGHT:
+        return "🟡", "早期 P2PK" + ("（挖矿奖励）" if coinbase else "")
+    if btc >= MIN_BTC_NEW:
+        return "🟡", "P2PK（较新）"
+    return None
+
+
+def year_of(height):
+    for h, y in ((32489, 2009), (100410, 2010), (160037, 2011), (214562, 2012), (278000, 2013)):
+        if height <= h:
+            return str(y)
+    return "2014+"
+
+
+# ---------------------------------------------------------------- run
+def load(path):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return {"height": None, "events": [], "gaps": []}
+
+
+def run(data_dir, now_ts=None, readonly=False):
+    """Scan new blocks. Returns dict: alerts [(color, text)], digest line, summary.
+
+    readonly: only summarise the saved state (used by the analysis-time snapshot).
+    """
+    now_ts = now_ts or int(time.time())
+    path = os.path.join(data_dir, "chain.json")
+    st = load(path)
+    alerts = []
+    if readonly:
+        if st["height"] is None:
+            raise RuntimeError("no chain state yet")
+        return summarize(st, now_ts, alerts)
+    tip = int(_get("/blocks/tip/height").strip())
+
+    if st["height"] is None:
+        st["height"] = tip  # start from now; no backfill
+    elif tip - st["height"] > 36:
+        st["gaps"].append([st["height"] + 1, tip - MAX_BLOCKS_PER_RUN])
+        st["gaps"] = st["gaps"][-20:]
+        st["height"] = tip - MAX_BLOCKS_PER_RUN
+
+    lookups = 0
+    h = st["height"]
+    while h < tip and h - st["height"] < MAX_BLOCKS_PER_RUN:
+        nh = h + 1
+        bhash = _get(f"/block-height/{nh}").strip()
+        raw = _get(f"/block/{bhash}/raw", binary=True, timeout=60)
+        for txid, hits in parse_block(raw):
+            for prev, vout in hits:
+                if lookups >= MAX_LOOKUPS_PER_RUN:
+                    break
+                lookups += 1
+                ptx = json.loads(_get(f"/tx/{prev}"))
+                out = ptx["vout"][vout]
+                if out.get("scriptpubkey_type") != "p2pk":
+                    continue
+                ph = (ptx.get("status") or {}).get("block_height") or 0
+                coinbase = bool(ptx["vin"] and ptx["vin"][0].get("is_coinbase"))
+                btc = out["value"] / 1e8
+                c = classify(ph, coinbase, btc)
+                if not c:
+                    continue
+                color, label = c
+                e = {"ts": now_ts, "h": nh, "txid": txid, "prev": f"{prev}:{vout}",
+                     "ph": ph, "btc": round(btc, 8), "cb": coinbase,
+                     "color": color, "label": label, "year": year_of(ph)}
+                st["events"].append(e)
+                alerts.append((color, f"{label} 被花费：{btc:,.2f} BTC（{e['year']} 年，"
+                                      f"来源区块 #{ph:,}）于区块 #{nh:,}"))
+        h = nh
+    st["height"] = h
+    st["tip"] = tip
+    st["updated"] = now_ts
+    st["events"] = [e for e in st["events"] if e["ts"] >= now_ts - KEEP_DAYS * 86400]
+    os.makedirs(data_dir, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False, separators=(",", ":"))
+    return summarize(st, now_ts, alerts)
+
+
+def summarize(st, now_ts, alerts):
+    h = st["height"]
+    ev24 = [e for e in st["events"] if e["ts"] >= now_ts - 86400]
+    sat30 = [e for e in st["events"] if e["cb"] and e["ph"] <= SAT_ERA_MAX_HEIGHT]
+    btc24 = sum(e["btc"] for e in ev24)
+    big = max(ev24, key=lambda e: e["btc"]) if ev24 else None
+    line = (f"OLD scan#{h} 24h n{len(ev24)} {btc24:,.1f}BTC"
+            + (f" max{big['btc']:,.1f}@{big['year']}" if big else "")
+            + f" SAT30d n{len(sat30)}"
+            + (f" gaps{len(st['gaps'])}" if st["gaps"] else ""))
+    return {"alerts": alerts, "line": line, "height": h,
+            "n24": len(ev24), "btc24": btc24, "sat30": len(sat30)}
+
+
+if __name__ == "__main__":
+    d = os.environ.get("BTCWATCH_DATA_DIR") or os.path.join(ROOT, "data")
+    r = run(d)
+    print(r["line"])
+    for c, t in r["alerts"]:
+        print(c, t)
+    sys.exit(0)

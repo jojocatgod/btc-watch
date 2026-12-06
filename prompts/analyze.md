@@ -31,7 +31,7 @@
 搜索最近发布的新消息：secp256k1 attack / weakness；elliptic curve discrete log classical cryptanalysis；NSA 或 CISA 后续说明；OpenAI 或 Anthropic 进一步披露；NIST、CIRG、Mozilla、Google 声明；BIP-360 / BIP-361 / Bitcoin Core 后量子进展；交易所暂停比特币提币。尽量回到一手来源查证，标注 ✅ 已证实 / ⚠️ 可信媒体报道但当事人未证实 / ❌ 未证实或已被否认。分级：A1 紧急（可信证据显示 secp256k1 或所有 256 位椭圆曲线已被实际削弱）；A2 重要利好（官方或发现者明确说明不影响 secp256k1）；A3 值得知道（实质进展、部分披露、大型机构应对）；A4 新传言。
 
 ## B 部分：老钱包异动
-搜索最近沉睡多年的老钱包转出（Whale Alert、Arkham、Lookonchain、mempool.space；关键词 Satoshi-era wallet、dormant bitcoin wallet moves、P2PK、Patoshi、Mt. Gox wallet）。核对沉睡时长、地址类型、金额、去向、有无认领，注意误标。分级：B1 紧急（可信判定为中本聪的币移动；或多个互不相关的老 P2PK 地址短时间内同时转到陌生地址或交易所且无人认领；或已证实的老钱包被盗）；B2 值得注意（沉睡 10 年以上转出，尤其转入交易所或超过 500 BTC）；B3 正常（转到新 SegWit 地址、像保管升级）。
+先看摘要里的 `OLD` 行：这是我们自己的链上扫描（每 5 分钟解析新区块，识别 P2PK 花费）。格式 `OLD scan#高度 24h n笔数 合计BTC max最大单笔@年份 SAT30d n中本聪时代挖矿奖励被花费数`；`OLD na` 或 ERR 含 chainscan 表示扫描失败，要在报告注明。SAT30d 新增（对照之前报告）= 中本聪时代 P2PK 挖矿奖励被花费，直接按 B1 核实；24h 内远古 P2PK 合计 ≥500 BTC 或单笔 ≥100 BTC 至少按 B2。然后再搜索最近沉睡多年的老钱包转出（Whale Alert、Arkham、Lookonchain、mempool.space；关键词 Satoshi-era wallet、dormant bitcoin wallet moves、P2PK、Patoshi、Mt. Gox wallet）。核对沉睡时长、地址类型、金额、去向、有无认领，注意误标。分级：B1 紧急（可信判定为中本聪的币移动；或多个互不相关的老 P2PK 地址短时间内同时转到陌生地址或交易所且无人认领；或已证实的老钱包被盗）；B2 值得注意（沉睡 10 年以上转出，尤其转入交易所或超过 500 BTC）；B3 正常（转到新 SegWit 地址、像保管升级）。
 
 ## C 部分：盘面技术判断与买入决策
 1. 数据优先采用第 0 步的摘要；缺项才搜索补齐。拿不到的记为「未取得」，不得估造。
