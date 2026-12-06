@@ -161,6 +161,16 @@ function renderSignals() {
   $('nextNode').textContent = nx ? `下一节点：${nx.v}${nx.sub ? ' · ' + nx.sub : ''}` : '';
   $('nextNode').hidden = !nx;
 }
+function renderFlowNews() {
+  const items = ((S.feed && S.feed.flow_news) || []).slice(0, 6);
+  $('flowNews').innerHTML = items.length ? items.map((n) => {
+    const t = TONE[LV_TONE[n.lv] || 'g']; const u = safeUrl(n.url);
+    return `<div class="ev" style="flex-direction:column;gap:4px;padding-bottom:10px;border-bottom:1px solid var(--line2)">
+      <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="font-weight:700">${esc(n.t || (n.ts ? jst(n.ts, true) : ''))}</span><span class="dot" style="background:${t[0]}"></span><span class="small" style="color:${t[0]};font-weight:600">${esc(n.lv || '低')}</span>
+      <span class="grow"></span>${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</div>
+      <span style="color:#c9d1d9">${esc(n.text)}</span></div>`;
+  }).join('') : '<div class="small muted">暂无新的异动（ETF、交易所净流量、Tether 铸造、CME、大额转账）。</div>';
+}
 function cellColor(c) {
   if (/高于|距/.test(c.v)) return '#79c0ff';
   if (c.k === '下一节点') return '#f2cc60';
@@ -427,7 +437,7 @@ async function poll() {
 }
 function renderAll() {
   renderHeader(); renderTabs(); renderChartBar();
-  if (S.tab === 'main') { renderPrice(); renderSignals(); renderFeed(); }
+  if (S.tab === 'main') { renderPrice(); renderSignals(); renderFlowNews(); renderFeed(); }
   if (S.tab === 'usdt') renderUsdt();
   if (S.tab === 'old') renderOld();
 }

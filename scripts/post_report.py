@@ -132,7 +132,7 @@ def build_card(report, kind):
     fl = first_line(report)
     lv = "高" if "🔴" in fl else "中" if "🟡" in fl else "低"
     fallback = {"level": lv, "cells": [{"k": "摘要", "v": _s(fl, 60), "sub": ""}],
-                "signals": [], "usdt": {"level": None, "news": []}, "old": {"news": []}, "fallback": True}
+                "signals": [], "usdt": {"level": None, "news": []}, "old": {"news": []}, "flow": {"news": []}, "fallback": True}
     raw = read(os.path.join(OUT, "card.json")).strip()
     if raw.startswith("```"):
         raw = raw.strip("`").split("\n", 1)[-1]
@@ -152,6 +152,7 @@ def build_card(report, kind):
             "usdt": {"level": (c.get("usdt") or {}).get("level") if (c.get("usdt") or {}).get("level") in LEVELS else None,
                      "news": _news((c.get("usdt") or {}).get("news"))},
             "old": {"news": _news((c.get("old") or {}).get("news"))},
+            "flow": {"news": _news((c.get("flow") or {}).get("news"))},
         }
     except Exception:  # noqa: BLE001
         return fallback, "invalid-shape"
@@ -167,7 +168,7 @@ def update_feed(card, kind, model, now, report):
              "kind": kind, "model": model, "title": _s(first_line(report), 120),
              "level": card["level"], "cells": card["cells"], "signals": card["signals"]}
     feed["reports"] = ([entry] + feed.get("reports", []))[:120]
-    for key in ("usdt", "old"):
+    for key in ("usdt", "old", "flow"):
         seen = {(n["url"], n["text"]) for n in feed.get(key + "_news", [])}
         fresh = [dict(n, ts=entry["ts"]) for n in card[key]["news"] if (n["url"], n["text"]) not in seen]
         feed[key + "_news"] = (fresh + feed.get(key + "_news", []))[:80]
