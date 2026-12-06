@@ -1,0 +1,395 @@
+#!/usr/bin/env python3
+"""btc-watch collector.
+
+Runs every 5 minutes on GitHub Actions. Uses only the Python standard library.
+- Fetches public market data (no API keys).
+- Keeps a rolling history in data/state.json.
+- Writes a compact digest to data/digest.txt for the hourly AI review.
+- Opens a GitHub Issue when a hard alert fires (GitHub then emails the repo owner).
+"""
+
+import json
+import os
+import sys
+import time
+import urllib.request
+import urllib.error
+from datetime import datetime, timezone, timedelta
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(ROOT, "data")
+STATE_PATH = os.path.join(DATA_DIR, "state.json")
+DIGEST_PATH = os.path.join(DATA_DIR, "digest.txt")
+LATEST_PATH = os.path.join(DATA_DIR, "latest.json")
+JST = timezone(timedelta(hours=9))
+UA = {"User-Agent": "btc-watch/1.0 (+github actions)"}
+
+with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as f:
+    CFG = json.load(f)
+
+
+# ---------------------------------------------------------------- helpers
+def http_json(url, data=None, timeout=20):
+    headers = dict(UA)
+    body = None
+    if data is not None:
+        body = json.dumps(data).encode()
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode())
+
+
+def safe(name, fn, errors):
+    try:
+        return fn()
+    except Exception as e:  # noqa: BLE001 - record and continue
+        errors.append(name)
+        print(f"[warn] {name}: {type(e).__name__}: {e}", file=sys.stderr)
+        return None
+
+
+def pct(a, b):
+    if a is None or b in (None, 0):
+        return None
+    return (a / b - 1) * 100
+
+
+def fmt_pct(x, nd=1):
+    if x is None:
+        return "na"
+    return f"{x:+.{nd}f}"
+
+
+def fmt_num(x, nd=0):
+    if x is None:
+        return "na"
+    return f"{x:,.{nd}f}".replace(",", "") if nd else f"{round(x):d}"
+
+
+# ---------------------------------------------------------------- fetchers
+def fetch_candles_5m():
+    # Coinbase Exchange: [time, low, high, open, close, volume], newest first
+    rows = http_json("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=300")
+    rows = sorted(rows, key=lambda r: r[0])
+    return [{"t": r[0], "l": r[1], "h": r[2], "o": r[3], "c": r[4]} for r in rows]
+
+
+def fetch_candles_1d():
+    rows = http_json("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400")
+    rows = sorted(rows, key=lambda r: r[0])
+    return [{"t": r[0], "l": r[1], "h": r[2], "o": r[3], "c": r[4]} for r in rows]
+
+
+def fetch_deribit_perp():
+    j = http_json("https://www.deribit.com/api/v2/public/get_book_summary_by_instrument"
+                  "?instrument_name=BTC-PERPETUAL")
+    r = j["result"][0]
+    return {
+        "fr8h": r.get("funding_8h"),          # decimal per 8h
+        "oi_usd": r.get("open_interest"),     # USD notional (contracts of $10)
+        "mark": r.get("mark_price"),
+    }
+
+
+def fetch_hyperliquid():
+    j = http_json("https://api.hyperliquid.xyz/info", data={"type": "metaAndAssetCtxs"})
+    meta, ctxs = j[0], j[1]
+    for i, a in enumerate(meta["universe"]):
+        if a.get("name") == "BTC":
+            c = ctxs[i]
+            fr_1h = float(c["funding"])        # hourly rate
+            return {
+                "fr8h": fr_1h * 8,
+                "oi_btc": float(c["openInterest"]),
+                "mark": float(c["markPx"]),
+            }
+    raise ValueError("BTC not found")
+
+
+def fetch_dvol():
+    now_ms = int(time.time() * 1000)
+    start = now_ms - 26 * 3600 * 1000
+    j = http_json("https://www.deribit.com/api/v2/public/get_volatility_index_data"
+                  f"?currency=BTC&start_timestamp={start}&end_timestamp={now_ms}&resolution=3600")
+    data = j["result"]["data"]  # [ts, open, high, low, close]
+    data = sorted(data, key=lambda r: r[0])
+    last = data[-1][4]
+    ago = None
+    target = now_ms - 24 * 3600 * 1000
+    for row in data:
+        if row[0] <= target:
+            ago = row[4]
+    return {"dvol": last, "dvol_24h_ago": ago}
+
+
+def fetch_fng():
+    j = http_json("https://api.alternative.me/fng/?limit=1")
+    d = j["data"][0]
+    return {"fg": int(d["value"]), "fg_label": d.get("value_classification")}
+
+
+def fetch_usdt():
+    j = http_json("https://stablecoins.llama.fi/stablecoins?includePrices=true")
+    for a in j["peggedAssets"]:
+        if a.get("symbol") == "USDT":
+            now = a["circulating"]["peggedUSD"]
+            prev_d = (a.get("circulatingPrevDay") or {}).get("peggedUSD")
+            prev_w = (a.get("circulatingPrevWeek") or {}).get("peggedUSD")
+            return {
+                "px": a.get("price"),
+                "mc": now,
+                "d1": pct(now, prev_d),
+                "d7": pct(now, prev_w),
+                "d1_abs": (now - prev_d) if prev_d else None,
+            }
+    raise ValueError("USDT not found")
+
+
+def fetch_kraken_usdt_pair():
+    # BTC priced in USDT on Kraken, used for an approximate Coinbase premium
+    j = http_json("https://api.kraken.com/0/public/Ticker?pair=XBTUSDT")
+    k = next(iter(j["result"].values()))
+    return float(k["c"][0])
+
+
+# ---------------------------------------------------------------- state
+def load_state():
+    if os.path.exists(STATE_PATH):
+        with open(STATE_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    return {"samples": [], "events": [], "cooldowns": {}, "issues": []}
+
+
+def save_state(st):
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump(st, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def sample_at(samples, seconds_ago, now_ts):
+    """Return the newest sample that is at least `seconds_ago` old."""
+    target = now_ts - seconds_ago
+    best = None
+    for s in samples:
+        if s["ts"] <= target:
+            best = s
+    return best
+
+
+def cooled(st, key, minutes, now_ts):
+    last = st["cooldowns"].get(key)
+    if last and now_ts - last < minutes * 60:
+        return False
+    st["cooldowns"][key] = now_ts
+    return True
+
+
+# ---------------------------------------------------------------- github issue
+def open_issue(title, body):
+    token = os.environ.get("GITHUB_TOKEN")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        print(f"[alert-dry-run] {title}")
+        return None
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/issues",
+        data=json.dumps({"title": title, "body": body, "labels": ["alert"]}).encode(),
+        headers={**UA, "Authorization": f"Bearer {token}",
+                 "Accept": "application/vnd.github+json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.loads(r.read().decode()).get("number")
+    except urllib.error.HTTPError as e:
+        print(f"[warn] issue create failed: {e.code} {e.read()[:200]}", file=sys.stderr)
+        return None
+
+
+# ---------------------------------------------------------------- main
+def main():
+    now = datetime.now(timezone.utc)
+    now_ts = int(now.timestamp())
+    jst = now.astimezone(JST)
+    errors = []
+    st = load_state()
+    th = CFG["thresholds"]
+    cd = CFG["cooldown_minutes"]
+
+    c5 = safe("coinbase5m", fetch_candles_5m, errors) or []
+    c1d = safe("coinbase1d", fetch_candles_1d, errors) or []
+    der = safe("deribit", fetch_deribit_perp, errors) or {}
+    hl = safe("hyperliquid", fetch_hyperliquid, errors) or {}
+    dv = safe("dvol", fetch_dvol, errors) or {}
+    fg = safe("fng", fetch_fng, errors) or {}
+    us = safe("defillama", fetch_usdt, errors) or {}
+    kr = safe("kraken", fetch_kraken_usdt_pair, errors)
+
+    price = c5[-1]["c"] if c5 else (der.get("mark") or hl.get("mark"))
+    if price is None:
+        print("no price available; aborting", file=sys.stderr)
+        save_state(st)
+        return 1
+
+    last12 = c5[-12:] if c5 else []
+    h1 = max(c["h"] for c in last12) if last12 else None
+    l1 = min(c["l"] for c in last12) if last12 else None
+    p_1h_ago = c5[-13]["c"] if len(c5) >= 13 else None
+    p_5m_ago = c5[-2]["c"] if len(c5) >= 2 else None
+
+    d_closes = c1d
+    p_24h_ago = None
+    if len(c5) >= 289:
+        p_24h_ago = c5[-289]["c"]
+    elif len(d_closes) >= 2:
+        p_24h_ago = d_closes[-2]["c"]
+    p_7d_ago = d_closes[-8]["c"] if len(d_closes) >= 8 else None
+
+    last30 = d_closes[-30:]
+    low30 = min(last30, key=lambda d: d["l"]) if last30 else None
+
+    # zone
+    zone = "-"
+    for name, (lo, hi) in CFG["zones"].items():
+        if lo <= price <= hi:
+            zone = name
+    dA = pct(price, CFG["zones"]["A"][1])
+
+    # coinbase premium (approx): coinbase USD vs kraken USDT * USDT price
+    cbp = None
+    if kr and us.get("px"):
+        cbp = pct(price, kr * us["px"])
+
+    sample = {
+        "ts": now_ts, "p": price,
+        "frd": der.get("fr8h"), "frh": hl.get("fr8h"),
+        "oid": der.get("oi_usd"), "oih": hl.get("oi_btc"),
+        "dvol": dv.get("dvol"), "usdt": us.get("px"),
+    }
+    prev = st["samples"][-1] if st["samples"] else None
+    st["samples"].append(sample)
+    keep = now_ts - CFG["history_days"] * 86400
+    st["samples"] = [s for s in st["samples"] if s["ts"] >= keep]
+
+    s1h = sample_at(st["samples"], 3600, now_ts)
+    s24 = sample_at(st["samples"], 86400, now_ts)
+    oid_1h = pct(sample["oid"], s1h.get("oid")) if s1h else None
+    oid_24 = pct(sample["oid"], s24.get("oid")) if s24 else None
+    oih_1h = pct(sample["oih"], s1h.get("oih")) if s1h else None
+
+    # ------------------------------------------------------------ events & alerts
+    events, alerts = [], []
+
+    def ev(code, text, alert=False, key=None, cool=60, color="🟡"):
+        events.append({"ts": now_ts, "code": code, "text": text})
+        if alert and cooled(st, key or code, cool, now_ts):
+            alerts.append((color, text))
+
+    # level crosses
+    if prev and prev.get("p"):
+        for lvl in CFG["alert_levels"]:
+            note = CFG["level_notes"].get(str(lvl), "")
+            if prev["p"] > lvl >= price:
+                ev("X", f"跌破 {lvl:,}（{note}）", True, f"lvl{lvl}d", cd["level"],
+                   "🔴" if lvl in (38500, 35000, 30000) else "🟡")
+            elif prev["p"] < lvl <= price:
+                ev("X", f"站回 {lvl:,}（{note}）", True, f"lvl{lvl}u", cd["level"], "🟡")
+
+    m5 = pct(price, p_5m_ago)
+    m1h = pct(price, p_1h_ago)
+    if m5 is not None and abs(m5) >= th["move_5m_pct"]:
+        ev("M", f"5 分钟 {m5:+.1f}%（{fmt_num(p_5m_ago)}→{fmt_num(price)}）", True, "m5", cd["move"],
+           "🔴" if m5 < 0 else "🟡")
+    if m1h is not None and abs(m1h) >= th["move_1h_pct"]:
+        ev("M", f"1 小时 {m1h:+.1f}%", True, "m1h", cd["move"], "🔴" if m1h < 0 else "🟡")
+
+    if low30 and price < low30["l"] and (not prev or prev["p"] >= low30["l"]):
+        ev("L", f"跌破 30 日低点 {fmt_num(low30['l'])}", True, "low30", cd["new_low"], "🔴")
+
+    if prev and prev.get("frd") is not None and sample["frd"] is not None:
+        if (prev["frd"] >= 0) != (sample["frd"] >= 0):
+            ev("F", f"Deribit 资金费率翻{'负' if sample['frd'] < 0 else '正'}（{sample['frd']*100:+.4f}%）")
+
+    if oid_1h is not None and oid_1h <= -th["oi_drop_1h_pct"]:
+        ev("O", f"Deribit 未平仓 1h {oid_1h:+.1f}%（杠杆出清）", True, "oi", cd["oi"], "🟡")
+
+    if dv.get("dvol") is not None and dv.get("dvol_24h_ago") is not None:
+        dd = dv["dvol"] - dv["dvol_24h_ago"]
+        if abs(dd) >= th["dvol_jump_24h"]:
+            ev("V", f"DVOL 24h {dd:+.1f}（现 {dv['dvol']:.1f}）", True, "dvol", cd["dvol"], "🟡")
+
+    if us.get("px") is not None and us["px"] < th["usdt_depeg_price"]:
+        ev("U", f"USDT 脱钩 ${us['px']:.4f}", True, "usdtpx", cd["usdt"], "🔴")
+    if us.get("d1") is not None and us["d1"] <= -th["usdt_daily_drop_pct"]:
+        ev("U", f"USDT 24h 市值 {us['d1']:+.2f}%（大额赎回）", True, "usdtd1", cd["usdt"], "🔴")
+
+    st["events"].extend(events)
+    st["events"] = [e for e in st["events"] if e["ts"] >= now_ts - 86400]
+
+    # ------------------------------------------------------------ digest
+    def evt_line(window_s):
+        es = [e for e in st["events"] if e["ts"] >= now_ts - window_s]
+        if not es:
+            return None
+        return "｜".join(
+            f"{datetime.fromtimestamp(e['ts'], JST):%H:%M} {e['text']}" for e in es[-12:])
+
+    days = d_closes[-3:]
+    dline = " ".join(
+        f"{datetime.fromtimestamp(d['t'], timezone.utc):%m%d}:o{fmt_num(d['o'])}h{fmt_num(d['h'])}"
+        f"l{fmt_num(d['l'])}c{fmt_num(d['c'])}" for d in days)
+
+    lines = [
+        f"#BTC v1 {jst:%Y-%m-%dT%H:%M}+09",
+        f"P {fmt_num(price)} h{fmt_num(h1)} l{fmt_num(l1)} 1h{fmt_pct(m1h)} "
+        f"24h{fmt_pct(pct(price, p_24h_ago))} 7d{fmt_pct(pct(price, p_7d_ago))}",
+        "P5m " + ",".join(fmt_num(c["c"]) for c in last12),
+        f"D {dline}",
+        f"LOW30 {fmt_num(low30['l']) if low30 else 'na'}"
+        f"@{datetime.fromtimestamp(low30['t'], timezone.utc):%m-%d}" if low30 else "LOW30 na",
+        f"ZONE {zone} dA{fmt_pct(dA)}",
+        "FR " + " ".join(x for x in [
+            f"dr{sample['frd']*100:+.4f}" if sample["frd"] is not None else None,
+            f"hl{sample['frh']*100:+.4f}" if sample["frh"] is not None else None] if x)
+        + f" OIdr1h{fmt_pct(oid_1h)} OIdr24h{fmt_pct(oid_24)} OIhl1h{fmt_pct(oih_1h)}",
+        f"DVOL {dv['dvol']:.1f} 24h{fmt_pct(dv['dvol'] - dv['dvol_24h_ago'])}"
+        if dv.get("dvol") is not None and dv.get("dvol_24h_ago") is not None
+        else f"DVOL {dv.get('dvol', 'na')}",
+        f"FG {fg.get('fg', 'na')}",
+        (f"USDT px{us['px']:.4f} mc{us['mc']/1e9:.2f}B d1{fmt_pct(us['d1'], 2)} d7{fmt_pct(us['d7'], 2)}"
+         if us.get("mc") else "USDT na"),
+        f"CBP~ {fmt_pct(cbp, 3)}",
+    ]
+    e1 = evt_line(3600)
+    if e1:
+        lines.append("EVT1h " + e1)
+    lines.append("ERR " + (",".join(errors) if errors else "none"))
+    digest = "\n".join(lines) + "\n"
+
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(DIGEST_PATH, "w", encoding="utf-8") as f:
+        f.write(digest)
+    with open(LATEST_PATH, "w", encoding="utf-8") as f:
+        json.dump({"updated": jst.isoformat(), "sample": sample, "zone": zone,
+                   "errors": errors, "events_1h": [e for e in st["events"]
+                                                   if e["ts"] >= now_ts - 3600]},
+                  f, ensure_ascii=False, indent=1)
+
+    # ------------------------------------------------------------ alerts -> issues
+    for color, text in alerts:
+        title = f"{color} BTC 提醒｜{text}｜{jst:%m/%d %H:%M}"
+        body = ("自动提醒（btc-watch 每 5 分钟检测）。\n\n"
+                "```\n" + digest + "```\n"
+                "下一次 AI 巡检会做完整判断。")
+        num = open_issue(title, body)
+        if num:
+            st["issues"].append({"n": num, "ts": now_ts})
+    st["issues"] = st["issues"][-200:]
+
+    save_state(st)
+    print(digest)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

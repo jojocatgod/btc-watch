@@ -1,0 +1,68 @@
+# btc-watch
+
+每 5 分钟抓取一次比特币公开市场数据，生成精简摘要，并在触发硬门槛时开 Issue 提醒（GitHub 会把 Issue 寄到你的 email）。每小时的 AI 巡检会读取 `data/digest.txt` 做判断。
+
+这个 repo 只放公开市场数据，不放任何持仓或计划。
+
+## 文件
+
+| 文件 | 作用 |
+|---|---|
+| `collector.py` | 抓数据、算指标、检测异常、写摘要、开提醒 Issue（只用 Python 标准库） |
+| `config.json` | 支撑区、提醒价位、各种门槛和冷却时间，改这里就能调整 |
+| `.github/workflows/collect.yml` | 每 5 分钟执行一次 |
+| `data/digest.txt` | 给 AI 读的精简摘要 |
+| `data/latest.json` | 最新一次的原始数值 |
+| `data/state.json` | 7 天的历史样本、事件和冷却记录 |
+
+## 数据来源（都是免费公开接口，不需要 API key）
+
+- 价格与 K 线：Coinbase Exchange
+- 资金费率、未平仓合约：Deribit、Hyperliquid
+- DVOL：Deribit
+- 恐惧贪婪指数：alternative.me
+- USDT 价格与市值：DefiLlama
+- Coinbase 溢价（近似）：Coinbase BTC-USD 对比 Kraken BTC-USDT
+
+## 会提醒（开 Issue）的情况
+
+- 价格跌破或站回：52,900、40,000、38,500、37,000、36,000、35,000、34,000、31,000、30,000、28,000
+- 5 分钟涨跌超过 2%，或 1 小时涨跌超过 4%
+- 跌破 30 日低点
+- Deribit 未平仓合约 1 小时减少超过 8%
+- DVOL 24 小时变化超过 15
+- USDT 价格低于 $0.995，或 24 小时市值减少超过 1.2%
+
+同一类提醒有冷却时间，不会连续轰炸。
+
+## 摘要格式（data/digest.txt）
+
+```
+#BTC v1 时间
+P 现价 h1小时最高 l1小时最低 1h涨跌% 24h涨跌% 7d涨跌%
+P5m 过去 1 小时每 5 分钟的收盘价（12 个）
+D 最近 3 天日线：月日:o开h高l低c收
+LOW30 30 日最低价@日期
+ZONE 所在区（- 表示不在任何区） dA距 A 区上缘%
+FR dr=Deribit hl=Hyperliquid 资金费率（每 8 小时，%） OIdr1h/OIdr24h/OIhl1h 未平仓变化%
+DVOL 数值 24h变化
+FG 恐惧贪婪指数
+USDT px价格 mc市值 d1/d7 市值变化%
+CBP~ Coinbase 溢价（近似，%）
+EVT1h 过去 1 小时的事件（没有就不出现）
+ERR 这次抓不到的数据源
+```
+
+## 确认 email 通知是开着的
+
+1. 在这个 repo 页面右上角点 **Watch**，选 **All Activity**（或至少勾选 Issues）。
+2. 到 GitHub 的 **Settings → Notifications**，确认 **Watching** 那一项勾了 **Email**。
+
+## 手动执行一次
+
+到 **Actions → collect → Run workflow**。
+
+## 注意
+
+- GitHub 的 5 分钟排程不保证准时，忙的时候可能延迟。
+- 如果 repo 长时间没有人为活动，GitHub 可能会停用定时任务，到 Actions 页面重新启用即可。
