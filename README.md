@@ -53,6 +53,21 @@ EVT1h 过去 1 小时的事件（没有就不出现）
 ERR 这次抓不到的数据源
 ```
 
+## AI 巡检（analyze workflow，每小时 :33）
+
+- 平常用 Sonnet 分析；如果判断需要用户行动，会自动改用 Opus 复核一次；东京时间 08:33 的每日简报直接用 Opus。
+- 数据摘要和最近几次报告会直接附在指令里，AI 不必再花额度去读文件；AI 只需要上网查新闻、ETF、交易所净流量等摘要没有的数据。
+- 需要行动的报告和每日简报会开 Issue（标签 `report`），GitHub 会寄 email；平常的报告只写进 `data/reports/YYYY-MM-DD.md`。
+- 执行失败时会开 Issue（标签 `error`，6 小时内最多一次），日志在 `data/runs/last_analyze.log`。
+- 这个 repo 是公开的：报告里的「你的持仓」那一节在写进日志和 Issue 之前会被删掉。
+
+### 需要设置的两个密钥（Settings → Secrets and variables → Actions → New repository secret）
+
+| 名称 | 内容 |
+|---|---|
+| `CLAUDE_CODE_OAUTH_TOKEN` | 在自己的电脑上执行 `claude setup-token` 得到的令牌（约一年有效） |
+| `PLAN_CONTEXT` | 持仓与计划的文字说明（只存在密钥里，不会出现在 repo 中） |
+
 ## 确认 email 通知是开着的
 
 1. 在这个 repo 页面右上角点 **Watch**，选 **All Activity**（或至少勾选 Issues）。

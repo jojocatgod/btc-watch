@@ -1,0 +1,66 @@
+name: analyze
+
+on:
+  schedule:
+    - cron: "33 * * * *"   # every hour at :33 (UTC); 23:33 UTC = 08:33 JST daily brief
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "auto / hourly / daily"
+        required: false
+        default: "auto"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: analyze
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Ensure labels exist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create report --color 1D76DB --description "AI 巡检报告" 2>/dev/null || true
+          gh label create error --color FBCA04 --description "执行失败" 2>/dev/null || true
+
+      - name: Run analysis
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PLAN_CONTEXT: ${{ secrets.PLAN_CONTEXT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODE_INPUT: ${{ github.event.inputs.mode || 'auto' }}
+        run: bash scripts/run_analyze.sh
+
+      - name: Commit report log
+        if: always()
+        run: |
+          git config user.name "btc-watch-bot"
+          git config user.email "btc-watch-bot@users.noreply.github.com"
+          git add data/reports data/runs
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "report $(date -u +%Y-%m-%dT%H:%MZ)" -q
+            for i in 1 2 3 4 5; do
+              git pull --rebase -q origin main && git push -q origin HEAD:main && break
+              sleep 7
+            done
+          fi
