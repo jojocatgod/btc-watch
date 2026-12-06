@@ -5,7 +5,7 @@ set -uo pipefail
 
 cd "$(dirname "$0")/.."
 mkdir -p out data/runs data/reports
-rm -f out/kind.txt out/report.md out/context.md
+rm -f out/kind.txt out/report.md out/context.md out/card.json
 
 MODEL_FAST="${MODEL_FAST:-claude-sonnet-5-5}"
 MODEL_DEEP="${MODEL_DEEP:-claude-opus-5-5}"
@@ -90,11 +90,13 @@ else
   # Escalate: if the fast model judged this an action report, re-check with the deep model.
   if [ "$MODE" = "hourly" ] && [ -f out/kind.txt ] && grep -qi "action" out/kind.txt; then
     cp out/report.md out/report_fast.md 2>/dev/null || true
-    rm -f out/kind.txt out/report.md out/context.md
+    cp out/card.json out/card_fast.json 2>/dev/null || true
+    rm -f out/kind.txt out/report.md out/context.md out/card.json
     run_claude "$MODEL_DEEP" review
     # fall back to the fast model's report if the review produced nothing
     if [ ! -s out/report.md ] && [ -s out/report_fast.md ]; then
       cp out/report_fast.md out/report.md
+      cp out/card_fast.json out/card.json 2>/dev/null || true
       echo "action" > out/kind.txt
     fi
   fi

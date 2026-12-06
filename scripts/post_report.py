@@ -106,6 +106,80 @@ def first_line(report):
     return "BTC 巡检报告"
 
 
+PERSONAL_RE = r"0\.0188\d|52,?926|999\.88|PLAN_CONTEXT|你的持仓|买入均价"
+LEVELS = ("低", "中", "高")
+
+
+def _s(x, n):
+    return re.sub(r"\s+", " ", str(x or "")).strip()[:n]
+
+
+def _news(items):
+    out = []
+    for it in (items or [])[:8]:
+        if not isinstance(it, dict):
+            continue
+        url = str(it.get("url") or "")
+        if not url.startswith("https://"):
+            continue
+        out.append({"t": _s(it.get("t"), 16), "lv": it.get("lv") if it.get("lv") in LEVELS else "低",
+                    "text": _s(it.get("text"), 160), "src": _s(it.get("src"), 24), "url": url[:400]})
+    return out
+
+
+def build_card(report, kind):
+    """Validate out/card.json; fall back to a minimal card built from the report."""
+    fl = first_line(report)
+    lv = "高" if "🔴" in fl else "中" if "🟡" in fl else "低"
+    fallback = {"level": lv, "cells": [{"k": "摘要", "v": _s(fl, 60), "sub": ""}],
+                "signals": [], "usdt": {"level": None, "news": []}, "old": {"news": []}, "fallback": True}
+    raw = read(os.path.join(OUT, "card.json")).strip()
+    if raw.startswith("```"):
+        raw = raw.strip("`").split("\n", 1)[-1]
+    try:
+        c = json.loads(raw)
+    except Exception:  # noqa: BLE001
+        return fallback, "invalid-json" if raw else "missing"
+    if re.search(PERSONAL_RE, json.dumps(c, ensure_ascii=False)):
+        return fallback, "rejected:personal-data"
+    try:
+        card = {
+            "level": c.get("level") if c.get("level") in LEVELS else lv,
+            "cells": [{"k": _s(x.get("k"), 8), "v": _s(x.get("v"), 24), "sub": _s(x.get("sub"), 30)}
+                      for x in c.get("cells", [])[:4]],
+            "signals": [{"n": _s(x.get("n"), 8), "ok": bool(x.get("ok")), "v": _s(x.get("v"), 24)}
+                        for x in c.get("signals", [])[:6]],
+            "usdt": {"level": (c.get("usdt") or {}).get("level") if (c.get("usdt") or {}).get("level") in LEVELS else None,
+                     "news": _news((c.get("usdt") or {}).get("news"))},
+            "old": {"news": _news((c.get("old") or {}).get("news"))},
+        }
+    except Exception:  # noqa: BLE001
+        return fallback, "invalid-shape"
+    if not card["cells"]:
+        return fallback, "no-cells"
+    return card, "ok"
+
+
+def update_feed(card, kind, model, now, report):
+    path = os.path.join(ROOT, "data", "feed.json")
+    feed = json.loads(read(path, "{}") or "{}")
+    entry = {"ts": int(now.timestamp()), "date": f"{now:%m/%d}", "time": f"{now:%H:%M}",
+             "kind": kind, "model": model, "title": _s(first_line(report), 120),
+             "level": card["level"], "cells": card["cells"], "signals": card["signals"]}
+    feed["reports"] = ([entry] + feed.get("reports", []))[:120]
+    for key in ("usdt", "old"):
+        seen = {(n["url"], n["text"]) for n in feed.get(key + "_news", [])}
+        fresh = [dict(n, ts=entry["ts"]) for n in card[key]["news"] if (n["url"], n["text"]) not in seen]
+        feed[key + "_news"] = (fresh + feed.get(key + "_news", []))[:80]
+    if card["usdt"]["level"]:
+        feed["usdt_level"] = card["usdt"]["level"]
+    if card["signals"]:
+        feed["signals"] = card["signals"]
+    feed["updated"] = now.isoformat()
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
     now = datetime.now(JST)
     os.makedirs(RUNS, exist_ok=True)
@@ -158,6 +232,12 @@ def main():
     log_path = os.path.join(REPORTS, f"{now:%Y-%m-%d}.md")
     with open(log_path, "a", encoding="utf-8") as f:
         f.write(f"\n## {now:%H:%M} · {kind} · {model}\n\n{report}\n")
+
+    card, card_status = build_card(report, kind)
+    update_feed(card, kind, model, now, report)
+    status["card"] = card_status
+    with open(os.path.join(RUNS, "last_analyze.json"), "w", encoding="utf-8") as f:
+        json.dump(status, f, ensure_ascii=False, indent=1)
 
     if kind in ("action", "daily"):
         title = re.sub(r"\s+", " ", first_line(report))

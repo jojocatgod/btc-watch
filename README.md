@@ -11,6 +11,8 @@
 | `collector.py` | 抓数据、算指标、检测异常、写摘要、开提醒 Issue（只用 Python 标准库） |
 | `chainscan.py` | 远古币扫描：解析每个新区块，识别 P2PK 花费（中本聪时代和其他早期币），由 collector 调用 |
 | `data/chain.json` | 扫描进度（已扫到的区块高度）和 30 天内的远古币花费记录 |
+| `web/` | 看盘网页（GitHub Pages）：K 线和区间、AI 消息流、USDT、中本聪 / 远古钱包三个页签 |
+| `data/web.json` · `data/feed.json` · `data/candles_1h.json` | 网页读取的数据：collector 每 5 分钟写 web.json 和 K 线，AI 每小时把结构化卡片追加到 feed.json |
 | `config.json` | 支撑区、提醒价位、各种门槛和冷却时间，改这里就能调整 |
 | `.github/workflows/collect.yml` | 每 5 分钟执行一次 |
 | `data/digest.txt` | 给 AI 读的精简摘要 |
@@ -76,6 +78,16 @@ AI 判断时参考的事件背景、市场背景和事件日历都放在这里�
 |---|---|
 | `CLAUDE_CODE_OAUTH_TOKEN` | 在自己的电脑上执行 `claude setup-token` 得到的令牌（约一年有效） |
 | `PLAN_CONTEXT` | 持仓与计划的文字说明（只存在密钥里，不会出现在 repo 中） |
+
+## 看盘网页
+
+地址：https://jojocatgod.github.io/btc-watch/
+
+- 第一次需要开启：Settings → Pages → Build and deployment → Source 选 **GitHub Actions**，然后在 Actions 里手动运行一次 `pages`。
+- 网页直接读取 repo 里的 `data/*.json`（raw.githubusercontent.com，约 5 分钟缓存），所以数据每 5 分钟更新时不需要重新部署；只有改 `web/` 里的文件才会重新部署。
+- K 线直接从 Coinbase 读取，读不到时 1H 周期改用 `data/candles_1h.json`。
+- 声音提醒和浏览器通知要在「设置」里打开（浏览器规定必须先点一下才能出声）。
+- 网页不显示任何持仓信息。
 
 ## 确认 email 通知是开着的
 

@@ -1,0 +1,440 @@
+/* btc-watch 看盘页 — 纯静态，读取 repo 里的 data/*.json */
+'use strict';
+
+const REPO = 'jojocatgod/btc-watch';
+const qs = new URLSearchParams(location.search);
+const DATA = qs.get('data') || (location.hostname === 'localhost' || location.protocol === 'file:'
+  ? '../data/' : `https://raw.githubusercontent.com/${REPO}/main/data/`);
+const POLL_MS = 60 * 1000;
+const SAT_MAX_H = 54316;
+const TONE = { g: ['#56d364', '#12261a', '#23863660'], y: ['#f2cc60', '#2a2112', '#5c4415'], r: ['#ff7b72', '#2d1517', '#f8514966'], n: ['#8b949e', '#161b22', '#30363d'] };
+const LV_TONE = { '低': 'g', '中': 'y', '高': 'r' };
+const LV_RANK = { '低': 0, '中': 1, '高': 2 };
+
+// ---------------------------------------------------------------- utils
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u) ? u : '');
+const num = (x, d = 0) => (x == null || isNaN(x) ? '—' : Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }));
+const sgn = (x, d = 1, suf = '%') => (x == null || isNaN(x) ? '—' : (x >= 0 ? '+' : '') + Number(x).toFixed(d) + suf);
+const pct = (a, b) => (a == null || !b ? null : (a / b - 1) * 100);
+const jst = (ts, withDate) => {
+  const d = new Date(ts * 1000 + 9 * 3600 * 1000);
+  const p = (n) => String(n).padStart(2, '0');
+  const hm = `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+  return withDate ? `${p(d.getUTCMonth() + 1)}/${p(d.getUTCDate())} ${hm}` : hm;
+};
+const chip = (tone, text) => { const t = TONE[tone]; return `<span class="chip" style="background:${t[1]};color:${t[0]}"><span class="dot" style="background:${t[0]}"></span>${esc(text)}</span>`; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('bw.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('bw.' + k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
+};
+async function getJSON(name) {
+  const r = await fetch(DATA + name + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+  if (!r.ok) throw new Error(name + ' ' + r.status);
+  return r.json();
+}
+
+// ---------------------------------------------------------------- state
+const S = {
+  tab: store.get('tab', 'main'),
+  set: Object.assign({ sound: false, notify: false, minLv: '中', hl: '#141a22', pageSize: 3, auto: true, iv: '1H' }, store.get('settings', {})),
+  layers: Object.assign({ zones: true, alerts: true, low: true, vol: true }, store.get('layers', {})),
+  web: null, feed: null, chain: null,
+  shown: null, usdtShown: 4, oldShown: 6,
+  seen: store.get('seen', { report: 0, chain: 0, usdtRed: 0 }),
+  acked: store.get('acked', []),
+  newTs: 0, nextPoll: 0, errs: [],
+};
+S.shown = S.set.pageSize;
+
+// ---------------------------------------------------------------- alerts (sound / notification)
+let audioCtx = null;
+function beep(level) {
+  if (!S.set.sound) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const n = level === '高' ? 3 : 1;
+    for (let i = 0; i < n; i++) {
+      const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = level === '高' ? 880 : 660;
+      const t0 = audioCtx.currentTime + i * 0.28;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+      o.connect(g).connect(audioCtx.destination); o.start(t0); o.stop(t0 + 0.24);
+    }
+  } catch (e) { /* ignore */ }
+}
+function notify(title, body) {
+  if (!S.set.notify || !('Notification' in window) || Notification.permission !== 'granted') return;
+  try { new Notification(title, { body, tag: 'btc-watch' }); } catch (e) { /* ignore */ }
+}
+function alertUser(level, title, body) {
+  if (LV_RANK[level] < LV_RANK[S.set.minLv]) return;
+  beep(level); notify(title, body);
+}
+
+// ---------------------------------------------------------------- derived status
+function mainStatus() {
+  const r = S.feed && S.feed.reports && S.feed.reports[0];
+  if (!r) return ['n', '等待首次分析'];
+  return [LV_TONE[r.level] || 'n', { '低': '平稳', '中': '注意', '高': '要行动' }[r.level] || '—'];
+}
+function usdtStatus() {
+  const f = S.web && S.web.flows; if (!f || f.usdt_px == null) return ['n', '无数据'];
+  if (f.usdt_px < 0.995) return ['r', '脱锚'];
+  if (f.usdt_d1 != null && f.usdt_d1 <= -1.2) return ['r', '大额赎回'];
+  if (f.usdt_px < 0.999) return ['y', '轻微偏离'];
+  if (S.feed && S.feed.usdt_level === '高') return ['y', '消息面风险'];
+  return ['g', '锚定正常'];
+}
+const satEvents = () => ((S.chain && S.chain.events) || []).filter((e) => e.cb && e.ph <= SAT_MAX_H);
+const unackedSat = () => satEvents().filter((e) => !S.acked.includes(e.txid + ':' + e.prev));
+function oldStatus() {
+  if (!S.chain) return ['n', '扫描器未就绪'];
+  if (unackedSat().length) return ['r', '中本聪异动'];
+  const now = Date.now() / 1000;
+  const n24 = (S.chain.events || []).filter((e) => e.ts >= now - 86400).length;
+  if (n24) return ['y', `24h ${n24} 笔`];
+  return ['g', '中本聪静默'];
+}
+
+// ---------------------------------------------------------------- header / tabs / banner
+function renderHeader() {
+  const [tone, text] = mainStatus(); const t = TONE[tone];
+  $('statusPill').style.cssText = `background:${t[1]};border:1px solid ${t[2]}`;
+  $('statusPill').innerHTML = `<span class="dot" style="background:${t[0]}"></span><span style="color:${t[0]}">${esc(text)}</span>`;
+  $('soundDot').style.background = S.set.sound ? '#3fb950' : '#484f58';
+  const upd = S.web ? '数据 ' + jst(S.web.ts) + ' JST' : '读取中…';
+  const left = Math.max(0, Math.round((S.nextPoll - Date.now()) / 1000));
+  $('refreshInfo').textContent = upd + (S.set.auto ? ` · ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} 后刷新` : ' · 自动刷新已关') + (S.errs.length ? ' · ⚠ ' + S.errs.join(',') : '');
+}
+function renderTabs() {
+  const tabs = [['main', '看盘', mainStatus()], ['usdt', 'USDT 危机', usdtStatus()], ['old', '中本聪 / 远古钱包', oldStatus()]];
+  $('tabs').innerHTML = tabs.map(([id, label, [tone, st]]) =>
+    `<button type="button" class="tab ${S.tab === id ? 'on' : ''} ${tone === 'r' ? 'red' : ''}" data-tab="${id}"><span>${label}</span>${chip(tone, st)}</button>`).join('');
+  ['main', 'usdt', 'old'].forEach((id) => { $('view-' + id).hidden = S.tab !== id; });
+  const ua = unackedSat();
+  $('satBanner').innerHTML = ua.length ? (() => {
+    const e = ua[ua.length - 1];
+    return `<div class="banner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7b72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 18h.01"></path></svg>
+      <strong>中本聪钱包异动</strong><span>区块 #${num(e.h)} 花费了区块 #${num(e.ph)} 的 ${num(e.btc, 2)} BTC 挖矿奖励（共 ${ua.length} 笔未确认）</span>
+      <span class="grow"></span><button type="button" class="btn" data-go="old">查看详情</button><button type="button" class="btn" data-ack="1">已知晓</button></div>`;
+  })() : '';
+}
+
+// ---------------------------------------------------------------- main view
+function renderPrice() {
+  const w = S.web; if (!w) return;
+  $('price').textContent = '$' + num(w.price);
+  $('ch24').textContent = sgn(w.ch24h) + ' 24h';
+  $('ch24').style.color = (w.ch24h || 0) >= 0 ? '#3fb950' : '#f85149';
+  const zc = { A: ['#0f1d33', '#79c0ff'], B: ['#1d1630', '#d2a8ff'], C: ['#2a1a10', '#ffa657'] };
+  $('zoneDist').innerHTML = ['A', 'B', 'C'].map((z) => {
+    const [lo, hi] = w.zones[z]; const inz = w.price >= lo && w.price <= hi;
+    return `<div class="zd" style="background:${zc[z][0]}"><div class="k" style="color:${zc[z][1]}">${inz ? '已在 ' + z + ' 区' : '距 ' + z + ' 区'}</div><div class="v mono">${inz ? num(lo) + '–' + num(hi) : sgn(pct(w.price, hi))}</div></div>`;
+  }).join('');
+  const f = w.flows; const rows = [
+    ['资金费率 (Deribit 8h)', f.frd == null ? '—' : sgn(f.frd * 100, 4), f.frd == null ? '' : f.frd < 0 ? '#f85149' : '#3fb950'],
+    ['未平仓量 24h (Deribit)', sgn(f.oi24h), (f.oi24h || 0) < 0 ? '#f85149' : '#e6edf3'],
+    ['DVOL', f.dvol == null ? '—' : num(f.dvol, 1) + (f.dvol24h != null ? `（24h ${sgn(f.dvol - f.dvol24h, 1, '')}）` : ''), f.dvol >= 80 ? '#f2cc60' : '#e6edf3'],
+    ['恐慌与贪婪', f.fg == null ? '—' : f.fg + ' ' + ({ 'Extreme Fear': '极度恐慌', Fear: '恐慌', Neutral: '中性', Greed: '贪婪', 'Extreme Greed': '极度贪婪' }[f.fg_label] || f.fg_label || ''), f.fg <= 25 ? '#f85149' : '#e6edf3'],
+    ['USDT 价格', f.usdt_px == null ? '—' : '$' + Number(f.usdt_px).toFixed(4), f.usdt_px < 0.999 ? '#f2cc60' : '#e6edf3'],
+    ['Coinbase 溢价（参考）', sgn(f.cbp, 3), '#8b949e'],
+  ];
+  $('flows').innerHTML = rows.map(([n, v, c]) => `<div class="flow"><span class="n">${n}</span><span class="v mono" style="color:${c}">${esc(v)}</span></div>`).join('');
+  const ev = (w.events24h || []).slice().reverse();
+  $('events').innerHTML = ev.length ? ev.slice(0, 12).map((e) => {
+    const c = /跌破|脱钩|赎回|中本聪|🔴/.test(e.text) ? '#f85149' : /站回|翻正/.test(e.text) ? '#3fb950' : '#e3a63a';
+    return `<div class="ev"><span class="t mono">${jst(e.ts)}</span><span class="dot" style="background:${c};margin-top:6px"></span><span>${esc(e.text)}</span></div>`;
+  }).join('') : '<div class="small muted">24 小时内没有触发提醒。</div>';
+}
+function renderSignals() {
+  const sig = (S.feed && S.feed.signals) || [];
+  const ok = sig.filter((s) => s.ok).length;
+  $('sigCount').textContent = sig.length ? `${ok} / ${sig.length}` : '— / 6';
+  $('sigCount').style.color = ok >= 3 ? '#3fb950' : ok ? '#f2cc60' : '#f85149';
+  $('signals').innerHTML = sig.length ? sig.map((s) => `<div class="sig"><span class="c ${s.ok ? 'ok' : ''}">${s.ok ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>' : ''}</span><span style="flex:1 1 auto;color:#c9d1d9">${esc(s.n)}</span><span class="mono small muted">${esc(s.v)}</span></div>`).join('')
+    : '<div class="small muted">等待第一份带结构化卡片的 AI 分析。</div>';
+  const r = S.feed && S.feed.reports && S.feed.reports[0];
+  const nx = r && (r.cells || []).find((c) => c.k === '下一节点');
+  $('nextNode').textContent = nx ? `下一节点：${nx.v}${nx.sub ? ' · ' + nx.sub : ''}` : '';
+  $('nextNode').hidden = !nx;
+}
+function cellColor(c) {
+  if (/高于|距/.test(c.v)) return '#79c0ff';
+  if (c.k === '下一节点') return '#f2cc60';
+  return '#e6edf3';
+}
+function renderFeed() {
+  const reps = (S.feed && S.feed.reports) || [];
+  const shown = reps.slice(0, S.shown);
+  const left = reps.length - shown.length;
+  $('feedInfo').textContent = '自动刷新 · 每小时 :33 后拉取' + (reps[0] ? ` · 最新 ${reps[0].date} ${reps[0].time}` : '');
+  $('feed').innerHTML = (shown.length ? shown.map((m, i) => {
+    const tone = LV_TONE[m.level] || 'n';
+    return `<article class="rep ${i === 0 ? 'first' : ''}" style="background:${i === 0 ? S.set.hl : '#11161d'}">
+      <div class="repHead"><span class="repTime mono">${esc(m.time)}</span><span class="small muted">${esc(m.date)} JST · ${esc(m.kind)}</span>
+      ${chip(tone, '重要程度 · ' + (m.level || '—'))}${m.ts === S.newTs ? '<span class="new">NEW</span>' : ''}
+      <span class="grow"></span><span class="small muted">${esc(m.model || '')}</span></div>
+      <div class="cells">${(m.cells || []).map((c) => `<div class="cell"><span class="k">${esc(c.k)}</span><span class="v" style="color:${cellColor(c)}">${esc(c.v)}</span><span class="s">${esc(c.sub)}</span></div>`).join('')}</div>
+    </article>`;
+  }).join('') : '<div class="small muted">还没有分析记录（下一次 :33 的 AI 巡检后出现）。</div>')
+    + (reps.length ? `<button type="button" class="more" data-more="feed">${left > 0 ? `更早消息（还有 ${left} 条）` : '已到最早 · 完整报告见 data/reports'}</button>` : '');
+}
+
+// ---------------------------------------------------------------- chart
+let chart = null, candleSeries = null, volSeries = null, priceLines = [], lastBars = [];
+const IVS = { '15m': 900, '1H': 3600, '6H': 21600, '1D': 86400 };
+function initChart() {
+  if (!window.LightweightCharts) { $('chartMsg').textContent = '图表库加载失败'; return; }
+  const el = $('chart');
+  chart = LightweightCharts.createChart(el, {
+    autoSize: true,
+    layout: { background: { color: '#11161d' }, textColor: '#8b949e', fontFamily: 'JetBrains Mono, monospace' },
+    grid: { vertLines: { color: '#161b22' }, horzLines: { color: '#161b22' } },
+    rightPriceScale: { borderColor: '#21262d' },
+    timeScale: { borderColor: '#21262d', timeVisible: true, secondsVisible: false,
+      tickMarkFormatter: (t, type) => { const s = jst(t, true); return type < 3 ? s.slice(0, 5) : s.slice(6); } },
+    crosshair: { mode: 0 },
+    localization: { timeFormatter: (t) => jst(t, true), priceFormatter: (p) => num(p) },
+  });
+  candleSeries = chart.addCandlestickSeries({ upColor: '#3fb950', downColor: '#f85149', borderVisible: false, wickUpColor: '#3fb950', wickDownColor: '#f85149' });
+  volSeries = chart.addHistogramSeries({ priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
+  chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+  setInterval(drawOverlay, 300);
+}
+async function loadCandles() {
+  if (!chart) return;
+  const g = IVS[S.set.iv] || 3600;
+  let bars = null;
+  try {
+    const r = await fetch(`https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=${g}`);
+    if (!r.ok) throw new Error(r.status);
+    bars = (await r.json()).map((x) => [x[0], x[3], x[2], x[1], x[4], x[5]]);
+  } catch (e) {
+    if (g === 3600) { try { bars = (await getJSON('candles_1h.json')).bars; } catch (e2) { bars = null; } }
+  }
+  if (!bars || !bars.length) { $('chartMsg').textContent = 'K 线读取失败，稍后自动重试'; return; }
+  $('chartMsg').textContent = '';
+  bars.sort((a, b) => a[0] - b[0]);
+  lastBars = bars;
+  candleSeries.setData(bars.map((b) => ({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4] })));
+  volSeries.setData(S.layers.vol ? bars.map((b) => ({ time: b[0], value: b[5], color: b[4] >= b[1] ? '#3fb95066' : '#f8514966' })) : []);
+  applyLines();
+}
+function applyLines() {
+  if (!candleSeries || !S.web) return;
+  priceLines.forEach((l) => candleSeries.removePriceLine(l)); priceLines = [];
+  const add = (price, color, title, style) => priceLines.push(candleSeries.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: true, title }));
+  if (S.layers.alerts) [38500, 35000, 30000].forEach((p) => add(p, '#8b949e', '限价 ' + num(p), 1));
+  if (S.layers.low && S.web.low30) add(S.web.low30.p, '#f2cc60', '30 日低点', 2);
+}
+function drawOverlay() {
+  const ov = $('overlay');
+  if (!candleSeries || !S.web || !S.layers.zones) { if (ov.innerHTML) ov.innerHTML = ''; return; }
+  const zc = { A: ['rgba(56,139,253,.10)', '#79c0ff'], B: ['rgba(163,113,247,.10)', '#d2a8ff'], C: ['rgba(219,109,40,.10)', '#ffa657'] };
+  const w = chart.priceScale('right').width();
+  const H = ov.clientHeight;
+  let html = '';
+  ['A', 'B', 'C'].forEach((z) => {
+    const [lo, hi] = S.web.zones[z];
+    let y1 = candleSeries.priceToCoordinate(hi), y2 = candleSeries.priceToCoordinate(lo);
+    if (y1 == null || y2 == null) return;
+    y1 = Math.max(-2, y1); y2 = Math.min(H + 2, y2);
+    if (y2 <= 0 || y1 >= H) return;
+    html += `<div class="band" style="top:${y1}px;height:${Math.max(0, y2 - y1)}px;right:${w}px;background:${zc[z][0]};border-color:${zc[z][1]}"><span style="color:${zc[z][1]}">${z} 区 ${num(lo)}–${num(hi)}</span></div>`;
+  });
+  if (ov.innerHTML !== html) ov.innerHTML = html;
+}
+function renderChartBar() {
+  $('ivBtns').innerHTML = Object.keys(IVS).map((k) => `<button type="button" class="${S.set.iv === k ? 'on' : ''}" data-iv="${k}">${k}</button>`).join('');
+  const L = [['zones', '区间带'], ['alerts', '限价线'], ['low', '30 日低点'], ['vol', '成交量']];
+  $('layerBtns').innerHTML = L.map(([k, n]) => `<button type="button" class="${S.layers[k] ? 'on' : ''}" data-layer="${k}">${n}</button>`).join('');
+}
+
+// ---------------------------------------------------------------- USDT view
+function renderUsdt() {
+  const f = S.web && S.web.flows; if (!f) return;
+  const [tone, text] = usdtStatus(); const t = TONE[tone];
+  const desc = f.usdt_px == null ? '没有数据' : `USDT $${Number(f.usdt_px).toFixed(4)}；24h 流通量 ${sgn(f.usdt_d1, 2)}，7d ${sgn(f.usdt_d7, 2)}。`;
+  $('usdtHero').style.cssText = `background:${t[1]};border-color:${t[2]}`;
+  $('usdtHero').innerHTML = `<span class="dot" style="width:10px;height:10px;background:${t[0]}"></span><span class="h" style="color:${t[0]}">${esc(text)}</span><span style="color:#c9d1d9;font-size:13px">${esc(desc)}</span><span class="grow"></span><span class="mono small muted">更新 ${S.web ? jst(S.web.ts) : '—'} JST</span>`;
+  const K = (k, v, s, c) => `<div class="kc"><span class="k">${k}</span><span class="v mono" style="color:${c || '#e6edf3'}">${esc(v)}</span><span class="s">${esc(s)}</span></div>`;
+  $('usdtCards').innerHTML = [
+    K('USDT 价格', f.usdt_px == null ? '—' : Number(f.usdt_px).toFixed(4), '0.999 黄线 · 0.995 红线', f.usdt_px < 0.995 ? '#ff7b72' : f.usdt_px < 0.999 ? '#f2cc60' : '#56d364'),
+    K('流通量 24h', sgn(f.usdt_d1, 2), f.usdt_d1_abs == null ? 'DefiLlama' : `${f.usdt_d1_abs >= 0 ? '+' : ''}${num(f.usdt_d1_abs / 1e8, 1)} 亿美元`, (f.usdt_d1 || 0) <= -1.2 ? '#ff7b72' : '#e6edf3'),
+    K('流通量 7d', sgn(f.usdt_d7, 2), 'DefiLlama'),
+    K('流通市值', f.usdt_mc == null ? '—' : num(f.usdt_mc / 1e9, 1) + 'B', '美元'),
+    K('AI 风险判断', (S.feed && S.feed.usdt_level) || '—', '每小时分析给出', TONE[LV_TONE[(S.feed && S.feed.usdt_level)] || 'n'][0]),
+  ].join('');
+  // mini chart
+  const hist = (S.web.usdt_hist || []).filter((x) => x[1]);
+  const box = $('usdtChart');
+  if (hist.length < 2) { box.innerHTML = '<div class="small muted">数据积累中…</div>'; } else {
+    const lo = Math.min(0.993, ...hist.map((x) => x[1])), hi = Math.max(1.001, ...hist.map((x) => x[1]));
+    const t0 = hist[0][0], t1 = hist[hist.length - 1][0];
+    const X = (t) => ((t - t0) / Math.max(1, t1 - t0)) * 1000, Y = (v) => ((hi - v) / (hi - lo)) * 220;
+    const pts = hist.map((x) => `${X(x[0]).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
+    box.innerHTML = `<svg viewBox="0 0 1000 220" preserveAspectRatio="none" width="100%" height="100%" role="img" aria-label="USDT 7 天价格">
+      <rect x="0" y="${Y(0.999)}" width="1000" height="${Y(0.995) - Y(0.999)}" fill="rgba(227,166,58,.08)"></rect>
+      <rect x="0" y="${Y(0.995)}" width="1000" height="${220 - Y(0.995)}" fill="rgba(248,81,73,.07)"></rect>
+      <line x1="0" x2="1000" y1="${Y(0.999)}" y2="${Y(0.999)}" stroke="#e3a63a" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"></line>
+      <line x1="0" x2="1000" y1="${Y(0.995)}" y2="${Y(0.995)}" stroke="#f85149" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"></line>
+      <polyline fill="none" stroke="#e6edf3" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"></polyline></svg>
+      <span class="small" style="position:absolute;right:6px;top:${Y(0.999) - 16}px;color:#f2cc60">0.999</span>
+      <span class="small" style="position:absolute;right:6px;top:${Y(0.995) - 16}px;color:#ff7b72">0.995</span>`;
+  }
+  const news = (S.feed && S.feed.usdt_news) || [];
+  $('usdtNews').innerHTML = newsHtml(news.slice(0, S.usdtShown), 'AI 每小时分析时发现的新消息会出现在这里。')
+    + (news.length > S.usdtShown ? `<button type="button" class="more" data-more="usdt">更早消息（还有 ${news.length - S.usdtShown} 条）</button>` : '');
+}
+function newsHtml(items, empty) {
+  if (!items.length) return `<div class="small muted">${empty}</div>`;
+  return items.map((n) => {
+    const tone = LV_TONE[n.lv] || 'g'; const u = safeUrl(n.url);
+    return `<article class="news"><span class="t mono">${esc(n.t || (n.ts ? jst(n.ts, true) : ''))}</span>${chip(tone, n.lv || '低')}<span class="x">${esc(n.text)}</span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</article>`;
+  }).join('');
+}
+
+// ---------------------------------------------------------------- old wallets view
+function renderOld() {
+  const c = S.chain;
+  const now = Date.now() / 1000;
+  $('scanInfo').innerHTML = c
+    ? `<span class="dot" style="background:${now - (c.updated || 0) < 1800 ? '#3fb950' : '#e3a63a'}"></span><span>区块扫描器</span><span class="mono" style="color:#c9d1d9">已扫描至 #${num(c.height)} · ${jst(c.updated || 0, true)} JST</span><span>方法：解析每个新区块，识别 P2PK 花费</span>${(c.gaps || []).length ? `<span style="color:#f2cc60">有 ${c.gaps.length} 段区块因落后被跳过</span>` : ''}`
+    : '<span class="dot" style="background:#8b949e"></span><span>扫描器还没有数据（第一次 collect 运行后出现）</span>';
+  const evs = (c && c.events) || [];
+  const nonSat = evs.filter((e) => !(e.cb && e.ph <= SAT_MAX_H));
+  const e24 = nonSat.filter((e) => e.ts >= now - 86400);
+  const btc24 = e24.reduce((a, e) => a + e.btc, 0), btc30 = nonSat.reduce((a, e) => a + e.btc, 0);
+  const big = nonSat.reduce((m, e) => (!m || e.btc > m.btc ? e : m), null);
+  const [tone, st] = e24.length ? ['y', `24h ${e24.length} 笔`] : ['g', '24h 无异动'];
+  $('oldChip').innerHTML = chip(tone, st);
+  const K = (k, v, s, col) => `<div class="kc"><span class="k">${k}</span><span class="v mono" style="color:${col || '#e6edf3'}">${esc(v)}</span><span class="s">${esc(s)}</span></div>`;
+  $('oldCards').innerHTML = [
+    K('24h 花费笔数', e24.length + ' 笔', 'P2PK 花费', e24.length ? '#f2cc60' : '#56d364'),
+    K('24h 苏醒量', num(btc24, 1) + ' BTC', '远古币被移动总量'),
+    K('30 天苏醒量', num(btc30, 1) + ' BTC', nonSat.length + ' 笔'),
+    K('最大单笔 30d', big ? num(big.btc, 1) + ' BTC' : '—', big ? `${big.year} 年币 · ${jst(big.ts, true)}` : '—', big ? '#f2cc60' : '#e6edf3'),
+  ].join('');
+  // 24h block bars
+  const tip = c ? c.height : 0; const bars = [];
+  const maxB = Math.max(50, ...nonSat.map((e) => e.btc));
+  for (let h = tip - 143; h <= tip; h++) {
+    const hit = evs.filter((e) => e.h === h);
+    const sum = hit.reduce((a, e) => a + e.btc, 0);
+    const red = hit.some((e) => e.color === '🔴');
+    bars.push(`<span title="#${h}${sum ? ' · ' + num(sum, 2) + ' BTC' : ''}" style="height:${sum ? Math.max(12, Math.min(100, (sum / maxB) * 100)) + '%' : '3px'};background:${sum ? (red ? '#f85149' : '#f2cc60') : '#21262d'}"></span>`);
+  }
+  $('blockBars').innerHTML = c ? bars.join('') : '';
+  // list: chain events (non-sat) + AI old news
+  const items = nonSat.map((e) => ({ ts: e.ts, t: jst(e.ts, true), lv: e.color === '🔴' ? '高' : '中', text: `${e.label} ${num(e.btc, 2)} BTC · ${e.year} 年（来源区块 #${num(e.ph)}）于区块 #${num(e.h)} 被花费`, src: 'mempool.space', url: 'https://mempool.space/tx/' + e.txid }))
+    .concat(((S.feed && S.feed.old_news) || []).map((n) => Object.assign({}, n)))
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  $('oldList').innerHTML = newsHtml(items.slice(0, S.oldShown), '30 天内没有远古币被花费的记录。')
+    + (items.length > S.oldShown ? `<button type="button" class="more" data-more="old">更早消息（还有 ${items.length - S.oldShown} 条）</button>` : '');
+  // Satoshi
+  const sat = satEvents(); const ua = unackedSat();
+  const sTone = ua.length ? 'r' : sat.length ? 'y' : 'g';
+  $('satChip').innerHTML = chip(sTone, ua.length ? '红色 · 有地址被花费' : sat.length ? '已知晓的异动' : '绿色 · 静默');
+  $('satCard').style.borderColor = ua.length ? '#f85149' : '';
+  const moved = new Set(sat.map((e) => e.prev)).size;
+  $('satMoved').innerHTML = `<span style="color:${TONE[sTone][0]}">${moved}</span><span style="font-size:18px;color:#6e7681"> / 22,000</span>`;
+  $('satLeft').textContent = num(1096354 - sat.reduce((a, e) => a + e.btc, 0), 0) + ' BTC';
+  const hitCells = new Set(sat.map((e) => Math.min(439, Math.floor((e.ph / SAT_MAX_H) * 440))));
+  $('satGrid').innerHTML = Array.from({ length: 440 }, (_, i) => `<span class="${hitCells.has(i) ? 'hit' : ''}"></span>`).join('');
+  $('satAlerts').innerHTML = sat.slice().reverse().map((e) => `<div class="alertBox"><span>${jst(e.ts, true)} JST 区块 #${num(e.h)}：区块 #${num(e.ph)} 的挖矿奖励 ${num(e.btc, 2)} BTC 被花费。可能是本人、私钥泄露或密钥被破解，需结合新闻判断。</span><a href="https://mempool.space/tx/${esc(e.txid)}" target="_blank" rel="noopener noreferrer" style="color:#ffa198">查看交易 ↗</a></div>`).join('');
+}
+
+// ---------------------------------------------------------------- settings
+function renderSettings() {
+  const tg = (k, l, h) => `<div class="srow"><div class="l"><span>${l}</span><span class="h">${h}</span></div><button type="button" class="tg ${S.set[k] ? 'on' : ''}" data-tg="${k}" aria-label="${l}"><span></span></button></div>`;
+  const sg = (k, l, h, vals) => `<div class="srow"><div class="l"><span>${l}</span><span class="h">${h}</span></div><div class="seg" style="background:#0d1117;padding:2px;border-radius:8px">${vals.map((v) => `<button type="button" class="${S.set[k] === v ? 'on' : ''}" data-sg="${k}" data-v="${v}">${v}</button>`).join('')}</div></div>`;
+  const soon = (l, h) => `<div class="srow soon"><div class="l"><span>${l}</span><span class="h">${h}</span></div><span class="soonTag">预留</span></div>`;
+  const sw = [['默认', '#141a22'], ['蓝', '#0f1d33'], ['紫', '#1d1630'], ['琥珀', '#2a2112']];
+  $('settingsBody').innerHTML = `
+    <div class="grp"><span class="gt">提醒</span>${tg('sound', '声音提醒', '新消息到达时播放提示音')}${tg('notify', '浏览器通知', '页面在后台也弹出系统通知')}${sg('minLv', '最低提醒级别', '低于此级别只进消息流，不响铃', ['低', '中', '高'])}</div>
+    <div class="grp"><span class="gt">消息流</span>
+      <div class="srow"><div class="l"><span>最新消息背景</span><span class="h">顶部那条的高亮色</span></div><div style="display:flex;gap:6px">${sw.map(([n, c]) => `<button type="button" class="sw ${S.set.hl === c ? 'on' : ''}" style="background:${c}" data-hl="${c}" aria-label="${n}"></button>`).join('')}</div></div>
+      ${sg('pageSize', '默认显示条数', '其余收进「更早消息」', [3, 5, 10])}${tg('auto', '自动刷新', '每分钟检查一次新数据')}</div>
+    <div class="grp"><span class="gt">图表</span>${sg('iv', '默认周期', '图表打开时的周期', Object.keys(IVS))}</div>
+    <div class="grp"><span class="gt">预留</span>${soon('自定义价格提醒线', '在图上画线并接入提醒')}${soon('浅色主题', '')}${soon('多币种 / ETH', '')}${soon('提醒静音时段', '例如 01:00–07:00 不响铃')}</div>`;
+}
+function saveSettings() { store.set('settings', S.set); renderSettings(); renderAll(); }
+
+// ---------------------------------------------------------------- events
+document.addEventListener('click', async (ev) => {
+  const b = ev.target.closest('button,[data-go]'); if (!b) return;
+  const d = b.dataset;
+  if (d.tab) { S.tab = d.tab; store.set('tab', S.tab); renderAll(); window.scrollTo({ top: 0 }); if (d.tab === 'main' && chart) chart.timeScale().fitContent(); }
+  else if (d.go) { S.tab = d.go; store.set('tab', S.tab); renderAll(); setTimeout(() => $('satCard').scrollIntoView({ behavior: 'smooth' }), 50); }
+  else if (d.ack) { unackedSat().forEach((e) => S.acked.push(e.txid + ':' + e.prev)); store.set('acked', S.acked); renderAll(); }
+  else if (d.iv) { S.set.iv = d.iv; store.set('settings', S.set); renderChartBar(); loadCandles(); }
+  else if (d.layer) { S.layers[d.layer] = !S.layers[d.layer]; store.set('layers', S.layers); renderChartBar(); loadCandles(); drawOverlay(); }
+  else if (d.more === 'feed') { S.shown += 2; renderFeed(); }
+  else if (d.more === 'usdt') { S.usdtShown += 4; renderUsdt(); }
+  else if (d.more === 'old') { S.oldShown += 6; renderOld(); }
+  else if (d.tg) {
+    S.set[d.tg] = !S.set[d.tg];
+    if (d.tg === 'notify' && S.set.notify && 'Notification' in window && Notification.permission === 'default') {
+      try { await Notification.requestPermission(); } catch (e) { /* ignore */ }
+    }
+    if (d.tg === 'sound' && S.set.sound) { beep('中'); }
+    saveSettings();
+  }
+  else if (d.sg) { const v = isNaN(+d.v) ? d.v : +d.v; S.set[d.sg] = v; if (d.sg === 'pageSize') S.shown = v; if (d.sg === 'iv') { renderChartBar(); loadCandles(); } saveSettings(); }
+  else if (d.hl) { S.set.hl = d.hl; saveSettings(); }
+  else if (b.id === 'btnSettings') { renderSettings(); $('settings').hidden = false; }
+  else if (b.id === 'btnClose') { $('settings').hidden = true; }
+});
+$('settings').addEventListener('click', (e) => { if (e.target.id === 'settings') $('settings').hidden = true; });
+
+// ---------------------------------------------------------------- polling
+function detectNew(prevFeed, prevChain) {
+  const r = S.feed && S.feed.reports && S.feed.reports[0];
+  if (r && r.ts > S.seen.report) {
+    if (S.seen.report) { S.newTs = r.ts; alertUser(r.level, `btc-watch · 重要程度 ${r.level}`, r.title || ''); }
+    S.seen.report = r.ts;
+  }
+  const evs = (S.chain && S.chain.events) || [];
+  const newest = evs.reduce((m, e) => Math.max(m, e.ts), 0);
+  if (newest > S.seen.chain) {
+    if (S.seen.chain) {
+      const fresh = evs.filter((e) => e.ts > S.seen.chain);
+      const red = fresh.some((e) => e.color === '🔴');
+      const lv = red ? '高' : '中';
+      beepForce(lv); notify(red ? '⚠ 远古币 / 中本聪币被花费' : '远古币被花费', fresh.map((e) => `${e.label} ${e.btc} BTC`).join('；'));
+    }
+    S.seen.chain = newest;
+  }
+  const [ut] = usdtStatus();
+  if (ut === 'r' && S.web && S.web.ts - S.seen.usdtRed > 3 * 3600) { beepForce('高'); notify('USDT 风险', usdtStatus()[1]); S.seen.usdtRed = S.web.ts; }
+  store.set('seen', S.seen);
+}
+function beepForce(level) { if (LV_RANK[level] >= LV_RANK[S.set.minLv] || level === '高') beep(level); }
+
+async function poll() {
+  S.errs = [];
+  const [w, f, c] = await Promise.allSettled([getJSON('web.json'), getJSON('feed.json'), getJSON('chain.json')]);
+  if (w.status === 'fulfilled') S.web = w.value; else S.errs.push('web');
+  if (f.status === 'fulfilled') S.feed = f.value; else if (!S.feed) S.feed = { reports: [] };
+  if (c.status === 'fulfilled') S.chain = c.value;
+  detectNew();
+  renderAll();
+  applyLines();
+  S.nextPoll = Date.now() + POLL_MS;
+}
+function renderAll() {
+  renderHeader(); renderTabs(); renderChartBar();
+  if (S.tab === 'main') { renderPrice(); renderSignals(); renderFeed(); }
+  if (S.tab === 'usdt') renderUsdt();
+  if (S.tab === 'old') renderOld();
+}
+
+// ---------------------------------------------------------------- boot
+initChart();
+renderAll();
+poll().then(loadCandles);
+setInterval(() => { if (S.set.auto && Date.now() >= S.nextPoll) { poll(); } renderHeader(); }, 1000);
+setInterval(() => { if (S.set.auto) loadCandles(); }, 5 * 60 * 1000);

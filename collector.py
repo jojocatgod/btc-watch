@@ -23,6 +23,8 @@ DATA_DIR = os.environ.get("BTCWATCH_DATA_DIR") or os.path.join(ROOT, "data")
 STATE_PATH = os.path.join(DATA_DIR, "state.json")
 DIGEST_PATH = os.path.join(DATA_DIR, "digest.txt")
 LATEST_PATH = os.path.join(DATA_DIR, "latest.json")
+WEB_PATH = os.path.join(DATA_DIR, "web.json")
+CANDLES_PATH = os.path.join(DATA_DIR, "candles_1h.json")
 JST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "btc-watch/1.0 (+github actions)"}
 
@@ -81,6 +83,12 @@ def fetch_candles_1d():
     rows = http_json("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400")
     rows = sorted(rows, key=lambda r: r[0])
     return [{"t": r[0], "l": r[1], "h": r[2], "o": r[3], "c": r[4]} for r in rows]
+
+
+def fetch_candles_1h():
+    rows = http_json("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600")
+    rows = sorted(rows, key=lambda r: r[0])
+    return [[r[0], round(r[3]), round(r[2]), round(r[1]), round(r[4]), round(r[5], 1)] for r in rows]
 
 
 def fetch_deribit_perp():
@@ -229,6 +237,7 @@ def main():
     fg = safe("fng", fetch_fng, errors) or {}
     us = safe("defillama", fetch_usdt, errors) or {}
     kr = safe("kraken", fetch_kraken_usdt_pair, errors)
+    c1h = safe("coinbase1h", fetch_candles_1h, errors) or []
 
     price = c5[-1]["c"] if c5 else (der.get("mark") or hl.get("mark"))
     if price is None:
@@ -389,6 +398,32 @@ def main():
                    "events_1h": [e for e in st["events"]
                                                    if e["ts"] >= now_ts - 3600]},
                   f, ensure_ascii=False, indent=1)
+
+    # ------------------------------------------------------------ web page data
+    web = {
+        "updated": jst.isoformat(), "ts": now_ts,
+        "price": price, "ch1h": m1h, "ch24h": pct(price, p_24h_ago), "ch7d": pct(price, p_7d_ago),
+        "low30": {"p": low30["l"], "t": low30["t"]} if low30 else None,
+        "zone": zone, "zones": CFG["zones"], "levels": CFG["alert_levels"],
+        "level_notes": CFG["level_notes"],
+        "flows": {
+            "frd": sample["frd"], "frh": sample["frh"], "oi1h": oid_1h, "oi24h": oid_24,
+            "dvol": dv.get("dvol"), "dvol24h": dv.get("dvol_24h_ago"),
+            "fg": fg.get("fg"), "fg_label": fg.get("fg_label"),
+            "usdt_px": us.get("px"), "usdt_mc": us.get("mc"), "usdt_d1": us.get("d1"),
+            "usdt_d7": us.get("d7"), "usdt_d1_abs": us.get("d1_abs"), "cbp": cbp,
+        },
+        "events24h": [e for e in st["events"] if e["ts"] >= now_ts - 86400][-40:],
+        "old": old and {k: old[k] for k in ("height", "n24", "btc24", "sat30")},
+        "usdt_hist": [[s_["ts"], s_["usdt"]] for s_ in st["samples"][::6] if s_.get("usdt")],
+        "errors": errors,
+    }
+    if not os.environ.get("BTCWATCH_NO_ALERTS"):
+        with open(WEB_PATH, "w", encoding="utf-8") as f:
+            json.dump(web, f, ensure_ascii=False, separators=(",", ":"))
+        if c1h:
+            with open(CANDLES_PATH, "w", encoding="utf-8") as f:
+                json.dump({"t": now_ts, "bars": c1h}, f, separators=(",", ":"))
 
     # ------------------------------------------------------------ alerts -> issues
     for color, text in alerts:
