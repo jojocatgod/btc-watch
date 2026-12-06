@@ -1,7 +1,9 @@
-===== stderr_hourly.txt =====
+===== stderr_daily.txt =====
 
+===== stdout_daily (rc=1, first lines) =====
+API Error: 400 Claude Code 2.1.197 does not support this model; version 2.1.280 or newer is required. Run 'claude update', or update the Claude desktop app, then try again.
 ===== fresh_collect (last lines) =====
-DVOL 90.9 24h-11.6
+DVOL 91.3 24h-11.2
 FG 8
 USDT px0.9989 mc171.80B d1-0.35 d7-0.97
 CBP~ +0.136
