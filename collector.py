@@ -259,7 +259,7 @@ def alert_issue(color, text, code, url, web, digest, jst):
         f"## {color} {text}\n\n"
         f"> **发生了什么**　{what}\n>\n"
         f"> **要做什么**　{todo}\n\n"
-        + (f"🔗 [查看这笔交易]({url})\n\n" if url else "")
+        + (f"🔗 [查看这笔交易（mempool.space）]({url})　·　[备用链接（blockstream.info）]({url.replace('mempool.space', 'blockstream.info')})\n\n" if url else "")
         + "### 当前盘面\n\n| 项目 | 数值 |\n|---|---|\n"
         + "".join(f"| {k} | {v} |\n" for k, v in rows)
         + f"\n📈 [打开看盘网页]({PAGE_URL})\n\n"

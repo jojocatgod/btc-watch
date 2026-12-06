@@ -180,7 +180,7 @@ function oldItems() {
     const sat = !!e.pat;
     return { ts: e.ts, t: jst(e.ts, true), lv: e.color === '🔴' ? '高' : '中', tag: sat ? '疑似中本聪' : e.label.replace(/（.*?）/, ''),
       amt: num(e.btc, e.btc < 100 ? 2 : 0) + ' BTC', text: `区块 #${num(e.ph)}（${e.year} 年）的币于区块 #${num(e.h)} 被花费`,
-      src: '区块浏览器', url: 'https://mempool.space/tx/' + e.txid };
+      src: 'mempool.space', url: 'https://mempool.space/tx/' + e.txid, url2: 'https://blockstream.info/tx/' + e.txid };
   }).concat(((S.feed && S.feed.old_news) || []).map((n) => ({ ts: n.ts, t: n.t || (n.ts ? jst(n.ts, true) : ''), lv: n.lv, tag: '新闻', amt: '', text: n.text, src: n.src, url: n.url })))
     .sort((a, b) => (b.ts || 0) - (a.ts || 0));
 }
@@ -194,7 +194,7 @@ function renderOldSide() {
       <div class="top2"><span class="tm mono">${esc(n.t)}</span><span class="chip" style="background:${t[1]};color:${t[0]}"><span class="dot" style="background:${t[0]}"></span>${esc(n.tag)}</span></div>
       ${n.amt ? `<span class="amt mono">${esc(n.amt)}</span>` : ''}
       <span class="x">${esc(n.text)}</span>
-      ${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</article>`;
+      <div style="display:flex;gap:12px;flex-wrap:wrap">${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}${safeUrl(n.url2) ? `<a class="small" href="${esc(n.url2)}" target="_blank" rel="noopener noreferrer">备用：blockstream.info ↗</a>` : ''}</div></article>`;
   }).join('') + (all.length > S.oldShown ? `<button type="button" class="more" data-more="old">更早消息（还有 ${all.length - S.oldShown} 条）</button>` : '') : '<div class="small muted">30 天内没有远古币被花费。</div>';
 }
 function cellColor(c) {
@@ -384,7 +384,7 @@ function renderOld() {
   $('satLeft').textContent = num(1096354 - sat.reduce((a, e) => a + e.btc, 0), 0) + ' BTC';
   const hitCells = new Set(sat.map((e) => Math.min(439, Math.floor((e.ph / SAT_MAX_H) * 440))));
   $('satGrid').innerHTML = Array.from({ length: 440 }, (_, i) => `<span class="${hitCells.has(i) ? 'hit' : ''}"></span>`).join('');
-  $('satAlerts').innerHTML = sat.slice().reverse().map((e) => `<div class="alertBox"><span>${jst(e.ts, true)} JST 区块 #${num(e.h)}：区块 #${num(e.ph)} 的挖矿奖励 ${num(e.btc, 2)} BTC 被花费。可能是本人、私钥泄露或密钥被破解，需结合新闻判断。</span><a href="https://mempool.space/tx/${esc(e.txid)}" target="_blank" rel="noopener noreferrer" style="color:#ffa198">查看交易 ↗</a></div>`).join('');
+  $('satAlerts').innerHTML = sat.slice().reverse().map((e) => `<div class="alertBox"><span>${jst(e.ts, true)} JST 区块 #${num(e.h)}：区块 #${num(e.ph)} 的挖矿奖励 ${num(e.btc, 2)} BTC 被花费。可能是本人、私钥泄露或密钥被破解，需结合新闻判断。</span><a href="https://mempool.space/tx/${esc(e.txid)}" target="_blank" rel="noopener noreferrer" style="color:#ffa198">查看交易 ↗</a><a href="https://blockstream.info/tx/${esc(e.txid)}" target="_blank" rel="noopener noreferrer" style="color:#ffa198">备用链接 ↗</a></div>`).join('');
 }
 
 // ---------------------------------------------------------------- settings
