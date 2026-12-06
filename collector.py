@@ -156,6 +156,12 @@ def fetch_usdt():
     raise ValueError("USDT not found")
 
 
+def fetch_usdt_hist():
+    # CoinGecko: 7 days of USDT/USD, roughly hourly points [ms, price]
+    j = http_json("https://api.coingecko.com/api/v3/coins/tether/market_chart?vs_currency=usd&days=7")
+    return [[int(t / 1000), round(p, 5)] for t, p in j["prices"]]
+
+
 def fetch_kraken_usdt_pair():
     # BTC priced in USDT on Kraken, used for an approximate Coinbase premium
     j = http_json("https://api.kraken.com/0/public/Ticker?pair=XBTUSDT")
@@ -305,6 +311,7 @@ def main():
     us = safe("defillama", fetch_usdt, errors) or {}
     kr = safe("kraken", fetch_kraken_usdt_pair, errors)
     c1h = safe("coinbase1h", fetch_candles_1h, errors) or []
+    uh = safe("usdthist", fetch_usdt_hist, errors) or []
 
     price = c5[-1]["c"] if c5 else (der.get("mark") or hl.get("mark"))
     if price is None:
@@ -490,7 +497,8 @@ def main():
         },
         "events24h": [e for e in st["events"] if e["ts"] >= now_ts - 86400][-40:],
         "old": old and {k: old[k] for k in ("height", "n24", "btc24", "sat30")},
-        "usdt_hist": [[s_["ts"], s_["usdt"]] for s_ in st["samples"][::6] if s_.get("usdt")],
+        # 7-day USDT line: CoinGecko history, falling back to our own samples
+        "usdt_hist": uh or [[s_["ts"], s_["usdt"]] for s_ in st["samples"] if s_.get("usdt")][-500:],
         "errors": errors,
     }
     if not os.environ.get("BTCWATCH_NO_ALERTS"):
