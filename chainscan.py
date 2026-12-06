@@ -230,7 +230,8 @@ def run(data_dir, now_ts=None, readonly=False):
                      "color": color, "label": label, "year": year_of(ph)}
                 st["events"].append(e)
                 alerts.append((color, f"{label} 被花费：{btc:,.2f} BTC（{e['year']} 年，"
-                                      f"来源区块 #{ph:,}）于区块 #{nh:,}"))
+                                      f"来源区块 #{ph:,}）于区块 #{nh:,}",
+                               "https://mempool.space/tx/" + txid))
         h = nh
     st["height"] = h
     st["tip"] = tip

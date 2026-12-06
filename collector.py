@@ -196,7 +196,7 @@ def cooled(st, key, minutes, now_ts):
 
 
 # ---------------------------------------------------------------- github issue
-def open_issue(title, body):
+def open_issue(title, body, labels=("alert",)):
     if os.environ.get("BTCWATCH_NO_ALERTS"):
         print(f"[alert-suppressed] {title}")
         return None
@@ -207,7 +207,7 @@ def open_issue(title, body):
         return None
     req = urllib.request.Request(
         f"https://api.github.com/repos/{repo}/issues",
-        data=json.dumps({"title": title, "body": body, "labels": ["alert"]}).encode(),
+        data=json.dumps({"title": title, "body": body, "labels": list(labels)}).encode(),
         headers={**UA, "Authorization": f"Bearer {token}",
                  "Accept": "application/vnd.github+json"},
     )
@@ -217,6 +217,56 @@ def open_issue(title, body):
     except urllib.error.HTTPError as e:
         print(f"[warn] issue create failed: {e.code} {e.read()[:200]}", file=sys.stderr)
         return None
+
+
+# ---------------------------------------------------------------- human-readable alert email
+PAGE_URL = "https://jojocatgod.github.io/btc-watch/"
+EXPLAIN = {
+    "X": ("价格跌到了计划里的限价单价位。",
+          "看一下这一档限价单是否已经成交；按计划执行，不追加、不撤单。"),
+    "M": ("短时间内急跌，通常伴随杠杆爆仓，波动会很大。",
+          "不需要立刻操作，限价单会自动处理；不要在急跌中恐慌卖出或追加。"),
+    "L": ("跌破了近 30 天的最低点，下跌趋势还在延续。",
+          "确认限价单都已挂好；止跌信号要重新观察，等 AI 巡检的判断。"),
+    "U": ("USDT 偏离 1 美元或出现大额赎回，稳定币有风险。",
+          "按计划考虑把暂时用不到的 B、C 区资金换成 USDC 或法币；先看 AI 巡检对原因的判断。"),
+    "W": ("早期（可能是中本聪的）比特币被花费。可能是本人、早期矿工迁移，也可能是私钥泄露或被破解。",
+          "不要立刻操作。下一次 AI 巡检会去查 Arkham、Whale Alert 等来源核实；确认前一律视为未证实。"),
+}
+
+
+def _fmt(x, nd=0, suf=""):
+    return "—" if x is None else f"{x:,.{nd}f}{suf}"
+
+
+def alert_issue(color, text, code, url, web, digest, jst):
+    kind = "远古币" if code == "W" else "BTC 提醒"
+    title = f"{color} {kind}｜{text}｜{jst:%m/%d %H:%M}"
+    what, todo = EXPLAIN.get(code, ("服务检测到需要立刻知道的事件。", "下一次 AI 巡检会给出完整判断。"))
+    f = web.get("flows", {})
+    zA = web.get("zones", {}).get("A", [None, None])[1]
+    dA = pct(web.get("price"), zA)
+    rows = [
+        ("价格", f"**{_fmt(web.get('price'))}**（1 小时 {fmt_pct(web.get('ch1h'))}%，24 小时 {fmt_pct(web.get('ch24h'))}%）"),
+        ("距 A 区上沿", f"{fmt_pct(dA)}%（A 区 {_fmt(web['zones']['A'][0])}–{_fmt(zA)}）" if zA else "—"),
+        ("30 日低点", _fmt((web.get("low30") or {}).get("p"))),
+        ("恐慌指数 DVOL", _fmt(f.get("dvol"), 1)),
+        ("恐惧贪婪指数", _fmt(f.get("fg"))),
+        ("资金费率（Deribit 8h）", "—" if f.get("frd") is None else f"{f['frd'] * 100:+.4f}%"),
+        ("USDT", "—" if f.get("usdt_px") is None else f"${f['usdt_px']:.4f}（24 小时流通量 {fmt_pct(f.get('usdt_d1'), 2)}%）"),
+    ]
+    body = (
+        f"## {color} {text}\n\n"
+        f"> **发生了什么**　{what}\n>\n"
+        f"> **要做什么**　{todo}\n\n"
+        + (f"🔗 [查看这笔交易]({url})\n\n" if url else "")
+        + "### 当前盘面\n\n| 项目 | 数值 |\n|---|---|\n"
+        + "".join(f"| {k} | {v} |\n" for k, v in rows)
+        + f"\n📈 [打开看盘网页]({PAGE_URL})\n\n"
+        "<details><summary>原始数据（给 AI 用）</summary>\n\n```\n" + digest + "```\n</details>\n\n"
+        f"<sub>btc-watch 即时提醒 · {jst:%Y-%m-%d %H:%M} 东京时间 · 下一次 :33 的 AI 巡检会给出完整判断</sub>\n"
+    )
+    return title, body
 
 
 # ---------------------------------------------------------------- main
@@ -301,7 +351,7 @@ def main():
             return  # same alert fired recently: skip entirely (page and email stay in sync)
         events.append({"ts": now_ts, "code": code, "text": text, "c": color if alert else "⚪"})
         if alert and color == "🔴":
-            alerts.append((color, text))
+            alerts.append((color, text, code, None))
 
     # level crosses
     if prev and prev.get("p"):
@@ -345,10 +395,10 @@ def main():
     old = safe("chainscan", lambda: chainscan.run(os.path.join(ROOT, "data"), now_ts,
                                                 readonly=bool(os.environ.get("BTCWATCH_NO_ALERTS"))), errors)
     if old:
-        for color, text in old["alerts"]:
+        for color, text, url in old["alerts"]:
             events.append({"ts": now_ts, "code": "W", "text": text, "c": color})
             if color == "🔴":
-                alerts.append((color, text))
+                alerts.append((color, text, "W", url))
 
     st["events"].extend(events)
     st["events"] = [e for e in st["events"] if e["ts"] >= now_ts - 86400]
@@ -434,12 +484,8 @@ def main():
                 json.dump({"t": now_ts, "bars": c1h}, f, separators=(",", ":"))
 
     # ------------------------------------------------------------ alerts -> issues
-    for color, text in alerts:
-        kind = "远古币" if "P2PK" in text or "中本聪" in text else "BTC 提醒"
-        title = f"{color} {kind}｜{text}｜{jst:%m/%d %H:%M}"
-        body = ("自动提醒（btc-watch 每 5 分钟检测）。\n\n"
-                "```\n" + digest + "```\n"
-                "下一次 AI 巡检会做完整判断。")
+    for color, text, code, url in alerts:
+        title, body = alert_issue(color, text, code, url, web, digest, jst)
         num = open_issue(title, body)
         if num:
             st["issues"].append({"n": num, "ts": now_ts})
