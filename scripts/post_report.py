@@ -140,7 +140,7 @@ def build_card(report, kind):
     fl = first_line(report)
     lv = "高" if "🔴" in fl else "中" if "🟡" in fl else "低"
     fallback = {"level": lv, "cells": [{"k": "摘要", "v": _s(fl, 60), "sub": ""}],
-                "signals": [], "regime": None, "range": None, "usdt": {"level": None, "news": []}, "old": {"news": []}, "flow": {"news": []}, "fallback": True}
+                "signals": [], "regime": None, "range": None, "usdt": {"level": None, "news": []}, "old": {"news": []}, "flow": {"news": []}, "crypto": {"level": None, "summary": "", "news": []}, "fallback": True}
     raw = read(os.path.join(OUT, "card.json")).strip()
     if raw.startswith("```"):
         raw = raw.strip("`").split("\n", 1)[-1]
@@ -163,6 +163,9 @@ def build_card(report, kind):
                      "news": _news((c.get("usdt") or {}).get("news"))},
             "old": {"news": _news((c.get("old") or {}).get("news"))},
             "flow": {"news": _news((c.get("flow") or {}).get("news"))},
+            "crypto": {"level": (c.get("crypto") or {}).get("level") if (c.get("crypto") or {}).get("level") in ("无", "A4", "A3", "A2", "A1") else None,
+                       "summary": _s((c.get("crypto") or {}).get("summary"), 80),
+                       "news": _news((c.get("crypto") or {}).get("news"))},
         }
     except Exception:  # noqa: BLE001
         return fallback, "invalid-shape"
@@ -178,10 +181,12 @@ def update_feed(card, kind, model, now, report):
              "kind": kind, "model": model, "title": _s(first_line(report), 120),
              "level": card["level"], "cells": card["cells"], "signals": card["signals"]}
     feed["reports"] = ([entry] + feed.get("reports", []))[:120]
-    for key in ("usdt", "old", "flow"):
+    for key in ("usdt", "old", "flow", "crypto"):
         seen = {(n["url"], n["text"]) for n in feed.get(key + "_news", [])}
         fresh = [dict(n, ts=entry["ts"]) for n in card[key]["news"] if (n["url"], n["text"]) not in seen]
         feed[key + "_news"] = (fresh + feed.get(key + "_news", []))[:80]
+    if card["crypto"]["summary"]:
+        feed["crypto"] = {"level": card["crypto"]["level"], "summary": card["crypto"]["summary"], "ts": entry["ts"]}
     if card["usdt"]["level"]:
         feed["usdt_level"] = card["usdt"]["level"]
     if card["signals"]:

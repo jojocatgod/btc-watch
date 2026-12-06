@@ -214,6 +214,20 @@ function renderOldSide() {
       <div style="display:flex;gap:12px;flex-wrap:wrap">${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}${safeUrl(n.url2) ? `<a class="small" href="${esc(n.url2)}" target="_blank" rel="noopener noreferrer">备用：blockstream.info ↗</a>` : ''}</div></article>`;
   }).join('') + (all.length > S.oldShown ? `<button type="button" class="more" data-more="old">更早消息（还有 ${all.length - S.oldShown} 条）</button>` : '') : '<div class="small muted">30 天内没有远古币被花费。</div>';
 }
+const CRYPTO_LV = { '无': ['g', '无新消息'], A4: ['y', 'A4 新传言'], A3: ['y', 'A3 值得知道'], A2: ['g', 'A2 利好'], A1: ['r', 'A1 紧急'] };
+function renderCrypto() {
+  const c = S.feed && S.feed.crypto;
+  const lv = c && CRYPTO_LV[c.level];
+  $('cryptoChip').innerHTML = lv ? chip(lv[0], lv[1]) : chip('n', '等待分析');
+  $('cryptoSum').textContent = c ? c.summary + (c.ts ? `（${jst(c.ts, true)}）` : '') : '每小时 AI 巡检会在这里写 secp256k1 / 量子威胁的最新结论。';
+  const items = ((S.feed && S.feed.crypto_news) || []).slice(0, 4);
+  $('cryptoNews').innerHTML = items.map((n) => {
+    const t = TONE[LV_TONE[n.lv] || 'g']; const u = safeUrl(n.url);
+    return `<div style="display:flex;flex-direction:column;gap:3px;padding-top:8px;border-top:1px solid var(--line2)">
+      <div style="display:flex;align-items:center;gap:8px"><span class="mono small" style="font-weight:700">${esc(n.t || (n.ts ? jst(n.ts, true) : ''))}</span><span class="dot" style="background:${t[0]}"></span><span class="grow"></span>${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</div>
+      <span style="font-size:13px;color:#c9d1d9;line-height:1.5">${esc(n.text)}</span></div>`;
+  }).join('');
+}
 function cellColor(c) {
   if (/高于|距/.test(c.v)) return '#79c0ff';
   if (c.k === '下一节点') return '#f2cc60';
@@ -531,7 +545,7 @@ async function poll() {
 }
 function renderAll() {
   renderHeader(); renderTabs(); renderChartBar();
-  if (S.tab === 'main') { renderPrice(); renderSignals(); renderFeed(); }
+  if (S.tab === 'main') { renderPrice(); renderSignals(); renderCrypto(); renderFeed(); }
   if (S.tab === 'usdt') renderUsdt();
   if (S.tab === 'old') { renderOld(); renderOldSide(); }
 }

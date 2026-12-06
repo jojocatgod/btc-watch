@@ -6,7 +6,7 @@
 <title>btc-watch 看盘</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -69,6 +69,11 @@
       <section class="card" aria-label="资金流">
         <h2>资金流与情绪</h2>
         <div id="flows"></div>
+      </section>
+      <section class="card" aria-label="密码学资讯">
+        <div class="rowBetween"><h2>密码学资讯</h2><span id="cryptoChip"></span></div>
+        <div id="cryptoSum" class="small" style="color:#c9d1d9;line-height:1.6"></div>
+        <div id="cryptoNews" class="list"></div>
       </section>
       <section class="card" aria-label="24 小时事件">
         <h2>近 24 小时提醒</h2>
@@ -139,6 +144,6 @@
 </div>
 
 <footer class="foot small muted">数据：Coinbase · Deribit · Hyperliquid · DefiLlama · alternative.me · mempool.space · 图表：<a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts™</a></footer>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
