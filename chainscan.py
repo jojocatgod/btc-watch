@@ -191,7 +191,10 @@ def run(data_dir, now_ts=None, readonly=False):
     # one-time upgrade: events recorded before the Patoshi check get re-evaluated
     for e in st["events"]:
         if "pat" not in e:
-            e["pat"] = bool(e["cb"] and e["ph"] <= SAT_ERA_MAX_HEIGHT and patoshi_like(e["ph"]))
+            try:
+                e["pat"] = bool(e["cb"] and e["ph"] <= SAT_ERA_MAX_HEIGHT and patoshi_like(e["ph"]))
+            except Exception:  # noqa: BLE001 - try again next run
+                continue
             c = classify(e["ph"], e["cb"], e["btc"], e["pat"]) or ("🟡", "早期 P2PK")
             e["color"], e["label"] = c
 
