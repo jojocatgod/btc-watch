@@ -125,7 +125,7 @@ function renderTabs() {
 // ---------------------------------------------------------------- main view
 function renderPrice() {
   const w = S.web; if (!w) return;
-  $('price').textContent = '$' + num(live.price && Date.now() / 1000 - live.ts < 120 ? live.price : w.price);
+  $('price').textContent = '$' + num(live.price && Date.now() / 1000 - live.ts < 120 ? live.price : w.price, 2);
   $('ch24').textContent = sgn(w.ch24h) + ' 24h';
   $('ch24').style.color = (w.ch24h || 0) >= 0 ? '#3fb950' : '#f85149';
   const zc = { A: ['#0f1d33', '#79c0ff'], B: ['#1d1630', '#d2a8ff'], C: ['#2a1a10', '#ffa657'] };
@@ -250,10 +250,11 @@ function initChart() {
     timeScale: { borderColor: '#21262d', timeVisible: true, secondsVisible: false,
       tickMarkFormatter: (t, type) => { const s = jst(t, true); return type < 3 ? s.slice(0, 5) : s.slice(6); } },
     crosshair: { mode: 0 },
-    localization: { timeFormatter: (t) => jst(t, true), priceFormatter: (p) => num(p) },
+    localization: { timeFormatter: (t) => jst(t, true), priceFormatter: (p) => num(p, 2) },
   });
   candleSeries = chart.addCandlestickSeries({
     upColor: '#3fb950', downColor: '#f85149', borderVisible: false, wickUpColor: '#3fb950', wickDownColor: '#f85149',
+    priceFormat: { type: 'price', precision: 2, minMove: 0.01 },
     // keep the A zone in view while price is within ~30% above it, so the bands are visible
     autoscaleInfoProvider: (orig) => {
       const r = orig(); if (!r || !S.web || !S.layers.zones) return r;
@@ -344,7 +345,7 @@ function onTick(price, t, size) {
   }
   const el = $('price');
   if (el && S.tab === 'main') {
-    el.textContent = '$' + num(price);
+    el.textContent = '$' + num(price, 2);
     const ref = S.web && S.web.price && S.web.ch24h != null ? S.web.price / (1 + S.web.ch24h / 100) : null;
     if (ref) { const ch = pct(price, ref); $('ch24').textContent = sgn(ch) + ' 24h'; $('ch24').style.color = ch >= 0 ? '#3fb950' : '#f85149'; }
   }
@@ -539,6 +540,15 @@ function renderAll() {
 initChart();
 renderAll();
 poll().then(loadCandles).then(connectLive);
+// if the websocket delivers nothing, poll the REST ticker every 5 s instead
+setInterval(async () => {
+  if (Date.now() / 1000 - live.ts < 15) return;
+  try {
+    const r = await fetch('https://api.exchange.coinbase.com/products/BTC-USD/ticker', { cache: 'no-store' });
+    const d = await r.json();
+    if (d && d.price) onTick(parseFloat(d.price), d.time ? Date.parse(d.time) / 1000 : Date.now() / 1000, 0);
+  } catch (e) { /* ignore */ }
+}, 5000);
 // if live ticks stall, fall back to re-reading candles every minute
 setInterval(() => { if (Date.now() / 1000 - live.ts > 90) { const ld = $('liveDot'); if (ld) ld.style.background = '#8b949e'; loadCandles(); } }, 60 * 1000);
 setInterval(() => { if (S.set.auto && Date.now() >= S.nextPoll) { poll(); } renderHeader(); }, 1000);
