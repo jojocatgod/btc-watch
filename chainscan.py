@@ -137,16 +137,22 @@ def parse_block(raw):
 
 
 # ---------------------------------------------------------------- classification
-def classify(height, coinbase, btc):
+def patoshi_like(height):
+    """Lerner's Patoshi heuristic: the miner's nonces have their lowest byte in 0–9 or 19–58.
+    About 1 in 5 blocks from other miners also match, so this is 'suspected', not proof."""
+    bhash = _get(f"/block-height/{height}").strip()
+    lsb = int(json.loads(_get(f"/block/{bhash}"))["nonce"]) & 0xFF
+    return lsb <= 9 or 19 <= lsb <= 58
+
+
+def classify(height, coinbase, btc, pat=False):
     """Return (color, label) or None if not interesting."""
-    if coinbase and height <= SAT_ERA_MAX_HEIGHT:
-        return "🔴", "中本聪时代挖矿奖励（疑似中本聪）"
-    if height <= Y2009_MAX_HEIGHT:
-        return "🔴", "2009 年 P2PK"
+    if coinbase and height <= SAT_ERA_MAX_HEIGHT and pat:
+        return "🔴", "Patoshi 特征挖矿奖励（疑似中本聪）"
     if btc >= RED_BTC:
         return "🔴", "大额早期 P2PK"
     if height <= EARLY_MAX_HEIGHT:
-        return "🟡", "早期 P2PK" + ("（挖矿奖励）" if coinbase else "")
+        return "🟡", "早期 P2PK" + ("（早期矿工挖矿奖励）" if coinbase else "")
     if btc >= MIN_BTC_NEW:
         return "🟡", "P2PK（较新）"
     return None
@@ -182,6 +188,13 @@ def run(data_dir, now_ts=None, readonly=False):
         return summarize(st, now_ts, alerts)
     tip = int(_get("/blocks/tip/height").strip())
 
+    # one-time upgrade: events recorded before the Patoshi check get re-evaluated
+    for e in st["events"]:
+        if "pat" not in e:
+            e["pat"] = bool(e["cb"] and e["ph"] <= SAT_ERA_MAX_HEIGHT and patoshi_like(e["ph"]))
+            c = classify(e["ph"], e["cb"], e["btc"], e["pat"]) or ("🟡", "早期 P2PK")
+            e["color"], e["label"] = c
+
     if st["height"] is None:
         st["height"] = tip  # start from now; no backfill
     elif tip - st["height"] > 36:
@@ -207,12 +220,13 @@ def run(data_dir, now_ts=None, readonly=False):
                 ph = (ptx.get("status") or {}).get("block_height") or 0
                 coinbase = bool(ptx["vin"] and ptx["vin"][0].get("is_coinbase"))
                 btc = out["value"] / 1e8
-                c = classify(ph, coinbase, btc)
+                pat = coinbase and ph <= SAT_ERA_MAX_HEIGHT and patoshi_like(ph)
+                c = classify(ph, coinbase, btc, pat)
                 if not c:
                     continue
                 color, label = c
                 e = {"ts": now_ts, "h": nh, "txid": txid, "prev": f"{prev}:{vout}",
-                     "ph": ph, "btc": round(btc, 8), "cb": coinbase,
+                     "ph": ph, "btc": round(btc, 8), "cb": coinbase, "pat": bool(pat),
                      "color": color, "label": label, "year": year_of(ph)}
                 st["events"].append(e)
                 alerts.append((color, f"{label} 被花费：{btc:,.2f} BTC（{e['year']} 年，"
@@ -231,7 +245,7 @@ def run(data_dir, now_ts=None, readonly=False):
 def summarize(st, now_ts, alerts):
     h = st["height"]
     ev24 = [e for e in st["events"] if e["ts"] >= now_ts - 86400]
-    sat30 = [e for e in st["events"] if e["cb"] and e["ph"] <= SAT_ERA_MAX_HEIGHT]
+    sat30 = [e for e in st["events"] if e.get("pat")]
     btc24 = sum(e["btc"] for e in ev24)
     big = max(ev24, key=lambda e: e["btc"]) if ev24 else None
     line = (f"OLD scan#{h} 24h n{len(ev24)} {btc24:,.1f}BTC"

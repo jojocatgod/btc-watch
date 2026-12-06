@@ -6,7 +6,7 @@
 <title>btc-watch 看盘</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -110,7 +110,7 @@
       <div class="satStats">
         <div><div class="small muted">已动用地址（本监控启动以来）</div><div id="satMoved" class="mono huge"></div></div>
         <div><div class="small muted">仍未动用（估计）</div><div id="satLeft" class="mono mid"></div></div>
-        <div class="small muted lh">归属依据 Patoshi 挖矿模式（Arkham 约 1,096,354 BTC），属推断而非证明。扫描器把区块 ≤ 54,316 的 P2PK 挖矿奖励被花费都视为疑似中本聪，按红色处理。</div>
+        <div class="small muted lh">归属依据 Patoshi 挖矿模式（Arkham 约 1,096,354 BTC），属推断而非证明。只有带 Patoshi 挖矿特征（区块 nonce 最低字节落在 0–9 或 19–58）的 2009–2010 挖矿奖励被花费才按红色处理；其他早期矿工的币按黄色。</div>
       </div>
       <div class="satGridWrap">
         <div class="small muted rowBetween"><span>区块 #1 · 2009-01</span><span>每格 ≈ 50 个地址，按区块高度排列</span><span>#54,316 · 2010-05</span></div>
@@ -139,6 +139,6 @@
 </div>
 
 <footer class="foot small muted">数据：Coinbase · Deribit · Hyperliquid · DefiLlama · alternative.me · mempool.space · 图表：<a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts™</a></footer>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

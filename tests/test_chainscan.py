@@ -31,9 +31,11 @@ block = b"\x00" * 80 + vi(5) + cb + p2pk + p2pkh + sw + mixed
 hits = list(cs.parse_block(block))
 assert [h[0] for h in hits] == [p2pk_id, mixed_id], hits
 assert hits[0][1] == [(A, 0)] and hits[1][1] == [(A, 0)]
-assert cs.classify(9214, True, 50)[0] == "🔴"
-assert cs.classify(61207, True, 50) == ("🟡", "早期 P2PK（挖矿奖励）")
-assert cs.classify(30000, False, 1)[1] == "2009 年 P2PK"
+assert cs.classify(9214, True, 50, pat=True)[0] == "🔴"
+assert cs.classify(32009, True, 50, pat=False) == ("🟡", "早期 P2PK（早期矿工挖矿奖励）")
+assert cs.classify(61207, True, 50) == ("🟡", "早期 P2PK（早期矿工挖矿奖励）")
+assert cs.classify(30000, False, 1)[0] == "🟡"
+assert cs.classify(30000, False, 1500)[0] == "🔴"
 assert cs.classify(800000, False, 0.5) is None
 assert cs.year_of(61207) == "2010"
 print("ok")

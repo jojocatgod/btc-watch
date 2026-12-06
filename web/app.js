@@ -85,7 +85,7 @@ function usdtStatus() {
   if (S.feed && S.feed.usdt_level === '高') return ['y', '消息面风险'];
   return ['g', '锚定正常'];
 }
-const satEvents = () => ((S.chain && S.chain.events) || []).filter((e) => e.cb && e.ph <= SAT_MAX_H);
+const satEvents = () => ((S.chain && S.chain.events) || []).filter((e) => e.pat);
 const unackedSat = () => satEvents().filter((e) => !S.acked.includes(e.txid + ':' + e.prev));
 function oldStatus() {
   if (!S.chain) return ['n', '扫描器未就绪'];
@@ -177,7 +177,7 @@ function renderSignals() {
 function oldItems() {
   const evs = (S.chain && S.chain.events) || [];
   return evs.map((e) => {
-    const sat = e.cb && e.ph <= SAT_MAX_H;
+    const sat = !!e.pat;
     return { ts: e.ts, t: jst(e.ts, true), lv: e.color === '🔴' ? '高' : '中', tag: sat ? '疑似中本聪' : e.label.replace(/（.*?）/, ''),
       amt: num(e.btc, e.btc < 100 ? 2 : 0) + ' BTC', text: `区块 #${num(e.ph)}（${e.year} 年）的币于区块 #${num(e.h)} 被花费`,
       src: '区块浏览器', url: 'https://mempool.space/tx/' + e.txid };
@@ -351,7 +351,7 @@ function renderOld() {
     ? `<span class="dot" style="background:${now - (c.updated || 0) < 1800 ? '#3fb950' : '#e3a63a'}"></span><span>区块扫描器</span><span class="mono" style="color:#c9d1d9">已扫描至 #${num(c.height)} · ${jst(c.updated || 0, true)} JST</span><span>方法：解析每个新区块，识别 P2PK 花费</span>${(c.gaps || []).length ? `<span style="color:#f2cc60">有 ${c.gaps.length} 段区块因落后被跳过</span>` : ''}`
     : '<span class="dot" style="background:#8b949e"></span><span>扫描器还没有数据（第一次 collect 运行后出现）</span>';
   const evs = (c && c.events) || [];
-  const nonSat = evs.filter((e) => !(e.cb && e.ph <= SAT_MAX_H));
+  const nonSat = evs.filter((e) => !e.pat);
   const e24 = nonSat.filter((e) => e.ts >= now - 86400);
   const btc24 = e24.reduce((a, e) => a + e.btc, 0), btc30 = nonSat.reduce((a, e) => a + e.btc, 0);
   const big = nonSat.reduce((m, e) => (!m || e.btc > m.btc ? e : m), null);
