@@ -1,0 +1,20 @@
+{
+ "time": "2026-12-06T18:42:58.796370+09:00",
+ "ok": true,
+ "kind": "action",
+ "runs": [
+  {
+   "model": "claude-sonnet-5-5",
+   "mode": "hourly",
+   "rc": 0,
+   "seconds": 58
+  },
+  {
+   "model": "claude-opus-5-5",
+   "mode": "review",
+   "rc": 1,
+   "seconds": 1
+  }
+ ],
+ "report_chars": 1790
+}
