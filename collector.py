@@ -219,6 +219,23 @@ def open_issue(title, body, labels=("alert",)):
         return None
 
 
+def dispatch_verify(num, text, url):
+    """Start the verify workflow (Opus) for a 🔴 alert; it replies on the same Issue."""
+    token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not token or not repo or os.environ.get("BTCWATCH_NO_ALERTS"):
+        print(f"[verify-dry-run] #{num} {text}")
+        return
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/actions/workflows/verify.yml/dispatches",
+        data=json.dumps({"ref": "main", "inputs": {"issue": str(num), "alert": text[:900],
+                                                    "url": url or ""}}).encode(),
+        headers={**UA, "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+    try:
+        urllib.request.urlopen(req, timeout=20).read()
+    except urllib.error.HTTPError as e:
+        print(f"[warn] verify dispatch failed: {e.code} {e.read()[:200]}", file=sys.stderr)
+
+
 # ---------------------------------------------------------------- human-readable alert email
 PAGE_URL = "https://jojocatgod.github.io/btc-watch/"
 EXPLAIN = {
@@ -264,7 +281,7 @@ def alert_issue(color, text, code, url, web, digest, jst):
         + "".join(f"| {k} | {v} |\n" for k, v in rows)
         + f"\n📈 [打开看盘网页]({PAGE_URL})\n\n"
         "<details><summary>原始数据（给 AI 用）</summary>\n\n```\n" + digest + "```\n</details>\n\n"
-        f"<sub>btc-watch 即时提醒 · {jst:%Y-%m-%d %H:%M} 东京时间 · 下一次 :33 的 AI 巡检会给出完整判断</sub>\n"
+        f"<sub>btc-watch 即时提醒 · {jst:%Y-%m-%d %H:%M} 东京时间 · AI 正在核实，结果会在几分钟内回复在这封邮件下面</sub>\n"
     )
     return title, body
 
@@ -489,6 +506,9 @@ def main():
         num = open_issue(title, body)
         if num:
             st["issues"].append({"n": num, "ts": now_ts})
+            # immediate AI check; at most one per alert type every 20 minutes
+            if cooled(st, f"verify_{code}", 20, now_ts):
+                dispatch_verify(num, text, url)
     st["issues"] = st["issues"][-200:]
 
     save_state(st)

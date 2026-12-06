@@ -1,0 +1,62 @@
+name: verify
+
+# Started by the collector right after a 🔴 alert Issue is opened.
+# Opus checks whether the alert is real and replies on the same Issue (same email thread).
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "提醒 Issue 编号"
+        required: true
+      alert:
+        description: "提醒内容"
+        required: true
+      url:
+        description: "相关链接（可空）"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Install Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Ensure label
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh label create 已排除 --color 0E8A16 --description "AI 核实后排除" 2>/dev/null || true
+      - name: Verify
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PLAN_CONTEXT: ${{ secrets.PLAN_CONTEXT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_ISSUE: ${{ inputs.issue }}
+          ALERT_TEXT: ${{ inputs.alert }}
+          ALERT_URL: ${{ inputs.url }}
+        run: bash scripts/run_verify.sh
+      - name: Commit log
+        if: always()
+        run: |
+          git config user.name "btc-watch-bot"
+          git config user.email "btc-watch-bot@users.noreply.github.com"
+          git add data/reports
+          if ! git diff --cached --quiet; then
+            git commit -m "verify #${{ inputs.issue }}" -q
+            for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 7; done
+          fi
