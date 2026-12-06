@@ -238,9 +238,19 @@ function initChart() {
     crosshair: { mode: 0 },
     localization: { timeFormatter: (t) => jst(t, true), priceFormatter: (p) => num(p) },
   });
-  candleSeries = chart.addCandlestickSeries({ upColor: '#3fb950', downColor: '#f85149', borderVisible: false, wickUpColor: '#3fb950', wickDownColor: '#f85149' });
+  candleSeries = chart.addCandlestickSeries({
+    upColor: '#3fb950', downColor: '#f85149', borderVisible: false, wickUpColor: '#3fb950', wickDownColor: '#f85149',
+    // keep the A zone in view while price is within ~30% above it, so the bands are visible
+    autoscaleInfoProvider: (orig) => {
+      const r = orig(); if (!r || !S.web || !S.layers.zones) return r;
+      const [lo, hi] = S.web.zones.A;
+      if (S.web.price < hi * 1.3) r.priceRange.minValue = Math.min(r.priceRange.minValue, lo * 0.99);
+      return r;
+    },
+  });
+  chart.priceScale('right').applyOptions({ scaleMargins: { top: 0.06, bottom: 0.2 } });
   volSeries = chart.addHistogramSeries({ priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
-  chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+  chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.86, bottom: 0 } });
   setInterval(drawOverlay, 300);
 }
 async function loadCandles() {
@@ -272,7 +282,7 @@ function applyLines() {
 function drawOverlay() {
   const ov = $('overlay');
   if (!candleSeries || !S.web || !S.layers.zones) { if (ov.innerHTML) ov.innerHTML = ''; return; }
-  const zc = { A: ['rgba(56,139,253,.10)', '#79c0ff'], B: ['rgba(163,113,247,.10)', '#d2a8ff'], C: ['rgba(219,109,40,.10)', '#ffa657'] };
+  const zc = { A: ['rgba(56,139,253,.16)', '#79c0ff'], B: ['rgba(163,113,247,.16)', '#d2a8ff'], C: ['rgba(219,109,40,.16)', '#ffa657'] };
   const w = chart.priceScale('right').width();
   const H = ov.clientHeight;
   let html = '';
