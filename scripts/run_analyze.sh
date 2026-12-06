@@ -5,7 +5,7 @@ set -uo pipefail
 
 cd "$(dirname "$0")/.."
 mkdir -p out data/runs data/reports
-rm -f out/kind.txt out/report.md
+rm -f out/kind.txt out/report.md out/context.md
 
 MODEL_FAST="${MODEL_FAST:-claude-sonnet-5-5}"
 MODEL_DEEP="${MODEL_DEEP:-claude-opus-5-5}"
@@ -45,7 +45,11 @@ entries = re.split(r"\n(?=## \d\d:\d\d )", text)
 recent = "\n".join(e.strip() for e in entries[-4:] if e.strip()) or "（尚无报告）"
 if len(recent) > 6000:
     recent = recent[-6000:]
-t = t.replace("{{DIGEST}}", digest).replace("{{RECENT}}", recent)
+try:
+    context = open("data/context.md", encoding="utf-8").read().strip()
+except FileNotFoundError:
+    context = "（背景文件不存在）"
+t = t.replace("{{DIGEST}}", digest).replace("{{RECENT}}", recent).replace("{{CONTEXT}}", context)
 open("out/prompt.txt", "w", encoding="utf-8").write(t)
 PY
 }
@@ -86,7 +90,7 @@ else
   # Escalate: if the fast model judged this an action report, re-check with the deep model.
   if [ "$MODE" = "hourly" ] && [ -f out/kind.txt ] && grep -qi "action" out/kind.txt; then
     cp out/report.md out/report_fast.md 2>/dev/null || true
-    rm -f out/kind.txt out/report.md
+    rm -f out/kind.txt out/report.md out/context.md
     run_claude "$MODEL_DEEP" review
     # fall back to the fast model's report if the review produced nothing
     if [ ! -s out/report.md ] && [ -s out/report_fast.md ]; then

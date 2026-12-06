@@ -61,6 +61,10 @@ ERR 这次抓不到的数据源
 - 执行失败时会开 Issue（标签 `error`，6 小时内最多一次），日志在 `data/runs/last_analyze.log`。
 - 这个 repo 是公开的：报告里的「你的持仓」那一节在写进日志和 Issue 之前会被删掉。
 
+### 背景文件（data/context.md）
+
+AI 判断时参考的事件背景、市场背景和事件日历都放在这里。每天的每日简报跑完后，Opus 会更新它：只把已证实的事实写进「已证实」，传言放进「未证实、监视中」，日历补齐到未来约 8 周。脚本会检查标题、长度（不超过 7,000 字）和是否混入个人持仓，不合格就不替换。每次修改都有 git 记录，可以随时还原。
+
 ### 需要设置的两个密钥（Settings → Secrets and variables → Actions → New repository secret）
 
 | 名称 | 内容 |

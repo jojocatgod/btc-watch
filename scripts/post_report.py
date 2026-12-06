@@ -77,6 +77,27 @@ def redact(report):
     return "\n".join(out)
 
 
+CONTEXT_HEADINGS = ["# btc-watch 背景文件", "## 已证实的事件", "## 市场背景",
+                    "## 未证实、监视中", "## 事件日历", "## 更新记录"]
+
+
+def apply_context():
+    """Validate out/context.md written by the daily run and replace data/context.md."""
+    new = read(os.path.join(OUT, "context.md")).strip()
+    if not new:
+        return "not-written"
+    if not (500 <= len(new) <= 7000):
+        return f"rejected:length={len(new)}"
+    pos = [new.find(h) for h in CONTEXT_HEADINGS]
+    if any(p < 0 for p in pos) or pos != sorted(pos):
+        return "rejected:headings"
+    if re.search(r"0\.0188\d|52,?926|999\.88|PLAN_CONTEXT", new):
+        return "rejected:personal-data"
+    with open(os.path.join(ROOT, "data", "context.md"), "w", encoding="utf-8") as f:
+        f.write(new + "\n")
+    return "updated"
+
+
 def first_line(report):
     for line in report.splitlines():
         s = line.strip()
@@ -107,9 +128,10 @@ def main():
         logs += "\n===== fresh_collect (last lines) =====\n" + tail(fc, 5)
 
     ok = bool(report) and kind in ("quiet", "action", "daily")
+    ctx = apply_context() if kind == "daily" else "n/a"
     status = {
         "time": now.isoformat(), "ok": ok, "kind": kind or None,
-        "runs": runs, "report_chars": len(report),
+        "runs": runs, "report_chars": len(report), "context": ctx,
     }
     with open(os.path.join(RUNS, "last_analyze.json"), "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=1)
