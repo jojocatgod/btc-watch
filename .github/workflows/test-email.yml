@@ -1,0 +1,21 @@
+name: test-email
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  issues: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a test issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh label create test --color C5DEF5 --description "测试" -R "$REPO" 2>/dev/null || true
+          gh issue create -R "$REPO" --label test \
+            --title "📧 btc-watch 邮件测试｜$(TZ=Asia/Tokyo date '+%m/%d %H:%M')" \
+            --body "这是一封测试邮件。收到的话，代表 Issue → email 的通知流程是通的。这个 Issue 可以直接关闭。"
