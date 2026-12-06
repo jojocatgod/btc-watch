@@ -249,7 +249,11 @@ def run(data_dir, now_ts=None, readonly=False):
 def summarize(st, now_ts, alerts):
     h = st["height"]
     ev24 = [e for e in st["events"] if e["ts"] >= now_ts - 86400]
-    sat30 = [e for e in st["events"] if e.get("pat")]
+    try:
+        ver = json.load(open(os.path.join(ROOT, "data", "verified.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        ver = {}
+    sat30 = [e for e in st["events"] if e.get("pat") and (ver.get(e["txid"]) or {}).get("verdict") != "排除"]
     btc24 = sum(e["btc"] for e in ev24)
     big = max(ev24, key=lambda e: e["btc"]) if ev24 else None
     line = (f"OLD scan#{h} 24h n{len(ev24)} {btc24:,.1f}BTC"

@@ -85,7 +85,9 @@ function usdtStatus() {
   if (S.feed && S.feed.usdt_level === '高') return ['y', '消息面风险'];
   return ['g', '锚定正常'];
 }
-const satEvents = () => ((S.chain && S.chain.events) || []).filter((e) => e.pat);
+const verdictOf = (e) => ((S.verified || {})[e.txid] || {}).verdict;
+const isSat = (e) => !!e.pat && verdictOf(e) !== '排除';
+const satEvents = () => ((S.chain && S.chain.events) || []).filter(isSat);
 const unackedSat = () => satEvents().filter((e) => !S.acked.includes(e.txid + ':' + e.prev));
 function oldStatus() {
   if (!S.chain) return ['n', '扫描器未就绪'];
@@ -177,9 +179,9 @@ function renderSignals() {
 function oldItems() {
   const evs = (S.chain && S.chain.events) || [];
   return evs.map((e) => {
-    const sat = !!e.pat;
-    return { ts: e.ts, t: jst(e.ts, true), lv: e.color === '🔴' ? '高' : '中', tag: sat ? '疑似中本聪' : e.label.replace(/（.*?）/, ''),
-      amt: num(e.btc, e.btc < 100 ? 2 : 0) + ' BTC', text: `区块 #${num(e.ph)}（${e.year} 年）的币于区块 #${num(e.h)} 被花费`,
+    const sat = isSat(e); const v = (S.verified || {})[e.txid];
+    return { ts: e.ts, t: jst(e.ts, true), lv: sat ? '高' : '中', tag: sat ? '疑似中本聪' : v && v.verdict === '排除' ? 'AI 已排除中本聪' : e.label.replace(/（.*?）/, ''),
+      amt: num(e.btc, e.btc < 100 ? 2 : 0) + ' BTC', text: `区块 #${num(e.ph)}（${e.year} 年）的币于区块 #${num(e.h)} 被花费` + (v && v.note ? `。核实：${v.note}` : ''),
       src: 'mempool.space', url: 'https://mempool.space/tx/' + e.txid, url2: 'https://blockstream.info/tx/' + e.txid };
   }).concat(((S.feed && S.feed.old_news) || []).map((n) => ({ ts: n.ts, t: n.t || (n.ts ? jst(n.ts, true) : ''), lv: n.lv, tag: '新闻', amt: '', text: n.text, src: n.src, url: n.url })))
     .sort((a, b) => (b.ts || 0) - (a.ts || 0));
@@ -351,7 +353,7 @@ function renderOld() {
     ? `<span class="dot" style="background:${now - (c.updated || 0) < 1800 ? '#3fb950' : '#e3a63a'}"></span><span>区块扫描器</span><span class="mono" style="color:#c9d1d9">已扫描至 #${num(c.height)} · ${jst(c.updated || 0, true)} JST</span><span>方法：解析每个新区块，识别 P2PK 花费</span>${(c.gaps || []).length ? `<span style="color:#f2cc60">有 ${c.gaps.length} 段区块因落后被跳过</span>` : ''}`
     : '<span class="dot" style="background:#8b949e"></span><span>扫描器还没有数据（第一次 collect 运行后出现）</span>';
   const evs = (c && c.events) || [];
-  const nonSat = evs.filter((e) => !e.pat);
+  const nonSat = evs.filter((e) => !isSat(e));
   const e24 = nonSat.filter((e) => e.ts >= now - 86400);
   const btc24 = e24.reduce((a, e) => a + e.btc, 0), btc30 = nonSat.reduce((a, e) => a + e.btc, 0);
   const big = nonSat.reduce((m, e) => (!m || e.btc > m.btc ? e : m), null);
@@ -370,7 +372,7 @@ function renderOld() {
   for (let h = tip - 143; h <= tip; h++) {
     const hit = evs.filter((e) => e.h === h);
     const sum = hit.reduce((a, e) => a + e.btc, 0);
-    const red = hit.some((e) => e.color === '🔴');
+    const red = hit.some(isSat);
     bars.push(`<span title="#${h}${sum ? ' · ' + num(sum, 2) + ' BTC' : ''}" style="height:${sum ? Math.max(12, Math.min(100, (sum / maxB) * 100)) + '%' : '3px'};background:${sum ? (red ? '#f85149' : '#f2cc60') : '#21262d'}"></span>`);
   }
   $('blockBars').innerHTML = c ? bars.join('') : '';
@@ -460,7 +462,8 @@ function detectNew() {
 
 async function poll() {
   S.errs = [];
-  const [w, f, c] = await Promise.allSettled([getJSON('web.json'), getJSON('feed.json'), getJSON('chain.json')]);
+  const [w, f, c, v] = await Promise.allSettled([getJSON('web.json'), getJSON('feed.json'), getJSON('chain.json'), getJSON('verified.json')]);
+  if (v.status === 'fulfilled') S.verified = v.value;
   if (w.status === 'fulfilled') S.web = w.value; else S.errs.push('web');
   if (f.status === 'fulfilled') S.feed = f.value; else if (!S.feed) S.feed = { reports: [] };
   if (c.status === 'fulfilled') S.chain = c.value;
