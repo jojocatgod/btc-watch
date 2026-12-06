@@ -29,12 +29,11 @@ jobs:
           ref: main          # always start from the latest commit, not the trigger-time one
           fetch-depth: 1
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version: "20"
-
-      - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code
+      - name: Install Claude Code (official native installer, latest version)
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/claude" --version
 
       - name: Ensure labels exist
         env:
