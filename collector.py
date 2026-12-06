@@ -295,8 +295,12 @@ def main():
     events, alerts = [], []
 
     def ev(code, text, alert=False, key=None, cool=60, color="🟡"):
-        events.append({"ts": now_ts, "code": code, "text": text})
-        if alert and cooled(st, key or code, cool, now_ts):
+        """Record an event. 🔴 events also send an email (Issue); 🟡 only show on the page
+        and are judged by the next hourly AI run. The page alerts on exactly the 🔴 set."""
+        if alert and not cooled(st, key or code, cool, now_ts):
+            return  # same alert fired recently: skip entirely (page and email stay in sync)
+        events.append({"ts": now_ts, "code": code, "text": text, "c": color if alert else "⚪"})
+        if alert and color == "🔴":
             alerts.append((color, text))
 
     # level crosses
@@ -329,8 +333,8 @@ def main():
 
     if dv.get("dvol") is not None and dv.get("dvol_24h_ago") is not None:
         dd = dv["dvol"] - dv["dvol_24h_ago"]
-        if abs(dd) >= th["dvol_jump_24h"]:
-            ev("V", f"DVOL 24h {dd:+.1f}（现 {dv['dvol']:.1f}）", True, "dvol", cd["dvol"], "🟡")
+        if dd >= th["dvol_jump_24h"]:
+            ev("V", f"DVOL 24h {dd:+.1f}（现 {dv['dvol']:.1f}，恐慌急升）", True, "dvol", cd["dvol"], "🟡")
 
     if us.get("px") is not None and us["px"] < th["usdt_depeg_price"]:
         ev("U", f"USDT 脱钩 ${us['px']:.4f}", True, "usdtpx", cd["usdt"], "🔴")
@@ -342,8 +346,9 @@ def main():
                                                 readonly=bool(os.environ.get("BTCWATCH_NO_ALERTS"))), errors)
     if old:
         for color, text in old["alerts"]:
-            events.append({"ts": now_ts, "code": "W", "text": text})
-            alerts.append((color, text))
+            events.append({"ts": now_ts, "code": "W", "text": text, "c": color})
+            if color == "🔴":
+                alerts.append((color, text))
 
     st["events"].extend(events)
     st["events"] = [e for e in st["events"] if e["ts"] >= now_ts - 86400]
@@ -354,7 +359,7 @@ def main():
         if not es:
             return None
         return "｜".join(
-            f"{datetime.fromtimestamp(e['ts'], JST):%H:%M} {e['text']}" for e in es[-12:])
+            f"{datetime.fromtimestamp(e['ts'], JST):%H:%M}{e.get('c', '')} {e['text']}" for e in es[-15:])
 
     days = d_closes[-3:]
     dline = " ".join(
@@ -386,6 +391,9 @@ def main():
     e1 = evt_line(3600)
     if e1:
         lines.append("EVT1h " + e1)
+    e24 = evt_line(86400)
+    if e24 and e24 != e1:
+        lines.append("EVT24h " + e24)
     lines.append("ERR " + (",".join(errors) if errors else "none"))
     digest = "\n".join(lines) + "\n"
 

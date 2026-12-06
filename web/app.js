@@ -38,11 +38,11 @@ async function getJSON(name) {
 // ---------------------------------------------------------------- state
 const S = {
   tab: store.get('tab', 'main'),
-  set: Object.assign({ sound: false, notify: false, minLv: '中', hl: '#141a22', pageSize: 3, auto: true, iv: '1H' }, store.get('settings', {})),
+  set: Object.assign({ sound: false, notify: false, yellow: false, hl: '#141a22', pageSize: 3, auto: true, iv: '1H' }, store.get('settings', {})),
   layers: Object.assign({ zones: true, alerts: true, low: true, vol: true }, store.get('layers', {})),
   web: null, feed: null, chain: null,
   shown: null, usdtShown: 4, oldShown: 6,
-  seen: store.get('seen', { report: 0, chain: 0, usdtRed: 0 }),
+  seen: Object.assign({ report: 0, evt: 0 }, store.get('seen', {})),
   acked: store.get('acked', []),
   newTs: 0, nextPoll: 0, errs: [],
 };
@@ -69,10 +69,7 @@ function notify(title, body) {
   if (!S.set.notify || !('Notification' in window) || Notification.permission !== 'granted') return;
   try { new Notification(title, { body, tag: 'btc-watch' }); } catch (e) { /* ignore */ }
 }
-function alertUser(level, title, body) {
-  if (LV_RANK[level] < LV_RANK[S.set.minLv]) return;
-  beep(level); notify(title, body);
-}
+function alertUser(level, title, body) { beep(level); notify(title, body); }
 
 // ---------------------------------------------------------------- derived status
 function mainStatus() {
@@ -145,7 +142,7 @@ function renderPrice() {
   $('flows').innerHTML = rows.map(([n, v, c]) => `<div class="flow"><span class="n">${n}</span><span class="v mono" style="color:${c}">${esc(v)}</span></div>`).join('');
   const ev = (w.events24h || []).slice().reverse();
   $('events').innerHTML = ev.length ? ev.slice(0, 12).map((e) => {
-    const c = /跌破|脱钩|赎回|中本聪|🔴/.test(e.text) ? '#f85149' : /站回|翻正/.test(e.text) ? '#3fb950' : '#e3a63a';
+    const c = e.c === '🔴' ? '#f85149' : e.c === '🟡' ? '#e3a63a' : '#6e7681';
     return `<div class="ev"><span class="t mono">${jst(e.ts)}</span><span class="dot" style="background:${c};margin-top:6px"></span><span>${esc(e.text)}</span></div>`;
   }).join('') : '<div class="small muted">24 小时内没有触发提醒。</div>';
 }
@@ -397,7 +394,7 @@ function renderSettings() {
   const soon = (l, h) => `<div class="srow soon"><div class="l"><span>${l}</span><span class="h">${h}</span></div><span class="soonTag">预留</span></div>`;
   const sw = [['默认', '#141a22'], ['蓝', '#0f1d33'], ['紫', '#1d1630'], ['琥珀', '#2a2112']];
   $('settingsBody').innerHTML = `
-    <div class="grp"><span class="gt">提醒</span>${tg('sound', '声音提醒', '新消息到达时播放提示音')}${tg('notify', '浏览器通知', '页面在后台也弹出系统通知')}${sg('minLv', '最低提醒级别', '低于此级别只进消息流，不响铃', ['低', '中', '高'])}</div>
+    <div class="grp"><span class="gt">提醒</span>${tg('sound', '声音提醒', '新消息到达时播放提示音')}${tg('notify', '浏览器通知', '页面在后台也弹出系统通知')}${tg('yellow', '🟡 事件也响铃', '默认与邮件一致：只有 🔴 即时提醒、AI 行动报告、每日简报会响铃')}</div>
     <div class="grp"><span class="gt">消息流</span>
       <div class="srow"><div class="l"><span>最新消息背景</span><span class="h">顶部那条的高亮色</span></div><div style="display:flex;gap:6px">${sw.map(([n, c]) => `<button type="button" class="sw ${S.set.hl === c ? 'on' : ''}" style="background:${c}" data-hl="${c}" aria-label="${n}"></button>`).join('')}</div></div>
       ${sg('pageSize', '默认显示条数', '其余收进「更早消息」', [3, 5, 10])}${tg('auto', '自动刷新', '每分钟检查一次新数据')}</div>
@@ -435,28 +432,31 @@ document.addEventListener('click', async (ev) => {
 $('settings').addEventListener('click', (e) => { if (e.target.id === 'settings') $('settings').hidden = true; });
 
 // ---------------------------------------------------------------- polling
-function detectNew(prevFeed, prevChain) {
+// Same rule as email: 🔴 instant alerts, plus AI action reports and the daily brief.
+// 🟡 events are listed on the page only (optional sound in settings).
+function detectNew() {
+  const first = !S.seen.report && !S.seen.evt;
   const r = S.feed && S.feed.reports && S.feed.reports[0];
   if (r && r.ts > S.seen.report) {
-    if (S.seen.report) { S.newTs = r.ts; alertUser(r.level, `btc-watch · 重要程度 ${r.level}`, r.title || ''); }
+    if (!first) {
+      S.newTs = r.ts;
+      if (r.kind === 'action' || r.kind === 'daily') alertUser(r.level || '中', r.title || 'btc-watch AI 报告', (r.cells || []).map((c) => c.k + '：' + c.v).join('  '));
+    }
     S.seen.report = r.ts;
   }
-  const evs = (S.chain && S.chain.events) || [];
-  const newest = evs.reduce((m, e) => Math.max(m, e.ts), 0);
-  if (newest > S.seen.chain) {
-    if (S.seen.chain) {
-      const fresh = evs.filter((e) => e.ts > S.seen.chain);
-      const red = fresh.some((e) => e.color === '🔴');
-      const lv = red ? '高' : '中';
-      beepForce(lv); notify(red ? '⚠ 远古币 / 中本聪币被花费' : '远古币被花费', fresh.map((e) => `${e.label} ${e.btc} BTC`).join('；'));
+  const evs = (S.web && S.web.events24h) || [];
+  const fresh = evs.filter((e) => e.ts > S.seen.evt);
+  if (fresh.length) {
+    if (!first) {
+      const red = fresh.filter((e) => e.c === '🔴');
+      const yel = fresh.filter((e) => e.c === '🟡');
+      red.forEach((e) => alertUser('高', '🔴 BTC 提醒｜' + e.text, jst(e.ts, true) + ' JST'));
+      if (!red.length && yel.length && S.set.yellow) alertUser('中', '🟡 ' + yel[yel.length - 1].text, '');
     }
-    S.seen.chain = newest;
+    S.seen.evt = Math.max(...evs.map((e) => e.ts));
   }
-  const [ut] = usdtStatus();
-  if (ut === 'r' && S.web && S.web.ts - S.seen.usdtRed > 3 * 3600) { beepForce('高'); notify('USDT 风险', usdtStatus()[1]); S.seen.usdtRed = S.web.ts; }
   store.set('seen', S.seen);
 }
-function beepForce(level) { if (LV_RANK[level] >= LV_RANK[S.set.minLv] || level === '高') beep(level); }
 
 async function poll() {
   S.errs = [];
