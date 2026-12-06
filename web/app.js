@@ -144,8 +144,12 @@ function renderPrice() {
   $('flows').innerHTML = rows.map(([n, v, c]) => `<div class="flow"><span class="n">${n}</span><span class="v mono" style="color:${c}">${esc(v)}</span></div>`).join('');
   const ev = (w.events24h || []).slice().reverse();
   $('events').innerHTML = ev.length ? ev.slice(0, 12).map((e) => {
-    const c = e.c === '🔴' ? '#f85149' : e.c === '🟡' ? '#e3a63a' : '#6e7681';
-    return `<div class="ev"><span class="t mono">${jst(e.ts)}</span><span class="dot" style="background:${c};margin-top:6px"></span><span>${esc(e.text)}</span></div>`;
+    const v = eventVerdict(e);
+    const c = v && v.verdict === '排除' ? '#6e7681' : e.c === '🔴' ? '#f85149' : e.c === '🟡' ? '#e3a63a' : '#6e7681';
+    const vt = v ? { '排除': ['已排除', 'g'], '待定': ['核实待定', 'y'], '属实': ['核实属实', 'r'] }[v.verdict] : null;
+    const vtag = vt ? ` ${chip(vt[1], 'AI ' + vt[0])}` : (e.c === '🔴' && e.issue ? ` ${chip('n', 'AI 核实中…')}` : '');
+    const note = v && v.note ? `<div class="small muted" style="margin-top:2px">${esc(v.note)}</div>` : '';
+    return `<div class="ev"><span class="t mono">${jst(e.ts)}</span><span class="dot" style="background:${c};margin-top:6px"></span><span${v && v.verdict === '排除' ? ' style="color:#8b949e"' : ''}>${esc(e.text)}${vtag}${note}</span></div>`;
   }).join('') : '<div class="small muted">24 小时内没有触发提醒。</div>';
 }
 const REGIMES = {
@@ -153,6 +157,17 @@ const REGIMES = {
   up: { label: '单边上涨', title: '止涨信号', hint: '看涨势是否见顶', icon: 'M4 18l7-7 4 4 5-5M20 15v-5h-5', tone: 'g' },
   range: { label: '区间盘整', title: '突破信号', hint: '看往哪边突破', icon: 'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4', tone: 'y' },
 };
+// verify result for an event: by issue number, by txid, or (older events) by matching the chain record
+function eventVerdict(e) {
+  const V = S.verified || {};
+  if (e.issue && V['#' + e.issue]) return V['#' + e.issue];
+  if (e.tx && V[e.tx]) return V[e.tx];
+  if (e.code === 'W') {
+    const m = ((S.chain && S.chain.events) || []).find((c) => e.text.includes('#' + num(c.ph)) && e.text.includes('#' + num(c.h)));
+    if (m && V[m.txid]) return V[m.txid];
+  }
+  return null;
+}
 function renderSignals() {
   const sig = (S.feed && S.feed.signals) || [];
   const rg = REGIMES[S.feed && S.feed.regime] || null;

@@ -373,9 +373,10 @@ def main():
         and are judged by the next hourly AI run. The page alerts on exactly the 🔴 set."""
         if alert and not cooled(st, key or code, cool, now_ts):
             return  # same alert fired recently: skip entirely (page and email stay in sync)
-        events.append({"ts": now_ts, "code": code, "text": text, "c": color if alert else "⚪"})
+        e = {"ts": now_ts, "code": code, "text": text, "c": color if alert else "⚪"}
+        events.append(e)
         if alert and color == "🔴":
-            alerts.append((color, text, code, None))
+            alerts.append((color, text, code, None, e))
 
     # level crosses
     if prev and prev.get("p"):
@@ -420,9 +421,10 @@ def main():
                                                 readonly=bool(os.environ.get("BTCWATCH_NO_ALERTS"))), errors)
     if old:
         for color, text, url in old["alerts"]:
-            events.append({"ts": now_ts, "code": "W", "text": text, "c": color})
+            e = {"ts": now_ts, "code": "W", "text": text, "c": color, "tx": url.rsplit("/", 1)[-1]}
+            events.append(e)
             if color == "🔴":
-                alerts.append((color, text, "W", url))
+                alerts.append((color, text, "W", url, e))
 
     st["events"].extend(events)
     st["events"] = [e for e in st["events"] if e["ts"] >= now_ts - 86400]
@@ -501,6 +503,18 @@ def main():
         "usdt_hist": uh or [[s_["ts"], s_["usdt"]] for s_ in st["samples"] if s_.get("usdt")][-500:],
         "errors": errors,
     }
+    # ------------------------------------------------------------ alerts -> issues
+    for color, text, code, url, evref in alerts:
+        title, body = alert_issue(color, text, code, url, web, digest, jst)
+        num = open_issue(title, body)
+        if num:
+            evref["issue"] = num  # lets the page show the verify result next to this event
+            st["issues"].append({"n": num, "ts": now_ts})
+            # immediate AI check; at most one per alert type every 20 minutes
+            if cooled(st, f"verify_{code}", 20, now_ts):
+                dispatch_verify(num, text, url)
+    st["issues"] = st["issues"][-200:]
+    web["events24h"] = [e for e in st["events"] if e["ts"] >= now_ts - 86400][-40:]
     if not os.environ.get("BTCWATCH_NO_ALERTS"):
         with open(WEB_PATH, "w", encoding="utf-8") as f:
             json.dump(web, f, ensure_ascii=False, separators=(",", ":"))
@@ -508,16 +522,6 @@ def main():
             with open(CANDLES_PATH, "w", encoding="utf-8") as f:
                 json.dump({"t": now_ts, "bars": c1h}, f, separators=(",", ":"))
 
-    # ------------------------------------------------------------ alerts -> issues
-    for color, text, code, url in alerts:
-        title, body = alert_issue(color, text, code, url, web, digest, jst)
-        num = open_issue(title, body)
-        if num:
-            st["issues"].append({"n": num, "ts": now_ts})
-            # immediate AI check; at most one per alert type every 20 minutes
-            if cooled(st, f"verify_{code}", 20, now_ts):
-                dispatch_verify(num, text, url)
-    st["issues"] = st["issues"][-200:]
 
     save_state(st)
     print(digest)

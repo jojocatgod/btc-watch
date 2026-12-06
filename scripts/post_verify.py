@@ -50,15 +50,17 @@ def main():
             except Exception as e:  # noqa: BLE001
                 print("label failed", e, file=sys.stderr)
     m = re.search(r"/tx/([0-9a-f]{64})", os.environ.get("ALERT_URL", ""))
-    if m and verdict in ("排除", "属实"):
+    keys = ([m.group(1)] if m else []) + ([f"#{issue}"] if issue else [])
+    if keys:
         vp = os.path.join(ROOT, "data", "verified.json")
         try:
             ver = json.load(open(vp, encoding="utf-8"))
         except Exception:  # noqa: BLE001
             ver = {}
         concl = re.search(r"核实结果：(.+)", body)
-        ver[m.group(1)] = {"verdict": verdict, "issue": issue, "ts": int(now.timestamp()),
-                           "note": (concl.group(1).strip() if concl else "")[:120]}
+        for k in keys:
+            ver[k] = {"verdict": verdict if verdict in ("排除", "待定", "属实") else "待定", "issue": issue,
+                      "ts": int(now.timestamp()), "note": (concl.group(1).strip() if concl else "")[:120]}
         with open(vp, "w", encoding="utf-8") as f:
             json.dump(ver, f, ensure_ascii=False, indent=1)
     with open(os.path.join(ROOT, "data", "reports", f"{now:%Y-%m-%d}.md"), "a", encoding="utf-8") as f:
