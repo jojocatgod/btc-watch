@@ -161,15 +161,28 @@ function renderSignals() {
   $('nextNode').textContent = nx ? `下一节点：${nx.v}${nx.sub ? ' · ' + nx.sub : ''}` : '';
   $('nextNode').hidden = !nx;
 }
-function renderFlowNews() {
-  const items = ((S.feed && S.feed.flow_news) || []).slice(0, 6);
-  $('flowNews').innerHTML = items.length ? items.map((n) => {
-    const t = TONE[LV_TONE[n.lv] || 'g']; const u = safeUrl(n.url);
-    return `<div class="ev" style="flex-direction:column;gap:4px;padding-bottom:10px;border-bottom:1px solid var(--line2)">
-      <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="font-weight:700">${esc(n.t || (n.ts ? jst(n.ts, true) : ''))}</span><span class="dot" style="background:${t[0]}"></span><span class="small" style="color:${t[0]};font-weight:600">${esc(n.lv || '低')}</span>
-      <span class="grow"></span>${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</div>
-      <span style="color:#c9d1d9">${esc(n.text)}</span></div>`;
-  }).join('') : '<div class="small muted">暂无新的异动（ETF、交易所净流量、Tether 铸造、CME、大额转账）。</div>';
+function oldItems() {
+  const evs = (S.chain && S.chain.events) || [];
+  return evs.map((e) => {
+    const sat = e.cb && e.ph <= SAT_MAX_H;
+    return { ts: e.ts, t: jst(e.ts, true), lv: e.color === '🔴' ? '高' : '中', tag: sat ? '疑似中本聪' : e.label.replace(/（.*?）/, ''),
+      amt: num(e.btc, e.btc < 100 ? 2 : 0) + ' BTC', text: `区块 #${num(e.ph)}（${e.year} 年）的币于区块 #${num(e.h)} 被花费`,
+      src: '区块浏览器', url: 'https://mempool.space/tx/' + e.txid };
+  }).concat(((S.feed && S.feed.old_news) || []).map((n) => ({ ts: n.ts, t: n.t || (n.ts ? jst(n.ts, true) : ''), lv: n.lv, tag: '新闻', amt: '', text: n.text, src: n.src, url: n.url })))
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+function renderOldSide() {
+  const items = oldItems().slice(0, 5);
+  const [tone, st] = oldStatus();
+  $('oldSideChip').innerHTML = chip(tone, st);
+  $('oldSide').innerHTML = items.length ? items.map((n) => {
+    const t = TONE[LV_TONE[n.lv] || 'y']; const u = safeUrl(n.url);
+    return `<article class="oc"${n.lv === '高' ? ' style="border-color:#f8514966;background:#2d1517"' : ''}>
+      <div class="top2"><span class="tm mono">${esc(n.t)}</span><span class="chip" style="background:${t[1]};color:${t[0]}"><span class="dot" style="background:${t[0]}"></span>${esc(n.tag)}</span></div>
+      ${n.amt ? `<span class="amt mono">${esc(n.amt)}</span>` : ''}
+      <span class="x">${esc(n.text)}</span>
+      ${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</article>`;
+  }).join('') : '<div class="small muted">30 天内没有远古币被花费。</div>';
 }
 function cellColor(c) {
   if (/高于|距/.test(c.v)) return '#79c0ff';
@@ -378,6 +391,7 @@ document.addEventListener('click', async (ev) => {
   const b = ev.target.closest('button,[data-go]'); if (!b) return;
   const d = b.dataset;
   if (d.tab) { S.tab = d.tab; store.set('tab', S.tab); renderAll(); window.scrollTo({ top: 0 }); if (d.tab === 'main' && chart) chart.timeScale().fitContent(); }
+  else if (d.goOld) { S.tab = 'old'; store.set('tab', S.tab); renderAll(); window.scrollTo({ top: 0 }); }
   else if (d.go) { S.tab = d.go; store.set('tab', S.tab); renderAll(); setTimeout(() => $('satCard').scrollIntoView({ behavior: 'smooth' }), 50); }
   else if (d.ack) { unackedSat().forEach((e) => S.acked.push(e.txid + ':' + e.prev)); store.set('acked', S.acked); renderAll(); }
   else if (d.iv) { S.set.iv = d.iv; store.set('settings', S.set); renderChartBar(); loadCandles(); }
@@ -437,7 +451,7 @@ async function poll() {
 }
 function renderAll() {
   renderHeader(); renderTabs(); renderChartBar();
-  if (S.tab === 'main') { renderPrice(); renderSignals(); renderFlowNews(); renderFeed(); }
+  if (S.tab === 'main') { renderPrice(); renderSignals(); renderOldSide(); renderFeed(); }
   if (S.tab === 'usdt') renderUsdt();
   if (S.tab === 'old') renderOld();
 }
