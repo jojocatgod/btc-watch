@@ -31,7 +31,7 @@
 搜索最近发布的新消息：secp256k1 attack / weakness；elliptic curve discrete log classical cryptanalysis；NSA 或 CISA 后续说明；OpenAI 或 Anthropic 进一步披露；NIST、CIRG、Mozilla、Google 声明；BIP-360 / BIP-361 / Bitcoin Core 后量子进展；交易所暂停比特币提币。尽量回到一手来源查证，标注 ✅ 已证实 / ⚠️ 可信媒体报道但当事人未证实 / ❌ 未证实或已被否认。分级：A1 紧急（可信证据显示 secp256k1 或所有 256 位椭圆曲线已被实际削弱）；A2 重要利好（官方或发现者明确说明不影响 secp256k1）；A3 值得知道（实质进展、部分披露、大型机构应对）；A4 新传言。
 
 ## B 部分：老钱包异动
-先看摘要里的 `OLD` 行：这是我们自己的链上扫描（每 5 分钟解析新区块，识别 P2PK 花费）。格式 `OLD scan#高度 24h n笔数 合计BTC max最大单笔@年份 SAT30d n带 Patoshi 特征（疑似中本聪）的挖矿奖励被花费数`；`OLD na` 或 ERR 含 chainscan 表示扫描失败，要在报告注明。SAT30d 新增（对照之前报告）= 带 Patoshi 特征的挖矿奖励被花费（nonce 启发式，约两成误判），按 B1 核实：查 Arkham、Whale Alert 等是否确认属于中本聪，并注意 2026-12 初已有大批非中本聪早期矿工的 2009–2010 挖矿奖励在迁移；24h 内远古 P2PK 合计 ≥500 BTC 或单笔 ≥100 BTC 至少按 B2。然后再搜索最近沉睡多年的老钱包转出（Whale Alert、Arkham、Lookonchain、mempool.space；关键词 Satoshi-era wallet、dormant bitcoin wallet moves、P2PK、Patoshi、Mt. Gox wallet）。核对沉睡时长、地址类型、金额、去向、有无认领，注意误标。分级：B1 紧急（可信判定为中本聪的币移动；或多个互不相关的老 P2PK 地址短时间内同时转到陌生地址或交易所且无人认领；或已证实的老钱包被盗）；B2 值得注意（沉睡 10 年以上转出，尤其转入交易所或超过 500 BTC）；B3 正常（转到新 SegWit 地址、像保管升级）。
+先看摘要里的 `OLD` 行：这是我们自己的链上扫描（每 5 分钟解析新区块，识别 P2PK 花费）。格式 `OLD scan#高度 24h n笔数 合计BTC max最大单笔@年份 SAT30d n带 Patoshi 特征（疑似中本聪）的挖矿奖励被花费数`；`OLD na` 或 ERR 含 chainscan 表示扫描失败，要在报告注明。SAT30d 新增（对照之前报告）= 带 Patoshi 特征的挖矿奖励被花费（nonce 启发式，约两成误判），按 B1 核实：查 Arkham、Whale Alert 等是否确认属于中本聪，并注意 2026-12 初已有大批非中本聪早期矿工的 2009–2010 挖矿奖励在迁移；数量门槛（24h 内远古 P2PK 合计 ≥500 BTC 或单笔 ≥100 BTC → 至少 B2）**只适用于去向可疑的情况**：转进交易所、转到已知卖方地址，或做法与 2026-12 起的早期矿工批量迁移明显不同。凡是「同一旧地址的零钱 + 50 BTC 归集到全新 bc1q 地址、未进交易所」这种已知迁移模式，不论累计多少都按 B3，不能单凭数量升级、不能因此选模板 2。然后再搜索最近沉睡多年的老钱包转出（Whale Alert、Arkham、Lookonchain、mempool.space；关键词 Satoshi-era wallet、dormant bitcoin wallet moves、P2PK、Patoshi、Mt. Gox wallet）。核对沉睡时长、地址类型、金额、去向、有无认领，注意误标。分级：B1 紧急（可信判定为中本聪的币移动；或多个互不相关的老 P2PK 地址短时间内同时转到陌生地址或交易所且无人认领；或已证实的老钱包被盗）；B2 值得注意（沉睡 10 年以上转出，尤其转入交易所或超过 500 BTC）；B3 正常（转到新 SegWit 地址、像保管升级）。
 
 ## C 部分：盘面技术判断与买入决策
 1. 数据优先采用第 0 步的摘要；缺项才搜索补齐。拿不到的记为「未取得」，不得估造。
@@ -72,6 +72,7 @@
 ```
 {"level":"低|中|高",
  "cells":[{"k":"操作","v":"维持等待","sub":"不触发买入"},{"k":"价格位置","v":"高于 A 区 14.6%","sub":"信号 0/6"},{"k":"资金流","v":"无新增异常","sub":"DVOL 91 · 恐慌 8"},{"k":"下一节点","v":"12/10 FOMC","sub":"同日 22:30 CPI"}],
+ "why":"一句话说明为什么是这个重要程度（不超过 24 字）",
  "regime":"down|up|range", "range":{"hi":47200,"lo":43800},
  "signals":[{"n":"插针收回","ok":false,"v":"未进入区间"},{"n":"不创新低","ok":false,"v":"…"},{"n":"杠杆出清","ok":false,"v":"…"},{"n":"现货承接","ok":false,"v":"…"},{"n":"恐慌降温","ok":false,"v":"…"},{"n":"利空落地","ok":false,"v":"…"}],
  "usdt":{"level":"低|中|高","news":[{"t":"12/06 13:12","lv":"低|中|高","text":"一句话","src":"来源名","url":"https://…"}]},
@@ -81,7 +82,7 @@
  "voices":{"news":[同上格式，text 写「人名：发言要点 → 对市场的含义」]},
  "crypto":{"level":"无|A4|A3|A2|A1","summary":"一句话现状（不超过 40 字）","news":[同上格式]}}
 ```
-规则：level 与第一行颜色对应（🟢=低，🟡=中，🔴=高）；cells 固定 4 格、按这个顺序，v 不超过 14 个字，sub 不超过 18 个字；regime 按 C 部分 3b 判断；range 只在 regime 为 range 时给，其他情况省略；signals 固定 6 条，用 regime 对应的那一套、按 3b 的顺序，v 不超过 16 个字；usdt.level 是 USDT 风险程度；reverify：用 Read 读 `data/verified.json`，对其中 verdict 为「待定」的条目（同一个 issue 只需复查一次，key 用 "#编号"），重新搜索 Arkham、CryptoQuant、Whale Alert、The Block 等有没有新的确认或否认，并用 WebFetch 查收款地址后来有没有转进交易所；有足够证据就给出「排除」或「属实」，证据仍不足就写「待定」或省略；没有待定条目就给空数组。voices.news 放本次值得注意的名人 / OG / 大矿企公开发言（来自 VOICES 或你自己的搜索；只放会影响市场情绪或与计划、量子威胁、USDT、老钱包有关的，没有就空数组）；crypto 对应 A 部分：level 写本次 A 部分的最高分级（没有新消息写「无」），summary 用一句话写 secp256k1 / 量子威胁的当前结论（每次都要写，即使没有新消息），news 只放新发现的密码学消息并在 text 开头标 ✅/⚠️/❌；flow.news 放 E 部分新发现的大资金异动（ETF、交易所净流量、Tether 铸造销毁、CME、大额转账、事前异常），text 写清方向、规模和日期；news 只放本次新发现、之前报告没提过的消息（没有就给空数组），每条必须有真实可打开的来源 url，没有 url 的不要放。不得写入用户的持仓、成本或计划金额。
+规则：level 与第一行颜色对应（🟢=低，🟡=中，🔴=高）；why 写出决定这个重要程度的那件事，例如「无新变化」「远古币 B2：老币转入交易所」「跌破 38,500」；cells 固定 4 格、按这个顺序，v 不超过 14 个字，sub 不超过 18 个字；regime 按 C 部分 3b 判断；range 只在 regime 为 range 时给，其他情况省略；signals 固定 6 条，用 regime 对应的那一套、按 3b 的顺序，v 不超过 16 个字；usdt.level 是 USDT 风险程度；reverify：用 Read 读 `data/verified.json`，对其中 verdict 为「待定」的条目（同一个 issue 只需复查一次，key 用 "#编号"），重新搜索 Arkham、CryptoQuant、Whale Alert、The Block 等有没有新的确认或否认，并用 WebFetch 查收款地址后来有没有转进交易所；有足够证据就给出「排除」或「属实」，证据仍不足就写「待定」或省略；没有待定条目就给空数组。voices.news 放本次值得注意的名人 / OG / 大矿企公开发言（来自 VOICES 或你自己的搜索；只放会影响市场情绪或与计划、量子威胁、USDT、老钱包有关的，没有就空数组）；crypto 对应 A 部分：level 写本次 A 部分的最高分级（没有新消息写「无」），summary 用一句话写 secp256k1 / 量子威胁的当前结论（每次都要写，即使没有新消息），news 只放新发现的密码学消息并在 text 开头标 ✅/⚠️/❌；flow.news 放 E 部分新发现的大资金异动（ETF、交易所净流量、Tether 铸造销毁、CME、大额转账、事前异常），text 写清方向、规模和日期；news 只放本次新发现、之前报告没提过的消息（没有就给空数组），每条必须有真实可打开的来源 url，没有 url 的不要放。不得写入用户的持仓、成本或计划金额。
 
 选择模板：
 - daily 模式一律用模板 3（若同时有需要行动的情况，写进「今天要做的事」第一条，并把第一行的 ☀️ 改成 🟡 或 🔴）。

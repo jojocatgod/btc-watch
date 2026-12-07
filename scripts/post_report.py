@@ -206,6 +206,7 @@ def build_card(report, kind):
             "level": c.get("level") if c.get("level") in LEVELS else lv,
             "cells": [{"k": _s(x.get("k"), 8), "v": _s(x.get("v"), 24), "sub": _s(x.get("sub"), 30)}
                       for x in c.get("cells", [])[:4]],
+            "why": _s(c.get("why"), 40),
             "regime": c.get("regime") if c.get("regime") in ("down", "up", "range") else None,
             "range": _range(c.get("range")) if c.get("regime") == "range" else None,
             "signals": [{"n": _s(x.get("n"), 8), "ok": bool(x.get("ok")), "v": _s(x.get("v"), 24)}
@@ -231,7 +232,7 @@ def update_feed(card, kind, model, now, report):
     feed = json.loads(read(path, "{}") or "{}")
     entry = {"ts": int(now.timestamp()), "date": f"{now:%m/%d}", "time": f"{now:%H:%M}",
              "kind": kind, "model": model, "title": _s(first_line(report), 120),
-             "level": card["level"], "cells": card["cells"], "signals": card["signals"]}
+             "level": card["level"], "why": card.get("why", ""), "cells": card["cells"], "signals": card["signals"]}
     feed["reports"] = ([entry] + feed.get("reports", []))[:120]
     for key in ("usdt", "old", "flow", "crypto", "voices"):
         seen = {(n["url"], n["text"]) for n in feed.get(key + "_news", [])}

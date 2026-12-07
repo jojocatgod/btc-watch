@@ -261,7 +261,7 @@ function renderFeed() {
     const tone = LV_TONE[m.level] || 'n';
     return `<article class="rep ${i === 0 ? 'first' : ''}" style="background:${i === 0 ? S.set.hl : '#11161d'}">
       <div class="repHead"><span class="repTime mono">${esc(m.time)}</span><span class="small muted">${esc(m.date)} JST · ${esc(m.kind)}</span>
-      ${chip(tone, '重要程度 · ' + (m.level || '—'))}${m.ts === S.newTs ? '<span class="new">NEW</span>' : ''}
+      ${chip(tone, '重要程度 · ' + (m.level || '—'))}${m.why ? `<span class="small" style="color:${TONE[tone][0]}">${esc(m.why)}</span>` : ''}${m.ts === S.newTs ? '<span class="new">NEW</span>' : ''}
       <span class="grow"></span><span class="small muted">${esc(m.model || '')}</span></div>
       <div class="cells">${(m.cells || []).map((c) => `<div class="cell"><span class="k">${esc(c.k)}</span><span class="v" style="color:${cellColor(c)}">${esc(c.v)}</span><span class="s">${esc(c.sub)}</span></div>`).join('')}</div>
     </article>`;
