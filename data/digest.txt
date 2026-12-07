@@ -1,20 +1,20 @@
-#BTC v1 2026-12-08T08:00+09
-P 47644 h47987 l47618 1h-0.2 24h+3.5 7d-20.0
-P5m 47725,47661,47659,47686,47782,47779,47785,47902,47874,47783,47668,47644
+#BTC v1 2026-12-08T08:05+09
+P 47484 h47987 l47450 1h-0.6 24h+3.2 7d-20.2
+P5m 47725,47661,47659,47686,47782,47779,47785,47902,47874,47783,47668,47484
 D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47702
 LOW30 40811@12-05
-ZONE - dA+19.1
-FR dr-0.0027 hl+0.0087 OIdr1h+2.3 OIdr24h-12.5 OIhl1h+1.5
-DVOL 77.3 24h-11.5
+ZONE - dA+18.7
+FR dr-0.0026 hl+0.0100 OIdr1h+2.4 OIdr24h-12.4 OIhl1h+1.3
+DVOL 77.4 24h-11.4
 FG 6 cmc3
 USDT px0.9995 mc172.24B d1+0.20 d7-0.77
-CBP~ +0.062
+CBP~ -0.503
 OLD scan#979208 24h n52 2,600.0BTC max50.0@2009 SAT30d n2 gaps2
 EVT1h 07:15🟡 资金榜第 99 名 BTC 空单加仓 +87%（现 441.9 BTC 空单，入场 47,691，杠杆 39x，爆仓价 98,137）
-WHALES 资金榜第 130 名: BTC 多 1,479.6 入42,926 爆33,550 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 931.2 入50,818 爆63,658 30x｜资金榜第 45 名: BTC 空 916.0 入51,747 爆64,241 25x｜资金榜第 20 名: BTC 空 803.8 入47,519 爆85,446 20x｜资金榜第 35 名: BTC 空 796.4 入60,663 爆95,580 40x｜资金榜第 143 名: BTC 空 449.4 入72,988 爆62,283 20x｜资金榜第 105 名: BTC 空 441.9 入47,691 爆98,204 39x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆129,291 20x｜资金榜第 116 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,153 40x｜资金榜第 52 名: BTC 空 170.4 入45,568 爆102,811 40x｜资金榜第 150 名: BTC 空 138.0 入85,057 爆111,043 20x｜资金榜第 19 名: BTC 空 134.9 入47,188 爆336,627 20x｜资金榜第 114 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 122 名: BTC 空 100.0 入43,719 爆255,033 20x｜资金榜第 145 名: BTC 空 69.7 入46,578 爆211,369 30x｜资金榜第 137 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 58 名: BTC 空 20.0 入78,955 爆1,482,869 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,748 20x｜资金榜第 64 名: BTC 空 14.3 入76,875 爆114,019 5x
+WHALES 资金榜第 130 名: BTC 多 1,479.6 入42,926 爆33,550 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 931.2 入50,818 爆63,611 30x｜资金榜第 45 名: BTC 空 916.0 入51,747 爆64,188 25x｜资金榜第 20 名: BTC 空 794.6 入47,519 爆85,754 20x｜资金榜第 35 名: BTC 空 796.4 入60,663 爆95,512 40x｜资金榜第 143 名: BTC 空 449.4 入72,988 爆62,279 20x｜资金榜第 105 名: BTC 空 441.9 入47,691 爆98,403 39x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆129,049 20x｜资金榜第 116 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,155 40x｜资金榜第 52 名: BTC 空 170.4 入45,568 爆102,740 40x｜资金榜第 150 名: BTC 空 138.0 入85,057 爆111,043 20x｜资金榜第 19 名: BTC 空 134.9 入47,188 爆336,381 20x｜资金榜第 114 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 122 名: BTC 空 100.0 入43,719 爆254,491 20x｜资金榜第 145 名: BTC 空 69.7 入46,578 爆211,819 30x｜资金榜第 137 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 58 名: BTC 空 20.0 入78,955 爆1,478,145 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,640 20x｜资金榜第 64 名: BTC 空 14.3 入76,875 爆114,019 5x
 USG 174,514BTC in 5 addr
 VOICES 07:18 Michael Saylor: Bitcoin treasury firms split on strategy amid market downturn｜06:30 Michael Saylor: Peter Tchir: Strategy’s STRC Showing Stress After Quantum Selloff｜05:15 Satoshi: Rob Hamilton: Why Freezing Satoshi’s Coins Would be a Mistake｜03:37 赵长鹏 CZ: Binance Moves $15 Billion in Bitcoin to Quantum-Safe Addresses as CZ Says He Kept Buying｜03:29 赵长鹏 CZ: CZ urges clear quantum security deadlines, warns of short-term disruption｜03:16 Elon Musk: Tesla Stock Crashes as SpaceX Merger Talks End—What Happens to Their $1.4 Billion in Bitco
-NEWS_USDT 07:05 Bank lobby backs Maxine Waters’ bid to reclaim House committee chair: Bloomberg｜02:02 NYSE owner ICE turns to Circle’s USDC for futures collateral as Wall Street embraces longe
+NEWS_USDT 07:05 Bank lobby backs Maxine Waters’ bid to reclaim House committee chair: Bloomberg
 NEWS_CRYPTO 06:30 Peter Tchir: Strategy’s STRC Showing Stress After Quantum Selloff｜06:21 Bitcoin regains ground as investors weigh quantum risks, Fed decision｜06:10 Coinbase Gives $1 Million to Localhost Research for Quantum-Resistant Bitcoin Signatures｜05:33 Binance Moves $15 Billion in Bitcoin to New Wallets Amid AI, Quantum Security Fears
 NEWS_OLD 07:31 Bitcoin OG Who Called Craig Wright a Fraud Moves $714 Million as Dormant BTC Awakens｜05:15 Rob Hamilton: Why Freezing Satoshi’s Coins Would be a Mistake｜02:50 The Quantum Issue: Hourglass, A Radical Post-Quantum Compromise for the Satoshi Era Horde
 EVT24h 04:05🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #33,351）于区块 #979,184｜04:33🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #30,356）于区块 #979,185｜04:33🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #31,419）于区块 #979,185｜04:33🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #32,488）于区块 #979,185｜04:33🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #32,057）于区块 #979,185｜04:33🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #30,038）于区块 #979,185｜04:33🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #32,913）于区块 #979,185｜04:33🔴 Patoshi 特征挖矿奖励（疑似中本聪） 被花费：50.00 BTC（2010 年，来源区块 #33,915）于区块 #979,186｜04:33🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #33,571）于区块 #979,187｜04:33🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #31,299）于区块 #979,188｜04:35🔴 Patoshi 特征挖矿奖励（疑似中本聪） 被花费：50.00 BTC（2010 年，来源区块 #33,819）于区块 #979,190｜05:00🟡 资金榜第 18 名 BTC 空单减仓 -46%（现 4.1 BTC 空单，入场 47,690，杠杆 3x，爆仓价 126,879）｜05:40🟡 资金榜第 18 名 BTC 空单减仓 -96%（现 0.1 BTC 空单，入场 47,775，杠杆 3x，爆仓价 2,491,787）｜06:40🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #68,450）于区块 #979,200｜07:15🟡 资金榜第 99 名 BTC 空单加仓 +87%（现 441.9 BTC 空单，入场 47,691，杠杆 39x，爆仓价 98,137）
