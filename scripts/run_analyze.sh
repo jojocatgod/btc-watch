@@ -42,9 +42,34 @@ import glob, re
 logs = sorted(glob.glob("data/reports/*.md"))[-2:]
 text = "".join(open(p, encoding="utf-8").read() for p in logs)
 entries = re.split(r"\n(?=## \d\d:\d\d )", text)
-recent = "\n".join(e.strip() for e in entries[-4:] if e.strip()) or "（尚无报告）"
-if len(recent) > 6000:
+entries = [e.strip() for e in entries if re.match(r"## \d\d:\d\d ", e.strip())]
+# keep only the mode's own sections of the instructions (daily-only rules/templates are skipped hourly)
+keep, drop = ("DAILY", "NOTDAILY") if mode == "daily" else ("NOTDAILY", "DAILY")
+t = re.sub(r"<!--%s-->.*?<!--/%s-->\n*" % (drop, drop), "", t, flags=re.S)
+t = re.sub(r"<!--/?%s-->\n" % keep, "", t)
+if mode == "daily":
+    recent = "\n".join(entries[-4:]) or "（尚无报告）"
     recent = recent[-6000:]
+else:
+    # compact history: latest full report + earlier cards + news already reported (24h)
+    import json, time
+    parts = [entries[-1][-2500:]] if entries else ["（尚无报告）"]
+    try:
+        feed = json.load(open("data/feed.json", encoding="utf-8"))
+    except Exception:
+        feed = {}
+    cards = []
+    for r in feed.get("reports", [])[1:6]:
+        cells = "；".join(f"{c.get('k')}:{c.get('v')}" for c in r.get("cells", []))
+        cards.append(f"{r.get('date')} {r.get('time')} {r.get('kind')} 重要程度{r.get('level')}（{r.get('why', '')}）{cells}")
+    if cards:
+        parts.append("之前的卡片：\n" + "\n".join(cards))
+    cut = time.time() - 86400
+    seen = [f"[{k[:-5]}] {n.get('text', '')[:80]}" for k in ("usdt_news", "crypto_news", "old_news", "flow_news", "voices_news")
+            for n in feed.get(k, []) if (n.get("ts") or 0) >= cut]
+    if seen:
+        parts.append("24 小时内已报告过的新闻：\n" + "\n".join(seen[:20]))
+    recent = "\n\n".join(parts)
 try:
     context = open("data/context.md", encoding="utf-8").read().strip()
 except FileNotFoundError:
