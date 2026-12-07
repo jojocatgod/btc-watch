@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "btc-watch-bot"
           git config user.email "btc-watch-bot@users.noreply.github.com"
-          git add data/reports data/verified.json 2>/dev/null || git add data/reports
+          git add data/reports data/runs/usage.jsonl data/verified.json 2>/dev/null || git add data/reports
           if ! git diff --cached --quiet; then
             git commit -m "verify #${{ inputs.issue }}" -q
             for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 7; done

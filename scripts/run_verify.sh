@@ -21,6 +21,9 @@ PY
 timeout 900 claude -p "$(cat out/verify_prompt.txt)" \
   --model "${MODEL_DEEP:-claude-opus-5-5}" --max-turns 40 \
   --allowedTools "Read,Write,WebSearch,WebFetch" --permission-mode acceptEdits \
-  > out/verify_stdout.txt 2> out/verify_stderr.txt
-echo "claude rc=$?"
+  --output-format json > out/verify_stdout.txt 2> out/verify_stderr.txt
+rc=$?
+echo "claude rc=$rc"
+mkdir -p data/runs
+python3 scripts/usage.py out/verify_stdout.txt "${MODEL_DEEP:-claude-opus-5-5}" verify "$rc" 0 > /dev/null
 python3 scripts/post_verify.py

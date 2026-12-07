@@ -63,11 +63,11 @@ run_claude () {
     --max-turns 60 \
     --permission-mode acceptEdits \
     --allowedTools "Read,Write,WebSearch,WebFetch" \
-    --output-format text \
+    --output-format json \
     > "out/stdout_${mode}.txt" 2> "out/stderr_${mode}.txt"
   local rc=$?
   local dur=$(( $(date +%s) - start ))
-  echo "{\"model\":\"$model\",\"mode\":\"$mode\",\"rc\":$rc,\"seconds\":$dur}" >> out/runs.jsonl
+  python3 scripts/usage.py "out/stdout_${mode}.txt" "$model" "$mode" "$rc" "$dur" >> out/runs.jsonl
   return $rc
 }
 
