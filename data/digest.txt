@@ -1,20 +1,20 @@
-#BTC v1 2026-12-07T23:55+09
-P 46328 h46762 l46049 1h-0.4 24h+0.9 7d-22.2
-P5m 46591,46688,46578,46607,46513,46567,46388,46214,46249,46599,46447,46328
-D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c46429
+#BTC v1 2026-12-08T00:00+09
+P 46479 h46762 l46049 1h-0.2 24h+1.1 7d-21.9
+P5m 46688,46578,46607,46513,46567,46388,46214,46249,46599,46447,46455,46479
+D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c46463
 LOW30 40811@12-05
-ZONE - dA+15.8
-FR dr-0.0057 hl+0.0051 OIdr1h-1.8 OIdr24h-12.4 OIhl1h+0.7
-DVOL 88.4 24h-4.1
+ZONE - dA+16.2
+FR dr-0.0060 hl+0.0100 OIdr1h-1.8 OIdr24h-12.4 OIhl1h-0.2
+DVOL 87.8 24h-6.2
 FG 6 cmc3
 USDT px0.9993 mc171.99B d1+0.08 d7-0.90
-CBP~ -0.137
+CBP~ -0.014
 OLD scan#979166 24h n37 1,850.0BTC max50.0@2009 SAT30d n1 gaps2
 EVT1h 23:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #30,019）于区块 #979,165｜23:25🔴 Patoshi 特征挖矿奖励（疑似中本聪） 被花费：50.00 BTC（2009 年，来源区块 #30,161）于区块 #979,165｜23:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #29,961）于区块 #979,165
-WHALES 资金榜第 35 名: BTC 空 796.5 入60,663 爆95,523 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆128,939 20x｜资金榜第 20 名: BTC 空 432.3 入46,697 爆106,555 20x｜资金榜第 19 名: BTC 空 119.8 入47,041 爆374,973 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆92,006 20x
+WHALES 资金榜第 35 名: BTC 空 796.5 入60,663 爆95,370 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆128,362 20x｜资金榜第 20 名: BTC 空 447.3 入46,691 爆104,019 20x｜资金榜第 19 名: BTC 空 121.6 入47,033 爆369,808 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,918 20x
 USG 174,514BTC in 5 addr
 VOICES 22:51 Michael Saylor: Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'｜22:36 Michael Saylor: Strategy (MSTR) Buys 500 Bitcoin at $48,270, Spends $293M on STRC｜22:29 Michael Saylor: Strategy buys 500 Bitcoin despite $24B in unrealized losses｜22:09 Michael Saylor: Michael Saylor’s Strategy buys another 500 BTC despite $24 billion in unrealized bitcoin l
-NEWS_CRYPTO 23:37 Morning Minute: The NSA Wants Clearances for AI Cryptography Research｜22:08 Bitcoin’s AI security risks are harder to predict than quantum threats｜20:41 Bitcoin bounces after hitting two-year low as AI firms play down encryption threat｜20:38 Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M
+NEWS_CRYPTO 23:56 Tom Lee calls crypto selloff over AI and quantum fears a ‘fire, ready, aim’ reaction as Bi｜23:37 Morning Minute: The NSA Wants Clearances for AI Cryptography Research｜22:08 Bitcoin’s AI security risks are harder to predict than quantum threats｜20:41 Bitcoin bounces after hitting two-year low as AI firms play down encryption threat
 NEWS_OLD 20:38 Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M
 EVT24h 22:15🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #31,896）于区块 #979,147｜22:20🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #33,788）于区块 #979,150｜22:20🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #32,171）于区块 #979,151｜22:20🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #31,640）于区块 #979,152｜22:20🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #30,231）于区块 #979,153｜22:20🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #32,682）于区块 #979,155｜22:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #32,234）于区块 #979,157｜22:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #30,765）于区块 #979,157｜22:25🔴 Patoshi 特征挖矿奖励（疑似中本聪） 被花费：50.00 BTC（2009 年，来源区块 #32,063）于区块 #979,158｜22:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #32,306）于区块 #979,158｜22:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #33,581）于区块 #979,161｜22:30🟡 Deribit 未平仓 1h -8.0%（杠杆出清）｜23:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #30,019）于区块 #979,165｜23:25🔴 Patoshi 特征挖矿奖励（疑似中本聪） 被花费：50.00 BTC（2009 年，来源区块 #30,161）于区块 #979,165｜23:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #29,961）于区块 #979,165
 ERR none
