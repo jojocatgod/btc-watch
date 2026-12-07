@@ -1,16 +1,16 @@
-#BTC v1 2026-12-08T01:20+09
-P 48079 h48081 l46976 1h+2.0 24h+3.1 7d-19.2
-P5m 47236,47022,47404,48022,47607,47725,47791,47608,47829,47949,47822,48079
-D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47913
+#BTC v1 2026-12-08T01:25+09
+P 47768 h48081 l46976 1h+1.1 24h+2.1 7d-19.8
+P5m 47022,47404,48022,47607,47725,47791,47608,47829,47949,47822,47946,47768
+D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47756
 LOW30 40811@12-05
-ZONE - dA+20.2
-FR dr-0.0074 hl+0.0077 OIdr1h-1.5 OIdr24h-13.4 OIhl1h+3.7
-DVOL 79.7 24h-11.0
+ZONE - dA+19.4
+FR dr-0.0075 hl+0.0063 OIdr1h-1.4 OIdr24h-13.4 OIhl1h+4.7
+DVOL 80.0 24h-10.7
 FG 6 cmc4
 USDT px0.9995 mc172.24B d1+0.20 d7-0.77
-CBP~ +0.298
+CBP~ +0.190
 OLD scan#979170 24h n36 1,800.0BTC max50.0@2009 SAT30d n1 gaps2
-WHALES 资金榜第 141 名: BTC 多 1,479.6 入42,926 爆33,546 20x｜资金榜第 48 名: BTC 空 1,200.3 入51,796 爆61,100 25x｜资金榜第 66 名（BobbyBigSize）: BTC 空 985.7 入50,832 爆66,004 30x｜资金榜第 35 名: BTC 空 796.5 入60,663 爆94,764 40x｜资金榜第 22 名: BTC 空 883.7 入47,218 爆85,482 20x｜资金榜第 143 名: BTC 空 407.9 入75,566 爆61,261 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆126,991 20x｜资金榜第 121 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 109 名: BTC 多 327.1 入46,537 爆31,955 40x｜资金榜第 108 名: BTC 空 303.4 入47,705 爆124,045 39x｜资金榜第 47 名: BTC 空 176.7 入45,568 爆99,930 40x｜资金榜第 19 名: BTC 空 137.5 入47,088 爆331,859 20x｜资金榜第 115 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 120 名: BTC 空 100.0 入43,719 爆256,396 20x｜资金榜第 146 名: BTC 空 69.7 入46,578 爆213,972 30x｜资金榜第 138 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 62 名: BTC 空 20.0 入78,955 爆1,445,460 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,341 20x｜资金榜第 65 名: BTC 空 14.3 入76,875 爆114,016 5x｜资金榜第 124 名: BTC 多 1.0 入77,490 爆0 20x
+WHALES 资金榜第 141 名: BTC 多 1,479.6 入42,926 爆33,546 20x｜资金榜第 48 名: BTC 空 1,187.0 入51,796 爆61,367 25x｜资金榜第 66 名（BobbyBigSize）: BTC 空 982.6 入50,832 爆66,255 30x｜资金榜第 35 名: BTC 空 796.5 入60,663 爆95,139 40x｜资金榜第 22 名: BTC 空 904.4 入47,242 爆85,034 20x｜资金榜第 143 名: BTC 空 407.9 入75,566 爆61,308 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆128,221 20x｜资金榜第 121 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 109 名: BTC 多 327.1 入46,537 爆31,958 40x｜资金榜第 108 名: BTC 空 303.4 入47,705 爆122,911 39x｜资金榜第 47 名: BTC 空 176.7 入45,568 爆100,381 40x｜资金榜第 19 名: BTC 空 137.5 入47,088 爆332,225 20x｜资金榜第 115 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 120 名: BTC 空 100.0 入43,719 爆255,646 20x｜资金榜第 146 名: BTC 空 69.7 入46,578 爆212,497 30x｜资金榜第 138 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 62 名: BTC 空 20.0 入78,955 爆1,455,130 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,539 20x｜资金榜第 65 名: BTC 空 14.3 入76,875 爆114,015 5x｜资金榜第 124 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
 VOICES 01:17 Michael Saylor: BlackRock, Coinbase and Strategy back Bitcoin developers’ quantum security push｜00:50 Elon Musk: Tesla (TSLA) Calls Off SpaceX (SPCX) Merger as Musk Spends Weekend Defending Bitcoin｜00:38 Elon Musk: Elon Musk says Bitcoin has ‘plenty of time’ to address cryptographic threats as Tesla-Spac｜00:23 Michael Saylor: BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures｜22:51 Michael Saylor: Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'｜22:36 Michael Saylor: Strategy (MSTR) Buys 500 Bitcoin at $48,270, Spends $293M on STRC
 NEWS_CRYPTO 01:17 BlackRock, Coinbase and Strategy back Bitcoin developers’ quantum security push｜00:38 Elon Musk says Bitcoin has ‘plenty of time’ to address cryptographic threats as Tesla-Spac｜00:23 BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures｜23:56 Tom Lee calls crypto selloff over AI and quantum fears a ‘fire, ready, aim’ reaction as Bi
