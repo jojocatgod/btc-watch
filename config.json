@@ -322,8 +322,8 @@
  ],
  "whale_discovery": {
   "leaderboard": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
-  "scan_top": 40,
-  "keep": 5,
+  "scan_top": 150,
+  "keep": 20,
   "every_min": 60
  },
  "trigger_token_expires": "2027-12-06"

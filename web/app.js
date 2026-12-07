@@ -173,7 +173,18 @@ function eventVerdict(e) {
 function renderWhales() {
   const ws = (S.web && S.web.whales) || [];
   const price = live.price || (S.web && S.web.price);
-  $('whales').innerHTML = ws.length ? ws.map((w) => {
+  const compact = (w) => {
+    const p = w.btc, short = esc(w.addr.slice(0, 6) + '…' + w.addr.slice(-4));
+    const link = `<a class="small" href="https://hyperbot.network/trader/${esc(w.addr)}" target="_blank" rel="noopener noreferrer">${short} ↗</a>`;
+    if (!p) return `<div class="flow"><span class="n">${esc(w.label)}</span><span class="small muted">无 BTC 仓位</span>${link}</div>`;
+    const long = p.szi > 0;
+    return `<div class="flow"><span class="n">${esc(w.label)}</span><span class="chip" style="background:${long ? '#12261a' : '#2d1517'};color:${long ? '#56d364' : '#ff7b72'}">${long ? '多' : '空'} ${p.lev || '?'}x</span><span class="v mono">${num(Math.abs(p.szi), 1)}</span><span class="small muted mono">@${num(p.entry)}</span>${link}</div>`;
+  };
+  const rest = ws.slice(5);
+  const restHtml = rest.length ? `<div style="border-top:1px solid var(--line2)"></div>
+    <button type="button" class="more" id="whaleMore" style="min-height:36px">${S.whaleAll ? '收起' : `展开其余 ${rest.length} 个大户`}</button>
+    ${S.whaleAll ? rest.map(compact).join('') : ''}` : '';
+  $('whales').innerHTML = ws.length ? ws.slice(0, 5).map((w) => {
     const p = w.btc;
     const head = `<div style="display:flex;align-items:center;gap:8px"><b style="font-size:13px">${esc(w.label)}</b><a class="small" href="https://hyperbot.network/trader/${esc(w.addr)}" target="_blank" rel="noopener noreferrer">${esc(w.addr.slice(0, 6) + '…' + w.addr.slice(-4))} ↗</a></div>`;
     if (!p) return `<div>${head}<div class="small muted" style="margin-top:4px">目前没有 BTC 持仓${w.others ? `（另有 ${w.others} 个其他币种仓位）` : ''}</div></div>`;
@@ -187,7 +198,9 @@ function renderWhales() {
         <div class="zd" style="background:#161b22"><div class="k muted">浮动盈亏</div><div class="v mono" style="font-size:14px;color:${p.upnl >= 0 ? '#56d364' : '#ff7b72'}">${p.upnl >= 0 ? '+' : ''}${num(p.upnl)}</div></div>
       </div>
       <div class="small muted">${dist != null ? `爆仓价距现价 ${sgn(dist)}` : ''} · 账户 $${num(w.acct)}</div></div>`;
-  }).join('<div style="border-top:1px solid var(--line2)"></div>') : '<div class="small muted">还没有数据（下一次采集后出现）。</div>';
+  }).join('<div style="border-top:1px solid var(--line2)"></div>') + restHtml : '<div class="small muted">还没有数据（下一次采集后出现）。</div>';
+  const mb = $('whaleMore');
+  if (mb) mb.onclick = () => { S.whaleAll = !S.whaleAll; renderWhales(); };
 }
 function renderUsg() {
   const us = (S.web && S.web.usg) || [];
