@@ -1,17 +1,17 @@
-#BTC v1 2026-12-07T23:50+09
-P 46601 h46762 l46049 1h-0.2 24h+1.4 7d-21.7
-P5m 46536,46591,46688,46578,46607,46513,46567,46388,46214,46249,46599,46601
-D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c46445
+#BTC v1 2026-12-07T23:55+09
+P 46328 h46762 l46049 1h-0.4 24h+0.9 7d-22.2
+P5m 46591,46688,46578,46607,46513,46567,46388,46214,46249,46599,46447,46328
+D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c46429
 LOW30 40811@12-05
-ZONE - dA+16.5
-FR dr-0.0052 hl+0.0039 OIdr1h-1.6 OIdr24h-12.2 OIhl1h-1.4
-DVOL 89.1 24h-3.4
+ZONE - dA+15.8
+FR dr-0.0057 hl+0.0051 OIdr1h-1.8 OIdr24h-12.4 OIhl1h+0.7
+DVOL 88.4 24h-4.1
 FG 6 cmc3
 USDT px0.9993 mc171.99B d1+0.08 d7-0.90
-CBP~ +0.389
+CBP~ -0.137
 OLD scan#979166 24h n37 1,850.0BTC max50.0@2009 SAT30d n1 gaps2
 EVT1h 23:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #30,019）于区块 #979,165｜23:25🔴 Patoshi 特征挖矿奖励（疑似中本聪） 被花费：50.00 BTC（2009 年，来源区块 #30,161）于区块 #979,165｜23:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #29,961）于区块 #979,165
-WHALES 资金榜第 35 名: BTC 空 796.5 入60,663 爆95,563 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆128,899 20x｜资金榜第 20 名: BTC 空 370.9 入46,743 爆116,673 20x｜资金榜第 19 名: BTC 空 115.3 入47,066 爆387,697 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆92,031 20x
+WHALES 资金榜第 35 名: BTC 空 796.5 入60,663 爆95,523 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆128,939 20x｜资金榜第 20 名: BTC 空 432.3 入46,697 爆106,555 20x｜资金榜第 19 名: BTC 空 119.8 入47,041 爆374,973 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆92,006 20x
 USG 174,514BTC in 5 addr
 VOICES 22:51 Michael Saylor: Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'｜22:36 Michael Saylor: Strategy (MSTR) Buys 500 Bitcoin at $48,270, Spends $293M on STRC｜22:29 Michael Saylor: Strategy buys 500 Bitcoin despite $24B in unrealized losses｜22:09 Michael Saylor: Michael Saylor’s Strategy buys another 500 BTC despite $24 billion in unrealized bitcoin l
 NEWS_CRYPTO 23:37 Morning Minute: The NSA Wants Clearances for AI Cryptography Research｜22:08 Bitcoin’s AI security risks are harder to predict than quantum threats｜20:41 Bitcoin bounces after hitting two-year low as AI firms play down encryption threat｜20:38 Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M
