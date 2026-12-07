@@ -1,17 +1,16 @@
-#BTC v1 2026-12-08T00:25+09
-P 47293 h47483 l46049 1h+1.6 24h+2.1 7d-20.6
-P5m 46388,46214,46249,46599,46447,46455,46503,47198,46887,47192,47157,47293
-D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47199
+#BTC v1 2026-12-08T00:30+09
+P 47025 h47483 l46049 1h+1.4 24h+0.6 7d-21.0
+P5m 46214,46249,46599,46447,46455,46503,47198,46887,47192,47157,47236,47025
+D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47100
 LOW30 40811@12-05
-ZONE - dA+18.2
-FR dr-0.0064 hl+0.0100 OIdr1h-1.2 OIdr24h-12.2 OIhl1h+0.3
-DVOL 81.3 24h-12.7
+ZONE - dA+17.6
+FR dr-0.0066 hl+0.0100 OIdr1h-0.9 OIdr24h-12.2 OIhl1h-0.0
+DVOL 81.3 24h-12.6
 FG 6 cmc3
 USDT px0.9994 mc172.21B d1+0.19 d7-0.78
-CBP~ +0.120
+CBP~ -0.041
 OLD scan#979167 24h n36 1,800.0BTC max50.0@2009 SAT30d n1 gaps2
-EVT1h 23:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #30,019）于区块 #979,165｜23:25🔴 Patoshi 特征挖矿奖励（疑似中本聪） 被花费：50.00 BTC（2009 年，来源区块 #30,161）于区块 #979,165｜23:25🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #29,961）于区块 #979,165
-WHALES 资金榜第 35 名: BTC 空 796.5 入60,663 爆94,981 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,091 20x｜资金榜第 20 名: BTC 空 598.6 入46,858 爆94,978 20x｜资金榜第 19 名: BTC 空 129.7 入47,046 爆348,829 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,599 20x
+WHALES 资金榜第 35 名: BTC 空 796.5 入60,663 爆95,156 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,654 20x｜资金榜第 20 名: BTC 空 601.2 入46,861 爆95,039 20x｜资金榜第 19 名: BTC 空 129.7 入47,046 爆349,088 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,714 20x
 USG 174,514BTC in 5 addr
 VOICES 00:23 Michael Saylor: BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures｜22:51 Michael Saylor: Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'｜22:36 Michael Saylor: Strategy (MSTR) Buys 500 Bitcoin at $48,270, Spends $293M on STRC｜22:29 Michael Saylor: Strategy buys 500 Bitcoin despite $24B in unrealized losses｜22:09 Michael Saylor: Michael Saylor’s Strategy buys another 500 BTC despite $24 billion in unrealized bitcoin l
 NEWS_CRYPTO 00:23 BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures｜23:56 Tom Lee calls crypto selloff over AI and quantum fears a ‘fire, ready, aim’ reaction as Bi｜23:37 Morning Minute: The NSA Wants Clearances for AI Cryptography Research｜22:08 Bitcoin’s AI security risks are harder to predict than quantum threats
