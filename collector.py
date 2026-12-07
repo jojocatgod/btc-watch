@@ -355,6 +355,10 @@ def main():
         "dvol": dv.get("dvol"), "usdt": us.get("px"),
     }
     prev = st["samples"][-1] if st["samples"] else None
+    # watchdog: runs should come every 5 min (cron-job.org). A long gap means the external
+    # trigger stopped; GitHub's own backup schedule still runs now and then and reports it.
+    gap_min = (now_ts - prev["ts"]) / 60 if prev else 0
+    st["gap_min"] = round(gap_min)
     st["samples"].append(sample)
     keep = now_ts - CFG["history_days"] * 86400
     st["samples"] = [s for s in st["samples"] if s["ts"] >= keep]
@@ -514,6 +518,13 @@ def main():
             if cooled(st, f"verify_{code}", 20, now_ts):
                 dispatch_verify(num, text, url)
     st["issues"] = st["issues"][-200:]
+    if gap_min >= 30 and not os.environ.get("BTCWATCH_NO_ALERTS") and cooled(st, "watchdog", 360, now_ts):
+        open_issue(f"⚠️ btc-watch 定时触发可能中断｜上次采集是 {gap_min:.0f} 分钟前｜{jst:%m/%d %H:%M}",
+                   f"## ⚠️ 定时触发可能中断\n\n> **发生了什么**　collect 本该每 5 分钟运行一次，但距离上次运行已经 **{gap_min:.0f} 分钟**。"
+                   "这次运行来自 GitHub 的备用排程，说明 cron-job.org 的定时触发可能停了。\n>\n"
+                   "> **要做什么**　登录 cron-job.org 看两个任务是否还是启用状态、最近的执行结果是不是 204；"
+                   "如果显示 401，说明 GitHub 令牌过期或失效，需要重新生成并替换。\n\n"
+                   "在这期间提醒和 AI 分析都会延迟。\n", labels=("alert",))
     web["events24h"] = [e for e in st["events"] if e["ts"] >= now_ts - 86400][-40:]
     if not os.environ.get("BTCWATCH_NO_ALERTS"):
         with open(WEB_PATH, "w", encoding="utf-8") as f:

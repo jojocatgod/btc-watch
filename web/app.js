@@ -104,7 +104,9 @@ function renderHeader() {
   $('statusPill').style.cssText = `background:${t[1]};border:1px solid ${t[2]}`;
   $('statusPill').innerHTML = `<span class="dot" style="background:${t[0]}"></span><span style="color:${t[0]}">${esc(text)}</span>`;
   $('soundDot').style.background = S.set.sound ? '#3fb950' : '#484f58';
-  const upd = S.web ? '数据 ' + jst(S.web.ts) + ' JST' : '读取中…';
+  const age = S.web ? (Date.now() / 1000 - S.web.ts) / 60 : 0;
+  const upd = S.web ? '数据 ' + jst(S.web.ts) + ' JST' + (age > 20 ? `（已 ${Math.round(age)} 分钟未更新，定时触发可能中断）` : '') : '读取中…';
+  $('refreshInfo').style.color = age > 20 ? '#ff7b72' : '';
   const left = Math.max(0, Math.round((S.nextPoll - Date.now()) / 1000));
   $('refreshInfo').textContent = upd + (S.set.auto ? ` · ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} 后刷新` : ' · 自动刷新已关') + (S.errs.length ? ' · ⚠ ' + S.errs.join(',') : '');
 }
