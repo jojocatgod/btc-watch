@@ -297,16 +297,7 @@
    ]
   }
  },
- "whales": [
-  {
-   "addr": "0xc2a30212a8DdAc9e123944d6e29FADdCe994E5f2",
-   "label": "Hyperbot 追踪大户"
-  },
-  {
-   "addr": "0x60468BA27448F88B19F52ED02F1a8C52F7a0b21d",
-   "label": "Lookonchain 标注多头大户"
-  }
- ],
+ "whales": [],
  "usg": [
   {
    "addr": "bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt",
