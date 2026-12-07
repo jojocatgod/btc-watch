@@ -1,16 +1,16 @@
-#BTC v1 2026-12-08T00:30+09
-P 47025 h47483 l46049 1h+1.4 24h+0.6 7d-21.0
-P5m 46214,46249,46599,46447,46455,46503,47198,46887,47192,47157,47236,47025
-D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47100
+#BTC v1 2026-12-08T00:35+09
+P 47198 h47483 l46190 1h+2.1 24h+1.1 7d-20.7
+P5m 46249,46599,46447,46455,46503,47198,46887,47192,47157,47236,47022,47198
+D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47357
 LOW30 40811@12-05
-ZONE - dA+17.6
-FR dr-0.0066 hl+0.0100 OIdr1h-0.9 OIdr24h-12.2 OIhl1h-0.0
-DVOL 81.3 24h-12.6
+ZONE - dA+18.0
+FR dr-0.0068 hl+0.0100 OIdr1h-1.0 OIdr24h-12.3 OIhl1h+0.4
+DVOL 80.9 24h-13.0
 FG 6 cmc3
 USDT px0.9994 mc172.21B d1+0.19 d7-0.78
-CBP~ -0.041
-OLD scan#979167 24h n36 1,800.0BTC max50.0@2009 SAT30d n1 gaps2
-WHALES 资金榜第 35 名: BTC 空 796.5 入60,663 爆95,156 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,654 20x｜资金榜第 20 名: BTC 空 601.2 入46,861 爆95,039 20x｜资金榜第 19 名: BTC 空 129.7 入47,046 爆349,088 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,714 20x
+CBP~ -0.512
+OLD scan#979168 24h n36 1,800.0BTC max50.0@2009 SAT30d n1 gaps2
+WHALES 资金榜第 141 名: BTC 多 1,479.6 入42,926 爆33,545 20x｜资金榜第 48 名: BTC 空 1,295.6 入51,796 爆59,970 25x｜资金榜第 66 名（BobbyBigSize）: BTC 空 1,011.7 入50,833 爆65,105 30x｜资金榜第 35 名: BTC 空 796.5 入60,663 爆94,466 40x｜资金榜第 22 名: BTC 空 609.2 入46,868 爆96,257 20x｜资金榜第 143 名: BTC 空 407.9 入75,566 爆61,242 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆125,747 20x｜资金榜第 121 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 109 名: BTC 多 327.1 入46,537 爆31,933 40x｜资金榜第 108 名: BTC 空 303.4 入47,705 爆123,852 39x｜资金榜第 47 名: BTC 空 177.2 入45,568 爆99,359 40x｜资金榜第 19 名: BTC 空 130.2 入47,048 爆347,082 20x｜资金榜第 115 名: BTC 多 118.8 入43,165 爆0 40x｜资金榜第 120 名: BTC 空 100.0 入43,719 爆257,951 20x｜资金榜第 146 名: BTC 空 69.7 入46,578 爆215,036 30x｜资金榜第 138 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 62 名: BTC 空 20.0 入78,955 爆1,432,016 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,167 20x｜资金榜第 65 名: BTC 空 14.3 入76,875 爆114,016 5x｜资金榜第 124 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
 VOICES 00:23 Michael Saylor: BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures｜22:51 Michael Saylor: Strategy Buys $24M in Bitcoin, Says the 'Fear Is Louder Than the Threat'｜22:36 Michael Saylor: Strategy (MSTR) Buys 500 Bitcoin at $48,270, Spends $293M on STRC｜22:29 Michael Saylor: Strategy buys 500 Bitcoin despite $24B in unrealized losses｜22:09 Michael Saylor: Michael Saylor’s Strategy buys another 500 BTC despite $24 billion in unrealized bitcoin l
 NEWS_CRYPTO 00:23 BlackRock, Coinbase, Strategy Back Developer Push for Post-Quantum Bitcoin Signatures｜23:56 Tom Lee calls crypto selloff over AI and quantum fears a ‘fire, ready, aim’ reaction as Bi｜23:37 Morning Minute: The NSA Wants Clearances for AI Cryptography Research｜22:08 Bitcoin’s AI security risks are harder to predict than quantum threats
