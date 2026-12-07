@@ -108,10 +108,12 @@ def compute_stats(trades, closes, realized, n_fills, days, pos_szi, spot, cfg):
         "win": round(len(wins) / len(closed) * 100) if closed else None,
         "pf": round(pf, 2) if pf is not None else None,
         "hold_h": round(sum(holds) / len(holds), 1) if holds else None,
-        "fills": n_fills, "spot": round(spot, 2), "days": round(days, 1),
+        "fills": n_fills, "spot": round(spot, 2), "days": round(days, 3),
     }
-    if n_fills / max(days, 1) > cfg["hft_fills"] / 30 or (len(holds) >= 30 and (s["hold_h"] or 99) < 1):
-        s["type"], s["reason"] = "疑似对冲", "高频进出，像做市或套利"
+    if n_fills / max(days, 1 / 24) > cfg["hft_fills"] / 30 or (len(holds) >= 30 and (s["hold_h"] or 99) < 1):
+        rate = n_fills / max(days, 1 / 24)
+        span = f"{days:.0f} 天" if days >= 1 else f"{days * 24:.1f} 小时"
+        s["type"], s["reason"] = "疑似对冲", f"成交频繁（{span}内 {n_fills} 笔 BTC 成交，约每天 {rate:,.0f} 笔），像做市或套利"
     elif pos_szi < 0 and spot >= cfg["hedge_spot_ratio"] * abs(pos_szi):
         s["type"], s["reason"] = "疑似对冲", f"同账户现货持有 {spot:,.1f} BTC，空单可能是对冲"
     elif len(closed) < cfg["min_trades"]:

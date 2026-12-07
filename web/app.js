@@ -612,7 +612,7 @@ function renderWhaleTab() {
       <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:13px">${esc(r.label)}</b><a class="small mono" href="https://hyperbot.network/trader/${esc(r.addr)}" target="_blank" rel="noopener noreferrer">${esc(r.addr.slice(0, 6) + '…' + r.addr.slice(-4))} ↗</a></span>
       <span>${posH}</span>
       <span class="mono" style="color:${col(r.pnl30)};font-weight:600">${pending ? '…' : usd(r.pnl30)}</span>
-      <span class="mono" title="${r.days ? '统计期 ' + r.days + ' 天' : ''}">${r.win == null ? '—' : r.win + '%'}（${r.n == null ? '…' : r.n}）${r.days && r.days < 29 ? `<span class="small muted"> ${Math.round(r.days)}天</span>` : ''}</span>
+      <span class="mono" title="${r.days != null ? '统计期约 ' + (r.days >= 1 ? Math.round(r.days) + ' 天' : Math.round(r.days * 24) + ' 小时') : ''}">${r.win == null ? '—' : r.win + '%'}（${r.n == null ? '…' : r.n}）${r.days != null && r.days < 29 ? `<span class="small muted"> ${r.days >= 1 ? Math.round(r.days) + '天' : Math.max(1, Math.round(r.days * 24)) + '小时'}</span>` : ''}</span>
       <span class="mono" style="color:${r.pf == null ? 'var(--mut)' : r.pf >= 1.5 ? '#56d364' : r.pf >= 1 ? 'var(--tx)' : '#ff7b72'}">${r.pf == null ? '—' : r.pf >= 99 ? '无亏损' : r.pf}</span>
       <span class="mono muted">${hold}</span>
       <span class="mono muted">${p && p.lev ? p.lev + 'x' : '—'}</span>
