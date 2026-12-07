@@ -603,45 +603,49 @@ def main():
     if us.get("d1") is not None and us["d1"] <= -th["usdt_daily_drop_pct"]:
         ev("U", f"USDT 24h 市值 {us['d1']:+.2f}%（大额赎回）", True, "usdtd1", cd["usdt"], "🔴")
 
-    # US-government seizure addresses: any outflow is 🔴 (historically means sales / transfers to exchanges)
-    if usg:
-        st["usg_last"] = usg
-        prev = st.get("usg_prev") or {}
-        for a in usg:
-            old = prev.get(a["addr"])
-            out_btc = (old - a["btc"]) if old is not None else 0
-            if a["pending"] <= -1:
-                out_btc = max(out_btc, -a["pending"])
-            if out_btc >= 1:
-                ev("G", f"美国政府地址转出 {out_btc:,.2f} BTC（{a['label']}，剩余 {a['btc']:,.0f} BTC）", True,
-                   "usg_" + a["addr"][-6:], 60, "🔴")
-            elif old is not None and a["btc"] - old >= 100:
-                ev("G", f"美国政府地址转入 {a['btc'] - old:,.0f} BTC（{a['label']}）", True, "usgin_" + a["addr"][-6:], 360, "🟡")
-        st["usg_prev"] = {a["addr"]: a["btc"] for a in usg}
+    try:
+        # US-government seizure addresses: any outflow is 🔴 (historically means sales / transfers to exchanges)
+        if usg:
+            st["usg_last"] = usg
+            prev = st.get("usg_prev") or {}
+            for a in usg:
+                old = prev.get(a["addr"])
+                out_btc = (old - a["btc"]) if old is not None else 0
+                if a["pending"] <= -1:
+                    out_btc = max(out_btc, -a["pending"])
+                if out_btc >= 1:
+                    ev("G", f"美国政府地址转出 {out_btc:,.2f} BTC（{a['label']}，剩余 {a['btc']:,.0f} BTC）", True,
+                       "usg_" + a["addr"][-6:], 60, "🔴")
+                elif old is not None and a["btc"] - old >= 100:
+                    ev("G", f"美国政府地址转入 {a['btc'] - old:,.0f} BTC（{a['label']}）", True, "usgin_" + a["addr"][-6:], 360, "🟡")
+            st["usg_prev"] = {a["addr"]: a["btc"] for a in usg}
 
-    # watched Hyperliquid whales: open / close / flip / size change ≥ 25% → 🟡 (AI judges in the hourly run)
-    if whales:
-        st["whales_last"] = whales
-        prev = st.get("whales_prev") or {}
-        for w in whales:
-            cur = (w["btc"] or {}).get("szi", 0.0)
-            old = prev.get(w["addr"])
-            if old is None:
-                continue
-            side = lambda x: "多" if x > 0 else "空"
-            p = w["btc"] or {}
-            tail = (f"（现 {abs(cur):,.1f} BTC {side(cur)}单，入场 {p.get('entry', 0):,.0f}，"
-                    f"杠杆 {p.get('lev')}x，爆仓价 {p['liq']:,.0f}）" if p.get("liq") else "") if cur else ""
-            if old == 0 and cur != 0:
-                ev("H", f"{w['label']} 开 BTC {side(cur)}单 {abs(cur):,.1f} BTC{tail}", True, "wh_" + w["addr"][-6:], 30)
-            elif old != 0 and cur == 0:
-                ev("H", f"{w['label']} 平掉 BTC {side(old)}单 {abs(old):,.1f} BTC", True, "wh_" + w["addr"][-6:], 30)
-            elif old * cur < 0:
-                ev("H", f"{w['label']} BTC 由{side(old)}翻{side(cur)}{tail}", True, "wh_" + w["addr"][-6:], 30)
-            elif abs(cur - old) / abs(old) >= 0.25:
-                ev("H", f"{w['label']} BTC {side(cur)}单{'加' if abs(cur) > abs(old) else '减'}仓 "
-                        f"{(abs(cur) - abs(old)) / abs(old) * 100:+.0f}%{tail}", True, "wh_" + w["addr"][-6:], 30)
-        st["whales_prev"] = {w["addr"]: (w["btc"] or {}).get("szi", 0.0) for w in whales}
+        # watched Hyperliquid whales: open / close / flip / size change ≥ 25% → 🟡 (AI judges in the hourly run)
+        if whales:
+            st["whales_last"] = whales
+            prev = st.get("whales_prev") or {}
+            for w in whales:
+                cur = (w["btc"] or {}).get("szi", 0.0)
+                old = prev.get(w["addr"])
+                if old is None or (old == 0 and cur == 0):
+                    continue
+                side = lambda x: "多" if x > 0 else "空"
+                p = w["btc"] or {}
+                tail = (f"（现 {abs(cur):,.1f} BTC {side(cur)}单，入场 {p.get('entry', 0):,.0f}，"
+                        f"杠杆 {p.get('lev')}x，爆仓价 {p['liq']:,.0f}）" if p.get("liq") else "") if cur else ""
+                if old == 0 and cur != 0:
+                    ev("H", f"{w['label']} 开 BTC {side(cur)}单 {abs(cur):,.1f} BTC{tail}", True, "wh_" + w["addr"][-6:], 30)
+                elif old != 0 and cur == 0:
+                    ev("H", f"{w['label']} 平掉 BTC {side(old)}单 {abs(old):,.1f} BTC", True, "wh_" + w["addr"][-6:], 30)
+                elif old * cur < 0:
+                    ev("H", f"{w['label']} BTC 由{side(old)}翻{side(cur)}{tail}", True, "wh_" + w["addr"][-6:], 30)
+                elif abs(cur - old) / abs(old) >= 0.25:
+                    ev("H", f"{w['label']} BTC {side(cur)}单{'加' if abs(cur) > abs(old) else '减'}仓 "
+                            f"{(abs(cur) - abs(old)) / abs(old) * 100:+.0f}%{tail}", True, "wh_" + w["addr"][-6:], 30)
+            st["whales_prev"] = {w["addr"]: (w["btc"] or {}).get("szi", 0.0) for w in whales}
+    except Exception as e:  # noqa: BLE001 - optional sources must never stop the run
+        errors.append("whales/usg-events")
+        print(f"[warn] whales/usg events: {type(e).__name__}: {e}", file=sys.stderr)
 
     # old-coin (P2PK) block scan
     old = safe("chainscan", lambda: chainscan.run(os.path.join(ROOT, "data"), now_ts,

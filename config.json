@@ -295,8 +295,7 @@
     "早期矿工",
     "门头沟"
    ]
-  },
-  "blockbeats": "https://api.theblockbeats.news/v1/open-api/open-flash?size=50&page=1&type=push&lang=cn"
+  }
  },
  "whales": [
   {
