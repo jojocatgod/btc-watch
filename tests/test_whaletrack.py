@@ -20,8 +20,8 @@ def test_trades_round_trips_and_flip():
         fill(9 * H, "B", 1, 0, coin="ETH"),
         fill(10 * H, "B", 2, -2, pnl=50),   # close short -> win
     ]
-    trades, realized, n = wt.trades_from_fills(fills)
-    assert n == 6
+    trades, closes, realized, n = wt.trades_from_fills(fills)
+    assert n == 6 and [round(c) for c in closes] == [890, -205, 50]
     assert [round(t["pnl"]) for t in trades] == [890, -205, 50]
     assert [t["side"] for t in trades] == [-1, 1, -1]
     assert round(realized) == 735
@@ -29,19 +29,26 @@ def test_trades_round_trips_and_flip():
 
 
 def test_partial_first_trade_has_no_open_time():
-    trades, _, _ = wt.trades_from_fills([fill(0, "B", 2, -2, pnl=10)])
+    trades, _, _, _ = wt.trades_from_fills([fill(0, "B", 2, -2, pnl=10)])
     assert trades[0]["open"] is None and trades[0]["side"] == -1
+
+
+def test_scale_out_counts_partial_closes():
+    fills = [fill(0, "A", 10, 0), fill(H, "B", 2, -10, pnl=100), fill(2 * H, "B", 3, -8, pnl=-40)]
+    trades, closes, realized, _ = wt.trades_from_fills(fills)
+    assert trades == [] and closes == [100, -40] and realized == 60
 
 
 def test_stats_types():
     cfg = dict(wt.DEFAULTS)
     tr = [{"open": 0, "close": 7200 * 10, "side": -1, "pnl": p} for p in [100] * 8 + [-50] * 4]
-    s = wt.compute_stats(tr, 600, 40, False, -10, 0, cfg)
+    cl = [t["pnl"] for t in tr]
+    s = wt.compute_stats(tr, cl, 600, 40, 30, -10, 0, cfg)
     assert s["type"] == "方向性" and s["eligible"] and s["win"] == 67 and s["pf"] == 4.0
-    assert wt.compute_stats(tr, 600, 40, False, -10, 8, cfg)["type"] == "疑似对冲"
-    assert wt.compute_stats(tr[:5], 300, 10, False, -10, 0, cfg)["type"] == "样本不足"
-    assert wt.compute_stats(tr, 600, 40, True, -10, 0, cfg)["type"] == "疑似对冲"
-    s = wt.compute_stats(tr, -1, 40, False, -10, 0, cfg)
+    assert wt.compute_stats(tr, cl, 600, 40, 30, -10, 8, cfg)["type"] == "疑似对冲"
+    assert wt.compute_stats(tr[:5], cl[:5], 300, 10, 30, -10, 0, cfg)["type"] == "样本不足"
+    assert wt.compute_stats(tr, cl, 600, 400, 5, -10, 0, cfg)["type"] == "疑似对冲"
+    s = wt.compute_stats(tr, cl, -1, 40, 30, -10, 0, cfg)
     assert s["type"] == "方向性" and not s["eligible"]
 
 
@@ -74,11 +81,12 @@ def test_paper_follow_and_stop():
 def test_run_with_fake_api():
     def fake(url, data=None, timeout=20):
         if data["type"] == "userFillsByTime":
-            return [fill(0, "A", 1, 0), fill(H, "B", 1, -1, pnl=100)]
+            T = 10 ** 12 - 5 * H
+            return [fill(T, "A", 1, 0), fill(T + H, "B", 1, -1, pnl=100)]
         if data["type"] == "spotClearinghouseState":
             return {"balances": []}
         return {}
     st = {}
-    out = wt.run(st, [w("0xA", -1)], 50000, 10 ** 9, fake)
+    out = wt.run(st, [w("0xA", -1)], 50000, 10 ** 9, fake)  # now = 10**9 s = 10**12 ms
     assert out["stats"][0]["n"] == 1 and out["stats"][0]["type"] == "样本不足"
     assert out["paper"]["equity"] == 10000

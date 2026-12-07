@@ -601,7 +601,7 @@ function renderWhaleTab() {
     + kc('模拟成交', `${P.n_trades || 0} 笔`, `胜 ${P.wins || 0} · 负 ${P.losses || 0} · 持仓中 ${(P.open || []).length}`);
   $('wFilter').innerHTML = ['全部', '方向性', '对冲 / 样本不足'].map((l) => `<button type="button" data-wf="${l}" class="${S.wf === l ? 'on' : ''}">${l}</button>`).join('');
   const show = rows.filter((r) => S.wf === '全部' || (S.wf === '方向性' ? r.type === '方向性' : r.type && r.type !== '方向性'));
-  const head = '<div class="wRow head"><span>大户</span><span>当前 BTC 仓位</span><span>30 天已实现盈亏</span><span>胜率（笔数）</span><span>盈亏比</span><span>平均持仓</span><span>杠杆</span><span>类型</span><span>纸面跟单</span><span>是否跟</span></div>';
+  const head = '<div class="wRow head"><span>大户</span><span>当前 BTC 仓位</span><span>30 天已实现盈亏</span><span>胜率（平仓次数）</span><span>盈亏比</span><span>平均持仓</span><span>杠杆</span><span>类型</span><span>纸面跟单</span><span>是否跟</span></div>';
   $('wTable').innerHTML = head + (show.length ? show.map((r) => {
     const p = r.pos, long = p && p.szi > 0;
     const posH = p ? `${tag(long ? 'g' : 'r', long ? '多' : '空')} <span class="mono">${num(Math.abs(p.szi), 1)}</span> <span class="small muted mono">@${num(p.entry)}</span>` : '<span class="small muted">无仓位</span>';
@@ -612,7 +612,7 @@ function renderWhaleTab() {
       <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:13px">${esc(r.label)}</b><a class="small mono" href="https://hyperbot.network/trader/${esc(r.addr)}" target="_blank" rel="noopener noreferrer">${esc(r.addr.slice(0, 6) + '…' + r.addr.slice(-4))} ↗</a></span>
       <span>${posH}</span>
       <span class="mono" style="color:${col(r.pnl30)};font-weight:600">${pending ? '…' : usd(r.pnl30)}</span>
-      <span class="mono">${r.win == null ? '—' : r.win + '%'}（${r.n == null ? '…' : r.n}）</span>
+      <span class="mono" title="${r.days ? '统计期 ' + r.days + ' 天' : ''}">${r.win == null ? '—' : r.win + '%'}（${r.n == null ? '…' : r.n}）${r.days && r.days < 29 ? `<span class="small muted"> ${Math.round(r.days)}天</span>` : ''}</span>
       <span class="mono" style="color:${r.pf == null ? 'var(--mut)' : r.pf >= 1.5 ? '#56d364' : r.pf >= 1 ? 'var(--tx)' : '#ff7b72'}">${r.pf == null ? '—' : r.pf >= 99 ? '无亏损' : r.pf}</span>
       <span class="mono muted">${hold}</span>
       <span class="mono muted">${p && p.lev ? p.lev + 'x' : '—'}</span>

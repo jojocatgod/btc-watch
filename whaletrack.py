@@ -60,13 +60,16 @@ def fetch_fills(http_json, addr, since_ms, max_pages=3):
         if len(page) < 2000 or not new:
             return sorted(out, key=lambda f: f.get("time", 0)), False
         start = max(f.get("time", 0) for f in page)
-    return sorted(out, key=lambda f: f.get("time", 0)), True
+    # too many fills (usually many coins): use the most recent 2000 instead; the window gets shorter
+    page = http_json(INFO, data={"type": "userFills", "user": addr.lower(), "aggregateByTime": True}, timeout=30) or []
+    return sorted(page, key=lambda f: f.get("time", 0)), True
 
 
 def trades_from_fills(fills):
-    """Group BTC fills into round trips. A trade opens when the position leaves 0 and closes when it
-    returns to 0 or flips. Returns (closed_trades, realized_pnl_including_partial, n_btc_fills)."""
-    trades, cur, realized, n = [], None, 0.0, 0
+    """Group BTC fills into round trips (position leaves 0 -> back to 0 or flips; used for holding
+    time) and list every closing fill (used for win rate: partial take-profits count too).
+    Returns (round_trips, closes, realized_pnl, n_btc_fills)."""
+    trades, closes, cur, realized, n = [], [], None, 0.0, 0
     for f in fills:
         if f.get("coin") != "BTC":
             continue
@@ -77,6 +80,8 @@ def trades_from_fills(fills):
         pnl = _f(f.get("closedPnl")) - _f(f.get("fee"))
         realized += pnl
         t = f.get("time", 0) / 1000
+        if abs(_f(f.get("closedPnl"))) > EPS or abs(end) < abs(start) - EPS:
+            closes.append(pnl)
         if cur is None:
             # first fill in the window may continue a position opened earlier: open time unknown
             cur = {"open": t if abs(start) < EPS else None, "side": 1 if (end if abs(start) < EPS else start) > 0 else -1, "pnl": 0.0}
@@ -84,7 +89,7 @@ def trades_from_fills(fills):
         if abs(end) < EPS or start * end < -EPS:
             trades.append({"open": cur["open"], "close": t, "side": cur["side"], "pnl": cur["pnl"]})
             cur = {"open": t, "side": 1 if end > 0 else -1, "pnl": 0.0} if abs(end) >= EPS else None
-    return trades, realized, n
+    return trades, closes, realized, n
 
 
 def spot_btc(http_json, addr):
@@ -92,31 +97,31 @@ def spot_btc(http_json, addr):
     return sum(_f(b.get("total")) for b in j.get("balances", []) if b.get("coin") in ("UBTC", "BTC"))
 
 
-def compute_stats(trades, realized, n_fills, truncated, pos_szi, spot, cfg):
-    closed = [t for t in trades]
-    wins = [t["pnl"] for t in closed if t["pnl"] > 0]
-    losses = [-t["pnl"] for t in closed if t["pnl"] < 0]
-    holds = [(t["close"] - t["open"]) / 3600 for t in closed if t["open"]]
+def compute_stats(trades, closes, realized, n_fills, days, pos_szi, spot, cfg):
+    closed = closes
+    wins = [p for p in closed if p > 0]
+    losses = [-p for p in closed if p < 0]
+    holds = [(t["close"] - t["open"]) / 3600 for t in trades if t["open"]]
     pf = (sum(wins) / sum(losses)) if losses else (None if not wins else 99.0)
     s = {
         "pnl30": round(realized), "n": len(closed), "wins": len(wins),
         "win": round(len(wins) / len(closed) * 100) if closed else None,
         "pf": round(pf, 2) if pf is not None else None,
         "hold_h": round(sum(holds) / len(holds), 1) if holds else None,
-        "fills": n_fills, "spot": round(spot, 2),
+        "fills": n_fills, "spot": round(spot, 2), "days": round(days, 1),
     }
-    if truncated or n_fills > cfg["hft_fills"] or (len(closed) >= 30 and (s["hold_h"] or 99) < 1):
+    if n_fills / max(days, 1) > cfg["hft_fills"] / 30 or (len(holds) >= 30 and (s["hold_h"] or 99) < 1):
         s["type"], s["reason"] = "疑似对冲", "高频进出，像做市或套利"
     elif pos_szi < 0 and spot >= cfg["hedge_spot_ratio"] * abs(pos_szi):
         s["type"], s["reason"] = "疑似对冲", f"同账户现货持有 {spot:,.1f} BTC，空单可能是对冲"
     elif len(closed) < cfg["min_trades"]:
-        s["type"], s["reason"] = "样本不足", f"30 天只有 {len(closed)} 笔完整交易（少于 {cfg['min_trades']}）"
+        s["type"], s["reason"] = "样本不足", f"{days:.0f} 天内只有 {len(closed)} 次平仓（少于 {cfg['min_trades']}）"
     else:
         s["type"], s["reason"] = "方向性", ""
     if s["type"] != "方向性":
         s["eligible"], s["why_not"] = False, s["reason"]
     elif realized <= 0:
-        s["eligible"], s["why_not"] = False, "30 天已实现亏损"
+        s["eligible"], s["why_not"] = False, "统计期内已实现亏损"
     elif s["pf"] is not None and s["pf"] < cfg["min_pf"]:
         s["eligible"], s["why_not"] = False, f"盈亏比 {s['pf']} 低于 {cfg['min_pf']}"
     else:
@@ -140,11 +145,15 @@ def refresh_stats(state, whales, http_json, now_ts, cfg):
             break
         done += 1
         try:
-            fills, trunc = fetch_fills(http_json, a, (now_ts - cfg["stats_days"] * DAY) * 1000)
-            trades, realized, n = trades_from_fills(fills)
+            since = now_ts - cfg["stats_days"] * DAY
+            fills, trunc = fetch_fills(http_json, a, since * 1000)
+            if trunc and fills:
+                since = max(since, fills[0].get("time", 0) / 1000)
+            fills = [f for f in fills if f.get("time", 0) / 1000 >= since]
+            trades, closes, realized, n = trades_from_fills(fills)
             szi = ((live[a].get("btc") or {}).get("szi")) or 0.0
             spot = spot_btc(http_json, a) if szi < 0 else 0.0
-            s = compute_stats(trades, realized, n, trunc, szi, spot, cfg)
+            s = compute_stats(trades, closes, realized, n, (now_ts - since) / DAY, szi, spot, cfg)
             s["ts"] = now_ts
             ws[a] = s
         except Exception as e:  # noqa: BLE001
@@ -297,7 +306,7 @@ def page_data(state, whales, price, now_ts, cfg):
             "addr": w["addr"], "label": w.get("label"), "acct": w.get("acct"),
             "pos": ({"szi": b.get("szi"), "entry": b.get("entry"), "lev": b.get("lev"), "liq": b.get("liq"),
                      "upnl": b.get("upnl")} if b else None),
-            **{k: s.get(k) for k in ("pnl30", "n", "wins", "win", "pf", "hold_h", "fills", "spot", "type", "reason",
+            **{k: s.get(k) for k in ("pnl30", "n", "wins", "win", "pf", "hold_h", "fills", "spot", "days", "type", "reason",
                                       "eligible", "why_not", "ts", "err")},
             "following": a in (P.get("pos") or {}),
             "paper_pnl": round(per_addr[a], 2) if a in per_addr else None,
