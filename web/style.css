@@ -125,3 +125,15 @@ h2{margin:0;font-size:15px;font-weight:600}
 .tip{position:absolute;pointer-events:none;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:6px 9px;font-size:12px;white-space:nowrap;z-index:4}
 .vline{position:absolute;top:0;bottom:0;width:1px;background:#8b949e;pointer-events:none}
 .hdot{position:absolute;width:9px;height:9px;border-radius:50%;background:#e6edf3;border:2px solid #0d1117;transform:translate(-50%,-50%);pointer-events:none}
+
+/* whale tab */
+.wScroll{overflow-x:auto}
+.wTbl{min-width:1120px}
+.wRow{display:grid;grid-template-columns:190px 160px 110px 96px 70px 84px 60px 130px 96px 110px;gap:0 10px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line2);font-size:13px}
+.wRow.head{font-size:11px;color:var(--mut);padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.wRow.dim{opacity:.62}
+.tag{display:inline-flex;align-items:center;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+.wAct{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:8px;background:#161b22;border:1px solid var(--line2)}
+.wAct.hit{border-color:#388bfd}
+.rule{display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--line2);font-size:13px;line-height:1.5}.rule .k{flex:0 0 64px;color:var(--mut)}
+.linkBtn{border:0;background:transparent;color:var(--blue);font:inherit;font-size:12px;cursor:pointer;padding:4px 0;min-height:28px}

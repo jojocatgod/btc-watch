@@ -6,7 +6,7 @@
 <title>btc-watch 看盘</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -78,7 +78,7 @@
         <div id="flows"></div>
       </section>
       <section class="card" aria-label="大户持仓">
-        <div class="rowBetween"><h2>大户持仓</h2><span class="small muted">Hyperliquid · 每 5 分钟</span></div>
+        <div class="rowBetween"><h2>大户持仓</h2><span class="small muted">Hyperliquid · 每 5 分钟</span><button type="button" class="linkBtn" data-go-whale="1">跟单统计 →</button></div>
         <div id="whales" class="list"></div>
       </section>
       <section class="card" aria-label="美国政府持仓">
@@ -149,6 +149,33 @@
  </div>
 </div>
 
+<!-- ================= 大户跟单（模拟） ================= -->
+<div id="view-whale" class="view pad" hidden>
+  <div id="wHero" class="hero"></div>
+  <div id="wCards" class="cardsGrid"></div>
+  <section class="card" style="padding:0;gap:0">
+    <div class="feedBar" style="position:static"><h2>① 大户统计 · 30 天</h2><span class="small muted">资金榜 BTC 仓位最大的 20 个 · 来源：每个地址的公开成交记录</span><div class="grow"></div><div id="wFilter" class="seg"></div></div>
+    <div class="wScroll"><div id="wTable" class="wTbl"></div></div>
+    <p class="small muted" style="margin:0;padding:10px 18px">疑似对冲：高频进出（像做市 / 套利），或同账户现货 BTC 达到空单的一半以上，这类仓位的方向不代表观点。样本不足：30 天完整交易少于 10 笔。两类都只统计、不跟。名字是资金榜昵称，不代表真实身份。</p>
+  </section>
+  <div class="cols" style="padding:0">
+    <section class="card colMain" style="flex:3 1 480px">
+      <div class="rowBetween" style="flex-wrap:wrap"><h2>② 纸面跟单 · 账户净值</h2><span id="wLegend" class="small muted"></span></div>
+      <div id="wCurve" class="miniChart" style="height:200px;border-radius:8px;background:#0d1117"></div>
+      <h3 style="margin:6px 0 0;font-size:14px">大户动作 → 我们的模拟成交</h3>
+      <div id="wLog" class="list"></div>
+      <button type="button" class="more" id="wMore"></button>
+    </section>
+    <section class="card colSide" style="flex:2 1 300px">
+      <h2>模拟规则</h2>
+      <div id="wRules"></div>
+      <h3 style="margin:6px 0 0;font-size:14px">什么时候才考虑真跟</h3>
+      <div id="wGates" class="list"></div>
+      <div class="note">这是独立的观察实验，和 A/B/C 区现货定投计划分开记账，不影响定投的买入信号，也不发邮件。</div>
+    </section>
+  </div>
+</div>
+
 <!-- ================= 设置 ================= -->
 <div id="settings" class="modal" hidden>
   <div class="dialog" role="dialog" aria-label="设置">
@@ -159,6 +186,6 @@
 </div>
 
 <footer class="foot small muted">数据：Coinbase · Deribit · Hyperliquid · DefiLlama · alternative.me · mempool.space · 图表：<a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts™</a></footer>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

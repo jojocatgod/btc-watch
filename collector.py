@@ -18,6 +18,7 @@ import urllib.parse
 import urllib.error
 
 import chainscan
+import whaletrack
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -178,10 +179,10 @@ def discover_whales(state, now_ts):
             p = ap.get("position") or {}
             if p.get("coin") == "BTC" and float(p.get("szi") or 0) != 0:
                 name = r.get("displayName") or ""
-                found.append({"addr": addr, "value": float(p.get("positionValue") or 0),
+                found.append({"addr": addr, "value": float(p.get("positionValue") or 0), "rank": i + 1,
                               "label": f"资金榜第 {i + 1} 名" + (f"（{name}）" if name else "")})
     found.sort(key=lambda f: -f["value"])
-    state["whale_auto"] = [{"addr": f["addr"], "label": f["label"]} for f in found[:cfg.get("keep", 5)]]
+    state["whale_auto"] = [{"addr": f["addr"], "label": f["label"], "rank": f["rank"]} for f in found[:cfg.get("keep", 5)]]
     return state["whale_auto"]
 
 
@@ -685,6 +686,15 @@ def main():
         errors.append("whales/usg-events")
         print(f"[warn] whales/usg events: {type(e).__name__}: {e}", file=sys.stderr)
 
+    # whale track record + paper copy-trading (experiment, never alerts)
+    whale_page = None
+    try:
+        whale_page = whaletrack.run(st, whales if whales is not None else st.get("whales_last"), price, now_ts,
+                                    http_json, CFG.get("paper"))
+    except Exception as e:  # noqa: BLE001
+        errors.append("whaletrack")
+        print(f"[warn] whaletrack: {type(e).__name__}: {e}", file=sys.stderr)
+
     # old-coin (P2PK) block scan
     old = safe("chainscan", lambda: chainscan.run(os.path.join(ROOT, "data"), now_ts,
                                                 readonly=bool(os.environ.get("BTCWATCH_NO_ALERTS"))), errors)
@@ -825,6 +835,9 @@ def main():
     if not os.environ.get("BTCWATCH_NO_ALERTS"):
         with open(WEB_PATH, "w", encoding="utf-8") as f:
             json.dump(web, f, ensure_ascii=False, separators=(",", ":"))
+        if whale_page:
+            with open(os.path.join(ROOT, "data", "whales.json"), "w", encoding="utf-8") as f:
+                json.dump(whale_page, f, ensure_ascii=False, separators=(",", ":"))
         if c1h:
             with open(CANDLES_PATH, "w", encoding="utf-8") as f:
                 json.dump({"t": now_ts, "bars": c1h}, f, separators=(",", ":"))

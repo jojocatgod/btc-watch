@@ -7,7 +7,7 @@ const DATA = qs.get('data') || (location.hostname === 'localhost' || location.pr
   ? '../data/' : `https://raw.githubusercontent.com/${REPO}/main/data/`);
 const POLL_MS = 60 * 1000;
 const SAT_MAX_H = 54316;
-const TONE = { g: ['#56d364', '#12261a', '#23863660'], y: ['#f2cc60', '#2a2112', '#5c4415'], r: ['#ff7b72', '#2d1517', '#f8514966'], n: ['#8b949e', '#161b22', '#30363d'] };
+const TONE = { g: ['#56d364', '#12261a', '#23863660'], y: ['#f2cc60', '#2a2112', '#5c4415'], r: ['#ff7b72', '#2d1517', '#f8514966'], n: ['#8b949e', '#161b22', '#30363d'], b: ['#79c0ff', '#0f1d33', '#1f6feb55'] };
 const LV_TONE = { '低': 'g', '中': 'y', '高': 'r' };
 const LV_RANK = { '低': 0, '中': 1, '高': 2 };
 
@@ -41,7 +41,7 @@ const S = {
   set: Object.assign({ sound: false, notify: false, yellow: false, hl: '#141a22', pageSize: 3, auto: true, iv: '1H' }, store.get('settings', {})),
   layers: Object.assign({ zones: true, alerts: true, low: true, vol: true }, store.get('layers', {})),
   web: null, feed: null, chain: null,
-  shown: null, usdtShown: 4, oldShown: 6, voicesShown: 6,
+  shown: null, usdtShown: 4, oldShown: 6, voicesShown: 6, wShown: 8, wf: '全部', whales: null,
   seen: Object.assign({ report: 0, evt: 0 }, store.get('seen', {})),
   acked: store.get('acked', []),
   newTs: 0, nextPoll: 0, errs: [],
@@ -111,10 +111,10 @@ function renderHeader() {
   $('refreshInfo').textContent = upd + (S.set.auto ? ` · ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} 后刷新` : ' · 自动刷新已关') + (S.errs.length ? ' · ⚠ ' + S.errs.join(',') : '');
 }
 function renderTabs() {
-  const tabs = [['main', '看盘', mainStatus()], ['usdt', 'USDT 危机', usdtStatus()], ['old', '中本聪 / 远古钱包', oldStatus()]];
+  const tabs = [['main', '看盘', mainStatus()], ['usdt', 'USDT 危机', usdtStatus()], ['old', '中本聪 / 远古钱包', oldStatus()], ['whale', '大户跟单', ['b', '模拟中']]];
   $('tabs').innerHTML = tabs.map(([id, label, [tone, st]]) =>
     `<button type="button" class="tab ${S.tab === id ? 'on' : ''} ${tone === 'r' ? 'red' : ''}" data-tab="${id}"><span>${label}</span>${chip(tone, st)}</button>`).join('');
-  ['main', 'usdt', 'old'].forEach((id) => { $('view-' + id).hidden = S.tab !== id; });
+  ['main', 'usdt', 'old', 'whale'].forEach((id) => { $('view-' + id).hidden = S.tab !== id; });
   const ua = unackedSat();
   $('satBanner').innerHTML = ua.length ? (() => {
     const e = ua[ua.length - 1];
@@ -574,6 +574,93 @@ function renderSettings() {
 }
 function saveSettings() { store.set('settings', S.set); renderSettings(); renderAll(); }
 
+
+// ---------------------------------------------------------------- whale copy-trading (paper)
+const W_TYPE = { '方向性': 'g', '疑似对冲': 'y', '样本不足': 'n' };
+const W_ACT = (a) => (a.startsWith('开多') || a === '反手多' ? 'g' : a.startsWith('开空') || a === '反手空' ? 'r' : a === '加仓' ? 'y' : a === '止损' ? 'r' : 'n');
+const W_RES = { '跟入': 'b', '持仓中': 'b', '盈利': 'g', '亏损': 'r', '未跟': 'n' };
+const tag = (tone, text, title) => { const t = TONE[tone]; return `<span class="tag" style="background:${t[1]};color:${t[0]}"${title ? ` title="${esc(title)}"` : ''}>${esc(text)}</span>`; };
+const usd = (x) => (x == null ? '—' : (x < 0 ? '-' : '+') + '$' + (Math.abs(x) >= 1e6 ? (Math.abs(x) / 1e6).toFixed(2) + 'M' : Math.abs(x) >= 1e3 ? (Math.abs(x) / 1e3).toFixed(1) + 'K' : Math.abs(x).toFixed(0)));
+function wDays(p) { return p && p.start_ts ? Math.max(1, Math.ceil((Date.now() / 1000 - p.start_ts) / 86400)) : 0; }
+function renderWhaleTab() {
+  const D = S.whales;
+  if (!D) { $('wHero').innerHTML = '<span class="small muted">还没有数据（下一次采集后出现，统计每 5 分钟补 2 个大户，约 50 分钟补齐）。</span>'; return; }
+  const P = D.paper || {}, R = D.rules || {}, rows = D.stats || [];
+  const days = wDays(P);
+  $('wHero').style.cssText = 'background:#0f1d33;border-color:#1f6feb55';
+  $('wHero').innerHTML = `<span class="dot" style="background:#388bfd;width:10px;height:10px"></span><span class="h" style="color:#79c0ff">模拟中 · 不动真钱</span>
+    <span class="small" style="color:var(--tx2)">观察期第 ${days} / 30 天（${jst(P.start_ts, true)} 起，起点 ${num(P.start_px)}）。先统计大户战绩，再用纸面账户按我们看到的价格跟单。</span><span class="grow"></span><span class="small muted">更新 ${jst(D.updated)}</span>`;
+  const elig = rows.filter((r) => r.eligible).length, ready = rows.filter((r) => r.type).length;
+  const kc = (k, v, sub, color) => `<div class="kc"><span class="k">${k}</span><span class="v mono" style="color:${color || 'var(--tx)'}">${v}</span><span class="s">${sub}</span></div>`;
+  const col = (x) => (x == null ? 'var(--tx)' : x >= 0 ? '#56d364' : '#ff7b72');
+  $('wCards').innerHTML = kc('跟踪大户', `${rows.length} 个`, `已统计 ${ready} · 符合跟单条件 ${elig}`)
+    + kc('纸面账户', '$' + num(P.equity), `起始 $${num(R.capital)} · 1x 不加杠杆`)
+    + kc('跟单收益', sgn(P.ret, 2), '已扣滑点和手续费', col(P.ret))
+    + kc('同期持有 BTC', sgn(P.hold_ret, 2), '起点买入不动', col(P.hold_ret))
+    + kc('最大回撤', sgn(P.dd, 2), '纸面账户', P.dd <= -5 ? '#ff7b72' : '#f2cc60')
+    + kc('模拟成交', `${P.n_trades || 0} 笔`, `胜 ${P.wins || 0} · 负 ${P.losses || 0} · 持仓中 ${(P.open || []).length}`);
+  $('wFilter').innerHTML = ['全部', '方向性', '对冲 / 样本不足'].map((l) => `<button type="button" data-wf="${l}" class="${S.wf === l ? 'on' : ''}">${l}</button>`).join('');
+  const show = rows.filter((r) => S.wf === '全部' || (S.wf === '方向性' ? r.type === '方向性' : r.type && r.type !== '方向性'));
+  const head = '<div class="wRow head"><span>大户</span><span>当前 BTC 仓位</span><span>30 天已实现盈亏</span><span>胜率（笔数）</span><span>盈亏比</span><span>平均持仓</span><span>杠杆</span><span>类型</span><span>纸面跟单</span><span>是否跟</span></div>';
+  $('wTable').innerHTML = head + (show.length ? show.map((r) => {
+    const p = r.pos, long = p && p.szi > 0;
+    const posH = p ? `${tag(long ? 'g' : 'r', long ? '多' : '空')} <span class="mono">${num(Math.abs(p.szi), 1)}</span> <span class="small muted mono">@${num(p.entry)}</span>` : '<span class="small muted">无仓位</span>';
+    const hold = r.hold_h == null ? '—' : r.hold_h >= 48 ? (r.hold_h / 24).toFixed(1) + ' 天' : r.hold_h.toFixed(1) + ' 小时';
+    const pending = !r.type;
+    const follow = r.following ? tag('g', '跟单中') : r.eligible ? tag('b', '可跟 · 等信号') : pending ? tag('n', '统计中') : tag('n', '不跟', r.why_not);
+    return `<div class="wRow ${r.type && r.type !== '方向性' ? 'dim' : ''}">
+      <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:13px">${esc(r.label)}</b><a class="small mono" href="https://hyperbot.network/trader/${esc(r.addr)}" target="_blank" rel="noopener noreferrer">${esc(r.addr.slice(0, 6) + '…' + r.addr.slice(-4))} ↗</a></span>
+      <span>${posH}</span>
+      <span class="mono" style="color:${col(r.pnl30)};font-weight:600">${pending ? '…' : usd(r.pnl30)}</span>
+      <span class="mono">${r.win == null ? '—' : r.win + '%'}（${r.n == null ? '…' : r.n}）</span>
+      <span class="mono" style="color:${r.pf == null ? 'var(--mut)' : r.pf >= 1.5 ? '#56d364' : r.pf >= 1 ? 'var(--tx)' : '#ff7b72'}">${r.pf == null ? '—' : r.pf >= 99 ? '无亏损' : r.pf}</span>
+      <span class="mono muted">${hold}</span>
+      <span class="mono muted">${p && p.lev ? p.lev + 'x' : '—'}</span>
+      <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px">${r.type ? tag(W_TYPE[r.type], r.type, r.reason) : tag('n', '统计中')}${r.reason ? `<span class="small muted" style="font-size:11px;line-height:1.3">${esc(r.reason)}</span>` : ''}</span>
+      <span class="mono" style="color:${r.paper_pnl == null ? 'var(--mut2)' : col(r.paper_pnl)};font-weight:600">${r.paper_pnl == null ? '—' : usd(r.paper_pnl)}</span>
+      <span title="${esc(r.why_not || '')}">${follow}</span></div>`;
+  }).join('') : '<div class="small muted" style="padding:14px 18px">没有符合筛选的大户。</div>');
+  // equity curve
+  const cv = P.curve || [];
+  $('wLegend').innerHTML = '<span style="color:#f0a35e">━ 跟单</span>　<span style="color:#8b949e">━ 同期持有 BTC</span>　<span style="color:#79c0ff">┅ 定投计划（A 区未触发，空仓）</span>';
+  if (cv.length >= 2) {
+    const ys = cv.flatMap((c) => [c[1], c[2]]).concat([R.capital]);
+    let lo = Math.min(...ys), hi = Math.max(...ys); const pad = (hi - lo) * 0.1 || R.capital * 0.01; lo -= pad; hi += pad;
+    const t0 = cv[0][0], t1 = cv[cv.length - 1][0];
+    const X = (t) => ((t - t0) / (t1 - t0 || 1)) * 1000, Y = (v) => 200 - ((v - lo) / (hi - lo)) * 200;
+    const line = (i) => cv.map((c) => `${X(c[0]).toFixed(1)},${Y(c[i]).toFixed(1)}`).join(' ');
+    $('wCurve').innerHTML = `<svg viewBox="0 0 1000 200" preserveAspectRatio="none" width="100%" height="100%" role="img" aria-label="纸面账户净值与同期持有对比" style="position:absolute;inset:0">
+      <line x1="0" x2="1000" y1="${Y(R.capital)}" y2="${Y(R.capital)}" stroke="#79c0ff" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/>
+      <polyline fill="none" stroke="#8b949e" stroke-width="2" vector-effect="non-scaling-stroke" points="${line(2)}"/>
+      <polyline fill="none" stroke="#f0a35e" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${line(1)}"/></svg>
+      <span class="mono small" style="position:absolute;left:8px;top:6px;color:var(--mut2)">${jst(t0, true)} 起 · $${num(R.capital)}</span>
+      <span class="mono" style="position:absolute;right:8px;top:6px;font-size:12px;font-weight:700;color:#f0a35e">$${num(P.equity)} · ${sgn(P.ret, 2)}</span>`;
+  } else $('wCurve').innerHTML = '<div class="chartMsg">数据积累中（每小时记一个点）</div>';
+  const log = P.log || [];
+  $('wLog').innerHTML = log.length ? log.slice(0, S.wShown).map((a) => `<div class="wAct ${a.res === '跟入' ? 'hit' : ''}">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="mono" style="font-size:15px;font-weight:700">${jst(a.ts, true)}</span><span style="font-size:13px">${esc(a.who)}</span>${tag(W_ACT(a.act), a.act)}<span class="mono" style="font-size:13px">${esc(a.detail)}</span><span class="grow"></span>${tag(W_RES[a.res] || 'n', a.res)}</div>
+      <span class="small muted" style="line-height:1.55">${esc(a.ours)}</span></div>`).join('')
+    : '<div class="small muted">还没有大户动作。大户开仓、平仓、反手、加减仓超过 25% 时会出现在这里。</div>';
+  $('wMore').dataset.more = 'whale';
+  $('wMore').hidden = log.length <= S.wShown;
+  $('wMore').textContent = `更早记录（还有 ${Math.max(0, log.length - S.wShown)} 条）`;
+  const pc = (x) => (x * 100).toFixed(x < 0.001 ? 3 : 2).replace(/\.?0+$/, '') + '%';
+  $('wRules').innerHTML = [
+    ['跟谁', `「方向性」且 30 天已实现盈利、盈亏比 ≥ ${R.min_pf} 的大户；疑似对冲和样本不足的只统计`],
+    ['进场', '大户开仓、反手，或我们空仓时它加仓 ≥ 25%；在下一次采集（最多晚 5 分钟）按 Coinbase 价成交'],
+    ['成本', `滑点 ${pc(R.slippage)} + 手续费 ${pc(R.fee)}，每笔进出都扣`],
+    ['仓位', `每个大户 ${Math.round(R.per_whale * 100)}% 资金（$${num(R.capital * R.per_whale)}），1x 不加杠杆，最多同时 ${Math.round(1 / R.per_whale)} 笔`],
+    ['离场', `大户平仓或反手就平；单笔亏损 ${Math.round(R.stop * 100)}% 强制止损，止损后等它重新开仓才再跟`],
+    ['对比', '同期持有 BTC；定投计划 A 区未触发时视为空仓'],
+  ].map(([k, v]) => `<div class="rule"><span class="k">${k}</span><span>${v}</span></div>`).join('');
+  $('wGates').innerHTML = [
+    ['观察满 30 天', `${days} / 30`, days >= 30],
+    ['至少 20 笔模拟成交', `${P.n_trades || 0} / 20`, (P.n_trades || 0) >= 20],
+    ['跟单收益跑赢同期持有', P.ret != null ? `${sgn(P.ret, 1)} vs ${sgn(P.hold_ret, 1)}` : '—', P.ret > P.hold_ret],
+    ['最大回撤 < 10%', sgn(P.dd, 1), P.dd > -10],
+  ].map(([n, v, ok]) => `<div class="sig"><span class="c ${ok ? 'ok' : ''}"></span><span style="flex:1 1 auto">${n}</span><span class="mono small muted">${v}</span></div>`).join('');
+}
+
 // ---------------------------------------------------------------- events
 document.addEventListener('click', async (ev) => {
   const b = ev.target.closest('button,[data-go]'); if (!b) return;
@@ -588,6 +675,9 @@ document.addEventListener('click', async (ev) => {
   else if (d.more === 'usdt') { S.usdtShown += 4; renderUsdt(); }
   else if (d.more === 'old') { S.oldShown += 6; renderOldSide(); }
   else if (d.more === 'voices') { S.voicesShown += 6; renderVoices(); }
+  else if (d.more === 'whale') { S.wShown += 10; renderWhaleTab(); }
+  else if (d.wf) { S.wf = d.wf; renderWhaleTab(); }
+  else if (d.goWhale) { S.tab = 'whale'; store.set('tab', S.tab); renderAll(); window.scrollTo({ top: 0 }); }
   else if (d.tg) {
     S.set[d.tg] = !S.set[d.tg];
     if (d.tg === 'notify' && S.set.notify && 'Notification' in window && Notification.permission === 'default') {
@@ -632,7 +722,8 @@ function detectNew() {
 
 async function poll() {
   S.errs = [];
-  const [w, f, c, v] = await Promise.allSettled([getJSON('web.json'), getJSON('feed.json'), getJSON('chain.json'), getJSON('verified.json')]);
+  const [w, f, c, v, wh] = await Promise.allSettled([getJSON('web.json'), getJSON('feed.json'), getJSON('chain.json'), getJSON('verified.json'), getJSON('whales.json')]);
+  if (wh.status === 'fulfilled') S.whales = wh.value;
   if (v.status === 'fulfilled') S.verified = v.value;
   if (w.status === 'fulfilled') S.web = w.value; else S.errs.push('web');
   if (f.status === 'fulfilled') S.feed = f.value; else if (!S.feed) S.feed = { reports: [] };
@@ -647,6 +738,7 @@ function renderAll() {
   if (S.tab === 'main') { renderPrice(); renderSignals(); renderWhales(); renderUsg(); renderCrypto(); renderFeed(); renderVoices(); }
   if (S.tab === 'usdt') renderUsdt();
   if (S.tab === 'old') { renderOld(); renderOldSide(); }
+  if (S.tab === 'whale') renderWhaleTab();
 }
 
 // ---------------------------------------------------------------- boot
