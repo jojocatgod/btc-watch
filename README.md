@@ -87,6 +87,14 @@ AI 判断时参考的事件背景、市场背景和事件日历都放在这里�
 | `CLAUDE_CODE_OAUTH_TOKEN` | 在自己的电脑上执行 `claude setup-token` 得到的令牌（约一年有效） |
 | `PLAN_CONTEXT` | 持仓与计划的文字说明（只存在密钥里，不会出现在 repo 中） |
 
+## 定时触发
+
+GitHub 自带的定时任务在这个仓库上只有大约每 6 小时触发一次，所以改由 **cron-job.org** 准时触发：
+- `btc-watch collect`：每 5 分钟，POST `…/actions/workflows/collect.yml/dispatches`，body `{"ref":"main"}`
+- `btc-watch analyze`：每小时第 33 分（Asia/Tokyo），POST `…/actions/workflows/analyze.yml/dispatches`，body `{"ref":"main","inputs":{"mode":"auto"}}`
+- 请求头：`Authorization: Bearer <细粒度令牌，只限本仓库、Actions 读写>`、`Accept: application/vnd.github+json`、`X-GitHub-Api-Version: 2022-11-28`、`Content-Type: application/json`
+- 令牌 2027-12-06 到期，需要提前更换。collect 保留 GitHub 自带排程当备份；analyze 只由 cron-job.org 触发。
+
 ## 看盘网页
 
 地址：https://jojocatgod.github.io/btc-watch/

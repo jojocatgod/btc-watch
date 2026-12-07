@@ -1,8 +1,9 @@
 name: analyze 
 
+# Triggered every hour at :33 (Asia/Tokyo) by cron-job.org via workflow_dispatch.
+# GitHub's own schedule was dropped: it only fired about every 6 hours on this repo.
+# Mode "auto" = daily brief at 08:33 JST, hourly check otherwise.
 on:
-  schedule:
-    - cron: "33 * * * *"   # every hour at :33 (UTC); 23:33 UTC = 08:33 JST daily brief
   workflow_dispatch:
     inputs:
       mode:

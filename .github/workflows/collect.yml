@@ -2,7 +2,7 @@ name: collect
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/5 * * * *"  # backup only; cron-job.org triggers every 5 min
   workflow_dispatch: {}
 
 permissions:
