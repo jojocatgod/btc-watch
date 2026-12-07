@@ -57,6 +57,57 @@ def open_issue(title, body, label):
         return None
 
 
+def comment_issue(num, body):
+    token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        print(f"[comment-dry-run] #{num}")
+        return
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/issues/{num}/comments",
+        data=json.dumps({"body": body[:60000]}).encode(),
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "User-Agent": "btc-watch"})
+    try:
+        urllib.request.urlopen(req, timeout=20).read()
+    except urllib.error.HTTPError as e:
+        print(f"[warn] comment failed: {e.code}", file=sys.stderr)
+
+
+def apply_reverify(items, now):
+    """Hourly AI re-check of alerts still marked 待定 in data/verified.json.
+    A changed verdict updates every key of that alert and is posted on its Issue."""
+    path = os.path.join(ROOT, "data", "verified.json")
+    try:
+        ver = json.load(open(path, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return []
+    done = []
+    for it in (items or [])[:10]:
+        if not isinstance(it, dict):
+            continue
+        key, verdict = str(it.get("key", "")), it.get("verdict")
+        note = _s(it.get("note"), 120)
+        if key not in ver or verdict not in ("排除", "待定", "属实") or re.search(PERSONAL_RE, note):
+            continue
+        old = ver[key]
+        if old.get("verdict") != "待定" or verdict == "待定":
+            continue
+        issue = old.get("issue")
+        for k, v in ver.items():
+            if v.get("issue") == issue:
+                v.update({"verdict": verdict, "note": note or v.get("note", ""), "ts": int(now.timestamp()),
+                          "rechecked": True})
+        tag = {"排除": "🟢 已排除", "属实": "🔴 属实"}[verdict]
+        if issue:
+            comment_issue(issue, f"## 🔁 复查结果：{tag}\n\n{note}\n\n"
+                                 f"<sub>btc-watch 每小时 AI 巡检复查 · {now:%Y-%m-%d %H:%M} 东京时间</sub>\n")
+        done.append(key)
+    if done:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(ver, f, ensure_ascii=False, indent=1)
+    return done
+
+
 def redact(report):
     """Remove the personal holdings section before anything is published.
 
@@ -140,7 +191,7 @@ def build_card(report, kind):
     fl = first_line(report)
     lv = "高" if "🔴" in fl else "中" if "🟡" in fl else "低"
     fallback = {"level": lv, "cells": [{"k": "摘要", "v": _s(fl, 60), "sub": ""}],
-                "signals": [], "regime": None, "range": None, "usdt": {"level": None, "news": []}, "old": {"news": []}, "flow": {"news": []}, "crypto": {"level": None, "summary": "", "news": []}, "fallback": True}
+                "signals": [], "regime": None, "range": None, "usdt": {"level": None, "news": []}, "old": {"news": []}, "flow": {"news": []}, "voices": {"news": []}, "crypto": {"level": None, "summary": "", "news": []}, "fallback": True}
     raw = read(os.path.join(OUT, "card.json")).strip()
     if raw.startswith("```"):
         raw = raw.strip("`").split("\n", 1)[-1]
@@ -163,6 +214,7 @@ def build_card(report, kind):
                      "news": _news((c.get("usdt") or {}).get("news"))},
             "old": {"news": _news((c.get("old") or {}).get("news"))},
             "flow": {"news": _news((c.get("flow") or {}).get("news"))},
+            "voices": {"news": _news((c.get("voices") or {}).get("news"))},
             "crypto": {"level": (c.get("crypto") or {}).get("level") if (c.get("crypto") or {}).get("level") in ("无", "A4", "A3", "A2", "A1") else None,
                        "summary": _s((c.get("crypto") or {}).get("summary"), 80),
                        "news": _news((c.get("crypto") or {}).get("news"))},
@@ -181,7 +233,7 @@ def update_feed(card, kind, model, now, report):
              "kind": kind, "model": model, "title": _s(first_line(report), 120),
              "level": card["level"], "cells": card["cells"], "signals": card["signals"]}
     feed["reports"] = ([entry] + feed.get("reports", []))[:120]
-    for key in ("usdt", "old", "flow", "crypto"):
+    for key in ("usdt", "old", "flow", "crypto", "voices"):
         seen = {(n["url"], n["text"]) for n in feed.get(key + "_news", [])}
         fresh = [dict(n, ts=entry["ts"]) for n in card[key]["news"] if (n["url"], n["text"]) not in seen]
         feed[key + "_news"] = (fresh + feed.get(key + "_news", []))[:80]
@@ -252,6 +304,11 @@ def main():
         f.write(f"\n## {now:%H:%M} · {kind} · {model}\n\n{report}\n")
 
     card, card_status = build_card(report, kind)
+    try:
+        raw_card = json.loads(read(os.path.join(OUT, "card.json")) or "{}")
+        status["reverify"] = apply_reverify(raw_card.get("reverify"), now)
+    except Exception as e:  # noqa: BLE001
+        status["reverify"] = f"error: {e}"
     update_feed(card, kind, model, now, report)
     status["card"] = card_status
     with open(os.path.join(RUNS, "last_analyze.json"), "w", encoding="utf-8") as f:

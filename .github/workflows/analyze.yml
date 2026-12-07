@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "btc-watch-bot"
           git config user.email "btc-watch-bot@users.noreply.github.com"
-          git add data/reports data/runs data/context.md data/feed.json
+          git add data/reports data/runs data/context.md data/feed.json data/verified.json
           if git diff --cached --quiet; then
             echo "no changes"
           else

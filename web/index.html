@@ -6,7 +6,7 @@
 <title>btc-watch 看盘</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -46,13 +46,20 @@
         </div>
       </section>
 
-      <section class="card feedCard" aria-label="AI 消息流">
+      <div class="lowerRow">
+      <section class="card feedCard feedMain" aria-label="AI 消息流">
         <div class="feedBar">
           <span class="dot" style="background:#3fb950"></span>
           <span id="feedInfo" class="small muted">自动刷新 · 每小时 :33 后拉取</span>
         </div>
         <div id="feed" class="feedList"></div>
       </section>
+      <section class="card voicesCard" aria-label="公开言论">
+        <div class="rowBetween"><h2>公开言论</h2><span class="small muted">名人 · OG · 矿企</span></div>
+        <div class="small muted">加密媒体报道里提到的发言，每 5 分钟更新；带「AI 解读」的是每小时巡检挑出的重点。</div>
+        <div id="voices" class="list"></div>
+      </section>
+      </div>
     </main>
 
     <aside class="colSide">
@@ -144,6 +151,6 @@
 </div>
 
 <footer class="foot small muted">数据：Coinbase · Deribit · Hyperliquid · DefiLlama · alternative.me · mempool.space · 图表：<a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts™</a></footer>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

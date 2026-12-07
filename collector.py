@@ -9,6 +9,7 @@ Runs every 5 minutes on GitHub Actions. Uses only the Python standard library.
 """
 
 import json
+import re
 import os
 import sys
 import time
@@ -162,6 +163,47 @@ def fetch_usdt_hist():
     return [[int(t / 1000), round(p, 5)] for t, p in j["prices"]]
 
 
+def fetch_voices(state):
+    """Crypto-news RSS headlines that mention watched people (OGs, CEOs, big miners).
+    Returns the stored list (newest first). Errors per feed are tolerated."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    cfg = CFG.get("voices") or {}
+    items = {v["link"]: v for v in state.get("voices", [])}
+    ok = 0
+    for url in cfg.get("feeds", []):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=15) as r:
+                root = ET.fromstring(r.read())
+            ok += 1
+        except Exception:  # noqa: BLE001
+            continue
+        src = url.split("/")[2].replace("www.", "")
+        for it in root.iter("item"):
+            title = (it.findtext("title") or "").strip()
+            link = (it.findtext("link") or "").strip()
+            desc = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")
+            if not title or not link.startswith("https://") or link in items:
+                continue
+            text = f" {title} {desc[:400]} "
+            who = [p for p in cfg.get("people", []) if any(m in text for m in p["match"])]
+            if not who:
+                continue
+            try:
+                ts = int(parsedate_to_datetime(it.findtext("pubDate")).timestamp())
+            except Exception:  # noqa: BLE001
+                ts = int(time.time())
+            items[link] = {"ts": ts, "who": [w["name"] for w in who][:3], "tag": who[0]["tag"],
+                           "title": title[:200], "src": src, "link": link}
+    if not ok:
+        raise RuntimeError("no voice feed reachable")
+    keep = time.time() - 7 * 86400
+    out = sorted((v for v in items.values() if v["ts"] >= keep), key=lambda v: -v["ts"])[:60]
+    state["voices"] = out
+    return out
+
+
 def fetch_kraken_usdt_pair():
     # BTC priced in USDT on Kraken, used for an approximate Coinbase premium
     j = http_json("https://api.kraken.com/0/public/Ticker?pair=XBTUSDT")
@@ -312,6 +354,7 @@ def main():
     kr = safe("kraken", fetch_kraken_usdt_pair, errors)
     c1h = safe("coinbase1h", fetch_candles_1h, errors) or []
     uh = safe("usdthist", fetch_usdt_hist, errors) or []
+    voices = safe("voices", lambda: fetch_voices(st), errors) or st.get("voices", [])
 
     price = c5[-1]["c"] if c5 else (der.get("mark") or hl.get("mark"))
     if price is None:
@@ -471,6 +514,10 @@ def main():
     e1 = evt_line(3600)
     if e1:
         lines.append("EVT1h " + e1)
+    vs = [v for v in (voices or []) if v["ts"] >= now_ts - 6 * 3600][:6]
+    if vs:
+        lines.append("VOICES " + "｜".join(
+            f"{datetime.fromtimestamp(v['ts'], JST):%H:%M} {'/'.join(v['who'])}: {v['title'][:90]}" for v in vs))
     e24 = evt_line(86400)
     if e24 and e24 != e1:
         lines.append("EVT24h " + e24)
@@ -504,6 +551,7 @@ def main():
         "events24h": [e for e in st["events"] if e["ts"] >= now_ts - 86400][-40:],
         "old": old and {k: old[k] for k in ("height", "n24", "btc24", "sat30")},
         # 7-day USDT line: CoinGecko history, falling back to our own samples
+        "voices": voices[:20],
         "usdt_hist": uh or [[s_["ts"], s_["usdt"]] for s_ in st["samples"] if s_.get("usdt")][-500:],
         "errors": errors,
     }

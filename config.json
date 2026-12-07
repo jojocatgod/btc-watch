@@ -1,37 +1,228 @@
 {
-  "zones": {
-    "A": [37000, 40000],
-    "B": [34000, 36000],
-    "C": [28000, 31000]
-  },
-  "alert_levels": [52900, 40000, 38500, 37000, 36000, 35000, 34000, 31000, 30000, 28000],
-  "level_notes": {
-    "52900": "全市场平均持币成本线（预备金条件之一）",
-    "40000": "A 区上缘",
-    "38500": "A 区限价单",
-    "37000": "A 区下缘",
-    "36000": "B 区上缘",
-    "35000": "B 区限价单",
-    "34000": "B 区下缘",
-    "31000": "C 区上缘",
-    "30000": "C 区限价单",
-    "28000": "C 区下缘"
-  },
-  "thresholds": {
-    "move_5m_pct": 2.0,
-    "move_1h_pct": 4.0,
-    "oi_drop_1h_pct": 8.0,
-    "dvol_jump_24h": 15.0,
-    "usdt_depeg_price": 0.995,
-    "usdt_daily_drop_pct": 1.2
-  },
-  "cooldown_minutes": {
-    "level": 360,
-    "move": 60,
-    "oi": 120,
-    "usdt": 180,
-    "new_low": 240,
-    "dvol": 360
-  },
-  "history_days": 7
+ "zones": {
+  "A": [
+   37000,
+   40000
+  ],
+  "B": [
+   34000,
+   36000
+  ],
+  "C": [
+   28000,
+   31000
+  ]
+ },
+ "alert_levels": [
+  52900,
+  40000,
+  38500,
+  37000,
+  36000,
+  35000,
+  34000,
+  31000,
+  30000,
+  28000
+ ],
+ "level_notes": {
+  "52900": "全市场平均持币成本线（预备金条件之一）",
+  "40000": "A 区上缘",
+  "38500": "A 区限价单",
+  "37000": "A 区下缘",
+  "36000": "B 区上缘",
+  "35000": "B 区限价单",
+  "34000": "B 区下缘",
+  "31000": "C 区上缘",
+  "30000": "C 区限价单",
+  "28000": "C 区下缘"
+ },
+ "thresholds": {
+  "move_5m_pct": 2.0,
+  "move_1h_pct": 4.0,
+  "oi_drop_1h_pct": 8.0,
+  "dvol_jump_24h": 15.0,
+  "usdt_depeg_price": 0.995,
+  "usdt_daily_drop_pct": 1.2
+ },
+ "cooldown_minutes": {
+  "level": 360,
+  "move": 60,
+  "oi": 120,
+  "usdt": 180,
+  "new_low": 240,
+  "dvol": 360
+ },
+ "history_days": 7,
+ "voices": {
+  "feeds": [
+   "https://www.coindesk.com/arc/outboundfeeds/rss/",
+   "https://cointelegraph.com/rss",
+   "https://decrypt.co/feed",
+   "https://www.theblock.co/rss.xml",
+   "https://bitcoinmagazine.com/.rss/full/"
+  ],
+  "people": [
+   {
+    "name": "Michael Saylor",
+    "tag": "Strategy",
+    "match": [
+     "Saylor"
+    ]
+   },
+   {
+    "name": "赵长鹏 CZ",
+    "tag": "币安创始人",
+    "match": [
+     "Changpeng",
+     "CZ "
+    ]
+   },
+   {
+    "name": "Vitalik Buterin",
+    "tag": "以太坊",
+    "match": [
+     "Vitalik",
+     "Buterin"
+    ]
+   },
+   {
+    "name": "Adam Back",
+    "tag": "Blockstream / OG",
+    "match": [
+     "Adam Back"
+    ]
+   },
+   {
+    "name": "Jack Dorsey",
+    "tag": "Block",
+    "match": [
+     "Dorsey"
+    ]
+   },
+   {
+    "name": "Samson Mow",
+    "tag": "JAN3",
+    "match": [
+     "Samson Mow"
+    ]
+   },
+   {
+    "name": "Larry Fink",
+    "tag": "BlackRock",
+    "match": [
+     "Larry Fink",
+     "Fink"
+    ]
+   },
+   {
+    "name": "Cathie Wood",
+    "tag": "ARK",
+    "match": [
+     "Cathie Wood"
+    ]
+   },
+   {
+    "name": "Arthur Hayes",
+    "tag": "BitMEX 创始人",
+    "match": [
+     "Arthur Hayes"
+    ]
+   },
+   {
+    "name": "Brian Armstrong",
+    "tag": "Coinbase",
+    "match": [
+     "Brian Armstrong"
+    ]
+   },
+   {
+    "name": "Paolo Ardoino",
+    "tag": "Tether",
+    "match": [
+     "Ardoino"
+    ]
+   },
+   {
+    "name": "Peter Schiff",
+    "tag": "黄金派",
+    "match": [
+     "Schiff"
+    ]
+   },
+   {
+    "name": "Elon Musk",
+    "tag": "特斯拉",
+    "match": [
+     "Elon Musk",
+     "Musk"
+    ]
+   },
+   {
+    "name": "Donald Trump",
+    "tag": "美国总统",
+    "match": [
+     "Trump"
+    ]
+   },
+   {
+    "name": "吴忌寒 Jihan Wu",
+    "tag": "矿业",
+    "match": [
+     "Jihan Wu"
+    ]
+   },
+   {
+    "name": "Fred Thiel",
+    "tag": "MARA 矿企",
+    "match": [
+     "Fred Thiel",
+     "MARA"
+    ]
+   },
+   {
+    "name": "Jason Les",
+    "tag": "Riot 矿企",
+    "match": [
+     "Jason Les",
+     "Riot Platforms"
+    ]
+   },
+   {
+    "name": "CleanSpark",
+    "tag": "矿企",
+    "match": [
+     "CleanSpark"
+    ]
+   },
+   {
+    "name": "Peter Todd",
+    "tag": "比特币开发者",
+    "match": [
+     "Peter Todd"
+    ]
+   },
+   {
+    "name": "Luke Dashjr",
+    "tag": "比特币开发者",
+    "match": [
+     "Dashjr"
+    ]
+   },
+   {
+    "name": "Nic Carter",
+    "tag": "Castle Island",
+    "match": [
+     "Nic Carter"
+    ]
+   },
+   {
+    "name": "Satoshi",
+    "tag": "中本聪相关",
+    "match": [
+     "Satoshi"
+    ]
+   }
+  ]
+ }
 }

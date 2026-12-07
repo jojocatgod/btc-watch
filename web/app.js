@@ -41,7 +41,7 @@ const S = {
   set: Object.assign({ sound: false, notify: false, yellow: false, hl: '#141a22', pageSize: 3, auto: true, iv: '1H' }, store.get('settings', {})),
   layers: Object.assign({ zones: true, alerts: true, low: true, vol: true }, store.get('layers', {})),
   web: null, feed: null, chain: null,
-  shown: null, usdtShown: 4, oldShown: 6,
+  shown: null, usdtShown: 4, oldShown: 6, voicesShown: 6,
   seen: Object.assign({ report: 0, evt: 0 }, store.get('seen', {})),
   acked: store.get('acked', []),
   newTs: 0, nextPoll: 0, errs: [],
@@ -119,7 +119,7 @@ function renderTabs() {
   $('satBanner').innerHTML = ua.length ? (() => {
     const e = ua[ua.length - 1];
     return `<div class="banner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff7b72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v4M12 18h.01"></path></svg>
-      <strong>中本聪钱包异动</strong><span>区块 #${num(e.h)} 花费了区块 #${num(e.ph)} 的 ${num(e.btc, 2)} BTC 挖矿奖励（共 ${ua.length} 笔未确认）</span>
+      <strong>中本聪钱包异动</strong><span>区块 #${num(e.h)} 花费了区块 #${num(e.ph)} 的 ${num(e.btc, 2)} BTC 挖矿奖励（共 ${ua.length} 笔未确认）${(() => { const v = (S.verified || {})[e.txid]; return v ? ` · AI 核实：${v.verdict}${v.verdict === '待定' ? '（每小时复查）' : ''}` : ' · AI 核实中'; })()}</span>
       <span class="grow"></span><button type="button" class="btn" data-go="old">查看详情</button><button type="button" class="btn" data-ack="1">已知晓</button></div>`;
   })() : '';
 }
@@ -197,7 +197,7 @@ function oldItems() {
   const evs = (S.chain && S.chain.events) || [];
   return evs.map((e) => {
     const sat = isSat(e); const v = (S.verified || {})[e.txid];
-    return { ts: e.ts, t: jst(e.ts, true), lv: sat ? '高' : '中', tag: sat ? '疑似中本聪' : v && v.verdict === '排除' ? 'AI 已排除中本聪' : e.label.replace(/（.*?）/, ''),
+    return { ts: e.ts, t: jst(e.ts, true), lv: sat ? '高' : '中', tag: sat ? (v && v.verdict === '待定' ? '疑似中本聪 · AI 待定，每小时复查' : v && v.verdict === '属实' ? '疑似中本聪 · AI 核实属实' : '疑似中本聪 · AI 核实中') : v && v.verdict === '排除' ? 'AI 已排除中本聪' : e.label.replace(/（.*?）/, ''),
       amt: num(e.btc, e.btc < 100 ? 2 : 0) + ' BTC', text: `区块 #${num(e.ph)}（${e.year} 年）的币于区块 #${num(e.h)} 被花费` + (v && v.note ? `。核实：${v.note}` : ''),
       src: 'mempool.space', url: 'https://mempool.space/tx/' + e.txid, url2: 'https://blockstream.info/tx/' + e.txid };
   }).concat(((S.feed && S.feed.old_news) || []).map((n) => ({ ts: n.ts, t: n.t || (n.ts ? jst(n.ts, true) : ''), lv: n.lv, tag: '新闻', amt: '', text: n.text, src: n.src, url: n.url })))
@@ -215,6 +215,23 @@ function renderOldSide() {
       <span class="x">${esc(n.text)}</span>
       <div style="display:flex;gap:12px;flex-wrap:wrap">${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}${safeUrl(n.url2) ? `<a class="small" href="${esc(n.url2)}" target="_blank" rel="noopener noreferrer">备用：blockstream.info ↗</a>` : ''}</div></article>`;
   }).join('') + (all.length > S.oldShown ? `<button type="button" class="more" data-more="old">更早消息（还有 ${all.length - S.oldShown} 条）</button>` : '') : '<div class="small muted">30 天内没有远古币被花费。</div>';
+}
+const AV_COLORS = ['#79c0ff', '#d2a8ff', '#ffa657', '#56d364', '#f2cc60', '#ff7b72', '#a5d6ff'];
+function initials(n) { const w = String(n).replace(/[^A-Za-z\u4e00-\u9fff ]/g, '').trim().split(/\s+/); return /[\u4e00-\u9fff]/.test(w[0] || '') ? w[0].slice(0, 1) : ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
+function renderVoices() {
+  const rss = ((S.web && S.web.voices) || []).map((v) => ({ ts: v.ts, who: v.who[0], tag: v.tag, more: v.who.slice(1), text: v.title, src: v.src, url: v.link, ai: false }));
+  const ai = ((S.feed && S.feed.voices_news) || []).map((n) => ({ ts: n.ts || 0, who: (String(n.text).split(/[:：]/)[0] || '').slice(0, 24), tag: 'AI 解读', more: [], text: n.text, src: n.src, url: n.url, ai: true, lv: n.lv }));
+  const all = ai.concat(rss).sort((a, b) => b.ts - a.ts).slice(0, S.voicesShown);
+  const total = ai.length + rss.length;
+  $('voices').innerHTML = all.length ? all.map((v) => {
+    const col = v.ai ? TONE[LV_TONE[v.lv] || 'y'][0] : AV_COLORS[Math.abs([...v.who].reduce((h, c) => h * 31 + c.charCodeAt(0), 7)) % AV_COLORS.length];
+    const u = safeUrl(v.url);
+    return `<article class="vc"><span class="av" style="background:${col}">${esc(v.ai ? 'AI' : initials(v.who))}</span><div class="body">
+      <div class="nm"><b>${esc(v.who)}</b><span class="tg"${v.ai ? ` style="color:${col}"` : ''}>${esc(v.tag)}</span>${v.more.length ? `<span class="small muted">+ ${esc(v.more.join('、'))}</span>` : ''}</div>
+      <span class="ttl">${esc(v.text)}</span>
+      <div class="meta"><span class="mono">${v.ts ? jst(v.ts, true) : ''}</span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(v.src || '来源')} ↗</a>` : ''}</div></div></article>`;
+  }).join('') + (total > S.voicesShown ? `<button type="button" class="more" data-more="voices">更早（还有 ${total - S.voicesShown} 条）</button>` : '')
+    : '<div class="small muted">7 天内没有抓到相关报道。</div>';
 }
 const CRYPTO_LV = { '无': ['g', '无新消息'], A4: ['y', 'A4 新传言'], A3: ['y', 'A3 值得知道'], A2: ['g', 'A2 利好'], A1: ['r', 'A1 紧急'] };
 function renderCrypto() {
@@ -393,18 +410,45 @@ function renderUsdt() {
   const hist = (S.web.usdt_hist || []).filter((x) => x[1]);
   const box = $('usdtChart');
   if (hist.length < 2) { box.innerHTML = '<div class="small muted">数据积累中…</div>'; } else {
-    const lo = Math.min(0.993, ...hist.map((x) => x[1])), hi = Math.max(1.001, ...hist.map((x) => x[1]));
+    // zoom to the data (always keeping the 0.999 line); the 0.995 line shows only when the price gets near it
+    const lo = Math.min(0.9975, ...hist.map((x) => x[1])) - 0.0004, hi = Math.max(1.0003, ...hist.map((x) => x[1])) + 0.0002;
+    const show995 = lo <= 0.995;
     const t0 = hist[0][0], t1 = hist[hist.length - 1][0];
     const X = (t) => ((t - t0) / Math.max(1, t1 - t0)) * 1000, Y = (v) => ((hi - v) / (hi - lo)) * 220;
     const pts = hist.map((x) => `${X(x[0]).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' ');
     box.innerHTML = `<svg viewBox="0 0 1000 220" preserveAspectRatio="none" width="100%" height="100%" role="img" aria-label="USDT 7 天价格">
-      <rect x="0" y="${Y(0.999)}" width="1000" height="${Y(0.995) - Y(0.999)}" fill="rgba(227,166,58,.08)"></rect>
-      <rect x="0" y="${Y(0.995)}" width="1000" height="${220 - Y(0.995)}" fill="rgba(248,81,73,.07)"></rect>
+      <rect x="0" y="${Y(0.999)}" width="1000" height="${Math.max(0, Math.min(220, Y(0.995)) - Y(0.999))}" fill="rgba(227,166,58,.08)"></rect>
+      ${show995 ? `<rect x="0" y="${Y(0.995)}" width="1000" height="${220 - Y(0.995)}" fill="rgba(248,81,73,.07)"></rect>` : ''}
       <line x1="0" x2="1000" y1="${Y(0.999)}" y2="${Y(0.999)}" stroke="#e3a63a" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"></line>
-      <line x1="0" x2="1000" y1="${Y(0.995)}" y2="${Y(0.995)}" stroke="#f85149" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"></line>
+      ${show995 ? `<line x1="0" x2="1000" y1="${Y(0.995)}" y2="${Y(0.995)}" stroke="#f85149" stroke-dasharray="6 6" vector-effect="non-scaling-stroke"></line>` : ''}
       <polyline fill="none" stroke="#e6edf3" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"></polyline></svg>
       <span class="small" style="position:absolute;right:6px;top:${Y(0.999) - 16}px;color:#f2cc60">0.999</span>
-      <span class="small" style="position:absolute;right:6px;top:${Y(0.995) - 16}px;color:#ff7b72">0.995</span>`;
+      ${show995 ? `<span class="small" style="position:absolute;right:6px;top:${Y(0.995) - 16}px;color:#ff7b72">0.995</span>` : '<span class="small" style="position:absolute;right:6px;bottom:4px;color:#ff7b72">0.995 红线在图表下方</span>'}
+      <span class="small mono" style="position:absolute;left:6px;top:2px;color:#6e7681">${hi.toFixed(4)}</span><span class="small mono" style="position:absolute;left:6px;bottom:4px;color:#6e7681">${lo.toFixed(4)}</span>
+      <div class="vline" hidden></div><div class="hdot" hidden></div><div class="tip" hidden></div>`;
+    box._hover = { hist, X, Y };
+    if (!box._bound) {
+      box._bound = true;
+      const move = (ev) => {
+        const h = box._hover; if (!h) return;
+        const r = box.getBoundingClientRect();
+        const fx = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * 1000;
+        let best = h.hist[0];
+        for (const p of h.hist) if (Math.abs(h.X(p[0]) - fx) < Math.abs(h.X(best[0]) - fx)) best = p;
+        const px = (h.X(best[0]) / 1000) * r.width, py = (h.Y(best[1]) / 220) * r.height;
+        const vl = box.querySelector('.vline'), dt = box.querySelector('.hdot'), tp = box.querySelector('.tip');
+        vl.hidden = dt.hidden = tp.hidden = false;
+        vl.style.left = px + 'px'; dt.style.left = px + 'px'; dt.style.top = py + 'px';
+        const c = best[1] < 0.995 ? '#ff7b72' : best[1] < 0.999 ? '#f2cc60' : '#56d364';
+        tp.innerHTML = `<div class="mono" style="font-size:14px;font-weight:700;color:${c}">$${best[1].toFixed(4)}</div><div class="muted">${jst(best[0], true)} JST</div>`;
+        const tw = tp.offsetWidth;
+        tp.style.left = (px + 12 + tw > r.width ? px - 12 - tw : px + 12) + 'px';
+        tp.style.top = Math.max(0, Math.min(r.height - 44, py - 22)) + 'px';
+      };
+      const hide = () => box.querySelectorAll('.vline,.hdot,.tip').forEach((e) => { e.hidden = true; });
+      box.addEventListener('pointermove', move);
+      box.addEventListener('pointerleave', hide);
+    }
   }
   const news = (S.feed && S.feed.usdt_news) || [];
   $('usdtNews').innerHTML = newsHtml(news.slice(0, S.usdtShown), 'AI 每小时分析时发现的新消息会出现在这里。')
@@ -491,6 +535,7 @@ document.addEventListener('click', async (ev) => {
   else if (d.more === 'feed') { S.shown += 2; renderFeed(); }
   else if (d.more === 'usdt') { S.usdtShown += 4; renderUsdt(); }
   else if (d.more === 'old') { S.oldShown += 6; renderOldSide(); }
+  else if (d.more === 'voices') { S.voicesShown += 6; renderVoices(); }
   else if (d.tg) {
     S.set[d.tg] = !S.set[d.tg];
     if (d.tg === 'notify' && S.set.notify && 'Notification' in window && Notification.permission === 'default') {
@@ -547,7 +592,7 @@ async function poll() {
 }
 function renderAll() {
   renderHeader(); renderTabs(); renderChartBar();
-  if (S.tab === 'main') { renderPrice(); renderSignals(); renderCrypto(); renderFeed(); }
+  if (S.tab === 'main') { renderPrice(); renderSignals(); renderCrypto(); renderFeed(); renderVoices(); }
   if (S.tab === 'usdt') renderUsdt();
   if (S.tab === 'old') { renderOld(); renderOldSide(); }
 }

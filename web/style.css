@@ -112,3 +112,16 @@ h2{margin:0;font-size:15px;font-weight:600}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .grid2[hidden]{display:none}
 .rb{padding:8px 10px;border-radius:8px}.rb .k{font-size:11px}.rb .v{font-size:15px;font-weight:700}
+.lowerRow{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.feedMain{flex:999 1 480px;min-width:0}
+.voicesCard{flex:1 1 280px;min-width:0;max-width:100%}
+.vc{display:flex;gap:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.av{width:32px;height:32px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0d1117}
+.vc .body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.vc .nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.vc .nm b{font-size:13px}.vc .tg{white-space:nowrap;font-size:11px;color:var(--mut);background:#161b22;padding:1px 7px;border-radius:999px}
+.vc .ttl{font-size:13px;line-height:1.55;color:var(--tx2)}
+.vc .meta{display:flex;gap:10px;font-size:11px;color:var(--mut2)}
+.tip{position:absolute;pointer-events:none;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:6px 9px;font-size:12px;white-space:nowrap;z-index:4}
+.vline{position:absolute;top:0;bottom:0;width:1px;background:#8b949e;pointer-events:none}
+.hdot{position:absolute;width:9px;height:9px;border-radius:50%;background:#e6edf3;border:2px solid #0d1117;transform:translate(-50%,-50%);pointer-events:none}
