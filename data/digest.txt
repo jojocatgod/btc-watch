@@ -1,17 +1,17 @@
-#BTC v1 2026-12-08T05:50+09
-P 47572 h47849 l47465 1h-0.4 24h+1.9 7d-20.1
-P5m 47773,47641,47680,47690,47619,47526,47629,47652,47521,47708,47603,47572
-D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47494
+#BTC v1 2026-12-08T05:55+09
+P 47510 h47815 l47450 1h-0.3 24h+1.6 7d-20.2
+P5m 47680,47690,47619,47526,47629,47652,47521,47708,47603,47523,47522,47510
+D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47582
 LOW30 40811@12-05
-ZONE - dA+18.9
-FR dr-0.0071 hl+0.0100 OIdr1h+0.6 OIdr24h-14.6 OIhl1h+0.2
-DVOL 76.9 24h-12.9
+ZONE - dA+18.8
+FR dr-0.0071 hl+0.0100 OIdr1h+0.7 OIdr24h-14.6 OIhl1h+0.3
+DVOL 76.9 24h-13.0
 FG 6 cmc3
 USDT px0.9995 mc172.25B d1+0.20 d7-0.77
-CBP~ +0.125
+CBP~ +0.000
 OLD scan#979196 24h n51 2,550.0BTC max50.0@2009 SAT30d n2 gaps2
 EVT1h 05:00🟡 资金榜第 18 名 BTC 空单减仓 -46%（现 4.1 BTC 空单，入场 47,690，杠杆 3x，爆仓价 126,879）｜05:40🟡 资金榜第 18 名 BTC 空单减仓 -96%（现 0.1 BTC 空单，入场 47,775，杠杆 3x，爆仓价 2,491,787）
-WHALES 资金榜第 132 名: BTC 多 1,479.6 入42,926 爆33,548 20x｜资金榜第 20 名: BTC 空 1,049.9 入47,455 爆80,006 20x｜资金榜第 44 名: BTC 空 938.1 入51,758 爆63,799 25x｜资金榜第 95 名（BobbyBigSize）: BTC 空 931.8 入50,818 爆63,759 30x｜资金榜第 34 名: BTC 空 796.4 入60,663 爆95,658 40x｜资金榜第 139 名: BTC 空 449.4 入72,988 爆62,292 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆130,458 20x｜资金榜第 116 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆32,088 40x｜资金榜第 104 名: BTC 空 236.2 入47,705 爆143,770 39x｜资金榜第 48 名: BTC 空 172.1 入45,568 爆102,895 40x｜资金榜第 19 名: BTC 空 138.7 入47,176 爆329,891 20x｜资金榜第 115 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 123 名: BTC 空 100.0 入43,719 爆254,685 20x｜资金榜第 145 名: BTC 空 69.7 入46,578 爆209,839 30x｜资金榜第 137 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 58 名: BTC 空 20.0 入78,955 爆1,479,344 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,696 20x｜资金榜第 62 名: BTC 空 14.3 入76,875 爆114,017 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,346,135 15x
+WHALES 资金榜第 132 名: BTC 多 1,479.6 入42,926 爆33,548 20x｜资金榜第 20 名: BTC 空 1,057.1 入47,456 爆79,791 20x｜资金榜第 44 名: BTC 空 938.1 入51,758 爆63,800 25x｜资金榜第 95 名（BobbyBigSize）: BTC 空 931.8 入50,818 爆63,784 30x｜资金榜第 34 名: BTC 空 796.4 入60,663 爆95,648 40x｜资金榜第 139 名: BTC 空 449.4 入72,988 爆62,275 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆130,138 20x｜资金榜第 116 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆32,090 40x｜资金榜第 104 名: BTC 空 236.2 入47,705 爆143,870 39x｜资金榜第 48 名: BTC 空 172.1 入45,568 爆102,702 40x｜资金榜第 19 名: BTC 空 138.7 入47,176 爆329,739 20x｜资金榜第 115 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 123 名: BTC 空 100.0 入43,719 爆253,728 20x｜资金榜第 145 名: BTC 空 69.7 入46,578 爆210,482 30x｜资金榜第 137 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 58 名: BTC 空 20.0 入78,955 爆1,477,800 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,654 20x｜资金榜第 62 名: BTC 空 14.3 入76,875 爆114,017 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,345,630 15x
 USG 174,514BTC in 5 addr
 VOICES 03:37 赵长鹏 CZ: Binance Moves $15 Billion in Bitcoin to Quantum-Safe Addresses as CZ Says He Kept Buying｜03:29 赵长鹏 CZ: CZ urges clear quantum security deadlines, warns of short-term disruption｜03:16 Elon Musk: Tesla Stock Crashes as SpaceX Merger Talks End—What Happens to Their $1.4 Billion in Bitco｜02:50 Satoshi: The Quantum Issue: Hourglass, A Radical Post-Quantum Compromise for the Satoshi Era Horde｜01:30 Michael Saylor: Strive scoops up another 758 BTC for $35 million, becomes largest public company bitcoin h｜01:17 Michael Saylor: BlackRock, Coinbase and Strategy back Bitcoin developers’ quantum security push
 NEWS_USDT 02:02 NYSE owner ICE turns to Circle’s USDC for futures collateral as Wall Street embraces longe｜01:52 NYSE parent ICE to allow USDC as collateral for crypto futures
