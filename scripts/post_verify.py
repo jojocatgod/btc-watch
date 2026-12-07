@@ -7,9 +7,12 @@ import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from personal import personal_re  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JST = timezone(timedelta(hours=9))
-PERSONAL_RE = r"0\.0188\d|52,?926|999\.88|PLAN_CONTEXT|你的持仓|买入均价"
+PERSONAL_RE = personal_re()
 
 
 def read(p):

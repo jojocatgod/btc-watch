@@ -15,6 +15,7 @@ import glob
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pretty import to_markdown  # noqa: E402
+from personal import personal_re  # noqa: E402
 from datetime import datetime, timezone, timedelta
 
 JST = timezone(timedelta(hours=9))
@@ -142,7 +143,7 @@ def apply_context():
     pos = [new.find(h) for h in CONTEXT_HEADINGS]
     if any(p < 0 for p in pos) or pos != sorted(pos):
         return "rejected:headings"
-    if re.search(r"0\.0188\d|52,?926|999\.88|PLAN_CONTEXT", new):
+    if re.search(PERSONAL_RE, new):
         return "rejected:personal-data"
     with open(os.path.join(ROOT, "data", "context.md"), "w", encoding="utf-8") as f:
         f.write(new + "\n")
@@ -157,7 +158,7 @@ def first_line(report):
     return "BTC 巡检报告"
 
 
-PERSONAL_RE = r"0\.0188\d|52,?926|999\.88|PLAN_CONTEXT|你的持仓|买入均价"
+PERSONAL_RE = personal_re()
 LEVELS = ("低", "中", "高")
 
 
