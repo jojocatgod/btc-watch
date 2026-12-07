@@ -301,6 +301,10 @@
   {
    "addr": "0xc2a30212a8DdAc9e123944d6e29FADdCe994E5f2",
    "label": "Hyperbot 追踪大户"
+  },
+  {
+   "addr": "0x60468BA27448F88B19F52ED02F1a8C52F7a0b21d",
+   "label": "Lookonchain 标注多头大户"
   }
  ],
  "usg": [
@@ -324,5 +328,12 @@
    "addr": "bc1qxlth5har0qasqvattsjvgp80st2x402u5shuud",
    "label": "陈志案没收"
   }
- ]
+ ],
+ "whale_discovery": {
+  "leaderboard": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
+  "scan_top": 40,
+  "keep": 5,
+  "every_min": 60
+ },
+ "trigger_token_expires": "2027-12-06"
 }

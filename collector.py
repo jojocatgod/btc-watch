@@ -156,10 +156,48 @@ def fetch_cmc_fng():
     return {"cmc_fg": int(round(float(d["value"]))), "cmc_label": d.get("value_classification")}
 
 
-def fetch_whales(state):
-    """BTC positions of watched Hyperliquid addresses (public clearinghouseState)."""
+def discover_whales(state, now_ts):
+    """Hourly: scan the largest accounts on Hyperliquid's public leaderboard and keep the ones
+    holding the biggest BTC positions. Returns [{addr, label}] (cached between scans)."""
+    cfg = CFG.get("whale_discovery") or {}
+    if not cfg or now_ts - state.get("whale_scan_ts", 0) < cfg.get("every_min", 60) * 60:
+        return state.get("whale_auto", [])
+    state["whale_scan_ts"] = now_ts
+    rows = http_json(cfg["leaderboard"], timeout=30).get("leaderboardRows", [])
+    rows = sorted(rows, key=lambda r: -float(r.get("accountValue") or 0))[:cfg.get("scan_top", 40)]
+    found = []
+    for i, r in enumerate(rows):
+        addr = r.get("ethAddress")
+        if not addr:
+            continue
+        try:
+            j = http_json("https://api.hyperliquid.xyz/info", data={"type": "clearinghouseState", "user": addr.lower()})
+        except Exception:  # noqa: BLE001
+            continue
+        for ap in j.get("assetPositions", []):
+            p = ap.get("position") or {}
+            if p.get("coin") == "BTC" and float(p.get("szi") or 0) != 0:
+                name = r.get("displayName") or ""
+                found.append({"addr": addr, "value": float(p.get("positionValue") or 0),
+                              "label": f"资金榜第 {i + 1} 名" + (f"（{name}）" if name else "")})
+    found.sort(key=lambda f: -f["value"])
+    state["whale_auto"] = [{"addr": f["addr"], "label": f["label"]} for f in found[:cfg.get("keep", 5)]]
+    return state["whale_auto"]
+
+
+def fetch_whales(state, now_ts=None):
+    """BTC positions of watched Hyperliquid addresses (public clearinghouseState):
+    the fixed list in config.json plus the biggest BTC holders found on the leaderboard."""
     out = []
-    for w in CFG.get("whales", []):
+    watch = list(CFG.get("whales", []))
+    try:
+        auto = discover_whales(state, now_ts or int(time.time()))
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] whale discovery: {type(e).__name__}: {e}", file=sys.stderr)
+        auto = state.get("whale_auto", [])
+    known = {w["addr"].lower() for w in watch}
+    watch += [a for a in auto if a["addr"].lower() not in known]
+    for w in watch:
         j = http_json("https://api.hyperliquid.xyz/info", data={"type": "clearinghouseState", "user": w["addr"].lower()})
         acct = float((j.get("marginSummary") or {}).get("accountValue") or 0)
         pos = None
@@ -492,7 +530,7 @@ def main():
         elif errors and errors[-1] == "cmcfg":
             errors.pop()  # a 429 here is routine; retry next run, don't flag the source as broken
             st["cmc_ts"] = now_ts - 1500  # retry in ~5 min
-    whales = safe("whales", lambda: fetch_whales(st), errors)
+    whales = safe("whales", lambda: fetch_whales(st, now_ts), errors)
     usg = safe("usg", fetch_usg, errors)
     voices = [n for n in news if "voices" in n["topics"]]
 
@@ -765,6 +803,17 @@ def main():
             if cooled(st, f"verify_{code}", 20, now_ts):
                 dispatch_verify(num, text, url)
     st["issues"] = st["issues"][-200:]
+    exp = CFG.get("trigger_token_expires")
+    if exp and not os.environ.get("BTCWATCH_NO_ALERTS"):
+        days = (datetime.strptime(exp, "%Y-%m-%d").replace(tzinfo=JST) - jst).days
+        if days <= 30 and cooled(st, "token_expiry", 7 * 1440, now_ts):
+            open_issue(f"⚠️ cron-job.org 用的 GitHub 令牌还有 {max(days, 0)} 天到期（{exp}）",
+                       "## ⚠️ 令牌快到期了\n\n> **发生了什么**　cron-job.org 触发 collect / analyze 用的 GitHub 细粒度令牌"
+                       f"将在 **{exp}** 到期。到期后定时触发会全部失败，监控会停。\n>\n"
+                       "> **要做什么**　GitHub → Settings → Developer settings → Fine-grained tokens，"
+                       "重新生成同样权限的令牌（只限 btc-watch、Actions 读写），再把 cron-job.org 两个任务里 "
+                       "Authorization 的 `Bearer …` 换成新令牌，最后改 `config.json` 里的 `trigger_token_expires`。\n",
+                       labels=("alert",))
     if gap_min >= 30 and not os.environ.get("BTCWATCH_NO_ALERTS") and cooled(st, "watchdog", 360, now_ts):
         open_issue(f"⚠️ btc-watch 定时触发可能中断｜上次采集是 {gap_min:.0f} 分钟前｜{jst:%m/%d %H:%M}",
                    f"## ⚠️ 定时触发可能中断\n\n> **发生了什么**　collect 本该每 5 分钟运行一次，但距离上次运行已经 **{gap_min:.0f} 分钟**。"
