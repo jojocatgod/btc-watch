@@ -1,17 +1,17 @@
-#BTC v1 2026-12-08T06:55+09
-P 47660 h47737 l47300 1h+0.3 24h+2.3 7d-20.0
-P5m 47656,47664,47690,47542,47509,47426,47614,47614,47583,47497,47602,47660
-D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47784
+#BTC v1 2026-12-08T07:00+09
+P 47659 h47836 l47300 1h-0.0 24h+2.8 7d-20.0
+P5m 47690,47542,47509,47426,47614,47614,47583,47497,47602,47784,47669,47659
+D 1205:o45429h45871l40811c43023 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47717
 LOW30 40811@12-05
 ZONE - dA+19.1
-FR dr-0.0060 hl+0.0100 OIdr1h+0.1 OIdr24h-14.5 OIhl1h-1.4
-DVOL 77.2 24h-13.7
+FR dr-0.0060 hl+0.0100 OIdr1h+0.1 OIdr24h-14.4 OIhl1h-2.7
+DVOL 77.3 24h-16.7
 FG 6 cmc3
 USDT px0.9996 mc172.25B d1+0.20 d7-0.77
-CBP~ -0.288
+CBP~ -0.026
 OLD scan#979202 24h n52 2,600.0BTC max50.0@2009 SAT30d n2 gaps2
 EVT1h 06:40🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #68,450）于区块 #979,200
-WHALES 资金榜第 132 名: BTC 多 1,479.6 入42,926 爆33,548 20x｜资金榜第 105 名（BobbyBigSize）: BTC 空 931.2 入50,818 爆63,639 30x｜资金榜第 44 名: BTC 空 926.4 入51,752 爆64,009 25x｜资金榜第 20 名: BTC 空 842.8 入47,461 爆83,493 20x｜资金榜第 35 名: BTC 空 796.4 入60,663 爆95,519 40x｜资金榜第 142 名: BTC 空 449.4 入72,988 爆62,252 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆128,810 20x｜资金榜第 116 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆32,120 40x｜资金榜第 99 名: BTC 空 236.2 入47,705 爆144,178 39x｜资金榜第 48 名: BTC 空 172.1 入45,568 爆102,030 40x｜资金榜第 19 名: BTC 空 137.7 入47,186 爆330,869 20x｜资金榜第 114 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 124 名: BTC 空 100.0 入43,719 爆252,837 20x｜资金榜第 145 名: BTC 空 69.7 入46,578 爆212,170 30x｜资金榜第 137 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 57 名: BTC 空 20.0 入78,955 爆1,476,454 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,281 20x｜资金榜第 62 名: BTC 空 14.3 入76,875 爆114,018 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,348,578 15x
+WHALES 资金榜第 132 名: BTC 多 1,479.6 入42,926 爆33,549 20x｜资金榜第 105 名（BobbyBigSize）: BTC 空 931.2 入50,818 爆63,738 30x｜资金榜第 44 名: BTC 空 924.0 入51,752 爆64,107 25x｜资金榜第 20 名: BTC 空 755.4 入47,461 爆87,883 20x｜资金榜第 35 名: BTC 空 796.4 入60,663 爆95,655 40x｜资金榜第 142 名: BTC 空 449.4 入72,988 爆62,271 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆129,265 20x｜资金榜第 116 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆32,123 40x｜资金榜第 99 名: BTC 空 236.2 入47,705 爆143,470 39x｜资金榜第 48 名: BTC 空 170.9 入45,568 爆102,638 40x｜资金榜第 19 名: BTC 空 135.9 入47,186 爆334,591 20x｜资金榜第 114 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 124 名: BTC 空 100.0 入43,719 爆253,689 20x｜资金榜第 145 名: BTC 空 69.7 入46,578 爆211,784 30x｜资金榜第 137 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 57 名: BTC 空 20.0 入78,955 爆1,480,812 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,425 20x｜资金榜第 62 名: BTC 空 14.3 入76,875 爆114,018 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,350,438 15x
 USG 174,514BTC in 5 addr
 VOICES 05:15 Satoshi: Rob Hamilton: Why Freezing Satoshi’s Coins Would be a Mistake｜03:37 赵长鹏 CZ: Binance Moves $15 Billion in Bitcoin to Quantum-Safe Addresses as CZ Says He Kept Buying｜03:29 赵长鹏 CZ: CZ urges clear quantum security deadlines, warns of short-term disruption｜03:16 Elon Musk: Tesla Stock Crashes as SpaceX Merger Talks End—What Happens to Their $1.4 Billion in Bitco｜02:50 Satoshi: The Quantum Issue: Hourglass, A Radical Post-Quantum Compromise for the Satoshi Era Horde｜01:30 Michael Saylor: Strive scoops up another 758 BTC for $35 million, becomes largest public company bitcoin h
 NEWS_USDT 02:02 NYSE owner ICE turns to Circle’s USDC for futures collateral as Wall Street embraces longe｜01:52 NYSE parent ICE to allow USDC as collateral for crypto futures
