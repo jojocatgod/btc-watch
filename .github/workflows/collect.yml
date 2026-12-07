@@ -36,6 +36,7 @@ jobs:
       - name: Run collector
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CMC_API_KEY: ${{ secrets.CMC_API_KEY }}   # optional; free CoinMarketCap Basic key
         run: python collector.py
 
       - name: Commit data

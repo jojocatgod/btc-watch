@@ -142,8 +142,16 @@ def fetch_fng():
 
 
 def fetch_cmc_fng():
-    # CoinMarketCap's keyless public endpoint
-    j = http_json("https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest")
+    # CoinMarketCap fear & greed. With a free Basic key (secret CMC_API_KEY) use the keyed endpoint;
+    # otherwise the keyless one, which rate-limits GitHub's shared runners (429) now and then.
+    key = os.environ.get("CMC_API_KEY")
+    if key:
+        req = urllib.request.Request("https://pro-api.coinmarketcap.com/v3/fear-and-greed/latest",
+                                     headers={**UA, "X-CMC_PRO_API_KEY": key, "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            j = json.loads(r.read().decode())
+    else:
+        j = http_json("https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest")
     d = j.get("data") or {}
     return {"cmc_fg": int(round(float(d["value"]))), "cmc_label": d.get("value_classification")}
 
@@ -152,7 +160,7 @@ def fetch_whales(state):
     """BTC positions of watched Hyperliquid addresses (public clearinghouseState)."""
     out = []
     for w in CFG.get("whales", []):
-        j = http_json("https://api.hyperliquid.xyz/info", data={"type": "clearinghouseState", "user": w["addr"]})
+        j = http_json("https://api.hyperliquid.xyz/info", data={"type": "clearinghouseState", "user": w["addr"].lower()})
         acct = float((j.get("marginSummary") or {}).get("accountValue") or 0)
         pos = None
         for ap in j.get("assetPositions", []):
@@ -294,7 +302,9 @@ def fetch_news(state):
     try:
         bb = fetch_blockbeats()
         ok += 1
-    except Exception:  # noqa: BLE001
+        print(f"[info] blockbeats: {len(bb)} items")
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] blockbeats: {type(e).__name__}: {e}", file=sys.stderr)
         bb = []
     for r in bb:
         if r["link"] in items:
@@ -473,7 +483,15 @@ def main():
     c1h = safe("coinbase1h", fetch_candles_1h, errors) or []
     uh = safe("usdthist", fetch_usdt_hist, errors) or []
     news = safe("news", lambda: fetch_news(st), errors) or st.get("news", [])
-    cmc = safe("cmcfg", fetch_cmc_fng, errors) or {}
+    # CMC updates slowly; call at most every 30 min and keep the last good value
+    cmc = st.get("cmc_last") or {}
+    if now_ts - st.get("cmc_ts", 0) >= 1800:
+        got = safe("cmcfg", fetch_cmc_fng, errors)
+        if got:
+            cmc, st["cmc_last"], st["cmc_ts"] = got, got, now_ts
+        elif errors and errors[-1] == "cmcfg":
+            errors.pop()  # a 429 here is routine; retry next run, don't flag the source as broken
+            st["cmc_ts"] = now_ts - 1500  # retry in ~5 min
     whales = safe("whales", lambda: fetch_whales(st), errors)
     usg = safe("usg", fetch_usg, errors)
     voices = [n for n in news if "voices" in n["topics"]]
