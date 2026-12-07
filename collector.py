@@ -141,6 +141,78 @@ def fetch_fng():
     return {"fg": int(d["value"]), "fg_label": d.get("value_classification")}
 
 
+def fetch_cmc_fng():
+    # CoinMarketCap's keyless public endpoint
+    j = http_json("https://pro-api.coinmarketcap.com/public-api/v3/fear-and-greed/latest")
+    d = j.get("data") or {}
+    return {"cmc_fg": int(round(float(d["value"]))), "cmc_label": d.get("value_classification")}
+
+
+def fetch_whales(state):
+    """BTC positions of watched Hyperliquid addresses (public clearinghouseState)."""
+    out = []
+    for w in CFG.get("whales", []):
+        j = http_json("https://api.hyperliquid.xyz/info", data={"type": "clearinghouseState", "user": w["addr"]})
+        acct = float((j.get("marginSummary") or {}).get("accountValue") or 0)
+        pos = None
+        for ap in j.get("assetPositions", []):
+            p = ap.get("position") or {}
+            if p.get("coin") == "BTC" and float(p.get("szi") or 0) != 0:
+                pos = {"szi": float(p["szi"]), "entry": float(p.get("entryPx") or 0),
+                       "liq": float(p["liquidationPx"]) if p.get("liquidationPx") else None,
+                       "lev": (p.get("leverage") or {}).get("value"), "upnl": float(p.get("unrealizedPnl") or 0),
+                       "value": float(p.get("positionValue") or 0)}
+        others = len([ap for ap in j.get("assetPositions", []) if (ap.get("position") or {}).get("coin") != "BTC"])
+        out.append({"addr": w["addr"], "label": w["label"], "acct": round(acct), "btc": pos, "others": others})
+    return out
+
+
+def fetch_usg():
+    """Balances of known US-government seizure addresses (mempool.space, fallback blockstream)."""
+    out = []
+    for a in CFG.get("usg", []):
+        j = None
+        for base in ("https://mempool.space/api", "https://blockstream.info/api"):
+            try:
+                j = http_json(f"{base}/address/{a['addr']}")
+                break
+            except Exception:  # noqa: BLE001
+                continue
+        if j is None:
+            raise RuntimeError("usg address lookup failed")
+        cs, ms = j["chain_stats"], j.get("mempool_stats") or {}
+        bal = (cs["funded_txo_sum"] - cs["spent_txo_sum"]) / 1e8
+        pend = (ms.get("funded_txo_sum", 0) - ms.get("spent_txo_sum", 0)) / 1e8
+        out.append({"addr": a["addr"], "label": a["label"], "btc": round(bal, 4), "pending": round(pend, 4)})
+    return out
+
+
+def fetch_blockbeats():
+    """BlockBeats (律动) Chinese newsflash; already Chinese, so no translation."""
+    url = (CFG.get("voices") or {}).get("blockbeats")
+    if not url:
+        return []
+    j = http_json(url)
+    d = j.get("data")
+    rows = d.get("data") if isinstance(d, dict) else d
+    out = []
+    for r in rows or []:
+        title = re.sub(r"<[^>]+>", " ", str(r.get("title") or "")).strip()
+        content = re.sub(r"<[^>]+>", " ", str(r.get("content") or ""))[:400]
+        link = r.get("link") or r.get("url") or (f"https://www.theblockbeats.info/flash/{r['id']}" if r.get("id") else "")
+        ts = r.get("create_time") or r.get("add_time") or 0
+        try:
+            ts = int(ts)
+        except (TypeError, ValueError):
+            try:
+                ts = int(datetime.strptime(str(ts)[:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=JST).timestamp())
+            except ValueError:
+                ts = int(time.time())
+        if title and str(link).startswith("http"):
+            out.append({"title": title[:200], "desc": content, "link": str(link).replace("http://", "https://"), "ts": ts})
+    return out
+
+
 def fetch_usdt():
     j = http_json("https://stablecoins.llama.fi/stablecoins?includePrices=true")
     for a in j["peggedAssets"]:
@@ -219,6 +291,24 @@ def fetch_news(state):
             items[link] = {"ts": ts, "topics": tags, "who": [w["name"] for w in who][:3],
                            "tag": who[0]["tag"] if who else "", "title": title[:200], "zh": "",
                            "src": src, "link": link}
+    try:
+        bb = fetch_blockbeats()
+        ok += 1
+    except Exception:  # noqa: BLE001
+        bb = []
+    for r in bb:
+        if r["link"] in items:
+            continue
+        text = f" {r['title']} {r['desc']} "
+        who = [p for p in cfg.get("people", []) if any(m in text for m in p["match"])]
+        tags = [t for t, kws in topics.items() if any(k in text for k in kws)]
+        if who:
+            tags.append("voices")
+        if not tags:
+            continue
+        items[r["link"]] = {"ts": r["ts"], "topics": tags, "who": [w["name"] for w in who][:3],
+                            "tag": who[0]["tag"] if who else "", "title": r["title"], "zh": r["title"],
+                            "src": "律动 BlockBeats", "link": r["link"]}
     if not ok:
         raise RuntimeError("no news feed reachable")
     keep = time.time() - 7 * 86400
@@ -383,6 +473,9 @@ def main():
     c1h = safe("coinbase1h", fetch_candles_1h, errors) or []
     uh = safe("usdthist", fetch_usdt_hist, errors) or []
     news = safe("news", lambda: fetch_news(st), errors) or st.get("news", [])
+    cmc = safe("cmcfg", fetch_cmc_fng, errors) or {}
+    whales = safe("whales", lambda: fetch_whales(st), errors)
+    usg = safe("usg", fetch_usg, errors)
     voices = [n for n in news if "voices" in n["topics"]]
 
     price = c5[-1]["c"] if c5 else (der.get("mark") or hl.get("mark"))
@@ -492,6 +585,46 @@ def main():
     if us.get("d1") is not None and us["d1"] <= -th["usdt_daily_drop_pct"]:
         ev("U", f"USDT 24h 市值 {us['d1']:+.2f}%（大额赎回）", True, "usdtd1", cd["usdt"], "🔴")
 
+    # US-government seizure addresses: any outflow is 🔴 (historically means sales / transfers to exchanges)
+    if usg:
+        st["usg_last"] = usg
+        prev = st.get("usg_prev") or {}
+        for a in usg:
+            old = prev.get(a["addr"])
+            out_btc = (old - a["btc"]) if old is not None else 0
+            if a["pending"] <= -1:
+                out_btc = max(out_btc, -a["pending"])
+            if out_btc >= 1:
+                ev("G", f"美国政府地址转出 {out_btc:,.2f} BTC（{a['label']}，剩余 {a['btc']:,.0f} BTC）", True,
+                   "usg_" + a["addr"][-6:], 60, "🔴")
+            elif old is not None and a["btc"] - old >= 100:
+                ev("G", f"美国政府地址转入 {a['btc'] - old:,.0f} BTC（{a['label']}）", True, "usgin_" + a["addr"][-6:], 360, "🟡")
+        st["usg_prev"] = {a["addr"]: a["btc"] for a in usg}
+
+    # watched Hyperliquid whales: open / close / flip / size change ≥ 25% → 🟡 (AI judges in the hourly run)
+    if whales:
+        st["whales_last"] = whales
+        prev = st.get("whales_prev") or {}
+        for w in whales:
+            cur = (w["btc"] or {}).get("szi", 0.0)
+            old = prev.get(w["addr"])
+            if old is None:
+                continue
+            side = lambda x: "多" if x > 0 else "空"
+            p = w["btc"] or {}
+            tail = (f"（现 {abs(cur):,.1f} BTC {side(cur)}单，入场 {p.get('entry', 0):,.0f}，"
+                    f"杠杆 {p.get('lev')}x，爆仓价 {p['liq']:,.0f}）" if p.get("liq") else "") if cur else ""
+            if old == 0 and cur != 0:
+                ev("H", f"{w['label']} 开 BTC {side(cur)}单 {abs(cur):,.1f} BTC{tail}", True, "wh_" + w["addr"][-6:], 30)
+            elif old != 0 and cur == 0:
+                ev("H", f"{w['label']} 平掉 BTC {side(old)}单 {abs(old):,.1f} BTC", True, "wh_" + w["addr"][-6:], 30)
+            elif old * cur < 0:
+                ev("H", f"{w['label']} BTC 由{side(old)}翻{side(cur)}{tail}", True, "wh_" + w["addr"][-6:], 30)
+            elif abs(cur - old) / abs(old) >= 0.25:
+                ev("H", f"{w['label']} BTC {side(cur)}单{'加' if abs(cur) > abs(old) else '减'}仓 "
+                        f"{(abs(cur) - abs(old)) / abs(old) * 100:+.0f}%{tail}", True, "wh_" + w["addr"][-6:], 30)
+        st["whales_prev"] = {w["addr"]: (w["btc"] or {}).get("szi", 0.0) for w in whales}
+
     # old-coin (P2PK) block scan
     old = safe("chainscan", lambda: chainscan.run(os.path.join(ROOT, "data"), now_ts,
                                                 readonly=bool(os.environ.get("BTCWATCH_NO_ALERTS"))), errors)
@@ -534,7 +667,7 @@ def main():
         f"DVOL {dv['dvol']:.1f} 24h{fmt_pct(dv['dvol'] - dv['dvol_24h_ago'])}"
         if dv.get("dvol") is not None and dv.get("dvol_24h_ago") is not None
         else f"DVOL {dv.get('dvol', 'na')}",
-        f"FG {fg.get('fg', 'na')}",
+        f"FG {fg.get('fg', 'na')} cmc{cmc.get('cmc_fg', 'na')}",
         (f"USDT px{us['px']:.4f} mc{us['mc']/1e9:.2f}B d1{fmt_pct(us['d1'], 2)} d7{fmt_pct(us['d7'], 2)}"
          if us.get("mc") else "USDT na"),
         f"CBP~ {fmt_pct(cbp, 3)}",
@@ -543,6 +676,13 @@ def main():
     e1 = evt_line(3600)
     if e1:
         lines.append("EVT1h " + e1)
+    if whales:
+        lines.append("WHALES " + "｜".join(
+            f"{w['label']}: " + (f"BTC {'多' if w['btc']['szi'] > 0 else '空'} {abs(w['btc']['szi']):,.1f} "
+                                 f"入{w['btc']['entry']:,.0f} 爆{(w['btc']['liq'] or 0):,.0f} {w['btc']['lev']}x"
+                                 if w["btc"] else "无 BTC 持仓") for w in whales))
+    if usg:
+        lines.append(f"USG {sum(a['btc'] for a in usg):,.0f}BTC in {len(usg)} addr")
     vs = [v for v in (voices or []) if v["ts"] >= now_ts - 6 * 3600][:6]
     if vs:
         lines.append("VOICES " + "｜".join(
@@ -578,6 +718,7 @@ def main():
             "frd": sample["frd"], "frh": sample["frh"], "oi1h": oid_1h, "oi24h": oid_24,
             "dvol": dv.get("dvol"), "dvol24h": dv.get("dvol_24h_ago"),
             "fg": fg.get("fg"), "fg_label": fg.get("fg_label"),
+            "cmc_fg": cmc.get("cmc_fg"), "cmc_label": cmc.get("cmc_label"),
             "usdt_px": us.get("px"), "usdt_mc": us.get("mc"), "usdt_d1": us.get("d1"),
             "usdt_d7": us.get("d7"), "usdt_d1_abs": us.get("d1_abs"), "cbp": cbp,
         },
@@ -585,6 +726,8 @@ def main():
         "old": old and {k: old[k] for k in ("height", "n24", "btc24", "sat30")},
         # 7-day USDT line: CoinGecko history, falling back to our own samples
         "voices": voices[:20],
+        "whales": whales if whales is not None else st.get("whales_last"),
+        "usg": usg if usg is not None else st.get("usg_last"),
         "news": {t: [n for n in news if t in n["topics"]][:15] for t in ("usdt", "crypto", "old")},
         "usdt_hist": uh or [[s_["ts"], s_["usdt"]] for s_ in st["samples"] if s_.get("usdt")][-500:],
         "errors": errors,

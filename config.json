@@ -67,7 +67,10 @@
     "name": "Michael Saylor",
     "tag": "Strategy",
     "match": [
-     "Saylor"
+     "Saylor",
+     "塞勒",
+     "赛勒",
+     "Strategy"
     ]
    },
    {
@@ -75,7 +78,9 @@
     "tag": "币安创始人",
     "match": [
      "Changpeng",
-     "CZ "
+     "CZ ",
+     "赵长鹏",
+     "CZ"
     ]
    },
    {
@@ -83,7 +88,9 @@
     "tag": "以太坊",
     "match": [
      "Vitalik",
-     "Buterin"
+     "Buterin",
+     "V神",
+     "维塔利克"
     ]
    },
    {
@@ -97,7 +104,8 @@
     "name": "Jack Dorsey",
     "tag": "Block",
     "match": [
-     "Dorsey"
+     "Dorsey",
+     "多尔西"
     ]
    },
    {
@@ -112,42 +120,50 @@
     "tag": "BlackRock",
     "match": [
      "Larry Fink",
-     "Fink"
+     "Fink",
+     "芬克",
+     "贝莱德"
     ]
    },
    {
     "name": "Cathie Wood",
     "tag": "ARK",
     "match": [
-     "Cathie Wood"
+     "Cathie Wood",
+     "木头姐"
     ]
    },
    {
     "name": "Arthur Hayes",
     "tag": "BitMEX 创始人",
     "match": [
-     "Arthur Hayes"
+     "Arthur Hayes",
+     "Hayes"
     ]
    },
    {
     "name": "Brian Armstrong",
     "tag": "Coinbase",
     "match": [
-     "Brian Armstrong"
+     "Brian Armstrong",
+     "阿姆斯特朗"
     ]
    },
    {
     "name": "Paolo Ardoino",
     "tag": "Tether",
     "match": [
-     "Ardoino"
+     "Ardoino",
+     "Paolo"
     ]
    },
    {
     "name": "Peter Schiff",
     "tag": "黄金派",
     "match": [
-     "Schiff"
+     "Schiff",
+     "彼得·希夫",
+     "希夫"
     ]
    },
    {
@@ -155,21 +171,24 @@
     "tag": "特斯拉",
     "match": [
      "Elon Musk",
-     "Musk"
+     "Musk",
+     "马斯克"
     ]
    },
    {
     "name": "Donald Trump",
     "tag": "美国总统",
     "match": [
-     "Trump"
+     "Trump",
+     "特朗普"
     ]
    },
    {
     "name": "吴忌寒 Jihan Wu",
     "tag": "矿业",
     "match": [
-     "Jihan Wu"
+     "Jihan Wu",
+     "吴忌寒"
     ]
    },
    {
@@ -234,7 +253,10 @@
     "de-peg",
     "GENIUS Act",
     "USDC",
-    "Circle"
+    "Circle",
+    "稳定币",
+    "脱锚",
+    "泰达"
    ],
    "crypto": [
     "quantum",
@@ -248,7 +270,11 @@
     "ECDSA",
     "cryptograph",
     "Cryptograph",
-    "Schnorr"
+    "Schnorr",
+    "量子",
+    "椭圆曲线",
+    "后量子",
+    "抗量子"
    ],
    "old": [
     "Satoshi",
@@ -262,8 +288,42 @@
     "2009",
     "2010 bitcoin",
     "whale wallet",
-    "OG wallet"
+    "OG wallet",
+    "中本聪",
+    "沉睡",
+    "远古",
+    "早期矿工",
+    "门头沟"
    ]
+  },
+  "blockbeats": "https://api.theblockbeats.news/v1/open-api/open-flash?size=50&page=1&type=push&lang=cn"
+ },
+ "whales": [
+  {
+   "addr": "0xc2a30212a8DdAc9e123944d6e29FADdCe994E5f2",
+   "label": "Hyperbot 追踪大户"
   }
- }
+ ],
+ "usg": [
+  {
+   "addr": "bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt",
+   "label": "Bitfinex 被盗币（FBI 没收）"
+  },
+  {
+   "addr": "bc1qa5wkgaew2dkv56kfvj49j0av5nml45x9ek9hz6",
+   "label": "Silk Road 没收"
+  },
+  {
+   "addr": "bc1qmxjefnuy06v345v6vhwpwt05dztztmx4g3y7wp",
+   "label": "James Zhong 案"
+  },
+  {
+   "addr": "bc1qkmk4v2xn29yge68fq6zh7gvfdqrvpq3v3p3y0s",
+   "label": "Bitfinex 黑客案没收"
+  },
+  {
+   "addr": "bc1qxlth5har0qasqvattsjvgp80st2x402u5shuud",
+   "label": "陈志案没收"
+  }
+ ]
 }

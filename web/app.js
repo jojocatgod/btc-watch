@@ -139,7 +139,7 @@ function renderPrice() {
     ['资金费率 (Deribit 8h)', f.frd == null ? '—' : sgn(f.frd * 100, 4), f.frd == null ? '' : f.frd < 0 ? '#f85149' : '#3fb950'],
     ['未平仓量 24h (Deribit)', sgn(f.oi24h), (f.oi24h || 0) < 0 ? '#f85149' : '#e6edf3'],
     ['DVOL', f.dvol == null ? '—' : num(f.dvol, 1) + (f.dvol24h != null ? `（24h ${sgn(f.dvol - f.dvol24h, 1, '')}）` : ''), f.dvol >= 80 ? '#f2cc60' : '#e6edf3'],
-    ['恐慌与贪婪', f.fg == null ? '—' : f.fg + ' ' + ({ 'Extreme Fear': '极度恐慌', Fear: '恐慌', Neutral: '中性', Greed: '贪婪', 'Extreme Greed': '极度贪婪' }[f.fg_label] || f.fg_label || ''), f.fg <= 25 ? '#f85149' : '#e6edf3'],
+    ['恐慌与贪婪', f.fg == null ? '—' : f.fg + ' ' + ({ 'Extreme Fear': '极度恐慌', Fear: '恐慌', Neutral: '中性', Greed: '贪婪', 'Extreme Greed': '极度贪婪' }[f.fg_label] || f.fg_label || '') + (f.cmc_fg != null ? ` · CMC ${f.cmc_fg}` : ''), f.fg <= 25 ? '#f85149' : '#e6edf3'],
     ['USDT 价格', f.usdt_px == null ? '—' : '$' + Number(f.usdt_px).toFixed(4), f.usdt_px < 0.999 ? '#f2cc60' : '#e6edf3'],
     ['Coinbase 溢价（参考）', sgn(f.cbp, 3), '#8b949e'],
   ];
@@ -169,6 +169,36 @@ function eventVerdict(e) {
     if (m && V[m.txid]) return V[m.txid];
   }
   return null;
+}
+function renderWhales() {
+  const ws = (S.web && S.web.whales) || [];
+  const price = live.price || (S.web && S.web.price);
+  $('whales').innerHTML = ws.length ? ws.map((w) => {
+    const p = w.btc;
+    const head = `<div style="display:flex;align-items:center;gap:8px"><b style="font-size:13px">${esc(w.label)}</b><a class="small" href="https://hyperbot.network/trader/${esc(w.addr)}" target="_blank" rel="noopener noreferrer">${esc(w.addr.slice(0, 6) + '…' + w.addr.slice(-4))} ↗</a></div>`;
+    if (!p) return `<div>${head}<div class="small muted" style="margin-top:4px">目前没有 BTC 持仓${w.others ? `（另有 ${w.others} 个其他币种仓位）` : ''}</div></div>`;
+    const long = p.szi > 0, col = long ? '#56d364' : '#ff7b72';
+    const dist = p.liq && price ? pct(p.liq, price) : null;
+    return `<div style="display:flex;flex-direction:column;gap:6px">${head}
+      <div style="display:flex;align-items:baseline;gap:8px"><span class="chip" style="background:${long ? '#12261a' : '#2d1517'};color:${col}">${long ? '做多' : '做空'} ${p.lev || '?'}x</span><span class="mono" style="font-size:18px;font-weight:700">${num(Math.abs(p.szi), 2)} BTC</span><span class="small muted mono">≈ $${num(p.value)}</span></div>
+      <div class="grid3">
+        <div class="zd" style="background:#161b22"><div class="k muted">入场价</div><div class="v mono" style="font-size:14px">${num(p.entry)}</div></div>
+        <div class="zd" style="background:#161b22"><div class="k muted">爆仓价</div><div class="v mono" style="font-size:14px;color:#f2cc60">${p.liq ? num(p.liq) : '—'}</div></div>
+        <div class="zd" style="background:#161b22"><div class="k muted">浮动盈亏</div><div class="v mono" style="font-size:14px;color:${p.upnl >= 0 ? '#56d364' : '#ff7b72'}">${p.upnl >= 0 ? '+' : ''}${num(p.upnl)}</div></div>
+      </div>
+      <div class="small muted">${dist != null ? `爆仓价距现价 ${sgn(dist)}` : ''} · 账户 $${num(w.acct)}</div></div>`;
+  }).join('<div style="border-top:1px solid var(--line2)"></div>') : '<div class="small muted">还没有数据（下一次采集后出现）。</div>';
+}
+function renderUsg() {
+  const us = (S.web && S.web.usg) || [];
+  const total = us.reduce((a, x) => a + x.btc, 0);
+  const evs = ((S.web && S.web.events24h) || []).filter((e) => e.code === 'G');
+  const outflow = evs.some((e) => e.c === '🔴');
+  $('usgChip').innerHTML = us.length ? chip(outflow ? 'r' : 'g', outflow ? '24h 有转出' : '24h 无转出') : '';
+  $('usg').innerHTML = us.length ? `<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><span class="mono" style="font-size:20px;font-weight:700">${num(total)} BTC</span><span class="small muted">${us.length} 个已知没收地址</span></div>`
+    + us.map((a) => `<div class="flow"><span class="n">${esc(a.label)}</span><span class="v mono">${num(a.btc)}</span><a class="small" href="https://mempool.space/address/${esc(a.addr)}" target="_blank" rel="noopener noreferrer">↗</a></div>`).join('')
+    + `<div class="small muted" style="margin-top:6px">地址来自 Arkham 等公开标注，并非全部政府持仓（总持有量估计约 32 万 BTC）。任何一个地址转出都会发 🔴 提醒。</div>`
+    : '<div class="small muted">还没有数据（下一次采集后出现）。</div>';
 }
 function renderSignals() {
   const sig = (S.feed && S.feed.signals) || [];
@@ -601,7 +631,7 @@ async function poll() {
 }
 function renderAll() {
   renderHeader(); renderTabs(); renderChartBar();
-  if (S.tab === 'main') { renderPrice(); renderSignals(); renderCrypto(); renderFeed(); renderVoices(); }
+  if (S.tab === 'main') { renderPrice(); renderSignals(); renderWhales(); renderUsg(); renderCrypto(); renderFeed(); renderVoices(); }
   if (S.tab === 'usdt') renderUsdt();
   if (S.tab === 'old') { renderOld(); renderOldSide(); }
 }

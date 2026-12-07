@@ -6,7 +6,7 @@
 <title>btc-watch 看盘</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -76,6 +76,14 @@
       <section class="card" aria-label="资金流">
         <h2>资金流与情绪</h2>
         <div id="flows"></div>
+      </section>
+      <section class="card" aria-label="大户持仓">
+        <div class="rowBetween"><h2>大户持仓</h2><span class="small muted">Hyperliquid · 每 5 分钟</span></div>
+        <div id="whales" class="list"></div>
+      </section>
+      <section class="card" aria-label="美国政府持仓">
+        <div class="rowBetween"><h2>美国政府持仓</h2><span id="usgChip"></span></div>
+        <div id="usg"></div>
       </section>
       <section class="card" aria-label="密码学资讯">
         <div class="rowBetween"><h2>密码学资讯</h2><span id="cryptoChip"></span></div>
@@ -151,6 +159,6 @@
 </div>
 
 <footer class="foot small muted">数据：Coinbase · Deribit · Hyperliquid · DefiLlama · alternative.me · mempool.space · 图表：<a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts™</a></footer>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
