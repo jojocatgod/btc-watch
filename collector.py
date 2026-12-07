@@ -14,6 +14,7 @@ import os
 import sys
 import time
 import urllib.request
+import urllib.parse
 import urllib.error
 
 import chainscan
@@ -163,13 +164,31 @@ def fetch_usdt_hist():
     return [[int(t / 1000), round(p, 5)] for t, p in j["prices"]]
 
 
-def fetch_voices(state):
-    """Crypto-news RSS headlines that mention watched people (OGs, CEOs, big miners).
-    Returns the stored list (newest first). Errors per feed are tolerated."""
+def translate_zh(text, budget):
+    """English headline -> Chinese via MyMemory's free API (no key). budget: list[int] remaining calls."""
+    if budget[0] <= 0 or not text:
+        return ""
+    budget[0] -= 1
+    try:
+        q = urllib.parse.quote(text[:450])
+        j = http_json(f"https://api.mymemory.translated.net/get?q={q}&langpair=en|zh-CN")
+        zh = (j.get("responseData") or {}).get("translatedText") or ""
+        if j.get("responseStatus") not in (200, "200") or not zh or "MYMEMORY WARNING" in zh.upper():
+            return ""
+        return zh.strip()[:300]
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def fetch_news(state):
+    """Crypto-news RSS headlines, tagged by topic: people (OGs, CEOs, big miners), usdt, crypto
+    (secp256k1 / quantum), old (Satoshi-era coins). Headlines are translated to Chinese once.
+    Stored in state["news"] (7 days, newest first). Errors per feed are tolerated."""
     import xml.etree.ElementTree as ET
     from email.utils import parsedate_to_datetime
     cfg = CFG.get("voices") or {}
-    items = {v["link"]: v for v in state.get("voices", [])}
+    topics = cfg.get("topics", {})
+    items = {v["link"]: v for v in state.get("news", [])}
     ok = 0
     for url in cfg.get("feeds", []):
         try:
@@ -181,26 +200,35 @@ def fetch_voices(state):
             continue
         src = url.split("/")[2].replace("www.", "")
         for it in root.iter("item"):
-            title = (it.findtext("title") or "").strip()
+            title = re.sub(r"\s+", " ", it.findtext("title") or "").strip()
             link = (it.findtext("link") or "").strip()
             desc = re.sub(r"<[^>]+>", " ", it.findtext("description") or "")
             if not title or not link.startswith("https://") or link in items:
                 continue
             text = f" {title} {desc[:400]} "
             who = [p for p in cfg.get("people", []) if any(m in text for m in p["match"])]
-            if not who:
+            tags = [t for t, kws in topics.items() if any(k in text for k in kws)]
+            if who:
+                tags.append("voices")
+            if not tags:
                 continue
             try:
                 ts = int(parsedate_to_datetime(it.findtext("pubDate")).timestamp())
             except Exception:  # noqa: BLE001
                 ts = int(time.time())
-            items[link] = {"ts": ts, "who": [w["name"] for w in who][:3], "tag": who[0]["tag"],
-                           "title": title[:200], "src": src, "link": link}
+            items[link] = {"ts": ts, "topics": tags, "who": [w["name"] for w in who][:3],
+                           "tag": who[0]["tag"] if who else "", "title": title[:200], "zh": "",
+                           "src": src, "link": link}
     if not ok:
-        raise RuntimeError("no voice feed reachable")
+        raise RuntimeError("no news feed reachable")
     keep = time.time() - 7 * 86400
-    out = sorted((v for v in items.values() if v["ts"] >= keep), key=lambda v: -v["ts"])[:60]
-    state["voices"] = out
+    out = sorted((v for v in items.values() if v["ts"] >= keep), key=lambda v: -v["ts"])[:150]
+    budget = [15]  # translations per run (free API quota)
+    for v in out:
+        if not v.get("zh"):
+            v["zh"] = translate_zh(v["title"], budget)
+    state["news"] = out
+    state.pop("voices", None)
     return out
 
 
@@ -354,7 +382,8 @@ def main():
     kr = safe("kraken", fetch_kraken_usdt_pair, errors)
     c1h = safe("coinbase1h", fetch_candles_1h, errors) or []
     uh = safe("usdthist", fetch_usdt_hist, errors) or []
-    voices = safe("voices", lambda: fetch_voices(st), errors) or st.get("voices", [])
+    news = safe("news", lambda: fetch_news(st), errors) or st.get("news", [])
+    voices = [n for n in news if "voices" in n["topics"]]
 
     price = c5[-1]["c"] if c5 else (der.get("mark") or hl.get("mark"))
     if price is None:
@@ -518,6 +547,10 @@ def main():
     if vs:
         lines.append("VOICES " + "｜".join(
             f"{datetime.fromtimestamp(v['ts'], JST):%H:%M} {'/'.join(v['who'])}: {v['title'][:90]}" for v in vs))
+    for t, lab in (("usdt", "NEWS_USDT"), ("crypto", "NEWS_CRYPTO"), ("old", "NEWS_OLD")):
+        ns = [n for n in news if t in n["topics"] and n["ts"] >= now_ts - 6 * 3600][:4]
+        if ns:
+            lines.append(lab + " " + "｜".join(f"{datetime.fromtimestamp(n['ts'], JST):%H:%M} {n['title'][:90]}" for n in ns))
     e24 = evt_line(86400)
     if e24 and e24 != e1:
         lines.append("EVT24h " + e24)
@@ -552,6 +585,7 @@ def main():
         "old": old and {k: old[k] for k in ("height", "n24", "btc24", "sat30")},
         # 7-day USDT line: CoinGecko history, falling back to our own samples
         "voices": voices[:20],
+        "news": {t: [n for n in news if t in n["topics"]][:15] for t in ("usdt", "crypto", "old")},
         "usdt_hist": uh or [[s_["ts"], s_["usdt"]] for s_ in st["samples"] if s_.get("usdt")][-500:],
         "errors": errors,
     }

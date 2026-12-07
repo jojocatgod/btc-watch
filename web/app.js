@@ -200,7 +200,8 @@ function oldItems() {
     return { ts: e.ts, t: jst(e.ts, true), lv: sat ? '高' : '中', tag: sat ? (v && v.verdict === '待定' ? '疑似中本聪 · AI 待定，每小时复查' : v && v.verdict === '属实' ? '疑似中本聪 · AI 核实属实' : '疑似中本聪 · AI 核实中') : v && v.verdict === '排除' ? 'AI 已排除中本聪' : e.label.replace(/（.*?）/, ''),
       amt: num(e.btc, e.btc < 100 ? 2 : 0) + ' BTC', text: `区块 #${num(e.ph)}（${e.year} 年）的币于区块 #${num(e.h)} 被花费` + (v && v.note ? `。核实：${v.note}` : ''),
       src: 'mempool.space', url: 'https://mempool.space/tx/' + e.txid, url2: 'https://blockstream.info/tx/' + e.txid };
-  }).concat(((S.feed && S.feed.old_news) || []).map((n) => ({ ts: n.ts, t: n.t || (n.ts ? jst(n.ts, true) : ''), lv: n.lv, tag: '新闻', amt: '', text: n.text, src: n.src, url: n.url })))
+  }).concat(((S.feed && S.feed.old_news) || []).map((n) => ({ ts: n.ts, t: n.t || (n.ts ? jst(n.ts, true) : ''), lv: n.lv, tag: 'AI 新闻', amt: '', text: n.text, src: n.src, url: n.url })))
+    .concat(rssItems('old').map((n) => ({ ts: n.ts, t: n.t, lv: '低', tag: '媒体', amt: '', text: n.text, en: n.en, src: n.src, url: n.url })))
     .sort((a, b) => (b.ts || 0) - (a.ts || 0));
 }
 function renderOldSide() {
@@ -212,14 +213,14 @@ function renderOldSide() {
     return `<article class="oc"${n.lv === '高' ? ' style="border-color:#f8514966;background:#2d1517"' : ''}>
       <div class="top2"><span class="tm mono">${esc(n.t)}</span><span class="chip" style="background:${t[1]};color:${t[0]}"><span class="dot" style="background:${t[0]}"></span>${esc(n.tag)}</span></div>
       ${n.amt ? `<span class="amt mono">${esc(n.amt)}</span>` : ''}
-      <span class="x">${esc(n.text)}</span>
+      <span class="x"${n.en ? ` title="${esc(n.en)}" style="cursor:help"` : ''}>${esc(n.text)}</span>
       <div style="display:flex;gap:12px;flex-wrap:wrap">${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}${safeUrl(n.url2) ? `<a class="small" href="${esc(n.url2)}" target="_blank" rel="noopener noreferrer">备用：blockstream.info ↗</a>` : ''}</div></article>`;
   }).join('') + (all.length > S.oldShown ? `<button type="button" class="more" data-more="old">更早消息（还有 ${all.length - S.oldShown} 条）</button>` : '') : '<div class="small muted">30 天内没有远古币被花费。</div>';
 }
 const AV_COLORS = ['#79c0ff', '#d2a8ff', '#ffa657', '#56d364', '#f2cc60', '#ff7b72', '#a5d6ff'];
 function initials(n) { const w = String(n).replace(/[^A-Za-z\u4e00-\u9fff ]/g, '').trim().split(/\s+/); return /[\u4e00-\u9fff]/.test(w[0] || '') ? w[0].slice(0, 1) : ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
 function renderVoices() {
-  const rss = ((S.web && S.web.voices) || []).map((v) => ({ ts: v.ts, who: v.who[0], tag: v.tag, more: v.who.slice(1), text: v.title, src: v.src, url: v.link, ai: false }));
+  const rss = ((S.web && S.web.voices) || []).map((v) => ({ ts: v.ts, who: v.who[0], tag: v.tag, more: v.who.slice(1), text: v.zh || v.title, en: v.zh ? v.title : '', src: v.src, url: v.link, ai: false }));
   const ai = ((S.feed && S.feed.voices_news) || []).map((n) => ({ ts: n.ts || 0, who: (String(n.text).split(/[:：]/)[0] || '').slice(0, 24), tag: 'AI 解读', more: [], text: n.text, src: n.src, url: n.url, ai: true, lv: n.lv }));
   const all = ai.concat(rss).sort((a, b) => b.ts - a.ts).slice(0, S.voicesShown);
   const total = ai.length + rss.length;
@@ -228,7 +229,7 @@ function renderVoices() {
     const u = safeUrl(v.url);
     return `<article class="vc"><span class="av" style="background:${col}">${esc(v.ai ? 'AI' : initials(v.who))}</span><div class="body">
       <div class="nm"><b>${esc(v.who)}</b><span class="tg"${v.ai ? ` style="color:${col}"` : ''}>${esc(v.tag)}</span>${v.more.length ? `<span class="small muted">+ ${esc(v.more.join('、'))}</span>` : ''}</div>
-      <span class="ttl">${esc(v.text)}</span>
+      <span class="ttl"${v.en ? ` title="${esc(v.en)}" style="cursor:help"` : ''}>${esc(v.text)}</span>
       <div class="meta"><span class="mono">${v.ts ? jst(v.ts, true) : ''}</span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(v.src || '来源')} ↗</a>` : ''}</div></div></article>`;
   }).join('') + (total > S.voicesShown ? `<button type="button" class="more" data-more="voices">更早（还有 ${total - S.voicesShown} 条）</button>` : '')
     : '<div class="small muted">7 天内没有抓到相关报道。</div>';
@@ -239,12 +240,12 @@ function renderCrypto() {
   const lv = c && CRYPTO_LV[c.level];
   $('cryptoChip').innerHTML = lv ? chip(lv[0], lv[1]) : chip('n', '等待分析');
   $('cryptoSum').textContent = c ? c.summary + (c.ts ? `（${jst(c.ts, true)}）` : '') : '每小时 AI 巡检会在这里写 secp256k1 / 量子威胁的最新结论。';
-  const items = ((S.feed && S.feed.crypto_news) || []).slice(0, 4);
+  const items = mergeNews(S.feed && S.feed.crypto_news, rssItems('crypto')).slice(0, 5);
   $('cryptoNews').innerHTML = items.map((n) => {
     const t = TONE[LV_TONE[n.lv] || 'g']; const u = safeUrl(n.url);
     return `<div style="display:flex;flex-direction:column;gap:3px;padding-top:8px;border-top:1px solid var(--line2)">
       <div style="display:flex;align-items:center;gap:8px"><span class="mono small" style="font-weight:700">${esc(n.t || (n.ts ? jst(n.ts, true) : ''))}</span><span class="dot" style="background:${t[0]}"></span><span class="grow"></span>${u ? `<a class="small" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</div>
-      <span style="font-size:13px;color:#c9d1d9;line-height:1.5">${esc(n.text)}</span></div>`;
+      <span style="font-size:13px;color:#c9d1d9;line-height:1.5${n.en ? ';cursor:help' : ''}"${n.en ? ` title="${esc(n.en)}"` : ''}>${n.rss ? '<span class="small muted">[媒体] </span>' : '<span class="small" style="color:#f2cc60">[AI] </span>'}${esc(n.text)}</span></div>`;
   }).join('');
 }
 function cellColor(c) {
@@ -450,15 +451,23 @@ function renderUsdt() {
       box.addEventListener('pointerleave', hide);
     }
   }
-  const news = (S.feed && S.feed.usdt_news) || [];
-  $('usdtNews').innerHTML = newsHtml(news.slice(0, S.usdtShown), 'AI 每小时分析时发现的新消息会出现在这里。')
+  const news = mergeNews(S.feed && S.feed.usdt_news, rssItems('usdt'));
+  $('usdtNews').innerHTML = newsHtml(news.slice(0, S.usdtShown), '7 天内没有 USDT / 稳定币相关报道。')
     + (news.length > S.usdtShown ? `<button type="button" class="more" data-more="usdt">更早消息（还有 ${news.length - S.usdtShown} 条）</button>` : '');
+}
+// RSS headlines collected every 5 minutes (Chinese translation, English original on hover)
+function rssItems(topic) {
+  return (((S.web && S.web.news) || {})[topic] || []).map((n) => ({ ts: n.ts, t: jst(n.ts, true), lv: '低', text: n.zh || n.title, en: n.zh ? n.title : '', src: n.src, url: n.link, rss: true }));
+}
+function mergeNews(ai, rss) {
+  return (ai || []).map((n) => Object.assign({ ai: true }, n)).concat(rss).sort((a, b) => (b.ts || 0) - (a.ts || 0));
 }
 function newsHtml(items, empty) {
   if (!items.length) return `<div class="small muted">${empty}</div>`;
   return items.map((n) => {
     const tone = LV_TONE[n.lv] || 'g'; const u = safeUrl(n.url);
-    return `<article class="news"><span class="t mono">${esc(n.t || (n.ts ? jst(n.ts, true) : ''))}</span>${chip(tone, n.lv || '低')}<span class="x">${esc(n.text)}</span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</article>`;
+    const badge = n.rss ? '<span class="chip" style="background:#161b22;color:#8b949e">媒体</span>' : chip(tone, 'AI · ' + (n.lv || '低'));
+    return `<article class="news"><span class="t mono">${esc(n.t || (n.ts ? jst(n.ts, true) : ''))}</span>${badge}<span class="x"${n.en ? ` title="${esc(n.en)}" style="cursor:help"` : ''}>${esc(n.text)}</span>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n.src || '来源')} ↗</a>` : ''}</article>`;
   }).join('');
 }
 

@@ -223,6 +223,47 @@
      "Satoshi"
     ]
    }
-  ]
+  ],
+  "topics": {
+   "usdt": [
+    "Tether",
+    "USDT",
+    "stablecoin",
+    "Stablecoin",
+    "depeg",
+    "de-peg",
+    "GENIUS Act",
+    "USDC",
+    "Circle"
+   ],
+   "crypto": [
+    "quantum",
+    "Quantum",
+    "secp256k1",
+    "post-quantum",
+    "Post-Quantum",
+    "BIP-360",
+    "BIP 360",
+    "elliptic curve",
+    "ECDSA",
+    "cryptograph",
+    "Cryptograph",
+    "Schnorr"
+   ],
+   "old": [
+    "Satoshi",
+    "Patoshi",
+    "dormant",
+    "Dormant",
+    "early miner",
+    "Early miner",
+    "Mt. Gox",
+    "Mt Gox",
+    "2009",
+    "2010 bitcoin",
+    "whale wallet",
+    "OG wallet"
+   ]
+  }
  }
 }
