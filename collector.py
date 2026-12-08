@@ -668,6 +668,8 @@ def main():
                 old = prev.get(w["addr"])
                 if old is None or (old == 0 and cur == 0):
                     continue
+                if ((st.get("wstats") or {}).get(w["addr"].lower()) or {}).get("type") == "疑似对冲":
+                    continue  # market makers / high-frequency: direction says nothing, skip the noise
                 side = lambda x: "多" if x > 0 else "空"
                 p = w["btc"] or {}
                 tail = (f"（现 {abs(cur):,.1f} BTC {side(cur)}单，入场 {p.get('entry', 0):,.0f}，"

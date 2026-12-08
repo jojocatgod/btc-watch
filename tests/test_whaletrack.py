@@ -21,7 +21,7 @@ def test_trades_round_trips_and_flip():
         fill(10 * H, "B", 2, -2, pnl=50),   # close short -> win
     ]
     trades, closes, realized, n = wt.trades_from_fills(fills)
-    assert n == 6 and [round(c) for c in closes] == [890, -205, 50]
+    assert n == 6 and [round(c) for c in closes] == [890, -205, 50]   # sessions are hours apart
     assert [round(t["pnl"]) for t in trades] == [890, -205, 50]
     assert [t["side"] for t in trades] == [-1, 1, -1]
     assert round(realized) == 735
@@ -39,6 +39,13 @@ def test_scale_out_counts_partial_closes():
     assert trades == [] and closes == [100, -40] and realized == 60
 
 
+def test_twap_is_one_decision():
+    M = 60 * 1000
+    fills = [fill(0, "B", 10, 0)] + [fill(H + i * 5 * M, "A", 1, 10 - i, pnl=30) for i in range(8)]
+    _, closes, _, _ = wt.trades_from_fills(fills)
+    assert closes == [240]
+
+
 def test_stats_types():
     cfg = dict(wt.DEFAULTS)
     tr = [{"open": 0, "close": 7200 * 10, "side": -1, "pnl": p} for p in [100] * 8 + [-50] * 4]
@@ -47,7 +54,8 @@ def test_stats_types():
     assert s["type"] == "方向性" and s["eligible"] and s["win"] == 67 and s["pf"] == 4.0
     assert wt.compute_stats(tr, cl, 600, 40, 30, -10, 8, cfg)["type"] == "疑似对冲"
     assert wt.compute_stats(tr[:5], cl[:5], 300, 10, 30, -10, 0, cfg)["type"] == "样本不足"
-    assert wt.compute_stats(tr, cl, 600, 400, 5, -10, 0, cfg)["type"] == "疑似对冲"
+    assert wt.compute_stats(tr, cl, 600, 2000, 5, -10, 0, cfg)["type"] == "疑似对冲"
+    assert wt.compute_stats(tr, cl, 600, 0, 0.2, -10, 0, cfg)["type"] == "样本不足"
     s = wt.compute_stats(tr, cl, -1, 40, 30, -10, 0, cfg)
     assert s["type"] == "方向性" and not s["eligible"]
 

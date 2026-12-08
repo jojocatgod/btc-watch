@@ -6,7 +6,7 @@
 <title>btc-watch 看盘</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -156,7 +156,7 @@
   <section class="card" style="padding:0;gap:0">
     <div class="feedBar" style="position:static"><h2>① 大户统计 · 30 天</h2><span class="small muted">资金榜 BTC 仓位最大的 20 个 · 来源：每个地址的公开成交记录</span><div class="grow"></div><div id="wFilter" class="seg"></div></div>
     <div class="wScroll"><div id="wTable" class="wTbl"></div></div>
-    <p class="small muted" style="margin:0;padding:10px 18px">疑似对冲：高频进出（像做市 / 套利），或同账户现货 BTC 达到空单的一半以上，这类仓位的方向不代表观点。样本不足：30 天内平仓少于 10 次（分批止盈每次都算）。交易太多币种、成交记录超过上限的账户，只统计最近 2,000 笔成交覆盖的天数。两类都只统计、不跟。名字是资金榜昵称，不代表真实身份。</p>
+    <p class="small muted" style="margin:0;padding:10px 18px">疑似对冲：高频进出（平均每天超过 300 笔 BTC 成交或 12 次平仓，像做市 / 套利），或同账户现货 BTC 达到空单的一半以上，这类仓位的方向不代表观点。样本不足：30 天内平仓少于 10 次（30 分钟内的连续成交算一次，分批下单不会被重复计数）。交易太多币种、成交记录超过上限的账户，只统计最近 2,000 笔成交覆盖的天数。两类都只统计、不跟。名字是资金榜昵称，不代表真实身份。</p>
   </section>
   <div class="cols" style="padding:0">
     <section class="card colMain" style="flex:3 1 480px">
@@ -186,6 +186,6 @@
 </div>
 
 <footer class="foot small muted">数据：Coinbase · Deribit · Hyperliquid · DefiLlama · alternative.me · mempool.space · 图表：<a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts™</a></footer>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

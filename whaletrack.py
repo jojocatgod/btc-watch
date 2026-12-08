@@ -30,7 +30,9 @@ DEFAULTS = {
     "stats_max_age_min": 60,
     "min_trades": 10,          # fewer closed trades in the window -> 样本不足
     "min_pf": 1.2,             # profit factor needed to follow
-    "hft_fills": 1500,         # more BTC fills than this in the window -> high-frequency / market making
+    "session_gap_min": 30,     # BTC fills less than 30 min apart belong to one decision (TWAP, scale-out)
+    "hft_fills_day": 300,      # more BTC fills per day than this -> high-frequency / market making
+    "hft_closes_day": 12,      # more closing sessions per day than this -> high-frequency
     "hedge_spot_ratio": 0.5,   # spot BTC held >= 50 % of a short -> probably a hedge
 }
 
@@ -65,11 +67,14 @@ def fetch_fills(http_json, addr, since_ms, max_pages=3):
     return sorted(page, key=lambda f: f.get("time", 0)), True
 
 
-def trades_from_fills(fills):
+def trades_from_fills(fills, gap_min=30):
     """Group BTC fills into round trips (position leaves 0 -> back to 0 or flips; used for holding
-    time) and list every closing fill (used for win rate: partial take-profits count too).
+    time) and into closing sessions: fills less than gap_min apart are one decision (a TWAP or a
+    scale-out is one result, not hundreds). A session counts as a close when the position got
+    smaller over it; its result is the session's realized PnL (used for win rate / profit factor).
     Returns (round_trips, closes, realized_pnl, n_btc_fills)."""
     trades, closes, cur, realized, n = [], [], None, 0.0, 0
+    sess = None  # {"t": last fill time, "start": |pos| at session start, "end": |pos|, "pnl": x}
     for f in fills:
         if f.get("coin") != "BTC":
             continue
@@ -80,8 +85,14 @@ def trades_from_fills(fills):
         pnl = _f(f.get("closedPnl")) - _f(f.get("fee"))
         realized += pnl
         t = f.get("time", 0) / 1000
-        if abs(_f(f.get("closedPnl"))) > EPS or abs(end) < abs(start) - EPS:
-            closes.append(pnl)
+        if sess and t - sess["t"] <= gap_min * 60:
+            sess["t"], sess["end"], sess["pnl"] = t, abs(end), sess["pnl"] + pnl
+            if start * end < -EPS:
+                sess["flip"] = True
+        else:
+            if sess and (sess["end"] < sess["start"] - EPS or sess.get("flip")):
+                closes.append(sess["pnl"])
+            sess = {"t": t, "start": abs(start), "end": abs(end), "pnl": pnl, "flip": start * end < -EPS}
         if cur is None:
             # first fill in the window may continue a position opened earlier: open time unknown
             cur = {"open": t if abs(start) < EPS else None, "side": 1 if (end if abs(start) < EPS else start) > 0 else -1, "pnl": 0.0}
@@ -89,6 +100,8 @@ def trades_from_fills(fills):
         if abs(end) < EPS or start * end < -EPS:
             trades.append({"open": cur["open"], "close": t, "side": cur["side"], "pnl": cur["pnl"]})
             cur = {"open": t, "side": 1 if end > 0 else -1, "pnl": 0.0} if abs(end) >= EPS else None
+    if sess and (sess["end"] < sess["start"] - EPS or sess.get("flip")):
+        closes.append(sess["pnl"])
     return trades, closes, realized, n
 
 
@@ -110,14 +123,17 @@ def compute_stats(trades, closes, realized, n_fills, days, pos_szi, spot, cfg):
         "hold_h": round(sum(holds) / len(holds), 1) if holds else None,
         "fills": n_fills, "spot": round(spot, 2), "days": round(days, 3),
     }
-    if n_fills / max(days, 1 / 24) > cfg["hft_fills"] / 30 or (len(holds) >= 30 and (s["hold_h"] or 99) < 1):
-        rate = n_fills / max(days, 1 / 24)
+    rate = n_fills / max(days, 1 / 24)
+    if n_fills == 0:
+        s["type"] = "样本不足"
+        s["reason"] = "统计期内没有 BTC 成交" if days >= 1 else "账户成交太多（多为其他币种），读得到的记录里没有 BTC 成交"
+    elif rate > cfg["hft_fills_day"] or len(closed) / max(days, 1) > cfg["hft_closes_day"] or (len(holds) >= 30 and (s["hold_h"] or 99) < 1):
         span = f"{days:.0f} 天" if days >= 1 else f"{days * 24:.1f} 小时"
         s["type"], s["reason"] = "疑似对冲", f"成交频繁（{span}内 {n_fills} 笔 BTC 成交，约每天 {rate:,.0f} 笔），像做市或套利"
     elif pos_szi < 0 and spot >= cfg["hedge_spot_ratio"] * abs(pos_szi):
         s["type"], s["reason"] = "疑似对冲", f"同账户现货持有 {spot:,.1f} BTC，空单可能是对冲"
     elif len(closed) < cfg["min_trades"]:
-        s["type"], s["reason"] = "样本不足", f"{days:.0f} 天内只有 {len(closed)} 次平仓（少于 {cfg['min_trades']}）"
+        s["type"], s["reason"] = "样本不足", (f"{days:.0f} 天内" if days >= 1 else f"{days * 24:.0f} 小时内") + f"只有 {len(closed)} 次平仓（少于 {cfg['min_trades']}）"
     else:
         s["type"], s["reason"] = "方向性", ""
     if s["type"] != "方向性":
@@ -134,6 +150,10 @@ def compute_stats(trades, closes, realized, n_fills, days, pos_szi, spot, cfg):
 def refresh_stats(state, whales, http_json, now_ts, cfg):
     """Re-read fills for the stalest few whales. state['wstats'] = {addr: stats}."""
     ws = state.setdefault("wstats", {})
+    if state.get("wstats_v") != 2:   # counting method changed: recompute everyone
+        for a in ws:
+            ws[a]["ts"] = 0
+        state["wstats_v"] = 2
     live = {w["addr"].lower(): w for w in whales}
     for a in list(ws):
         if a not in live and a not in (state.get("paper") or {}).get("pos", {}):
@@ -152,7 +172,7 @@ def refresh_stats(state, whales, http_json, now_ts, cfg):
             if trunc and fills:
                 since = max(since, fills[0].get("time", 0) / 1000)
             fills = [f for f in fills if f.get("time", 0) / 1000 >= since]
-            trades, closes, realized, n = trades_from_fills(fills)
+            trades, closes, realized, n = trades_from_fills(fills, cfg["session_gap_min"])
             szi = ((live[a].get("btc") or {}).get("szi")) or 0.0
             spot = spot_btc(http_json, a) if szi < 0 else 0.0
             s = compute_stats(trades, closes, realized, n, (now_ts - since) / DAY, szi, spot, cfg)
@@ -179,6 +199,10 @@ def paper_step(state, whales, price, now_ts, cfg):
                               "log": [], "curve": [], "prev": {}, "blocked": {}, "peak": cfg["capital"], "dd": 0.0}
     stats = state.get("wstats") or {}
     notional = cfg["capital"] * cfg["per_whale"]
+    if not P.get("v2"):
+        hft = {a for a, s in stats.items() if s.get("type") == "疑似对冲"}
+        P["log"] = [x for x in P["log"] if x["addr"] not in hft and not (x["act"] == "减仓" and x["res"] == "未跟")]
+        P["v2"] = True
 
     def log(addr, label, act, detail, res, ours):
         P["log"].insert(0, {"ts": now_ts, "addr": addr, "who": label, "act": act, "detail": detail, "res": res, "ours": ours})
@@ -222,6 +246,9 @@ def paper_step(state, whales, price, now_ts, cfg):
         detail = (f"{sname(side_cur)} {abs(cur):,.1f} BTC @ {_f(b.get('entry')):,.0f}" if abs(cur) >= EPS
                   else f"{sname(side_old)} {abs(old):,.1f} BTC 全平")
         held = P["pos"].get(a)
+        if not held and (stats.get(a) or {}).get("type") == "疑似对冲":
+            P["ignored"] = P.get("ignored", 0) + 1   # market makers: counted, not logged
+            continue
         # exits: whale closed or flipped
         if held and act in ("平仓",) or (held and act.startswith("反手")):
             px, pnl, ret = close(a, "跟随平仓")
@@ -234,7 +261,7 @@ def paper_step(state, whales, price, now_ts, cfg):
         if act in ("平仓", "减仓"):
             if act == "平仓":
                 P["blocked"].pop(a, None)
-            if not held:
+            if not held and act == "平仓":
                 log(a, label, act, detail, "未跟", "我们没有这个大户的仓位，只记录。")
             continue
         if act.startswith("反手"):
@@ -328,7 +355,7 @@ def page_data(state, whales, price, now_ts, cfg):
             "open": [{"addr": a, **{k: (round(v, 2) if isinstance(v, float) else v) for k, v in p.items()},
                       "upnl": round(p["qty"] * (price - p["entry"]) * p["side"], 2)} for a, p in (P.get("pos") or {}).items()],
             "n_trades": len(tr), "wins": len([t for t in tr if t["pnl"] > 0]), "losses": len([t for t in tr if t["pnl"] <= 0]),
-            "log": P.get("log", [])[:80], "curve": P.get("curve", []),
+            "log": P.get("log", [])[:80], "curve": P.get("curve", []), "ignored": P.get("ignored", 0),
         },
     }
 
