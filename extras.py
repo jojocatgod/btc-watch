@@ -17,8 +17,8 @@ import urllib.request
 UA = {"User-Agent": "btc-watch/1.0 jojocatgod@users.noreply.github.com"}
 
 
-def _get(url, timeout=20):
-    req = urllib.request.Request(url, headers=UA)
+def _get(url, timeout=20, headers=None):
+    req = urllib.request.Request(url, headers=headers or UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode()
 
@@ -72,7 +72,10 @@ def inst(now_ts=None):
     end = time.strftime("%Y-%m-%d", time.gmtime(now_ts))
     start = time.strftime("%Y-%m-%d", time.gmtime(now_ts - 7 * 86400))
     q = urllib.parse.urlencode({"q": '"bitcoin"', "forms": "8-K", "dateRange": "custom", "startdt": start, "enddt": end})
-    j = json.loads(_get("https://efts.sec.gov/LATEST/search-index?" + q))
+    # SEC asks for "Name email" as the User-Agent and an explicit Accept; anything else gets 403
+    sec = {"User-Agent": "btc-watch monitor jojocatgod@users.noreply.github.com", "Accept": "application/json",
+           "Accept-Encoding": "identity", "Host": "efts.sec.gov"}
+    j = json.loads(_get("https://efts.sec.gov/LATEST/search-index?" + q, headers=sec))
     hits = (j.get("hits") or {}).get("hits") or []
     total = ((j.get("hits") or {}).get("total") or {}).get("value", len(hits))
     seen, latest = set(), []
