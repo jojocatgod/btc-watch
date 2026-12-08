@@ -1,22 +1,22 @@
-#BTC v1 2026-12-09T05:55+09
-P 47495 h47842 l47468 1h-0.2 24h-0.1 7d-20.3
-P5m 47655,47610,47797,47703,47713,47665,47697,47625,47714,47586,47542,47495
-D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48141l46160c47506
+#BTC v1 2026-12-09T06:00+09
+P 47475 h47842 l47461 1h-0.4 24h-0.4 7d-20.4
+P5m 47610,47797,47703,47713,47665,47697,47625,47714,47586,47542,47513,47475
+D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48141l46160c47456
 LOW30 40811@12-05
 ZONE - dA+18.7
-FR dr-0.0013 hl+0.0027 OIdr1h-0.5 OIdr24h+0.8 OIhl1h-0.7
-DVOL 75.4 24h-1.5
+FR dr-0.0013 hl+0.0058 OIdr1h-0.5 OIdr24h+0.8 OIhl1h-0.8
+DVOL 75.5 24h-1.8
 FG 7 cmc4
 USDT px0.9992 mc172.23B d1+0.22 d7-0.55
-CBP~ -0.080
+CBP~ +0.208
 OLD scan#979332 24h n1 50.0BTC max50.0@2010 SAT30d n0 gaps2
-ENGINE down squeeze down1/6 up0/6 top=range mtf=down/down/range
+ENGINE down squeeze down2/6 up1/6 top=range mtf=down/down/range
 EVT1h 05:25🟡 资金榜第 137 名 BTC 多单减仓 -29%
-WHALES 资金榜第 131 名: BTC 多 1,479.6 入42,926 爆33,561 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 1,043.6 入50,158 爆60,935 30x｜资金榜第 36 名: BTC 空 836.1 入59,068 爆91,445 40x｜资金榜第 44 名: BTC 空 820.8 入51,588 爆61,376 25x｜资金榜第 107 名: BTC 空 773.0 入47,607 爆75,712 39x｜资金榜第 134 名: BTC 空 492.7 入70,691 爆63,154 20x｜资金榜第 20 名: BTC 空 411.8 入47,160 爆114,801 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆126,986 20x｜资金榜第 118 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,798 40x｜资金榜第 19 名: BTC 空 163.6 入47,082 爆282,853 20x｜资金榜第 54 名: BTC 空 160.3 入45,568 爆105,611 40x｜资金榜第 121 名: BTC 空 100.0 入43,719 爆263,477 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 146 名: BTC 空 66.1 入46,578 爆222,525 30x｜资金榜第 138 名: BTC 多 31.6 入46,714 爆0 2x｜资金榜第 62 名: BTC 空 20.0 入78,955 爆1,461,618 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,912 20x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,028 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,335,788 15x
+WHALES 资金榜第 131 名: BTC 多 1,479.6 入42,926 爆33,561 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 1,043.6 入50,158 爆61,038 30x｜资金榜第 36 名: BTC 空 836.1 入59,068 爆91,669 40x｜资金榜第 44 名: BTC 空 820.8 入51,588 爆61,448 25x｜资金榜第 107 名: BTC 空 773.0 入47,607 爆75,402 39x｜资金榜第 134 名: BTC 空 492.7 入70,691 爆63,162 20x｜资金榜第 20 名: BTC 空 398.7 入47,160 爆117,485 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,406 20x｜资金榜第 118 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,801 40x｜资金榜第 19 名: BTC 空 161.5 入47,082 爆286,338 20x｜资金榜第 54 名: BTC 空 160.3 入45,568 爆105,749 40x｜资金榜第 121 名: BTC 空 100.0 入43,719 爆262,756 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 146 名: BTC 空 66.1 入46,578 爆221,989 30x｜资金榜第 138 名: BTC 多 31.6 入46,714 爆0 2x｜资金榜第 62 名: BTC 空 20.0 入78,955 爆1,466,055 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆92,038 20x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,028 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,335,544 15x
 USG 174,514BTC in 5 addr
 VOICES 04:16 Donald Trump: The Fed Will Decide on Interest Rates Tomorrow: Here’s What to Expect｜02:21 Donald Trump: SEC closed an inquiry into Trump-backed World Liberty Financial weeks after inauguration, 
 NEWS_USDT 04:36 Tether plans stake in Ethena Labs to widen its DeFi reach｜01:18 SEC proposes broker-dealer custody and capital rules for crypto, sets test for 20% haircut
 NEWS_CRYPTO 05:46 Jordi Visser: Bitcoin Isn’t Going to Zero, but Quantum Fear Will Hit Banks｜05:36 Bitcoin Developers Have a Plan B if AI or Quantum Computers Break Its Future Security｜04:25 Anthropic Bans Claude From Breaking Cryptography, Including Bitcoin’s Post-Quantum Replace｜04:18 Jordi Visser: Bitcoin & Crypto Are the Quantum High Ground
-MACRO 12-10 04:00 FOMC FOMC 利率决议 (in 22h)｜12-10 22:30 CPI 美国 11 月 CPI (in 41h)｜12-18 12:00 BOJ 日银利率决议 (in 222h)
+MACRO 12-10 04:00 FOMC FOMC 利率决议 (in 22h)｜12-10 22:30 CPI 美国 11 月 CPI (in 40h)｜12-18 12:00 BOJ 日银利率决议 (in 222h)
 EVT24h 06:40🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #68,450）于区块 #979,200｜07:15🟡 资金榜第 99 名 BTC 空单加仓 +87%（现 441.9 BTC 空单，入场 47,691，杠杆 39x，爆仓价 98,137）｜16:40🟡 资金榜第 107 名 BTC 空单加仓 +47%（现 648.5 BTC 空单，入场 47,626，杠杆 39x，爆仓价 80,887）｜04:00🟡 关键节点：FOMC 利率决议 约 24 小时内（12/10 04:00 JST）｜05:25🟡 资金榜第 137 名 BTC 多单减仓 -29%
 ERR none
