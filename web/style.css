@@ -88,7 +88,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .tvCredit { position: absolute; left: 14px; bottom: 4px; font-size: 10px; color: rgba(255,255,255,0.35); }
 
 /* AI card */
-.aiCard { flex: 1 1 auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 11px; min-height: 0; overflow: hidden; transition: background 600ms; }
+.aiCard { flex: 1.35 1 0; min-height: 400px; padding: 18px 20px; display: flex; flex-direction: column; gap: 11px; min-height: 0; overflow: hidden; transition: background 600ms; }
 .aiHead { display: flex; align-items: center; gap: 10px; }
 .aiTime { font-family: var(--num); font-size: 40px; font-weight: 600; line-height: 1; }
 .aiTitle { font-size: 24px; font-weight: 700; }
@@ -97,7 +97,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .cell { padding: 11px 12px; border-radius: 14px; background: rgba(255,255,255,0.05); min-width: 0; }
 .cell .k { font-size: 11px; color: var(--mut); } .cell .v { font-size: 15px; font-weight: 600; margin: 3px 0; } .cell .s { font-size: 11px; color: var(--mut); }
-.older { margin-top: auto; }
+.older { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.fit { flex: 1 1 0; min-height: 0; overflow: hidden; }
 .oRow { width: 100%; display: flex; gap: 10px; align-items: center; padding: 8px 6px; margin: 0 -6px; border: 0; border-top: 1px solid var(--line2); background: transparent; color: var(--tx); font-size: 13px; text-align: left; cursor: pointer; border-radius: 8px; width: calc(100% + 12px); }
 .oRow:hover:not([disabled]) { background: rgba(255,255,255,0.06); }
 .oRow[disabled] { cursor: default; }
@@ -106,7 +107,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .linkBtn { border: 0; background: transparent; color: var(--vio); cursor: pointer; font-size: 12px; padding: 0; min-height: 28px; }
 
 /* events */
-.evCard { padding: 14px 18px; flex: 0 0 auto; }
+.evCard { padding: 14px 18px; flex: 1 1 0; min-height: 200px; display: flex; flex-direction: column; }
+#events { flex: 1 1 0; min-height: 0; overflow: hidden; }
+#events.fit { }
 .evCard.open { max-height: 60%; overflow: auto; }
 .ev .et { min-width: 0; }
 .ev .clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -126,9 +129,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .deck { position: relative; flex: 1 1 auto; margin-top: 34px; min-height: 420px; }
 .dcard { position: absolute; inset: 0; padding: 18px 20px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); overflow: hidden;
   transform-origin: 50% 0; transition: transform 520ms cubic-bezier(.2,.8,.2,1), opacity 420ms ease, filter 420ms ease; }
-.dcard .bar { position: absolute; inset: 0 0 auto 0; height: 3px; }
-.dcard.un .bar { background: linear-gradient(90deg, var(--vio), var(--fear)); }
-.dcard .body { height: 100%; overflow: auto; scrollbar-width: none; }
+.dcard { border-top-color: color-mix(in srgb, var(--acc) 70%, transparent); background-image: linear-gradient(180deg, color-mix(in srgb, var(--acc) 16%, transparent), transparent 90px); }
+.dcard .bar { position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, transparent, var(--acc), transparent); box-shadow: 0 0 12px var(--acc); }
+.dcard.un .bar { height: 3px; background: linear-gradient(90deg, var(--vio), var(--fear)); box-shadow: 0 0 16px var(--vio); }
+.dcard .body { height: 100%; display: flex; flex-direction: column; overflow: hidden; transition: opacity 300ms ease; }
+.dcard[aria-hidden="true"] .body { opacity: 0; }
 .dcard .body::-webkit-scrollbar { display: none; }
 .deckFoot { display: flex; align-items: center; gap: 10px; }
 .prog { flex: 1 1 auto; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.08); overflow: hidden; }
@@ -156,7 +161,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .item .tx { line-height: 1.5; color: var(--tx2); margin: 3px 0; }
 .wRowS { padding: 8px 0; border-top: 1px solid var(--line2); }
 .wRowS .a { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-.wRowS .b { font-size: 11px; color: var(--mut); margin-top: 3px; }
+.wRowS .b { font-size: 11px; color: var(--mut); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .big { font-family: var(--num); font-size: 40px; font-weight: 600; margin: 8px 0 2px; }
 .big small { font-size: 18px; color: var(--mut); }
 
@@ -238,7 +243,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
   .mainGrid { grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "a a" "b c"; height: auto; }
   .colA { grid-area: a; } .colB { grid-area: b; } .colC { grid-area: c; }
   .chartBox { height: 480px; flex: 0 0 auto; }
-  .aiCard { flex: 0 0 auto; } .evCard { max-height: none; }
+  .aiCard { flex: 0 0 auto; min-height: 0; } .evCard { flex: 0 0 auto; min-height: 0; } .colB .fit, .evCard #events { flex: none; overflow: visible; }
   .deck { min-height: 640px; flex: 0 0 auto; }
   .cards6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cards5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

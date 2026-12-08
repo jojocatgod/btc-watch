@@ -6,7 +6,7 @@
 <title>btc-watch 看盘</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=34">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
     <section id="aiCard" class="glass aiCard" aria-label="AI 判断"></section>
     <section class="glass evCard" aria-label="近 24 小时提醒">
       <div class="cardHead"><b>近 24 小时</b><span class="small muted">红色立即发邮件</span></div>
-      <div id="events"></div>
+      <div id="events" class="fit" data-max="6"></div>
       <button type="button" id="evMore" class="more" hidden></button>
     </section>
   </div>
@@ -173,6 +173,6 @@
   </div>
 </div>
 
-<script src="app.js?v=32"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>
