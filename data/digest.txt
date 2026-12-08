@@ -1,17 +1,17 @@
-#BTC v1 2026-12-09T02:45+09
-P 46864 h47069 l46221 1h+0.9 24h-1.4 7d-21.4
-P5m 46475,46338,46241,46246,46327,46385,46442,46607,46836,46856,46979,46864
-D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48141l46160c46788
+#BTC v1 2026-12-09T02:50+09
+P 46792 h47069 l46221 1h+0.7 24h-1.4 7d-21.5
+P5m 46338,46241,46246,46327,46385,46442,46607,46836,46856,46979,46786,46792
+D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48141l46160c46793
 LOW30 40811@12-05
-ZONE - dA+17.2
-FR dr-0.0012 hl+0.0100 OIdr1h-0.3 OIdr24h+3.9 OIhl1h+0.8
+ZONE - dA+17.0
+FR dr-0.0012 hl+0.0100 OIdr1h-0.2 OIdr24h+3.9 OIhl1h+0.2
 DVOL 77.3 24h-2.0
 FG 7 cmc3
 USDT px0.9992 mc172.23B d1+0.22 d7-0.55
-CBP~ +0.110
-OLD scan#979310 24h n20 1,000.0BTC max50.0@2009 SAT30d n0 gaps2
-ENGINE down squeeze down2/6 up1/6 top=range mtf=down/down/range
-WHALES 资金榜第 140 名: BTC 多 1,479.6 入42,926 爆33,559 20x｜资金榜第 105 名（BobbyBigSize）: BTC 空 1,027.1 入50,218 爆60,558 30x｜资金榜第 34 名: BTC 空 836.1 入59,068 爆92,365 40x｜资金榜第 44 名: BTC 空 828.3 入51,588 爆64,999 25x｜资金榜第 108 名: BTC 空 648.5 入47,626 爆79,256 39x｜资金榜第 20 名: BTC 空 606.6 入47,112 爆93,902 20x｜资金榜第 130 名: BTC 空 492.7 入70,691 爆63,236 20x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆130,157 20x｜资金榜第 118 名: BTC 多 373.3 入48,948 爆321 19x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆32,705 40x｜资金榜第 19 名: BTC 空 225.7 入47,076 爆219,573 20x｜资金榜第 48 名: BTC 空 160.7 入45,568 爆106,625 40x｜资金榜第 150 名: BTC 空 138.0 入85,057 爆111,052 20x｜资金榜第 122 名: BTC 空 100.0 入43,719 爆262,528 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 145 名: BTC 空 66.1 入46,578 爆219,035 30x｜资金榜第 142 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 58 名: BTC 空 20.0 入78,955 爆1,475,790 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,908 20x｜资金榜第 60 名: BTC 空 14.3 入76,875 爆114,026 5x
+CBP~ -0.038
+OLD scan#979311 24h n20 1,000.0BTC max50.0@2009 SAT30d n0 gaps2
+ENGINE down squeeze down1/6 up0/6 top=range mtf=down/down/range
+WHALES 资金榜第 140 名: BTC 多 1,479.6 入42,926 爆33,559 20x｜资金榜第 105 名（BobbyBigSize）: BTC 空 1,030.1 入50,208 爆60,512 30x｜资金榜第 34 名: BTC 空 836.1 入59,068 爆92,362 40x｜资金榜第 44 名: BTC 空 828.3 入51,588 爆65,000 25x｜资金榜第 108 名: BTC 空 648.5 入47,626 爆79,256 39x｜资金榜第 20 名: BTC 空 610.6 入47,110 爆93,578 20x｜资金榜第 130 名: BTC 空 492.7 入70,691 爆63,230 20x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆130,054 20x｜资金榜第 118 名: BTC 多 373.3 入48,948 爆312 19x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆32,708 40x｜资金榜第 19 名: BTC 空 222.9 入47,076 爆221,794 20x｜资金榜第 48 名: BTC 空 160.7 入45,568 爆106,567 40x｜资金榜第 150 名: BTC 空 138.0 入85,057 爆111,052 20x｜资金榜第 122 名: BTC 空 100.0 入43,719 爆262,552 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 145 名: BTC 空 66.1 入46,578 爆219,399 30x｜资金榜第 142 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 58 名: BTC 空 20.0 入78,955 爆1,475,102 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,842 20x｜资金榜第 60 名: BTC 空 14.3 入76,875 爆114,026 5x
 USG 174,514BTC in 5 addr
 VOICES 02:21 Donald Trump: SEC closed an inquiry into Trump-backed World Liberty Financial weeks after inauguration, 
 NEWS_USDT 01:18 SEC proposes broker-dealer custody and capital rules for crypto, sets test for 20% haircut｜23:43 Ethena to lend USDT against bitcoin, ether and gold as Tether plans investment｜23:01 MetaMask Wants to Be Where Your Paycheck Lands—Starting in Brazil and the US｜22:56 Tether plans to bring stablecoins and tokenized gold deeper into DeFi with Ethena investme
