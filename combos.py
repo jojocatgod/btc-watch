@@ -326,6 +326,13 @@ def passes(x):
             and all(v is not None and v > 0 for v in e["thirds"]) and x["pf"] >= 1.3 and x["t"] >= 3)
 
 
+def candidate(x):
+    """Weaker tier: beats random entries in every period and pays after costs, but t only ≥ 1.5."""
+    e = x["edge"]
+    return (x["avg_train"] > 0 and x["avg_test"] > 0 and e["train"] > 0 and e["test"] > 0
+            and all(v is not None and v > 0 for v in e["thirds"]) and x["pf"] >= 1.3 and x["t"] >= 1.5)
+
+
 def shuffled(bars, seed):
     """Same bars, random order of the hourly moves: keeps volatility and candle shapes, destroys any trend or
     pattern. Whatever passes on these histories passed by luck — that count is the noise level."""
@@ -399,7 +406,8 @@ def live(c1h, c1d, combos, regime, top=5):
             "rr": round((tp[0] - entry) / risk, 1),
             "prob": g.get("win") if g.get("n", 0) >= 8 else cb["win"], "n": g.get("n") if g.get("n", 0) >= 8 else cb["n"],
             "avg_r": g.get("avg_r") if g.get("n", 0) >= 8 else cb["avg_test"],
-            "test": {"train": cb["avg_train"], "test": cb["avg_test"], "n_test": cb["n_test"], "n_all": cb["n"]},
+            "test": {"train": cb["avg_train"], "test": cb["avg_test"], "n_test": cb["n_test"], "n_all": cb["n"], "t": cb.get("t"),
+                     "edge": (cb.get("edge") or {}).get("all"), "tier": cb.get("tier", "validated")},
         })
         if len(out) >= top:
             break

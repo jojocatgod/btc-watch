@@ -122,7 +122,7 @@ def main():
         print("not enough history", len(bars))
         return 1
     probs = run(bars[-730 * 24:])  # the simple pool: last 2 years, as before
-    found, near, tested, noise, passed = {}, {}, {}, {}, {}
+    found, near, tested, noise, passed, cand_n = {}, {}, {}, {}, {}, {}
     for tf in ("1H", "4H", "1D"):
         b = combos.tf_bars(bars, None, tf)
         t0 = time.time()
@@ -131,16 +131,24 @@ def main():
         passed[tf] = len(res)
         near[tf] = every[:10]
         tested[tf] = len(every)
-        noise_n = []
+        cands = [x for x in every if combos.candidate(x) and not combos.passes(x)]
+        noise_n, noise_c = [], []
         for seed in range(NOISE_RUNS):
             sb = combos.tf_bars(combos.shuffled(bars, seed), None, tf)
-            noise_n.append(len(combos.search(sb, tf)))
-        noise[tf] = noise_n
-        # show this timeframe's combinations only if more of them pass than on any shuffled history
+            ok_s, all_s = combos.search(sb, tf, with_all=True)
+            noise_n.append(len(ok_s))
+            noise_c.append(sum(1 for x in all_s if combos.candidate(x) and not combos.passes(x)))
+        noise[tf] = {"passed": noise_n, "candidates": noise_c}
+        cand_n[tf] = len(cands)
+        # a tier is shown only if more combinations reach it on real data than on every shuffled history
         if len(res) <= max(noise_n):
             found[tf] = []
+        if len(cands) > max(noise_c):
+            for x in cands[:8]:
+                x["tier"] = "candidate"
+            found[tf] += cands[:8]
         print(f"{tf}: {len(b)} bars, {len(every)} combinations with enough trades, {len(res)} passed "
-              f"(shuffled histories: {noise_n}), {time.time() - t0:.0f}s")
+              f"(shuffled: {noise_n}); candidates {len(cands)} (shuffled: {noise_c}), {time.time() - t0:.0f}s")
     shown = {sid: {rg: v for rg, v in by.items() if v["n"] >= MIN_N} for sid, by in probs.items()}
     shown = {k: v for k, v in shown.items() if v}
     out = {"updated": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "period": [bars[0][0], bars[-1][0]],
@@ -148,7 +156,7 @@ def main():
            "probs": shown, "all": probs,
            "combos": [c for tf in ("1H", "4H", "1D") for c in found[tf]],
            "combo_near": near, "combo_tested": tested, "combo_noise": noise,
-           "combo_passed_raw": passed,
+           "combo_passed_raw": passed, "combo_candidates_raw": cand_n,
            "combo_rules": {"cost": combos.COST, "split": 0.7, "min_n": 30, "t_min": 3, "hold_bars": combos.HOLD}}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
