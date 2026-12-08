@@ -763,7 +763,7 @@ function renderSettings() {
     ${tg('auto', '自动刷新', '每分钟检查一次新数据')}
     <span class="gt">图表</span>${sg('iv', '默认周期', '图表打开时的周期', Object.keys(IVS))}
     <div class="srow"><div class="l"><span>图层</span><span class="h">也可以在图表右上角直接点</span></div><div class="layerBtns">${lay.map(([k, n]) => `<button type="button" class="${S.layers[k] ? 'on' : ''}" data-layer="${k}" aria-pressed="${!!S.layers[k]}">${n}</button>`).join('')}</div></div>
-    <span class="gt">外观</span>${sg('depth', '背景景深', '光晕漂动和跟随鼠标的幅度；关 = 静止。触屏和「减少动态效果」时自动关闭', ['关', '低', '中', '高'])}
+    <span class="gt">外观</span>${sg('depth', '背景景深', '光晕漂动速度和鼠标拨动的力度；关 = 静止。触屏和「减少动态效果」时自动关闭', ['关', '低', '中', '高'])}
     <span class="gt">预留</span>${soon('自定义价格提醒线', '在图上画线并接入提醒')}${soon('提醒静音时段', '例如 01:00–07:00 不响铃')}
     <div class="srow"><div class="l"><span>恢复默认设置</span><span class="h">只影响本浏览器</span></div><button type="button" class="btn" data-reset="1">恢复</button></div>`;
 }
@@ -887,27 +887,30 @@ function renderAll() {
 }
 
 // ---------------------------------------------------------------- aurora bubbles
-// Five soft colour bubbles inside the viewport: random sizes, slow random drift, they push each other
-// apart, bounce off the edges (no gravity), breathe a little, and lean toward the pointer —
-// each with its own pull, so near and far layers move differently. "背景景深" scales the motion.
+// Five soft colour bubbles of mixed sizes floating inside the viewport. They keep drifting on their own,
+// bounce off the edges and off each other (elastic, heavier bubbles push lighter ones), and the pointer
+// only stirs them: moving the mouse past a bubble nudges it along the direction of the movement.
+// No gravity, no attraction. "背景景深" scales drift speed and how hard the pointer stirs.
 const DEPTH = { '关': 0, '低': 0.5, '中': 1, '高': 1.7 };
 const parallax = (() => {
   const box = $('aurora');
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const W = () => innerWidth, H = () => innerHeight;
-  // start spots: violet top-left, teal bottom-right, pink top-right, blue bottom-left, lilac centre
-  const seeds = [[0.12, 0.12], [0.88, 0.86], [0.86, 0.14], [0.16, 0.84], [0.5, 0.48]];
-  const pulls = [0.9, 0.55, -0.35, 0.3, 1.2]; // + toward the pointer, − shies away
+  const W = () => innerWidth, H = () => innerHeight, D = () => Math.max(innerWidth, innerHeight);
+  const seeds = [[0.14, 0.16], [0.84, 0.82], [0.82, 0.18], [0.2, 0.8], [0.5, 0.5]]; // violet TL, teal BR, pink TR, blue BL, lilac centre
+  const sizes = [0.28, 0.24, 0.17, 0.12, 0.08].sort(() => Math.random() - 0.5);       // big … small, shuffled
+  sizes[0] = Math.max(sizes[0], 0.2); sizes[1] = Math.max(sizes[1], 0.17);            // keep the violet / teal corners strong
   const B = seeds.map(([sx, sy], i) => {
     const el = document.createElement('span'); el.className = 'blob c' + i; box.appendChild(el);
-    const r = rnd(0.16, 0.30) * Math.max(W(), H()) * (i === 4 ? 0.7 : 1);
-    return { el, x: sx * W(), y: sy * H(), vx: rnd(-0.3, 0.3), vy: rnd(-0.3, 0.3), r, ph: rnd(0, 6.28), sp: rnd(0.25, 0.6), pull: pulls[i] };
+    const k = sizes[i] * rnd(0.85, 1.15);
+    const a = rnd(0, 6.28);
+    return { el, k, r: k * D(), x: sx * W(), y: sy * H(), vx: Math.cos(a) * rnd(0.25, 0.5), vy: Math.sin(a) * rnd(0.25, 0.5), ph: rnd(0, 6.28), sp: rnd(0.2, 0.5) };
   });
-  const m = { x: W() / 2, y: H() / 2, on: false };
+  const hit = (b) => b.r * 0.55;          // the visible core of a blurred bubble
+  const m = { x: 0, y: 0, vx: 0, vy: 0, t: 0, on: false };
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches;
   let t = 0, last = performance.now(), raf = 0;
   const draw = () => B.forEach((b) => {
-    const s = 1 + 0.08 * Math.sin(t * b.sp + b.ph);
+    const s = 1 + 0.06 * Math.sin(t * b.sp + b.ph);
     b.el.style.width = b.el.style.height = (b.r * 2).toFixed(0) + 'px';
     b.el.style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r).toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
   });
@@ -915,24 +918,33 @@ const parallax = (() => {
     const f = DEPTH[S.set.depth] ?? 1;
     const dt = Math.min(3, (now - last) / 16.7); last = now; t += dt / 60;
     if (f > 0) {
-      for (const b of B) {
-        // slow random drift (water-like), stronger when "depth" is higher
-        b.vx += rnd(-0.06, 0.06) * f * dt; b.vy += rnd(-0.06, 0.06) * f * dt;
-        // lean toward / away from the pointer
-        if (m.on) { b.vx += (m.x - b.x) * 0.00022 * b.pull * f * dt; b.vy += (m.y - b.y) * 0.00022 * b.pull * f * dt; }
-        // keep bubbles apart
-        for (const o of B) {
-          if (o === b) continue;
-          const dx = b.x - o.x, dy = b.y - o.y, d = Math.hypot(dx, dy) || 1, min = (b.r + o.r) * 0.55;
-          if (d < min) { const k = (min - d) / min * 0.08 * dt; b.vx += dx / d * k; b.vy += dy / d * k; }
+      // pointer stir: impulse along the pointer's own movement, strongest close to the bubble
+      if (m.on && now - m.t < 120) {
+        for (const b of B) {
+          const d = Math.hypot(b.x - m.x, b.y - m.y), reach = hit(b) + 220;
+          if (d < reach) { const w = (1 - d / reach) * 0.05 * f / Math.sqrt(b.k / 0.15); b.vx += m.vx * w; b.vy += m.vy * w; }
         }
-        b.vx *= 0.985; b.vy *= 0.985;
-        const vmax = 2.2 * f; const v = Math.hypot(b.vx, b.vy); if (v > vmax) { b.vx *= vmax / v; b.vy *= vmax / v; }
+      }
+      for (const b of B) {
+        b.vx *= 0.996; b.vy *= 0.996;
+        const v = Math.hypot(b.vx, b.vy), vmin = 0.22 * f, vmax = 3.5 * f;
+        if (v < vmin) { const a = v ? Math.atan2(b.vy, b.vx) : rnd(0, 6.28); b.vx = Math.cos(a) * vmin; b.vy = Math.sin(a) * vmin; }
+        if (v > vmax) { b.vx *= vmax / v; b.vy *= vmax / v; }
         b.x += b.vx * dt; b.y += b.vy * dt;
-        // stay inside the page frame: soft bounce at the edges
-        const pad = b.r * 0.15;
-        if (b.x < pad) { b.x = pad; b.vx = Math.abs(b.vx) * 0.8; } else if (b.x > W() - pad) { b.x = W() - pad; b.vx = -Math.abs(b.vx) * 0.8; }
-        if (b.y < pad) { b.y = pad; b.vy = Math.abs(b.vy) * 0.8; } else if (b.y > H() - pad) { b.y = H() - pad; b.vy = -Math.abs(b.vy) * 0.8; }
+        // walls: reflect the core off the viewport edges
+        const c = hit(b) * 0.6;
+        if (b.x < c) { b.x = c; b.vx = Math.abs(b.vx); } else if (b.x > W() - c) { b.x = W() - c; b.vx = -Math.abs(b.vx); }
+        if (b.y < c) { b.y = c; b.vy = Math.abs(b.vy); } else if (b.y > H() - c) { b.y = H() - c; b.vy = -Math.abs(b.vy); }
+      }
+      // bubble–bubble: elastic bounce, mass ~ area
+      for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
+        const p = B[i], q = B[j];
+        const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 0.01, min = hit(p) + hit(q);
+        if (d >= min) continue;
+        const nx = dx / d, ny = dy / d, mp = p.k * p.k, mq = q.k * q.k;
+        const push = (min - d); p.x -= nx * push * mq / (mp + mq); p.y -= ny * push * mq / (mp + mq); q.x += nx * push * mp / (mp + mq); q.y += ny * push * mp / (mp + mq);
+        const rel = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+        if (rel < 0) { const j2 = (2 * rel) / (mp + mq); p.vx += j2 * mq * nx; p.vy += j2 * mq * ny; q.vx -= j2 * mp * nx; q.vy -= j2 * mp * ny; }
       }
     }
     draw();
@@ -940,9 +952,13 @@ const parallax = (() => {
   };
   draw();
   if (!reduced) {
-    addEventListener('pointermove', (e) => { m.x = e.clientX; m.y = e.clientY; m.on = true; }, { passive: true });
+    addEventListener('pointermove', (e) => {
+      const now = performance.now(), dtm = Math.max(8, now - (m.t || now - 16));
+      if (m.on) { m.vx = (e.clientX - m.x) / dtm * 16.7; m.vy = (e.clientY - m.y) / dtm * 16.7; }
+      m.x = e.clientX; m.y = e.clientY; m.t = now; m.on = true;
+    }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => { m.on = false; });
-    addEventListener('resize', () => B.forEach((b) => { b.x = Math.min(b.x, W()); b.y = Math.min(b.y, H()); }));
+    addEventListener('resize', () => B.forEach((b) => { b.r = b.k * D(); b.x = Math.min(b.x, W()); b.y = Math.min(b.y, H()); }));
     raf = requestAnimationFrame((n) => { last = n; step(n); });
   }
   return { reset() { if (!raf && !reduced && (DEPTH[S.set.depth] ?? 1) > 0) { last = performance.now(); raf = requestAnimationFrame(step); } } };
