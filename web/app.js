@@ -763,7 +763,7 @@ function renderSettings() {
     ${tg('auto', '自动刷新', '每分钟检查一次新数据')}
     <span class="gt">图表</span>${sg('iv', '默认周期', '图表打开时的周期', Object.keys(IVS))}
     <div class="srow"><div class="l"><span>图层</span><span class="h">也可以在图表右上角直接点</span></div><div class="layerBtns">${lay.map(([k, n]) => `<button type="button" class="${S.layers[k] ? 'on' : ''}" data-layer="${k}" aria-pressed="${!!S.layers[k]}">${n}</button>`).join('')}</div></div>
-    <span class="gt">外观</span>${sg('depth', '背景景深', '极光随鼠标移动的幅度；触屏和「减少动态效果」时自动关闭', ['关', '低', '中', '高'])}
+    <span class="gt">外观</span>${sg('depth', '背景景深', '光晕漂动和跟随鼠标的幅度；关 = 静止。触屏和「减少动态效果」时自动关闭', ['关', '低', '中', '高'])}
     <span class="gt">预留</span>${soon('自定义价格提醒线', '在图上画线并接入提醒')}${soon('提醒静音时段', '例如 01:00–07:00 不响铃')}
     <div class="srow"><div class="l"><span>恢复默认设置</span><span class="h">只影响本浏览器</span></div><button type="button" class="btn" data-reset="1">恢复</button></div>`;
 }
@@ -886,26 +886,66 @@ function renderAll() {
   if (S.tab === 'whale') safe(renderWhaleTab);
 }
 
-// ---------------------------------------------------------------- aurora depth (background blobs drift with the pointer)
-const DEPTH = { '关': 0, '低': 0.5, '中': 1, '高': 1.6 };
+// ---------------------------------------------------------------- aurora bubbles
+// Five soft colour bubbles inside the viewport: random sizes, slow random drift, they push each other
+// apart, bounce off the edges (no gravity), breathe a little, and lean toward the pointer —
+// each with its own pull, so near and far layers move differently. "背景景深" scales the motion.
+const DEPTH = { '关': 0, '低': 0.5, '中': 1, '高': 1.7 };
 const parallax = (() => {
-  const blobs = [...document.querySelectorAll('#aurora .blob')];
-  const k = [150, -90, 110, -200]; // px at the screen edge; sign = direction, size = how near the layer looks
-  const tgt = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
-  let raf = 0;
+  const box = $('aurora');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const W = () => innerWidth, H = () => innerHeight;
+  // start spots: violet top-left, teal bottom-right, pink top-right, blue bottom-left, lilac centre
+  const seeds = [[0.12, 0.12], [0.88, 0.86], [0.86, 0.14], [0.16, 0.84], [0.5, 0.48]];
+  const pulls = [0.9, 0.55, -0.35, 0.3, 1.2]; // + toward the pointer, − shies away
+  const B = seeds.map(([sx, sy], i) => {
+    const el = document.createElement('span'); el.className = 'blob c' + i; box.appendChild(el);
+    const r = rnd(0.16, 0.30) * Math.max(W(), H()) * (i === 4 ? 0.7 : 1);
+    return { el, x: sx * W(), y: sy * H(), vx: rnd(-0.3, 0.3), vy: rnd(-0.3, 0.3), r, ph: rnd(0, 6.28), sp: rnd(0.25, 0.6), pull: pulls[i] };
+  });
+  const m = { x: W() / 2, y: H() / 2, on: false };
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches;
-  const step = () => {
-    cur.x += (tgt.x - cur.x) * 0.07; cur.y += (tgt.y - cur.y) * 0.07;
+  let t = 0, last = performance.now(), raf = 0;
+  const draw = () => B.forEach((b) => {
+    const s = 1 + 0.08 * Math.sin(t * b.sp + b.ph);
+    b.el.style.width = b.el.style.height = (b.r * 2).toFixed(0) + 'px';
+    b.el.style.transform = `translate3d(${(b.x - b.r).toFixed(1)}px, ${(b.y - b.r).toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
+  });
+  const step = (now) => {
     const f = DEPTH[S.set.depth] ?? 1;
-    blobs.forEach((b, i) => { b.style.transform = `translate3d(${(cur.x * k[i] * f).toFixed(1)}px, ${(cur.y * k[i] * 0.7 * f).toFixed(1)}px, 0) scale(${(1 + (cur.x + cur.y) * 0.08 * f * (i % 2 ? -1 : 1)).toFixed(3)})`; });
-    raf = Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) > 0.001 ? requestAnimationFrame(step) : 0;
+    const dt = Math.min(3, (now - last) / 16.7); last = now; t += dt / 60;
+    if (f > 0) {
+      for (const b of B) {
+        // slow random drift (water-like), stronger when "depth" is higher
+        b.vx += rnd(-0.06, 0.06) * f * dt; b.vy += rnd(-0.06, 0.06) * f * dt;
+        // lean toward / away from the pointer
+        if (m.on) { b.vx += (m.x - b.x) * 0.00022 * b.pull * f * dt; b.vy += (m.y - b.y) * 0.00022 * b.pull * f * dt; }
+        // keep bubbles apart
+        for (const o of B) {
+          if (o === b) continue;
+          const dx = b.x - o.x, dy = b.y - o.y, d = Math.hypot(dx, dy) || 1, min = (b.r + o.r) * 0.55;
+          if (d < min) { const k = (min - d) / min * 0.08 * dt; b.vx += dx / d * k; b.vy += dy / d * k; }
+        }
+        b.vx *= 0.985; b.vy *= 0.985;
+        const vmax = 2.2 * f; const v = Math.hypot(b.vx, b.vy); if (v > vmax) { b.vx *= vmax / v; b.vy *= vmax / v; }
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        // stay inside the page frame: soft bounce at the edges
+        const pad = b.r * 0.15;
+        if (b.x < pad) { b.x = pad; b.vx = Math.abs(b.vx) * 0.8; } else if (b.x > W() - pad) { b.x = W() - pad; b.vx = -Math.abs(b.vx) * 0.8; }
+        if (b.y < pad) { b.y = pad; b.vy = Math.abs(b.vy) * 0.8; } else if (b.y > H() - pad) { b.y = H() - pad; b.vy = -Math.abs(b.vy) * 0.8; }
+      }
+    }
+    draw();
+    raf = f > 0 && !reduced ? requestAnimationFrame(step) : 0;
   };
-  const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+  draw();
   if (!reduced) {
-    addEventListener('pointermove', (e) => { tgt.x = e.clientX / innerWidth - 0.5; tgt.y = e.clientY / innerHeight - 0.5; kick(); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { tgt.x = 0; tgt.y = 0; kick(); });
+    addEventListener('pointermove', (e) => { m.x = e.clientX; m.y = e.clientY; m.on = true; }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { m.on = false; });
+    addEventListener('resize', () => B.forEach((b) => { b.x = Math.min(b.x, W()); b.y = Math.min(b.y, H()); }));
+    raf = requestAnimationFrame((n) => { last = n; step(n); });
   }
-  return { reset() { tgt.x = 0; tgt.y = 0; kick(); } };
+  return { reset() { if (!raf && !reduced && (DEPTH[S.set.depth] ?? 1) > 0) { last = performance.now(); raf = requestAnimationFrame(step); } } };
 })();
 
 // ---------------------------------------------------------------- boot
