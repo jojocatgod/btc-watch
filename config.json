@@ -1,375 +1,380 @@
 {
- "zones": {
-  "A": [
-   37000,
-   40000
+  "zones": {
+    "A": [
+      37000,
+      40000
+    ],
+    "B": [
+      34000,
+      36000
+    ],
+    "C": [
+      28000,
+      31000
+    ]
+  },
+  "alert_levels": [
+    52900,
+    40000,
+    38500,
+    37000,
+    36000,
+    35000,
+    34000,
+    31000,
+    30000,
+    28000
   ],
-  "B": [
-   34000,
-   36000
+  "level_notes": {
+    "52900": "全市场平均持币成本线（预备金条件之一）",
+    "40000": "A 区上缘",
+    "38500": "A 区限价单",
+    "37000": "A 区下缘",
+    "36000": "B 区上缘",
+    "35000": "B 区限价单",
+    "34000": "B 区下缘",
+    "31000": "C 区上缘",
+    "30000": "C 区限价单",
+    "28000": "C 区下缘"
+  },
+  "thresholds": {
+    "move_5m_pct": 2.0,
+    "move_1h_pct": 4.0,
+    "oi_drop_1h_pct": 8.0,
+    "dvol_jump_24h": 15.0,
+    "usdt_depeg_price": 0.995,
+    "usdt_daily_drop_pct": 1.2
+  },
+  "cooldown_minutes": {
+    "level": 360,
+    "move": 60,
+    "oi": 120,
+    "usdt": 180,
+    "new_low": 240,
+    "dvol": 360
+  },
+  "history_days": 7,
+  "voices": {
+    "feeds": [
+      "https://www.coindesk.com/arc/outboundfeeds/rss/",
+      "https://cointelegraph.com/rss",
+      "https://decrypt.co/feed",
+      "https://www.theblock.co/rss.xml",
+      "https://bitcoinmagazine.com/.rss/full/"
+    ],
+    "people": [
+      {
+        "name": "Michael Saylor",
+        "tag": "Strategy",
+        "match": [
+          "Saylor",
+          "塞勒",
+          "赛勒",
+          "Strategy"
+        ]
+      },
+      {
+        "name": "赵长鹏 CZ",
+        "tag": "币安创始人",
+        "match": [
+          "Changpeng",
+          "CZ ",
+          "赵长鹏",
+          "CZ"
+        ]
+      },
+      {
+        "name": "Vitalik Buterin",
+        "tag": "以太坊",
+        "match": [
+          "Vitalik",
+          "Buterin",
+          "V神",
+          "维塔利克"
+        ]
+      },
+      {
+        "name": "Adam Back",
+        "tag": "Blockstream / OG",
+        "match": [
+          "Adam Back"
+        ]
+      },
+      {
+        "name": "Jack Dorsey",
+        "tag": "Block",
+        "match": [
+          "Dorsey",
+          "多尔西"
+        ]
+      },
+      {
+        "name": "Samson Mow",
+        "tag": "JAN3",
+        "match": [
+          "Samson Mow"
+        ]
+      },
+      {
+        "name": "Larry Fink",
+        "tag": "BlackRock",
+        "match": [
+          "Larry Fink",
+          "Fink",
+          "芬克",
+          "贝莱德"
+        ]
+      },
+      {
+        "name": "Cathie Wood",
+        "tag": "ARK",
+        "match": [
+          "Cathie Wood",
+          "木头姐"
+        ]
+      },
+      {
+        "name": "Arthur Hayes",
+        "tag": "BitMEX 创始人",
+        "match": [
+          "Arthur Hayes",
+          "Hayes"
+        ]
+      },
+      {
+        "name": "Brian Armstrong",
+        "tag": "Coinbase",
+        "match": [
+          "Brian Armstrong",
+          "阿姆斯特朗"
+        ]
+      },
+      {
+        "name": "Paolo Ardoino",
+        "tag": "Tether",
+        "match": [
+          "Ardoino",
+          "Paolo"
+        ]
+      },
+      {
+        "name": "Peter Schiff",
+        "tag": "黄金派",
+        "match": [
+          "Schiff",
+          "彼得·希夫",
+          "希夫"
+        ]
+      },
+      {
+        "name": "Elon Musk",
+        "tag": "特斯拉",
+        "match": [
+          "Elon Musk",
+          "Musk",
+          "马斯克"
+        ]
+      },
+      {
+        "name": "Donald Trump",
+        "tag": "美国总统",
+        "match": [
+          "Trump",
+          "特朗普"
+        ]
+      },
+      {
+        "name": "吴忌寒 Jihan Wu",
+        "tag": "矿业",
+        "match": [
+          "Jihan Wu",
+          "吴忌寒"
+        ]
+      },
+      {
+        "name": "Fred Thiel",
+        "tag": "MARA 矿企",
+        "match": [
+          "Fred Thiel",
+          "MARA"
+        ]
+      },
+      {
+        "name": "Jason Les",
+        "tag": "Riot 矿企",
+        "match": [
+          "Jason Les",
+          "Riot Platforms"
+        ]
+      },
+      {
+        "name": "CleanSpark",
+        "tag": "矿企",
+        "match": [
+          "CleanSpark"
+        ]
+      },
+      {
+        "name": "Peter Todd",
+        "tag": "比特币开发者",
+        "match": [
+          "Peter Todd"
+        ]
+      },
+      {
+        "name": "Luke Dashjr",
+        "tag": "比特币开发者",
+        "match": [
+          "Dashjr"
+        ]
+      },
+      {
+        "name": "Nic Carter",
+        "tag": "Castle Island",
+        "match": [
+          "Nic Carter"
+        ]
+      },
+      {
+        "name": "Satoshi",
+        "tag": "中本聪相关",
+        "match": [
+          "Satoshi"
+        ]
+      }
+    ],
+    "topics": {
+      "usdt": [
+        "Tether",
+        "USDT",
+        "stablecoin",
+        "Stablecoin",
+        "depeg",
+        "de-peg",
+        "GENIUS Act",
+        "USDC",
+        "Circle",
+        "稳定币",
+        "脱锚",
+        "泰达"
+      ],
+      "crypto": [
+        "quantum",
+        "Quantum",
+        "secp256k1",
+        "post-quantum",
+        "Post-Quantum",
+        "BIP-360",
+        "BIP 360",
+        "elliptic curve",
+        "ECDSA",
+        "cryptograph",
+        "Cryptograph",
+        "Schnorr",
+        "量子",
+        "椭圆曲线",
+        "后量子",
+        "抗量子"
+      ],
+      "old": [
+        "Satoshi",
+        "Patoshi",
+        "dormant",
+        "Dormant",
+        "early miner",
+        "Early miner",
+        "Mt. Gox",
+        "Mt Gox",
+        "2009",
+        "2010 bitcoin",
+        "whale wallet",
+        "OG wallet",
+        "中本聪",
+        "沉睡",
+        "远古",
+        "早期矿工",
+        "门头沟"
+      ]
+    }
+  },
+  "whales": [],
+  "usg": [
+    {
+      "addr": "bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt",
+      "label": "Bitfinex 被盗币（FBI 没收）"
+    },
+    {
+      "addr": "bc1qa5wkgaew2dkv56kfvj49j0av5nml45x9ek9hz6",
+      "label": "Silk Road 没收"
+    },
+    {
+      "addr": "bc1qmxjefnuy06v345v6vhwpwt05dztztmx4g3y7wp",
+      "label": "James Zhong 案"
+    },
+    {
+      "addr": "bc1qkmk4v2xn29yge68fq6zh7gvfdqrvpq3v3p3y0s",
+      "label": "Bitfinex 黑客案没收"
+    },
+    {
+      "addr": "bc1qxlth5har0qasqvattsjvgp80st2x402u5shuud",
+      "label": "陈志案没收"
+    }
   ],
-  "C": [
-   28000,
-   31000
-  ]
- },
- "alert_levels": [
-  52900,
-  40000,
-  38500,
-  37000,
-  36000,
-  35000,
-  34000,
-  31000,
-  30000,
-  28000
- ],
- "level_notes": {
-  "52900": "全市场平均持币成本线（预备金条件之一）",
-  "40000": "A 区上缘",
-  "38500": "A 区限价单",
-  "37000": "A 区下缘",
-  "36000": "B 区上缘",
-  "35000": "B 区限价单",
-  "34000": "B 区下缘",
-  "31000": "C 区上缘",
-  "30000": "C 区限价单",
-  "28000": "C 区下缘"
- },
- "thresholds": {
-  "move_5m_pct": 2.0,
-  "move_1h_pct": 4.0,
-  "oi_drop_1h_pct": 8.0,
-  "dvol_jump_24h": 15.0,
-  "usdt_depeg_price": 0.995,
-  "usdt_daily_drop_pct": 1.2
- },
- "cooldown_minutes": {
-  "level": 360,
-  "move": 60,
-  "oi": 120,
-  "usdt": 180,
-  "new_low": 240,
-  "dvol": 360
- },
- "history_days": 7,
- "voices": {
-  "feeds": [
-   "https://www.coindesk.com/arc/outboundfeeds/rss/",
-   "https://cointelegraph.com/rss",
-   "https://decrypt.co/feed",
-   "https://www.theblock.co/rss.xml",
-   "https://bitcoinmagazine.com/.rss/full/"
+  "whale_discovery": {
+    "leaderboard": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
+    "scan_top": 150,
+    "keep": 20,
+    "every_min": 60
+  },
+  "trigger_token_expires": "2027-12-06",
+  "calendar": [
+    {
+      "t": "2026-12-10T04:00+09:00",
+      "kind": "FOMC",
+      "name": "FOMC 利率决议",
+      "note": "12/8–9 会议；04:30 鲍威尔记者会，含点阵图"
+    },
+    {
+      "t": "2026-12-10T22:30+09:00",
+      "kind": "CPI",
+      "name": "美国 11 月 CPI",
+      "note": "BLS 公布"
+    },
+    {
+      "t": "2026-12-18T12:00+09:00",
+      "kind": "BOJ",
+      "name": "日银利率决议",
+      "note": "12/17–18 会议；时间约中午，以日银公布为准"
+    },
+    {
+      "t": "2027-01-08T22:30+09:00",
+      "kind": "NFP",
+      "name": "美国 12 月非农",
+      "note": "BLS 就业报告"
+    },
+    {
+      "t": "2027-01-13T22:30+09:00",
+      "kind": "CPI",
+      "name": "美国 12 月 CPI",
+      "note": "BLS 公布"
+    },
+    {
+      "t": "2027-01-22T12:00+09:00",
+      "kind": "BOJ",
+      "name": "日银利率决议",
+      "note": "1/21–22 会议，含展望报告；时间约中午"
+    },
+    {
+      "t": "2027-01-28T04:00+09:00",
+      "kind": "FOMC",
+      "name": "FOMC 利率决议",
+      "note": "1/26–27 会议；04:30 记者会"
+    }
   ],
-  "people": [
-   {
-    "name": "Michael Saylor",
-    "tag": "Strategy",
-    "match": [
-     "Saylor",
-     "塞勒",
-     "赛勒",
-     "Strategy"
-    ]
-   },
-   {
-    "name": "赵长鹏 CZ",
-    "tag": "币安创始人",
-    "match": [
-     "Changpeng",
-     "CZ ",
-     "赵长鹏",
-     "CZ"
-    ]
-   },
-   {
-    "name": "Vitalik Buterin",
-    "tag": "以太坊",
-    "match": [
-     "Vitalik",
-     "Buterin",
-     "V神",
-     "维塔利克"
-    ]
-   },
-   {
-    "name": "Adam Back",
-    "tag": "Blockstream / OG",
-    "match": [
-     "Adam Back"
-    ]
-   },
-   {
-    "name": "Jack Dorsey",
-    "tag": "Block",
-    "match": [
-     "Dorsey",
-     "多尔西"
-    ]
-   },
-   {
-    "name": "Samson Mow",
-    "tag": "JAN3",
-    "match": [
-     "Samson Mow"
-    ]
-   },
-   {
-    "name": "Larry Fink",
-    "tag": "BlackRock",
-    "match": [
-     "Larry Fink",
-     "Fink",
-     "芬克",
-     "贝莱德"
-    ]
-   },
-   {
-    "name": "Cathie Wood",
-    "tag": "ARK",
-    "match": [
-     "Cathie Wood",
-     "木头姐"
-    ]
-   },
-   {
-    "name": "Arthur Hayes",
-    "tag": "BitMEX 创始人",
-    "match": [
-     "Arthur Hayes",
-     "Hayes"
-    ]
-   },
-   {
-    "name": "Brian Armstrong",
-    "tag": "Coinbase",
-    "match": [
-     "Brian Armstrong",
-     "阿姆斯特朗"
-    ]
-   },
-   {
-    "name": "Paolo Ardoino",
-    "tag": "Tether",
-    "match": [
-     "Ardoino",
-     "Paolo"
-    ]
-   },
-   {
-    "name": "Peter Schiff",
-    "tag": "黄金派",
-    "match": [
-     "Schiff",
-     "彼得·希夫",
-     "希夫"
-    ]
-   },
-   {
-    "name": "Elon Musk",
-    "tag": "特斯拉",
-    "match": [
-     "Elon Musk",
-     "Musk",
-     "马斯克"
-    ]
-   },
-   {
-    "name": "Donald Trump",
-    "tag": "美国总统",
-    "match": [
-     "Trump",
-     "特朗普"
-    ]
-   },
-   {
-    "name": "吴忌寒 Jihan Wu",
-    "tag": "矿业",
-    "match": [
-     "Jihan Wu",
-     "吴忌寒"
-    ]
-   },
-   {
-    "name": "Fred Thiel",
-    "tag": "MARA 矿企",
-    "match": [
-     "Fred Thiel",
-     "MARA"
-    ]
-   },
-   {
-    "name": "Jason Les",
-    "tag": "Riot 矿企",
-    "match": [
-     "Jason Les",
-     "Riot Platforms"
-    ]
-   },
-   {
-    "name": "CleanSpark",
-    "tag": "矿企",
-    "match": [
-     "CleanSpark"
-    ]
-   },
-   {
-    "name": "Peter Todd",
-    "tag": "比特币开发者",
-    "match": [
-     "Peter Todd"
-    ]
-   },
-   {
-    "name": "Luke Dashjr",
-    "tag": "比特币开发者",
-    "match": [
-     "Dashjr"
-    ]
-   },
-   {
-    "name": "Nic Carter",
-    "tag": "Castle Island",
-    "match": [
-     "Nic Carter"
-    ]
-   },
-   {
-    "name": "Satoshi",
-    "tag": "中本聪相关",
-    "match": [
-     "Satoshi"
-    ]
-   }
-  ],
-  "topics": {
-   "usdt": [
-    "Tether",
-    "USDT",
-    "stablecoin",
-    "Stablecoin",
-    "depeg",
-    "de-peg",
-    "GENIUS Act",
-    "USDC",
-    "Circle",
-    "稳定币",
-    "脱锚",
-    "泰达"
-   ],
-   "crypto": [
-    "quantum",
-    "Quantum",
-    "secp256k1",
-    "post-quantum",
-    "Post-Quantum",
-    "BIP-360",
-    "BIP 360",
-    "elliptic curve",
-    "ECDSA",
-    "cryptograph",
-    "Cryptograph",
-    "Schnorr",
-    "量子",
-    "椭圆曲线",
-    "后量子",
-    "抗量子"
-   ],
-   "old": [
-    "Satoshi",
-    "Patoshi",
-    "dormant",
-    "Dormant",
-    "early miner",
-    "Early miner",
-    "Mt. Gox",
-    "Mt Gox",
-    "2009",
-    "2010 bitcoin",
-    "whale wallet",
-    "OG wallet",
-    "中本聪",
-    "沉睡",
-    "远古",
-    "早期矿工",
-    "门头沟"
-   ]
+  "calendar_note": "公开宏观日程（JST）。只放日期，不放任何个人金额。过期条目可删，新条目按同样格式加。",
+  "signal_levels": {
+    "cost": 52900,
+    "pre_crash": 58890,
+    "_note": "交易信号引擎：上攻条件用的价位（全市场持有成本、12/3 暴跌前收盘）"
   }
- },
- "whales": [],
- "usg": [
-  {
-   "addr": "bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt",
-   "label": "Bitfinex 被盗币（FBI 没收）"
-  },
-  {
-   "addr": "bc1qa5wkgaew2dkv56kfvj49j0av5nml45x9ek9hz6",
-   "label": "Silk Road 没收"
-  },
-  {
-   "addr": "bc1qmxjefnuy06v345v6vhwpwt05dztztmx4g3y7wp",
-   "label": "James Zhong 案"
-  },
-  {
-   "addr": "bc1qkmk4v2xn29yge68fq6zh7gvfdqrvpq3v3p3y0s",
-   "label": "Bitfinex 黑客案没收"
-  },
-  {
-   "addr": "bc1qxlth5har0qasqvattsjvgp80st2x402u5shuud",
-   "label": "陈志案没收"
-  }
- ],
- "whale_discovery": {
-  "leaderboard": "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard",
-  "scan_top": 150,
-  "keep": 20,
-  "every_min": 60
- },
- "trigger_token_expires": "2027-12-06",
- "calendar": [
-  {
-   "t": "2026-12-10T04:00+09:00",
-   "kind": "FOMC",
-   "name": "FOMC 利率决议",
-   "note": "12/8–9 会议；04:30 鲍威尔记者会，含点阵图"
-  },
-  {
-   "t": "2026-12-10T22:30+09:00",
-   "kind": "CPI",
-   "name": "美国 11 月 CPI",
-   "note": "BLS 公布"
-  },
-  {
-   "t": "2026-12-18T12:00+09:00",
-   "kind": "BOJ",
-   "name": "日银利率决议",
-   "note": "12/17–18 会议；时间约中午，以日银公布为准"
-  },
-  {
-   "t": "2027-01-08T22:30+09:00",
-   "kind": "NFP",
-   "name": "美国 12 月非农",
-   "note": "BLS 就业报告"
-  },
-  {
-   "t": "2027-01-13T22:30+09:00",
-   "kind": "CPI",
-   "name": "美国 12 月 CPI",
-   "note": "BLS 公布"
-  },
-  {
-   "t": "2027-01-22T12:00+09:00",
-   "kind": "BOJ",
-   "name": "日银利率决议",
-   "note": "1/21–22 会议，含展望报告；时间约中午"
-  },
-  {
-   "t": "2027-01-28T04:00+09:00",
-   "kind": "FOMC",
-   "name": "FOMC 利率决议",
-   "note": "1/26–27 会议；04:30 记者会"
-  }
- ],
- "calendar_note": "公开宏观日程（JST）。只放日期，不放任何个人金额。过期条目可删，新条目按同样格式加。"
 }

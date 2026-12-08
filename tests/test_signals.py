@@ -1,0 +1,29 @@
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import signals
+
+def _bars(n=300, start=50000, step=-20):
+    out, p = [], start
+    for i in range(n):
+        o = p; p = p + step + (60 if i % 7 == 0 else -15)
+        out.append([1796000000 + i * 3600, o, max(o, p) + 80, min(o, p) - 80, p, 100])
+    return out
+
+def test_indicators_basic():
+    b = _bars()
+    assert signals.adx(b) > 0
+    assert len(signals.group(b, 4)) in (75, 76)
+    assert signals.regime_of(b)["r"] in ("down", "up", "range")
+
+def test_build_shapes():
+    b = _bars()
+    d = [{"t": x[0], "o": x[1], "h": x[2], "l": x[3], "c": x[4]} for x in signals.group(b, 24)]
+    e = signals.build(b, d, b[-1][4], {"p": min(x[3] for x in b)}, {"frd": -0.0001, "oi24h": -6, "cbp": 0.1, "dvol": 55}, {"signal_levels": {"cost": 52900, "pre_crash": 58890}})
+    assert len(e["down"]) == 6 and len(e["up"]) == 6
+    for s in e["strategies"]:
+        assert s["stop"] < s["entry"] < s["tp"][0] <= s["tp"][1] and s["rr"] >= 1
+    ps = [x["p"] for x in e["levels"]]
+    assert ps == sorted(ps, reverse=True)
+
+def test_build_needs_data():
+    assert signals.build([], [], 1, None, {}, {}) is None

@@ -18,6 +18,7 @@ import urllib.parse
 import urllib.error
 
 import chainscan
+import signals
 import whaletrack
 from datetime import datetime, timezone, timedelta
 
@@ -843,6 +844,20 @@ def main():
         "calendar": [{k: c_[k] for k in ("ts", "kind", "name", "note")} for c_ in cal][:12],
         "errors": errors,
     }
+    # ------------------------------------------------------------ trading-signal engine (pure computation)
+    def _engine():
+        try:
+            fdj = json.load(open(os.path.join(DATA_DIR, "feed.json"), encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            fdj = {}
+        try:
+            probs = json.load(open(os.path.join(DATA_DIR, "backtest.json"), encoding="utf-8")).get("probs")
+        except Exception:  # noqa: BLE001
+            probs = None
+        return signals.build(c1h, c1d, price, web["low30"], web["flows"], CFG,
+                             crypto_level=(fdj.get("crypto") or {}).get("level"),
+                             calendar=CFG.get("calendar", []) and web["calendar"], probs=probs, now_ts=now_ts)
+    web["engine"] = safe("engine", _engine, errors)
     # ------------------------------------------------------------ alerts -> issues
     for color, text, code, url, evref in alerts:
         title, body = alert_issue(color, text, code, url, web, digest, jst)

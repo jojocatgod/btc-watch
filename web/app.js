@@ -48,6 +48,7 @@ const S = {
    usdtShown: 5, oldShown: 8, wShown: 8, wf: '全部',
   seen: Object.assign({ report: 0, evt: 0 }, store.get('seen', {})),
   acked: store.get('acked', []),
+  sigIv: store.get('sigIv', '1H'), sigDir: 'down', strat: null,
   deckSeen: store.get('deckSeen', null), deckFront: null, deckUnread: [], deckSigs: {},
   newTs: 0, nextPoll: 0, errs: [],
 };
@@ -120,31 +121,36 @@ const REGIMES = {
 
 
 // ---------------------------------------------------------------- trading signals (summary + tab)
+// engine = web.json.engine, computed by signals.py every 5 minutes (no AI). The AI regime in feed.json is shown next to it.
+const RG_NAME = { down: '单边下跌', up: '单边上涨', range: '区间盘整' };
+const RG_TONE = { down: 'f', up: 'g', range: 'y' };
+const eng = () => (S.web && S.web.engine) || null;
 function sigInfo() {
-  const fd = S.feed || {}; const rg = REGIMES[fd.regime];
-  const sig = fd.signals || []; const ok = sig.filter((s) => s.ok).length;
-  return { rg, sig, ok, n: sig.length };
+  const e = eng(); const fd = S.feed || {};
+  const down = (e && e.down) || [], up = (e && e.up) || [];
+  const nD = down.filter((x) => x.ok).length, nU = up.filter((x) => x.ok).length;
+  const r = e ? e.regime : fd.regime;
+  return { e, r, rg: REGIMES[r], name: RG_NAME[r], tone: RG_TONE[r] || 'n', nD, nU, down, up, aiMatch: e && fd.regime ? fd.regime === e.regime : null };
 }
 function sigStatus() {
-  const { rg, ok, n } = sigInfo();
-  if (!rg) return ['n', '等待判断'];
-  return [ok >= 3 ? 'g' : ok ? 'y' : 'n', `${rg.label} ${ok}/${n}`];
+  const { r, name, nD, nU } = sigInfo();
+  if (!r) return ['n', '等待判断'];
+  return [nD >= 3 || nU >= 4 ? 'g' : nD || nU ? 'y' : 'n', `↓${nD} ↑${nU}`];
 }
-// every price level we know of, sorted high → low, tagged 压力 / 支撑 / 计划 against the live price
 function keyLevels() {
-  const w = S.web || {}; const fd = S.feed || {}; const px = live.price || w.price;
+  const w = S.web || {}; const fd = S.feed || {}; const e = eng(); const px = live.price || w.price;
   const out = [];
-  const add = (p, note, plan) => { if (p && !out.some((x) => Math.abs(x.p - p) < 1)) out.push({ p, note, plan }); };
-  if (fd.regime === 'range' && fd.range) { add(fd.range.hi, '盘整区间上沿'); add(fd.range.lo, '盘整区间下沿'); }
-  if (w.low30) add(Math.round(w.low30.p), '30 日低点 · 下方流动性');
-  (w.levels || []).forEach((l) => { const n = (w.level_notes || {})[String(l)] || ''; add(l, n, /区/.test(n)); });
+  const add = (p, note, plan) => { if (!p) return; const near = out.find((x) => Math.abs(x.p - p) / p < 0.003); if (near) { if (!near.plan && plan === false && /摆动/.test(near.note)) near.note = note; return; } out.push({ p, note, plan }); };
+  if (fd.regime === 'range' && fd.range) { add(fd.range.hi, '盘整区间上沿（AI）', false); add(fd.range.lo, '盘整区间下沿（AI）', false); }
+  if (w.low30) add(Math.round(w.low30.p), '30 日低点 · 下方流动性', false);
+  ((e && e.levels) || []).forEach((x) => add(x.p, x.note, false));
+  (w.levels || []).forEach((l) => { const n = (w.level_notes || {})[String(l)] || ''; if (!/区/.test(n) || /上缘/.test(n)) add(l, n, /区/.test(n)); });
   out.sort((x, y) => y.p - x.p);
   return out.map((x) => Object.assign(x, { k: x.plan ? '计划' : px && x.p > px ? '压力' : '支撑' }));
 }
 function nearLevels() {
   const px = live.price || (S.web || {}).price; const lv = keyLevels().filter((x) => !x.plan);
-  const up = lv.filter((x) => x.p > px).slice(-2).reverse(); const dn = lv.filter((x) => x.p <= px).slice(0, 2);
-  return { up, dn };
+  return { up: lv.filter((x) => x.p > px).slice(-2).reverse(), dn: lv.filter((x) => x.p <= px).slice(0, 2) };
 }
 const sigHistory = () => ((S.feed && S.feed.reports) || []).map((r, i) => {
   const s = r.signals || []; const ok = s.filter((x) => x.ok).length;
@@ -152,31 +158,62 @@ const sigHistory = () => ((S.feed && S.feed.reports) || []).map((r, i) => {
 });
 const histRow = (h) => `<button type="button" class="oRow" data-sighist="${h.i}" title="${esc(h.sum)}"><span class="t">${esc(h.t)}</span>${chip(LV_TONE[h.lv] || 'n', h.lv || '—')}<span class="x">${esc(h.sum)}</span><span class="det">详情 ›</span></button>`;
 const LV_K = { '压力': 'f', '支撑': 'g', '计划': 'y' };
+const stratList = () => ((eng() || {}).strategies || []);
+const probTxt = (s) => (s.prob != null ? Math.round(s.prob * 100) + '%' : '回测中');
+const condRows = (arr, up) => arr.map((x) => `<div class="sigItem ${x.ok ? 'ok' : ''} ${up ? 'upc' : ''} ${x.ok === null ? 'na' : ''}"><span class="c"></span><span class="n">${esc(x.n)}</span><span class="v">${esc(x.v)}</span></div>`).join('');
 function renderSig() {
-  const { rg, sig, ok, n } = sigInfo(); const fd = S.feed || {};
+  const I = sigInfo(); const e = I.e; const fd = S.feed || {};
   const px = live.price || (S.web || {}).price;
-  $('sigTrend').innerHTML = head('当前趋势', 'AI 每小时判断')
-    + `<div class="sigTop">${rg ? chip(rg.tone, rg.label) : chip('n', '等待判断')}<span class="small muted">${rg ? esc(rg.sub) : ''}</span></div>`
-    + (fd.regime === 'range' && fd.range ? `<div class="box2"><div><div class="k">区间上沿 · 向上突破</div><div class="v">${num(fd.range.hi)}</div></div><div><div class="k">区间下沿 · 向下跌破</div><div class="v">${num(fd.range.lo)}</div></div></div>` : '')
-    + `<div class="cardSub">${rg ? esc(rg.title) : '信号'} <span class="mono" style="color:${ok >= 3 ? C.live : ok ? C.yel : C.mut}">${n ? ok + ' / ' + n : '—'}</span></div>`
-    + `<div class="vstack" style="gap:6px">${sig.length ? sig.map((s) => `<div class="sigItem ${s.ok ? 'ok' : ''}"><span class="c"></span><span class="n">${esc(s.n)}</span><span class="v">${esc(s.v)}</span></div>`).join('') : '<div class="small muted">等待第一份 AI 分析。</div>'}</div>`
-    + (rg ? `<div class="small muted" style="margin-top:10px;line-height:1.6">${esc(rg.note)}</div>` : '')
-    + `<div class="soonBox">预留 · 量化判断（ADX / 均线 / 布林）和 1D·4H·1H 多周期，下一轮上线</div>`;
-  const lv = keyLevels();
-  let pxDone = false;
+  const q = (e && e.quant) || {};
+  const quant = e ? [q.adx != null ? 'ADX ' + q.adx : null, q.ema, q.bbw != null ? '布林带宽 ' + q.bbw + '%' : null, e.squeeze ? '布林收窄' : null].filter(Boolean) : [];
+  const dir = S.sigDir || 'down';
+  $('sigTrend').innerHTML = head('当前趋势', e ? '量化每 5 分钟 · AI 每小时' : '等待引擎数据')
+    + `<div class="sigTop">${I.name ? chip(I.tone, I.name) : chip('n', '等待判断')}${quant.map((t) => chip('n', t)).join('')}${I.aiMatch == null ? '' : I.aiMatch ? '<span class="small" style="color:var(--live)">AI ✓ 量化一致</span>' : `<span class="small" style="color:var(--yel)">AI 判断：${esc(RG_NAME[fd.regime] || '—')}</span>`}</div>`
+    + (e ? `<div class="mtf">${e.mtf.map((m) => `<div><div class="k">${esc(m.k)}</div><div class="v" style="color:${TONE[RG_TONE[m.r] || 'n'][0]}">${esc(RG_NAME[m.r] || '—')}</div></div>`).join('')}</div>` : '')
+    + `<div class="seg dirSeg"><button type="button" class="${dir === 'down' ? 'on' : ''}" data-sigdir="down">↓ 止跌 <b>${I.nD}/6</b></button><button type="button" class="${dir === 'up' ? 'on' : ''}" data-sigdir="up">↑ 反转上攻 <b>${I.nU}/6</b></button></div>`
+    + `<div class="vstack" style="gap:6px">${condRows(dir === 'up' ? I.up : I.down, dir === 'up') || '<div class="small muted">等待引擎数据（下一次采集后出现）。</div>'}</div>`
+    + `<div class="small muted" style="margin-top:10px;line-height:1.6">${dir === 'up' ? '亮 ≥ 4 个，并且「消息澄清＋站回暴跌前收盘」同时成立 → 🔴 发邮件。' : '亮 ≥ 3 个并进入 A 区 → 考虑买该区「确认后买」那一半。'}</div>`;
+  const lv = keyLevels(); let pxDone = false;
   $('sigLevels').innerHTML = head('关键价格节点', '压力在上 · 支撑在下') + lv.map((x) => {
     let pre = '';
     if (!pxDone && px && x.p <= px) { pxDone = true; pre = `<div class="lvRow now"><span class="lvK">现价</span><span class="mono">${num(px)}</span><span class="small muted">实时</span></div>`; }
     return pre + `<div class="lvRow">${chip(LV_K[x.k], x.k)}<span class="mono">${num(x.p)}</span><span class="small muted">${esc(x.note)}</span></div>`;
   }).join('');
-  $('sigStrats').innerHTML = head('策略及概率', '按当前趋势筛选')
-    + '<div class="soonBox">预留 · 下一轮上线：脚本按实际盘面从策略池筛出回测胜率高的策略，显示胜率；点一下在左边图上画出确认点、进场、止损、止盈和分叉。</div>';
+  const st = stratList();
+  $('sigStrats').innerHTML = head('策略及概率', '按当前盘面从策略池筛选 · 点一下在图上画线')
+    + (st.length ? st.map((s) => {
+      const on = S.strat === s.id; const col = s.fits ? C.live : C.mut;
+      const P = [['确认点 ①', `${num(s.c1.p)} · ${s.c1.t}`, C.yel], ['确认点 ②', `${num(s.c2.p)} · ${s.c2.t}`, C.live], ['建议进场', num(s.entry), C.blu], ['止损', num(s.stop), C.fear], ['止盈', `TP1 ${num(s.tp[0])} · TP2 ${num(s.tp[1])}`, C.live], ['分叉', `${num(s.branch.p)} · ${s.branch.t}`, C.fear]];
+      return `<div class="strat ${on ? 'on' : ''}"><button type="button" class="stHead" data-strat="${esc(s.id)}" aria-expanded="${on}"><span class="d" style="background:${col};box-shadow:0 0 8px ${col}"></span><span class="grow"><b>${esc(s.name)}</b><span class="small muted">　${s.fits ? '适合当前盘面' : '备选'}</span></span><span class="mono" style="color:${s.prob != null ? C.live : C.mut}">${probTxt(s)}</span><span class="small muted">盈亏比 ${s.rr}</span><span class="muted">${on ? '▾' : '▸'}</span></button>`
+        + (on ? `<div class="stBody"><div class="small" style="line-height:1.6;margin-bottom:6px">${esc(s.idea)}</div>${P.map(([k, v, cc]) => `<div class="stRow"><span style="color:${cc}">${k}</span><span>${esc(v)}</span></div>`).join('')}<div class="small muted" style="margin-top:6px">胜率 ${probTxt(s)}${s.n ? ` · 样本 ${s.n}` : ''} · 盈亏比 ${s.rr}</div></div>` : '') + '</div>';
+    }).join('') : '<div class="small muted">当前盘面没有符合条件的策略（盈亏比低于 1 的不显示）。</div>')
+    + '<div class="small muted" style="margin-top:8px;line-height:1.6">点位由脚本按实时 K 线计算；胜率来自分盘面回测，回测完成前显示「回测中」。</div>';
   const hs = sigHistory();
   $('sigHist').innerHTML = hs.length ? hs.slice(0, 12).map(histRow).join('') : '<div class="small muted">还没有历史判断。</div>';
+  $('sigIvs').innerHTML = SIG_IVS.map(([k]) => `<button type="button" class="${S.sigIv === k ? 'on' : ''}" data-sigiv="${k}">${k}</button>`).join('');
   sigChartSync();
 }
-// second chart instance for the 交易信号 tab (same candles as the 看板 chart)
-let sigChart = null, sigSeries = null, sigLines = [];
+// ---- the 交易信号 chart: its own timeframe (Coinbase has no 30m / 4H, so those are built from 15m / 1H)
+const SIG_IVS = [['15m', 900, 1], ['30m', 900, 2], ['1H', 3600, 1], ['4H', 3600, 4], ['1D', 86400, 1]];
+let sigChart = null, sigSeries = null, sigLines = [], sigPaths = [], sigBars = [], sigLoaded = '';
+function groupBars(bars, sec) {
+  const m = new Map();
+  bars.forEach((b) => { const k = b[0] - (b[0] % sec); const o = m.get(k); if (!o) m.set(k, [k, b[1], b[2], b[3], b[4], b[5]]); else { o[2] = Math.max(o[2], b[2]); o[3] = Math.min(o[3], b[3]); o[4] = b[4]; o[5] += b[5]; } });
+  return [...m.values()].sort((x, y) => x[0] - y[0]);
+}
+async function loadSigBars() {
+  const [k, g, n] = SIG_IVS.find((x) => x[0] === S.sigIv) || SIG_IVS[2];
+  let bars = null;
+  try {
+    const r = await fetch(`https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=${g}`);
+    if (!r.ok) throw new Error(r.status);
+    bars = (await r.json()).map((x) => [x[0], x[3], x[2], x[1], x[4], x[5]]).sort((x, y) => x[0] - y[0]);
+  } catch (e) { if (g === 3600) { try { bars = (await getJSON('candles_1h.json')).bars; } catch (e2) { bars = null; } } }
+  if (!bars || !bars.length) return;
+  sigBars = n > 1 ? groupBars(bars, g * n) : bars; sigLoaded = k;
+  sigSeries.setData(sigBars.map((b) => ({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4] })));
+  sigChart.timeScale().fitContent(); drawStrat();
+}
 function sigChartSync() {
   if (!window.LightweightCharts || S.tab !== 'sig') return;
   if (!sigChart) {
@@ -185,19 +222,51 @@ function sigChartSync() {
       layout: { background: { type: 'solid', color: 'rgba(0,0,0,0)' }, textColor: C.mut, fontFamily: 'Outfit, Noto Sans SC, sans-serif' },
       grid: { vertLines: { color: 'rgba(255,255,255,0.04)' }, horzLines: { color: 'rgba(255,255,255,0.06)' } },
       rightPriceScale: { borderColor: 'rgba(255,255,255,0.08)' },
-      timeScale: { borderColor: 'rgba(255,255,255,0.08)', timeVisible: true, secondsVisible: false, rightOffset: 12 },
+      timeScale: { borderColor: 'rgba(255,255,255,0.08)', timeVisible: true, secondsVisible: false, rightOffset: 14 },
       crosshair: { mode: 0 },
       localization: { timeFormatter: (t) => jst(t, true), priceFormatter: (p) => num(p, 0) },
     });
     sigSeries = sigChart.addCandlestickSeries({ upColor: C.live, downColor: C.fear, borderVisible: false, wickUpColor: C.live, wickDownColor: C.fear });
   }
-  if (lastBars.length) sigSeries.setData(lastBars.map((b) => ({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4] })));
-  if (live.bar) sigSeries.update({ time: live.bar.time, open: live.bar.open, high: live.bar.high, low: live.bar.low, close: live.bar.close });
-  sigLines.forEach((l) => sigSeries.removePriceLine(l)); sigLines = [];
-  const lo = Math.min(...lastBars.map((b) => b[3])), hi = Math.max(...lastBars.map((b) => b[2]));
-  keyLevels().filter((x) => !x.plan && x.p > lo * 0.97 && x.p < hi * 1.03).forEach((x) => sigLines.push(sigSeries.createPriceLine({ price: x.p, color: x.k === '压力' ? C.fear : C.live, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: x.note.split(' · ')[0] })));
+  if (sigLoaded !== S.sigIv) loadSigBars(); else drawStrat();
 }
-
+function sigTick(price, t) {
+  if (!sigSeries || !sigBars.length) return;
+  const [, g, n] = SIG_IVS.find((x) => x[0] === S.sigIv) || SIG_IVS[2]; const sec = g * n;
+  const lb = sigBars[sigBars.length - 1]; const k = Math.floor(t / sec) * sec;
+  if (k > lb[0]) sigBars.push([k, lb[4], price, price, price, 0]);
+  else { lb[2] = Math.max(lb[2], price); lb[3] = Math.min(lb[3], price); lb[4] = price; }
+  const b = sigBars[sigBars.length - 1];
+  sigSeries.update({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4] });
+}
+// draw: key levels when nothing is selected; the selected strategy's lines, path and failure branch otherwise
+function drawStrat() {
+  if (!sigSeries) return;
+  sigLines.forEach((l) => sigSeries.removePriceLine(l)); sigLines = [];
+  sigPaths.forEach((s) => sigChart.removeSeries(s)); sigPaths = [];
+  const line = (p, color, title, style = 2, w = 1) => sigLines.push(sigSeries.createPriceLine({ price: p, color, lineWidth: w, lineStyle: style, axisLabelVisible: true, title }));
+  const s = stratList().find((x) => x.id === S.strat);
+  if (!s) {
+    const lo = Math.min(...sigBars.map((b) => b[3])), hi = Math.max(...sigBars.map((b) => b[2]));
+    keyLevels().filter((x) => !x.plan && x.p > lo * 0.97 && x.p < hi * 1.03).forEach((x) => line(x.p, x.k === '压力' ? C.fear : C.live, x.note.split(' · ')[0].split('（')[0], 1));
+    return;
+  }
+  if (s.box) { line(s.box.hi, C.yel, s.box.label + '上沿', 1); line(s.box.lo, C.yel, s.box.label + '下沿', 1); }
+  if (s.liq) line(s.liq, C.yel, '流动性', 1);
+  line(s.entry, C.blu, '进场', 0, 2); line(s.stop, C.fear, '止损', 0, 2); line(s.tp[0], C.live, '止盈 1', 0); line(s.tp[1], C.live, '止盈 2', 0);
+  if (!sigBars.length) return;
+  const [, g, n] = SIG_IVS.find((x) => x[0] === S.sigIv) || SIG_IVS[2]; const sec = g * n;
+  const t0 = sigBars[sigBars.length - 1][0]; const p0 = sigBars[sigBars.length - 1][4];
+  const T = (k) => t0 + k * sec;
+  const mk = (color, style) => sigChart.addLineSeries({ color, lineWidth: 2, lineStyle: style, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
+  const main = mk(C.live, 2);
+  main.setData([{ time: t0, value: p0 }, { time: T(3), value: s.c1.p }, { time: T(6), value: s.c2.p }, { time: T(10), value: s.tp[0] }, { time: T(14), value: s.tp[1] }]);
+  main.setMarkers([{ time: T(3), position: s.c1.p < p0 ? 'belowBar' : 'aboveBar', color: C.yel, shape: 'circle', text: '① ' + s.c1.t }, { time: T(6), position: 'aboveBar', color: C.live, shape: 'circle', text: '② ' + s.c2.t }]);
+  const br = mk(C.fear, 1);
+  br.setData([{ time: T(3), value: s.c1.p }, { time: T(8), value: s.branch.p }]);
+  br.setMarkers([{ time: T(8), position: 'belowBar', color: C.fear, shape: 'square', text: '分叉：' + s.branch.t }]);
+  sigPaths.push(main, br);
+}
 // ---------------------------------------------------------------- header / tabs / banner
 function renderHeader() {
   const [tone, text] = mainStatus(); const t = TONE[tone];
@@ -363,10 +432,11 @@ function ring(v) {
 function cardHtml(k) {
   const w = S.web || {}; const f = w.flows || {}; const fd = S.feed || {};
   if (k === 'sig') {
-    const { rg, ok, n } = sigInfo(); const { up, dn } = nearLevels();
+    const I = sigInfo(); const { up, dn } = nearLevels(); const top = stratList()[0];
     const lvTxt = (arr, c) => arr.length ? arr.map((x, j) => j ? `<span class="muted">· ${num(x.p)}</span>` : `<b class="mono" style="color:${c}">${num(x.p)}</b>`).join(' ') : '<span class="muted">—</span>';
-    return `<div class="cardHead"><b>交易信号</b>${rg ? chip(rg.tone, rg.label) : chip('n', '等待判断')}<span class="grow"></span></div>`
-      + `<div class="box2"><div><div class="k">${rg ? esc(rg.title) : '信号'}</div><div class="v" style="color:${ok >= 3 ? C.live : ok ? C.yel : C.tx}">${n ? ok + ' / ' + n : '—'}</div></div><div><div class="k">优势策略</div><div class="v small muted" style="font-size:13px">下一轮上线</div></div></div>`
+    return `<div class="cardHead"><b>交易信号</b>${I.name ? chip(I.tone, I.name) : chip('n', '等待判断')}<span class="grow"></span>${I.aiMatch ? '<span class="small" style="color:var(--live)">AI ✓ 量化一致</span>' : ''}</div>`
+      + `<div class="box2"><div><div class="k">↓ 止跌</div><div class="v" style="color:${I.nD >= 3 ? C.live : I.nD ? C.yel : C.tx}">${I.e ? I.nD + ' / 6' : '—'}</div></div><div><div class="k">↑ 上攻</div><div class="v" style="color:${I.nU >= 4 ? C.live : I.nU ? C.yel : C.tx}">${I.e ? I.nU + ' / 6' : '—'}</div></div></div>`
+      + `<div class="row"><span class="n">优势策略</span><span class="v">${top ? esc(top.name) + ` <span class="muted">${probTxt(top)}</span>` : '<span class="muted">—</span>'}</span></div>`
       + `<div class="row"><span class="n">压力</span><span class="v">${lvTxt(up, C.fear)}</span></div><div class="row"><span class="n">支撑</span><span class="v">${lvTxt(dn, C.live)}</span></div>`
       + '<button type="button" class="more" data-tab="sig">查看详细 ›</button>'
       + '<div class="cardSub">历史</div><div class="fit" data-max="3">' + sigHistory().slice(0, 4).map((h) => histRow(h).replace('class="oRow"', 'class="oRow fr"')).join('') + '</div>';
@@ -466,7 +536,7 @@ function deckSig(k) {
   const w = S.web || {}; const fd = S.feed || {};
   const lastTs = (arr) => Math.max(0, ...(arr || []).map((x) => x.ts || 0));
   switch (k) {
-    case 'sig': return (fd.regime || '') + (fd.signals || []).map((s) => (s.ok ? 1 : 0)).join('');
+    case 'sig': { const e = w.engine || {}; return (e.regime || fd.regime || '') + [...(e.down || []), ...(e.up || [])].map((s) => (s.ok ? 1 : 0)).join('') + ((e.strategies || [])[0] || {}).id; }
     case 'whale': return String(lastTs((w.events24h || []).filter((e) => e.code === 'H')));
     case 'voice': return String(Math.max(lastTs(w.voices), lastTs(fd.voices_news)));
     case 'usdt': return usdtStatus()[1] + lastTs(fd.usdt_news) + '|' + lastTs(rssItems('usdt'));
@@ -594,7 +664,6 @@ async function loadCandles() {
   const lb = bars[bars.length - 1];
   live.bar = { time: lb[0], open: lb[1], high: lb[2], low: lb[3], close: lb[4], vol: lb[5] };
   applyLines();
-  if (S.tab === 'sig') safe(sigChartSync);
 }
 function applyLines() {
   if (!candleSeries || !S.web) return;
@@ -654,7 +723,7 @@ function onTick(price, t, size) {
     if (S.layers.vol) volSeries.update({ time: live.bar.time, value: live.bar.vol, color: price >= live.bar.open ? 'rgba(124,245,211,0.25)' : 'rgba(255,107,154,0.25)' });
   }
   if (S.tab === 'main') setPrice(price);
-  if (sigSeries && live.bar && S.tab === 'sig') sigSeries.update({ time: live.bar.time, open: live.bar.open, high: live.bar.high, low: live.bar.low, close: price });
+  if (S.tab === 'sig') sigTick(price, t);
   const ld = $('liveDot'); ld.classList.add('on'); ld.title = '实时 · ' + jst(t);
 }
 
@@ -917,9 +986,9 @@ function openEvents() {
 const EV_KIND = { X: '价位穿越', M: '急涨急跌', L: '30 日低点', F: '资金费率', O: '未平仓', V: '波动率 DVOL', U: 'USDT', G: '政府地址', H: '大户', CAL: '宏观日程', S: '远古钱包', P: '中本聪' };
 function openEvDetail(j) {
   const e = (S.evList || [])[j]; if (!e) return;
-  const v = eventVerdict(e); const fd = S.feed || {}; const { rg, ok, n } = sigInfo();
+  const v = eventVerdict(e); const fd = S.feed || {}; const { name, nD, nU } = sigInfo();
   const lvl = e.c === '🔴' ? ['r', '红色 · 已发邮件'] : e.c === '🟡' ? ['y', '黄色 · 只在页面'] : ['n', '记录'];
-  const snap = [rg ? rg.label : null, n ? `${rg ? rg.title : '信号'} ${ok}/${n}` : null, (S.web && S.web.flows && S.web.flows.fg != null) ? '恐慌 ' + S.web.flows.fg : null].filter(Boolean);
+  const snap = [name || null, `止跌 ${nD}/6 · 上攻 ${nU}/6`, (S.web && S.web.flows && S.web.flows.fg != null) ? '恐慌 ' + S.web.flows.fg : null].filter(Boolean);
   openLayer('提醒详情', '全文 · AI 核实 · 当前信号快照 · Esc 关闭',
     `<div class="hRep evDet"><div class="aiHead"><span class="aiTime">${jst(e.ts)}</span><span class="small muted">${jst(e.ts, true).slice(0, 5)} JST</span>${chip(lvl[0], lvl[1])}${chip('n', EV_KIND[e.code] || e.code || '事件')}</div>
     <div class="evDetTx">${esc(e.text)}</div>
@@ -977,6 +1046,9 @@ document.addEventListener('click', async (ev) => {
   else if (d.hist) openHistory(+d.hist);
   else if (d.sighist) { goTab('sig'); openHistory(+d.sighist); }
   else if (d.evd) openEvDetail(+d.evd);
+  else if (d.sigiv) { S.sigIv = d.sigiv; store.set('sigIv', d.sigiv); renderSig(); }
+  else if (d.sigdir) { S.sigDir = d.sigdir; renderSig(); }
+  else if (d.strat) { S.strat = S.strat === d.strat ? null : d.strat; renderSig(); }
   else if (b.id === 'histClose') closeHistory();
   else if (d.more === 'events') openEvents();
   else if (d.more === 'cal') openCalendar();
