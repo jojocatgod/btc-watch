@@ -408,7 +408,9 @@ def tf_bars(c1h, c1d, tf):
         return c1h
     if tf == "4H":
         return group(c1h, 4)
-    return c1d if c1d else group(c1h, 24)
+    if c1d:  # the collector's daily rows are dicts; backtests pass none and build days from 1H
+        return [[r["t"], r["o"], r["h"], r["l"], r["c"], r.get("v", 0)] for r in c1d] if isinstance(c1d[0], dict) else c1d
+    return group(c1h, 24)
 
 
 def name_of(m):
