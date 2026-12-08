@@ -334,7 +334,13 @@ function cardHtml(k) {
       + row('流通市值', f.usdt_mc == null ? '—' : '$' + num(f.usdt_mc / 1e9, 1) + 'B')
       + row('流通量 24h', sgn(f.usdt_d1, 2), updown(f.usdt_d1))
       + row('流通量 7d', sgn(f.usdt_d7, 2), updown(f.usdt_d7))
-      + '<button type="button" class="linkBtn" data-tab="usdt" style="margin-top:6px">打开 USDT 页签 ›</button>';
+      + (() => {
+        const news = mergeNews(fd.usdt_news, rssItems('usdt'));
+        return `<div class="cardSub">相关消息</div>`
+          + (news.length ? '<div class="fit" data-max="4">' + news.slice(0, 12).map((n) => newsItem(n).replace('class="item"', 'class="item fr"')).join('') + '</div>'
+            : '<div class="small muted">7 天内没有 USDT / 稳定币相关报道。</div>')
+          + '<button type="button" class="linkBtn fitMore" data-tab="usdt" data-tpl="还有 {n} 条 · 打开 USDT 页签 ›" data-zero="打开 USDT 页签 ›" data-always="1" style="margin-top:6px">打开 USDT 页签 ›</button>';
+      })();
   }
   if (k === 'old') {
     const evs = (S.chain && S.chain.events) || []; const now = Date.now() / 1000;
@@ -943,7 +949,7 @@ function fitBox(box) {
     rows.forEach((r, i) => { if (i > 0 && (hid || r.getBoundingClientRect().bottom > lim)) { r.hidden = true; hid++; } });
   }
   const more = box.parentElement.querySelector('.fitMore');
-  if (more) { more.hidden = !hid && !more.dataset.always; more.textContent = more.dataset.tpl.replace('{n}', hid); if (!hid && more.dataset.always) more.textContent = '打开大户跟单 ›'; }
+  if (more) { more.hidden = !hid && !more.dataset.always; more.textContent = more.dataset.tpl.replace('{n}', hid); if (!hid && more.dataset.always) more.textContent = more.dataset.zero || '打开大户跟单 ›'; }
 }
 function fitAll() { if (S.tab === 'main') document.querySelectorAll('#view-main .fit').forEach(fitBox); }
 let fitT = null;
