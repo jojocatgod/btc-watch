@@ -160,6 +160,7 @@ const histRow = (h) => `<button type="button" class="oRow" data-sighist="${h.i}"
 const LV_K = { '压力': 'f', '支撑': 'g', '计划': 'y' };
 const stratList = () => ((eng() || {}).strategies || []);
 const probTxt = (s) => (s.prob != null ? Math.round(s.prob * 100) + '%' : '回测中');
+const expTxt = (s) => (s.avg_r != null ? `期望 ${s.avg_r >= 0 ? '+' : ''}${s.avg_r}R` : '');
 const condRows = (arr, up) => arr.map((x) => `<div class="sigItem ${x.ok ? 'ok' : ''} ${up ? 'upc' : ''} ${x.ok === null ? 'na' : ''}"><span class="c"></span><span class="n">${esc(x.n)}</span><span class="v">${esc(x.v)}</span></div>`).join('');
 function renderSig() {
   const I = sigInfo(); const e = I.e; const fd = S.feed || {};
@@ -185,9 +186,10 @@ function renderSig() {
       const on = S.strat === s.id; const col = s.fits ? C.live : C.mut;
       const P = [['确认点 ①', `${num(s.c1.p)} · ${s.c1.t}`, C.yel], ['确认点 ②', `${num(s.c2.p)} · ${s.c2.t}`, C.live], ['建议进场', num(s.entry), C.blu], ['止损', num(s.stop), C.fear], ['止盈', `TP1 ${num(s.tp[0])} · TP2 ${num(s.tp[1])}`, C.live], ['分叉', `${num(s.branch.p)} · ${s.branch.t}`, C.fear]];
       return `<div class="strat ${on ? 'on' : ''}"><button type="button" class="stHead" data-strat="${esc(s.id)}" aria-expanded="${on}"><span class="d" style="background:${col};box-shadow:0 0 8px ${col}"></span><span class="grow"><b>${esc(s.name)}</b><span class="small muted">　${s.fits ? '适合当前盘面' : '备选'}</span></span><span class="mono" style="color:${s.prob != null ? C.live : C.mut}">${probTxt(s)}</span><span class="small muted">盈亏比 ${s.rr}</span><span class="muted">${on ? '▾' : '▸'}</span></button>`
-        + (on ? `<div class="stBody"><div class="small" style="line-height:1.6;margin-bottom:6px">${esc(s.idea)}</div>${P.map(([k, v, cc]) => `<div class="stRow"><span style="color:${cc}">${k}</span><span>${esc(v)}</span></div>`).join('')}<div class="small muted" style="margin-top:6px">胜率 ${probTxt(s)}${s.n ? ` · 样本 ${s.n}` : ''} · 盈亏比 ${s.rr}</div></div>` : '') + '</div>';
+        + (on ? `<div class="stBody"><div class="small" style="line-height:1.6;margin-bottom:6px">${esc(s.idea)}</div>${P.map(([k, v, cc]) => `<div class="stRow"><span style="color:${cc}">${k}</span><span>${esc(v)}</span></div>`).join('')}<div class="small muted" style="margin-top:6px">胜率 ${probTxt(s)}${s.n ? ` · 样本 ${s.n}` : ''} · 盈亏比 ${s.rr}${s.avg_r != null ? ' · ' + expTxt(s) : ''}（过去 2 年同一盘面回测）</div></div>` : '') + '</div>';
     }).join('') : '<div class="small muted">当前盘面没有符合条件的策略（盈亏比低于 1 的不显示）。</div>')
-    + '<div class="small muted" style="margin-top:8px;line-height:1.6">点位由脚本按实时 K 线计算；胜率来自分盘面回测，回测完成前显示「回测中」。</div>';
+    + (((eng() || {}).hidden || []).length ? `<div class="small muted" style="margin-top:8px">已隐藏：${esc(eng().hidden.join('、'))}（当前盘面回测期望为负）</div>` : '')
+    + '<div class="small muted" style="margin-top:8px;line-height:1.6">点位由脚本按实时 K 线计算；胜率和期望来自过去 2 年同一盘面的回测（每周更新），样本不足的显示「回测中」。</div>';
   const hs = sigHistory();
   $('sigHist').innerHTML = hs.length ? hs.slice(0, 12).map(histRow).join('') : '<div class="small muted">还没有历史判断。</div>';
   $('sigIvs').innerHTML = SIG_IVS.map(([k]) => `<button type="button" class="${S.sigIv === k ? 'on' : ''}" data-sigiv="${k}">${k}</button>`).join('');

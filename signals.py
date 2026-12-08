@@ -341,9 +341,12 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
     probs = probs or {}
     for x in pool:
         x["fits"] = any(t in x["fit"] for t in tags)
-        p = (probs.get(x["id"]) or {}).get(reg["r"])
-        x["prob"], x["n"] = (p or {}).get("win"), (p or {}).get("n")
-    pool.sort(key=lambda x: (not x["fits"], -(x["prob"] or 0), -x["rr"]))
+        p = (probs.get(x["id"]) or {}).get(reg["r"]) or {}
+        x["prob"], x["n"], x["avg_r"] = p.get("win"), p.get("n"), p.get("avg_r")
+    # backtested with a negative expectancy in this regime -> not an edge, keep it off the list
+    hidden = [x["name"] for x in pool if x["avg_r"] is not None and x["avg_r"] < 0]
+    pool = [x for x in pool if x["avg_r"] is None or x["avg_r"] >= 0]
+    pool.sort(key=lambda x: (not x["fits"], -(x["avg_r"] if x["avg_r"] is not None else -0.01), -(x["prob"] or 0), -x["rr"]))
     lv = []
     for p in s.get("swing_hi", []):
         if p > price:
@@ -374,6 +377,6 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
         "smc": {k: s.get(k) for k in ("trend", "bos", "choch", "flip", "sweep", "ob", "fvg", "mid", "hi", "lo")},
         "levels": lv,
         "down": down, "up": up,
-        "strategies": pool[:4],
+        "strategies": pool[:4], "hidden": hidden,
         "updated": datetime.fromtimestamp(now_ts, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }
