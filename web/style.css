@@ -319,3 +319,21 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .calLeft { text-align: right; color: var(--tx2); }
 @media (max-width: 900px) { .calRow { grid-template-columns: 1fr; gap: 4px; } .calLeft { text-align: left; } }
 .cardSub { margin: 12px 0 4px; font-size: 12px; color: var(--mut); }
+
+/* v2: trading-signal tab, detail buttons, reserved rows */
+.sigGrid { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 18px; align-items: start; }
+.sigChart { height: 560px; margin-top: 6px; }
+.sigTop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.lvRow { display: grid; grid-template-columns: 52px 76px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 13px; }
+.lvRow .chip { justify-content: center; }
+.lvRow.now { color: var(--live); }
+.lvRow .lvK { text-align: center; font-size: 12px; border-radius: 999px; background: var(--live); color: #0B0820; padding: 2px 0; }
+.soonBox { margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed rgba(255,255,255,0.22); color: var(--mut); font-size: 12px; line-height: 1.6; }
+.resTag { font-size: 11px; color: var(--mut); border: 1px dashed rgba(255,255,255,0.25); border-radius: 999px; padding: 1px 8px; }
+.det { border: 0; background: transparent; color: var(--vio); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; padding: 0 0 0 6px; min-height: 24px; }
+.ev { align-items: flex-start; }
+.oRow .det { margin-left: auto; }
+.evDet { display: flex; flex-direction: column; gap: 12px; }
+.evDetTx { font-size: 16px; font-weight: 700; line-height: 1.5; }
+.snap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+@media (max-width: 1100px) { .sigGrid { grid-template-columns: minmax(0, 1fr); } .sigChart { height: 420px; } }

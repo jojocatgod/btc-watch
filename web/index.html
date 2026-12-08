@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>btc-watch 看盘</title>
+<title>btc-watch 看板</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -31,7 +31,7 @@
 
 <div id="satBanner"></div>
 
-<!-- ================= 看盘 ================= -->
+<!-- ================= 看板 ================= -->
 <main id="view-main" class="view mainGrid">
   <div class="colA">
     <section class="glass priceBox" aria-label="价格与状态">
@@ -73,6 +73,26 @@
     <div class="deckFoot"><div class="prog"><div id="progBar"></div></div><span id="deckInfo" class="small muted"></span></div>
   </div>
 </main>
+
+<!-- ================= 交易信号 ================= -->
+<div id="view-sig" class="view sigGrid" hidden>
+  <div class="vstack" style="min-width:0">
+    <section class="glass pad" aria-label="盘面图">
+      <div class="cardHead"><b>BTC-USD</b><span class="small muted">1 小时 · Coinbase · 虚线是关键价位</span></div>
+      <div id="sigChart" class="sigChart"></div>
+      <a class="tvCredit" href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™</a>
+    </section>
+    <section class="glass pad" aria-label="信号历史">
+      <div class="cardHead"><b>信号历史</b><span class="small muted">每份 AI 判断的信号快照 · 点开看全文</span></div>
+      <div id="sigHist" class="older"></div>
+    </section>
+  </div>
+  <div class="vstack" style="min-width:0">
+    <section id="sigTrend" class="glass pad" aria-label="当前趋势"></section>
+    <section id="sigLevels" class="glass pad" aria-label="关键价格节点"></section>
+    <section id="sigStrats" class="glass pad" aria-label="策略及概率"></section>
+  </div>
+</div>
 
 <!-- ================= USDT ================= -->
 <div id="view-usdt" class="view vstack" hidden>
@@ -173,6 +193,6 @@
   </div>
 </div>
 
-<script src="app.js?v=46"></script>
+<script src="app.js?v=47"></script>
 </body>
 </html>

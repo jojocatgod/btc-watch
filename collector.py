@@ -822,6 +822,8 @@ def main():
         "low30": {"p": low30["l"], "t": low30["t"]} if low30 else None,
         "zone": zone, "zones": CFG["zones"], "levels": CFG["alert_levels"],
         "level_notes": CFG["level_notes"],
+        # v2 reserved: filled once a free, reliable source is wired in (front end shows 预留 while None)
+        "reserved": {"etf_net": None, "exch_net": None, "skew": None, "cme": None, "macro": None, "inst": None, "miner": None},
         "flows": {
             "frd": sample["frd"], "frh": sample["frh"], "oi1h": oid_1h, "oi24h": oid_24,
             "dvol": dv.get("dvol"), "dvol24h": dv.get("dvol_24h_ago"),
