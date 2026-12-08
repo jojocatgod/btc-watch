@@ -862,7 +862,8 @@ def main():
     xtr = st.setdefault("extras", {})
     xerr = []
     for name, every, fn in (("miner", 1800, lambda: extras.miner(price)), ("macro", 6 * 3600, extras.macro),
-                            ("cme", 12 * 3600, extras.cme), ("inst", 3600, lambda: extras.inst(now_ts))):
+                            ("cme", 12 * 3600, extras.cme)):
+        # extras.inst (SEC EDGAR 8-K search) is not called: SEC answers 403 to GitHub Actions servers
         if now_ts - (xtr.get(name) or {}).get("ts", 0) >= every:
             got = safe(name, fn, xerr)
             if got:

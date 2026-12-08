@@ -489,7 +489,7 @@ function cardHtml(k) {
   }
   if (k === 'inst') {
     const x = (w.reserved || {}).inst;
-    if (!x) return head('机构与企业', 'SEC 8-K') + resRow('提及比特币的 8-K（7 天）', null) + '<div class="small muted" style="margin-top:8px">来源：SEC EDGAR 全文检索。</div>';
+    if (!x) return head('机构与企业', 'SEC 8-K') + resRow('提及比特币的 8-K（7 天）', null) + resRow('持币公司被迫卖出', null) + '<div class="small muted" style="margin-top:8px;line-height:1.6">SEC 拒绝 GitHub 服务器的请求，暂时没有免费稳定的来源；上市公司买币 / 卖币的消息由每小时 AI 从新闻里解读。</div>';
     return head('机构与企业', 'SEC 8-K · 7 天') + `<div class="big">${num(x.n7d)} <small>份 8-K 提及比特币</small></div>`
       + (x.latest || []).map((l) => `<div class="row"><span class="n">${esc(l.name)}</span><span class="v small muted">${esc((l.date || '').slice(5))}</span></div>`).join('')
       + '<div class="small muted" style="margin-top:8px;line-height:1.6">上市公司重大事项公告里提到比特币的（买币、卖币、融资买币都会出现），点开看是哪种由 AI 每小时解读。来源：SEC EDGAR。</div>';
