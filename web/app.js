@@ -129,8 +129,15 @@ function renderHeader() {
   const left = Math.max(0, Math.round((S.nextPoll - Date.now()) / 1000));
   const fp = $('freshPill');
   fp.style.cssText = `background:${stale ? TONE.y[1] : TONE.g[1]};color:${stale ? C.yel : C.live}`;
-  fp.innerHTML = `<span class="d"></span>` + (S.web ? (stale ? `数据 ${Math.round(age)} 分钟未更新` : `数据 ${jst(S.web.ts)}`) : '读取中…') + (S.errs.length ? ' · ⚠ ' + esc(S.errs.join(',')) : '');
-  fp.title = S.set.auto ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} 后刷新` : '自动刷新已关';
+  // data is collected every 5 minutes; count down to the next expected update
+  let nextTxt = '';
+  if (S.web && !stale) {
+    const next = S.web.ts + 300 + 30;
+    const rem = Math.round(next - Date.now() / 1000);
+    nextTxt = !S.set.auto ? ' · 自动刷新已关' : rem > 0 ? ` · 下次 ${jst(next)} · <span class="mono">${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}</span>` : ' · 更新中…';
+  }
+  fp.innerHTML = `<span class="d"></span>` + (S.web ? (stale ? `数据 ${Math.round(age)} 分钟未更新` : `数据 ${jst(S.web.ts)}`) : '读取中…') + nextTxt + (S.errs.length ? ' · ⚠ ' + esc(S.errs.join(',')) : '');
+  fp.title = '数据每 5 分钟采集一次；页面每分钟检查一次' + (S.set.auto ? `，${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} 后再检查` : '（自动刷新已关）');
   $('soundLabel').textContent = S.set.sound ? '声音开' : '声音关';
   $('btnSound').classList.toggle('off', !S.set.sound);
 }
@@ -1007,5 +1014,9 @@ setInterval(async () => {
   } catch (e) { /* ignore */ }
 }, 5000);
 setInterval(() => { if (Date.now() / 1000 - live.ts > 90) { $('liveDot').classList.remove('on'); loadCandles(); } }, 60 * 1000);
-setInterval(() => { if (S.set.auto && Date.now() >= S.nextPoll) poll(); renderHeader(); }, 1000);
+setInterval(() => {
+  if (S.set.auto && S.web && Date.now() / 1000 > S.web.ts + 330 && S.nextPoll - Date.now() > 15000) S.nextPoll = Date.now() + 15000; // update is due: check every 15 s
+  if (S.set.auto && Date.now() >= S.nextPoll) poll();
+  renderHeader();
+}, 1000);
 setInterval(() => { if (S.set.auto) loadCandles(); }, 5 * 60 * 1000);
