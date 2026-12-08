@@ -368,3 +368,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .box3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
 .box3 > div { padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); } .box3 .k { font-size: 11px; color: var(--mut); } .box3 .v { font-family: Outfit, sans-serif; font-size: 18px; font-weight: 600; }
 .sigBottom .oRow .det { align-self: center; }
+/* the chart canvas must not hold the row open: take it out of flow so the box follows the right column both ways */
+.sigChart { position: relative; }
+.sigChart > * { position: absolute !important; inset: 0; }
