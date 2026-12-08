@@ -423,6 +423,25 @@ function mergeNews(ai, rss) {
 function newsItem(n) {
   return `<div class="item"><div class="meta"><span class="mono" style="color:var(--tx)">${esc(n.t || (n.ts ? jst(n.ts, true) : ''))}</span>${n.rss ? chip('n', '媒体') : chip('v', 'AI')}<span class="grow"></span>${link(n.url, n.src)}</div><div class="tx"${n.en ? ` title="${esc(n.en)}" style="cursor:help"` : ''}>${esc(n.text)}</div></div>`;
 }
+// short positions liquidate as price rises (fuel for a squeeze), longs as it falls; bucket by 2,000
+// where woken old coins went, from the AI verification notes: only coins sent to an exchange are bearish
+function oldDest(evs) {
+  if (!evs.length) return '';
+  const n = { ex: 0, mig: 0, unk: 0 };
+  evs.forEach((e) => { const v = (S.verified || {})[e.txid] || {}; const t = v.note || ''; if (/交易所/.test(t) && !/未进|没有进|不是.*交易所/.test(t)) n.ex += e.btc; else if (/新地址|迁移|换新|保管/.test(t)) n.mig += e.btc; else n.unk += e.btc; });
+  const cell = (k, v, c, d) => `<div><div class="k">${k}</div><div class="v" style="color:${c}">${num(v, 0)}</div><div class="small" style="color:${c}">${d}</div></div>`;
+  return `<div class="box3">${cell('进交易所', n.ex, n.ex ? C.fear : C.mut, '↓ 卖压')}${cell('转新地址', n.mig, n.mig ? C.live : C.mut, '迁移 · 中性')}${cell('去向未核实', n.unk, C.mut, '等 AI 核实')}</div>`;
+}
+function liqMap(ws, price) {
+  if (!price) return '';
+  const B = 2000; const up = new Map(), dn = new Map();
+  ws.forEach((x) => { const p = x.btc; if (!p || !p.liq) return; const k = Math.floor(p.liq / B) * B; const m = p.szi < 0 && p.liq > price ? up : p.szi > 0 && p.liq < price ? dn : null; if (m) m.set(k, (m.get(k) || 0) + Math.abs(p.szi)); });
+  const rows = [...[...up].sort((a, b) => a[0] - b[0]).slice(0, 3).reverse().map((r) => [r, C.live, '空单']), ...[...dn].sort((a, b) => b[0] - a[0]).slice(0, 2).map((r) => [r, C.fear, '多单'])];
+  if (!rows.length) return '';
+  const mx = Math.max(...rows.map(([r]) => r[1]));
+  return '<div class="cardSub">爆仓价分布（前 20 大户）</div>' + rows.map(([[k, v], c, side]) => `<div class="liqRow"><span class="mono">${num(k)}–${num(k + B)}</span><span class="bar"><span style="width:${Math.max(4, (v / mx) * 100)}%;background:${c};box-shadow:0 0 8px ${c}"></span></span><span class="small" style="color:${c}">${side} ${num(v, 0)}</span></div>`).join('')
+    + '<div class="small muted" style="margin:4px 0 8px">价格上方是空单爆仓价：涨到那里会连环平仓推高价格。</div>';
+}
 const resRow = (n, v) => v == null ? `<div class="row"><span class="n">${n}</span><span class="resTag">预留 · 待接入</span></div>` : row(n, String(v));
 const row = (n, v, c) => `<div class="row"><span class="n">${n}</span><span class="v" style="color:${c || C.tx}">${esc(v)}</span></div>`;
 const head = (title, sub, extra) => `<div class="cardHead"><b>${title}</b><span class="small muted">${sub || ''}</span><span class="grow"></span>${extra || ''}</div>`;
@@ -453,22 +472,41 @@ function cardHtml(k) {
       + row('DVOL', f.dvol == null ? '—' : num(f.dvol, 1) + (f.dvol24h != null ? `（24h ${sgn(f.dvol - f.dvol24h, 1, '')}）` : ''), f.dvol >= 80 ? C.yel : C.tx)
       + row('Coinbase 溢价（参考）', sgn(f.cbp, 3), updown(f.cbp))
       + row('USDT 流通量 24h', sgn(f.usdt_d1, 2), updown(f.usdt_d1))
-      + resRow('期权偏度 25Δ · Deribit', (w.reserved || {}).skew) + resRow('CME 对冲基金净空 · 每周', (w.reserved || {}).cme)
+      + resRow('期权偏度 25Δ · Deribit', (w.reserved || {}).skew)
+      + (() => { const c = (w.reserved || {}).cme; if (!c) return resRow('CME 对冲基金净头寸 · 每周', null);
+        const t = (n) => `${n >= 0 ? '净多' : '净空'} ${num(Math.abs(n))} 张`;
+        return row(`CME 对冲基金 · ${c.date.slice(5)}`, `${t(c.net)}（4 周前 ${t(c.net_4w)}）`, Math.abs(c.net) < Math.abs(c.net_4w) ? C.live : C.fear); })()
       + resRow('ETF 净流量', (w.reserved || {}).etf_net) + resRow('交易所净流入 / 流出', (w.reserved || {}).exch_net);
   }
   if (k === 'macro') {
-    const nx = calList().find((e) => e.ts > Date.now() / 1000);
-    return head('宏观', '日程 · 利率')
+    const nx = calList().find((e) => e.ts > Date.now() / 1000); const m = (w.reserved || {}).macro || {};
+    const mr = (n, x, suf, inv) => x ? row(`${n} · ${x.date.slice(5)}`, `${num(x.v, 2)}${suf}（5 日 ${x.ch5 >= 0 ? '+' : ''}${num(x.ch5, 2)}）`, (x.ch5 > 0) !== !!inv ? C.fear : C.live) : resRow(n, null);
+    return head('宏观', '日程 · 利率 · 美元')
       + (nx ? `<div class="hl"><b>下个节点</b>　${esc(nx.name)} · ${calDate(nx.ts)}（${untilTxt(nx.ts - Date.now() / 1000)}）</div>` : '<div class="small muted">日程表为空。</div>')
-      + resRow('上个节点结果', null) + resRow('美元指数 DXY', null) + resRow('美债 10 年殖利率', null)
+      + mr('美债 10 年殖利率', m.us10y, '%') + mr('美元指数（广义）', m.dxy, '')
+      + '<div class="small muted" style="margin-top:8px;line-height:1.6">殖利率和美元走强通常压制 BTC（红），走弱偏利多（绿）。来源：FRED 公开数据。</div>'
       + '<button type="button" class="more" data-more="cal">全部节点 ›</button>';
   }
-  if (k === 'inst') return head('机构与企业', '公告 · 持仓') + resRow('上市公司买币公告（SEC 8-K）', null) + resRow('持币公司被迫卖出', null) + resRow('Strategy 本周动作', null) + '<div class="small muted" style="margin-top:8px">来源：SEC EDGAR 的 8-K RSS（免费），后续接入。</div>';
-  if (k === 'miner') return head('矿工', 'mempool.space') + resRow('挖矿收益 hashprice', null) + resRow('全网算力 7 日变化', null) + resRow('下次难度调整', null) + '<div class="small muted" style="margin-top:8px">算力大跌＝矿工投降，常见于底部附近。后续接入。</div>';
+  if (k === 'inst') {
+    const x = (w.reserved || {}).inst;
+    if (!x) return head('机构与企业', 'SEC 8-K') + resRow('提及比特币的 8-K（7 天）', null) + '<div class="small muted" style="margin-top:8px">来源：SEC EDGAR 全文检索。</div>';
+    return head('机构与企业', 'SEC 8-K · 7 天') + `<div class="big">${num(x.n7d)} <small>份 8-K 提及比特币</small></div>`
+      + (x.latest || []).map((l) => `<div class="row"><span class="n">${esc(l.name)}</span><span class="v small muted">${esc((l.date || '').slice(5))}</span></div>`).join('')
+      + '<div class="small muted" style="margin-top:8px;line-height:1.6">上市公司重大事项公告里提到比特币的（买币、卖币、融资买币都会出现），点开看是哪种由 AI 每小时解读。来源：SEC EDGAR。</div>';
+  }
+  if (k === 'miner') {
+    const x = (w.reserved || {}).miner;
+    if (!x) return head('矿工', 'mempool.space') + resRow('挖矿收益 hashprice', null) + resRow('全网算力 7 日变化', null) + resRow('下次难度调整', null);
+    return head('矿工', 'mempool.space') + `<div class="big" style="color:${x.hashprice < 35 ? C.fear : C.tx}">$${num(x.hashprice, 2)} <small>/ PH / 天</small></div>`
+      + row('全网算力', `${num(x.hashrate_eh, 1)} EH/s（7 日 ${sgn(x.hashrate_7d)}）`, updown(x.hashrate_7d))
+      + row('下次难度调整', `${sgn(x.diff_next, 2)}${x.diff_eta ? ' · ' + jst(x.diff_eta, true).slice(0, 5) : ''}`, updown(-x.diff_next))
+      + '<div class="small muted" style="margin-top:8px;line-height:1.6">挖矿收益过低时矿工被迫卖币或关机；算力大跌＝矿工投降，常见于底部附近。</div>';
+  }
   if (k === 'whale') {
     const ws = w.whales || []; const price = live.price || w.price;
     const hev = (w.events24h || []).filter((e) => e.code === 'H').slice(-1)[0];
     return head('大户持仓', `Hyperliquid 资金榜 · ${ws.length} 个`, '')
+      + liqMap(ws, price)
       + (hev ? `<div class="hl"><b>最新动作</b> · ${jst(hev.ts)} ${esc(hev.text.replace(/^大户[：:]\s*/, ''))}</div>` : '')
       + (ws.length ? '<div class="fit" data-max="5">' + ws.map((x) => {
         const p = x.btc;
@@ -514,6 +552,7 @@ function cardHtml(k) {
     const sat = satEvents(); const ua = unackedSat();
     const last = evs.slice().sort((a, b) => b.ts - a.ts)[0]; const lv = last && (S.verified || {})[last.txid];
     return head('远古钱包', S.chain ? `链上扫描 #${num(S.chain.height)}` : '', chip(ot, os))
+      + oldDest(e24)
       + `<div class="box2" style="margin:8px 0"><div><div class="k">24h 苏醒</div><div class="v" style="color:${e24.length ? C.yel : C.tx}">${num(e24.reduce((a, e) => a + e.btc, 0), 0)} BTC</div></div><div><div class="k">中本聪</div><div class="v" style="color:${ua.length ? C.red : C.live}">${ua.length ? '异动' : sat.length ? '已知晓' : '静默'}</div></div></div>`
       + (last ? `<div class="item"><div class="meta"><span class="mono" style="color:var(--tx)">${jst(last.ts, true)}</span>${chip('y', num(last.btc, last.btc < 100 ? 2 : 0) + ' BTC')}${lv ? chip(lv.verdict === '排除' ? 'n' : 'y', 'AI ' + lv.verdict) : ''}<span class="grow"></span><a href="https://mempool.space/tx/${esc(last.txid)}" target="_blank" rel="noopener noreferrer">交易 ↗</a></div><div class="tx">最近一笔：区块 #${num(last.ph)}（${last.year} 年）的币被花费${lv && lv.note ? '。' + esc(lv.note) : ''}</div></div>` : '<div class="small muted">30 天内没有远古币被花费。</div>')
       + '<button type="button" class="more" data-tab="old">打开远古钱包页签 ›</button>';

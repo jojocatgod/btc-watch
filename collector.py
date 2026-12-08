@@ -19,6 +19,7 @@ import urllib.error
 
 import chainscan
 import signals
+import extras
 import whaletrack
 from datetime import datetime, timezone, timedelta
 
@@ -857,6 +858,17 @@ def main():
                                                    if e["ts"] >= now_ts - 3600]},
                   f, ensure_ascii=False, indent=1)
 
+    # ------------------------------------------------------------ extra free sources (cached; failures keep the last value)
+    xtr = st.setdefault("extras", {})
+    xerr = []
+    for name, every, fn in (("miner", 1800, lambda: extras.miner(price)), ("macro", 6 * 3600, extras.macro),
+                            ("cme", 12 * 3600, extras.cme), ("inst", 3600, lambda: extras.inst(now_ts))):
+        if now_ts - (xtr.get(name) or {}).get("ts", 0) >= every:
+            got = safe(name, fn, xerr)
+            if got:
+                xtr[name] = {"ts": now_ts, "v": got}
+            elif name in xtr:
+                xtr[name]["ts"] = now_ts - every + 900  # retry in 15 minutes
     # ------------------------------------------------------------ web page data
     web = {
         "updated": jst.isoformat(), "ts": now_ts,
@@ -865,7 +877,7 @@ def main():
         "zone": zone, "zones": CFG["zones"], "levels": CFG["alert_levels"],
         "level_notes": CFG["level_notes"],
         # v2 reserved: filled once a free, reliable source is wired in (front end shows 预留 while None)
-        "reserved": {"etf_net": None, "exch_net": None, "skew": None, "cme": None, "macro": None, "inst": None, "miner": None},
+        "reserved": {"etf_net": None, "exch_net": None, "skew": None, **{k: (v or {}).get("v") for k, v in xtr.items()}},
         "flows": {
             "frd": sample["frd"], "frh": sample["frh"], "oi1h": oid_1h, "oi24h": oid_24,
             "dvol": dv.get("dvol"), "dvol24h": dv.get("dvol_24h_ago"),
@@ -884,6 +896,7 @@ def main():
         "usdt_hist": uh or [[s_["ts"], s_["usdt"]] for s_ in st["samples"] if s_.get("usdt")][-500:],
         "calendar": [{k: c_[k] for k in ("ts", "kind", "name", "note")} for c_ in cal][:12],
         "engine": engine,
+        "extras_err": xerr,
         "errors": errors,
     }
     # ------------------------------------------------------------ alerts -> issues
