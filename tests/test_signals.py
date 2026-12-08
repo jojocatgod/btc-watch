@@ -39,3 +39,18 @@ def test_backtest_runs_on_synthetic_history():
     for by in probs.values():
         for v in by.values():
             assert 0 <= v["win"] <= 1 and v["n"] > 0
+
+def test_combos_search_and_live():
+    import random, combos
+    random.seed(2)
+    p, bars = 30000.0, []
+    for i in range(3000):
+        o = p; p *= 1 + random.gauss(0.0002, 0.006)
+        bars.append([1600000000 + i * 3600, o, max(o, p) * 1.002, min(o, p) * 0.998, p, 50 + random.random() * 50])
+    found = combos.search(bars, "1H", min_n=10)
+    for c in found:
+        assert c["avg_train"] > 0 and c["avg_test"] > 0 and c["t"] >= 3
+    fake = [{"key": "1H|ema200|none|ema12|atr|half|none", "tf": "1H", "mods": {"dir": "ema200", "loc": "none", "ent": "ema12", "stop": "atr", "exit": "half", "filt": "none"},
+             "n": 40, "win": 0.5, "avg_r": 0.2, "avg_train": 0.2, "avg_test": 0.2, "n_test": 12, "t": 3.1, "by_regime": {}}]
+    lv = combos.live(bars, None, fake, "up")
+    assert lv and lv[0]["stop"] < lv[0]["entry"] < lv[0]["tp"][0] and len(lv[0]["roles"]) == 6

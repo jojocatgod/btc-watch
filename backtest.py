@@ -20,6 +20,7 @@ import time
 import urllib.request
 
 import signals
+import combos
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "data", "backtest.json")
@@ -114,17 +115,26 @@ def run(bars):
 
 
 def main():
-    days = int(sys.argv[1]) if len(sys.argv) > 1 else 730
+    days = int(sys.argv[1]) if len(sys.argv) > 1 else 2200
     bars = fetch_history(days)
     if len(bars) < WIN_ALL + 200:
         print("not enough history", len(bars))
         return 1
-    probs = run(bars)
+    probs = run(bars[-730 * 24:])  # the simple pool: last 2 years, as before
+    found = {}
+    for tf in ("1H", "4H", "1D"):
+        b = combos.tf_bars(bars, None, tf)
+        t0 = time.time()
+        res = combos.search(b, tf)
+        found[tf] = res[:15]
+        print(f"{tf}: {len(b)} bars, {len(res)} combinations passed, {time.time() - t0:.0f}s")
     shown = {sid: {rg: v for rg, v in by.items() if v["n"] >= MIN_N} for sid, by in probs.items()}
     shown = {k: v for k, v in shown.items() if v}
     out = {"updated": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "period": [bars[0][0], bars[-1][0]],
            "bars": len(bars), "rules": {"step_h": STEP, "entry_window_h": ENTRY_WINDOW, "hold_h": HOLD, "min_n": MIN_N, "cost": COST},
-           "probs": shown, "all": probs}
+           "probs": shown, "all": probs,
+           "combos": [c for tf in ("1H", "4H", "1D") for c in found[tf]],
+           "combo_rules": {"cost": combos.COST, "split": 0.7, "min_n": 30, "t_min": 3, "hold_bars": combos.HOLD}}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(json.dumps(probs, ensure_ascii=False, indent=1))

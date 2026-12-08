@@ -793,15 +793,16 @@ def main():
         except Exception:  # noqa: BLE001
             fdj = {}
         try:
-            probs = json.load(open(os.path.join(DATA_DIR, "backtest.json"), encoding="utf-8")).get("probs")
+            bt = json.load(open(os.path.join(DATA_DIR, "backtest.json"), encoding="utf-8"))
         except Exception:  # noqa: BLE001
-            probs = None
+            bt = {}
+        probs = bt.get("probs")
         fl = {"frd": sample["frd"], "oi1h": oid_1h, "oi24h": oid_24, "cbp": cbp,
               "dvol": dv.get("dvol"), "dvol24h": dv.get("dvol_24h_ago")}
         return signals.build(c1h_all, c1d, price, {"p": low30["l"]} if low30 else None, fl, CFG,
                              crypto_level=(fdj.get("crypto") or {}).get("level"),
                              calendar=calendar_upcoming(CFG.get("calendar", []), now_ts - 5 * 86400 + 6 * 3600),
-                             probs=probs, now_ts=now_ts)
+                             probs=probs, now_ts=now_ts, combo_list=bt.get("combos"))
     engine = safe("engine", _engine, errors)
     if engine:
         up = {x["n"]: x["ok"] for x in engine["up"]}

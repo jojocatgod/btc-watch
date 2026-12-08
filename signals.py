@@ -500,7 +500,7 @@ def confluence(bars, price, s, low30):
 
 
 # ---------------------------------------------------------------- main entry
-def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, probs=None, now_ts=None):
+def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, probs=None, now_ts=None, combo_list=None):
     if not c1h or len(c1h) < 60:
         return None
     now_ts = now_ts or c1h[-1][0]
@@ -545,6 +545,11 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
         lv.append({"p": s["fvg"]["lo"], "note": f"FVG {s['fvg']['lo']:,}–{s['fvg']['hi']:,}（反弹目标）"})
     if s.get("ob"):
         lv.append({"p": s["ob"]["hi"], "note": f"多头订单块 {s['ob']['lo']:,}–{s['ob']['hi']:,}"})
+    # validated module combinations (backtest.py) evaluated on the latest bars come first
+    live_combos = []
+    if combo_list:
+        import combos  # local import: combos imports this module
+        live_combos = combos.live(c1h, c1d, combo_list, reg["r"])
     lv.sort(key=lambda x: -x["p"])
     ded = []
     for x in lv:  # merge levels closer than 0.3 %; the structural note wins over a plain swing
@@ -562,6 +567,6 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
         "smc": {k: s.get(k) for k in ("trend", "bos", "choch", "flip", "sweep", "ob", "fvg", "mid", "hi", "lo")},
         "levels": lv,
         "down": down, "up": up,
-        "strategies": pool[:5], "hidden": hidden,
+        "strategies": live_combos + pool[:max(2, 5 - len(live_combos))], "hidden": hidden, "n_combos": len(combo_list or []),
         "updated": datetime.fromtimestamp(now_ts, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }

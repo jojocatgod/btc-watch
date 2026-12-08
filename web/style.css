@@ -376,3 +376,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .cond { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mut); }
 .cond .c { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); flex: 0 0 auto; }
 .cond.ok { color: var(--tx); } .cond.ok .c { background: var(--live); box-shadow: 0 0 8px var(--live); }
+
+.roles { display: flex; flex-direction: column; gap: 4px; margin: 2px 0 8px; }
+.role { display: grid; grid-template-columns: 34px 10px 1fr; gap: 8px; align-items: center; font-size: 12.5px; color: var(--mut); }
+.role .rk { font-size: 11px; color: var(--mut); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; text-align: center; padding: 1px 0; }
+.role .c { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); }
+.role.ok { color: var(--tx); } .role.ok .c { background: var(--live); box-shadow: 0 0 8px var(--live); }
+.role.na { color: var(--tx); } .role.na .c { background: var(--blu); }
+.stHead .grow { min-width: 0; } .stHead .grow b { white-space: nowrap; } .stHead > span:not(.grow) { white-space: nowrap; }
