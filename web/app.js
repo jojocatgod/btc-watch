@@ -6,7 +6,7 @@ const qs = new URLSearchParams(location.search);
 const DATA = qs.get('data') || (location.hostname === 'localhost' || location.protocol === 'file:'
   ? '../data/' : `https://raw.githubusercontent.com/${REPO}/main/data/`);
 const POLL_MS = 60 * 1000;
-const ROTATE_MS = 10 * 1000;
+const ROTATE_MS = 20 * 1000;
 const SAT_MAX_H = 54316;
 const C = { live: '#7CF5D3', fear: '#FF6B9A', red: '#FF6B6B', yel: '#FFD27A', vio: '#9C7CFF', blu: '#79C0FF', mut: '#A79FC8', tx: '#F2EEFF' };
 const TONE = { g: [C.live, 'rgba(124,245,211,0.13)'], y: [C.yel, 'rgba(255,210,122,0.14)'], r: [C.red, 'rgba(255,107,107,0.18)'], n: [C.mut, 'rgba(255,255,255,0.07)'], b: [C.blu, 'rgba(121,192,255,0.14)'], v: [C.vio, 'rgba(156,124,255,0.16)'], f: [C.fear, 'rgba(255,107,154,0.14)'] };
@@ -45,10 +45,10 @@ const S = {
   set: Object.assign({ sound: false, notify: false, yellow: false, hl: 'rgba(156,124,255,0.16)', pageSize: 3, auto: true, iv: '1H' }, store.get('settings', {})),
   layers: Object.assign({ zones: true, alerts: true, low: true, vol: true }, store.get('layers', {})),
   web: null, feed: null, chain: null, verified: null, whales: null,
-  olderShown: 3, evAll: false, usdtShown: 5, oldShown: 8, wShown: 8, wf: '全部',
+   usdtShown: 5, oldShown: 8, wShown: 8, wf: '全部',
   seen: Object.assign({ report: 0, evt: 0 }, store.get('seen', {})),
   acked: store.get('acked', []),
-  deckSeen: store.get('deckSeen', null), deckOrder: null, deckUnread: [], deckSigs: {},
+  deckSeen: store.get('deckSeen', null), deckFront: null, deckUnread: [], deckSigs: {},
   newTs: 0, nextPoll: 0, errs: [],
 };
 if (!/^(rgba|#)/.test(S.set.hl) || S.set.hl === '#141a22') S.set.hl = 'rgba(156,124,255,0.16)';
@@ -174,10 +174,24 @@ function renderPrice() {
   pills.push(chip(ot === 'r' ? 'r' : 'g', ot === 'r' ? '中本聪 异动' : '中本聪 静默'));
   $('statusPills').innerHTML = pills.join('');
 }
+let dayOpen = null;
+async function loadDayOpen() {
+  try {
+    const r = await fetch('https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400', { cache: 'no-store' });
+    const bars = await r.json();
+    const today = bars.reduce((m, b) => (!m || b[0] > m[0] ? b : m), null);
+    if (today) dayOpen = today[3];
+  } catch (e) { /* keep the last value */ }
+}
 function setPrice(p) {
   if (p == null) return;
   const s = num(p, 2); const i = s.lastIndexOf('.');
-  $('price').innerHTML = '$' + esc(s.slice(0, i)) + `<span class="dec">${esc(s.slice(i))}</span>`;
+  const el = $('price');
+  el.innerHTML = '$' + esc(s.slice(0, i)) + `<span class="dec">${esc(s.slice(i))}</span>`;
+  const up = dayOpen ? p >= dayOpen : null;
+  el.style.color = up == null ? '' : up ? C.live : C.fear;
+  el.style.textShadow = up == null ? '' : `0 0 30px ${up ? 'rgba(124,245,211,0.35)' : 'rgba(255,107,154,0.35)'}`;
+  el.title = dayOpen ? `日开 ${num(dayOpen, 2)}（UTC 0 点 / 东京 9 点）· ${sgn(pct(p, dayOpen), 2)}` : '';
 }
 
 // ---------------------------------------------------------------- main: AI card + events
@@ -198,34 +212,37 @@ function renderAI() {
   const sk = S.feed.skipped;
   const older = [];
   if (sk && +sk.ts > +r.ts) older.push({ t: sk.time, skip: true, x: sk.reason });
-  reps.slice(1).forEach((m) => older.push({ t: m.time, d: m.date, lv: m.level, x: `${KIND[m.kind] || m.kind || ''} · ${m.why || (m.cells && m.cells[0] ? m.cells[0].v : '')}` }));
-  const shown = older.slice(0, S.olderShown);
+  reps.slice(1).forEach((m, i) => older.push({ i: i + 1, t: m.time, d: m.date, lv: m.level, x: `${KIND[m.kind] || m.kind || ''} · ${m.why || (m.cells && m.cells[0] ? m.cells[0].v : '')}` }));
+  const shown = older.slice(0, 3);
   box.innerHTML = `<div class="aiHead"><span class="aiTime">${esc(r.time)}</span>${chip(tone, r.level || '—')}${isNew ? '<span class="new">NEW</span>' : ''}<span class="grow"></span><span class="small muted">${esc(KIND[r.kind] || r.kind || '')} · ${esc(String(r.model || '').replace('claude-', '').replace(/-\d.*$/, '').replace(/^./, (c) => c.toUpperCase()))}</span></div>
     <div class="aiTitle">${esc(op ? op.v : (r.title || ''))}</div>
     ${r.why ? `<div class="aiWhy"><span style="color:${TONE[tone][0]}">为什么是这个级别：</span>${esc(r.why)}</div>` : ''}
     <div class="cells">${(r.cells || []).map((c) => `<div class="cell"><div class="k">${esc(c.k)}</div><div class="v" style="color:${cellColor(c)}">${esc(c.v)}</div><div class="s">${esc(c.sub)}</div></div>`).join('')}</div>
-    <div class="older"><div class="rowBetween small muted"><span>更早的判断 · ${esc(r.date)} 起</span>${older.length > S.olderShown ? `<button type="button" class="linkBtn" data-more="older">更早消息（还有 ${older.length - S.olderShown} 条）</button>` : older.length > 3 ? '<button type="button" class="linkBtn" data-more="olderReset">收起</button>' : ''}</div>
-    ${shown.map((o) => `<div class="oRow"><span class="t">${esc(o.t)}</span>${o.skip ? '<span class="chip" style="border:1px dashed rgba(255,255,255,0.25);color:var(--mut)">跳过</span>' : chip(LV_TONE[o.lv] || 'n', o.lv || '—')}<span class="x" title="${esc(o.x)}">${esc(o.x)}</span></div>`).join('')}</div>`;
+    <div class="older"><div class="rowBetween small muted"><span>更早的判断</span>${reps.length > 1 ? `<button type="button" class="linkBtn" data-hist="1">全部消息（${reps.length} 条）›</button>` : ''}</div>
+    ${shown.map((o) => `<button type="button" class="oRow" ${o.skip ? 'disabled' : `data-hist="${o.i}"`} title="${esc(o.x)}"><span class="t">${esc(o.t)}</span>${o.skip ? '<span class="chip" style="border:1px dashed rgba(255,255,255,0.25);color:var(--mut)">跳过</span>' : chip(LV_TONE[o.lv] || 'n', o.lv || '—')}<span class="x">${esc(o.x)}</span></button>`).join('')}</div>`;
 }
-function renderEvents() {
-  const ev = ((S.web && S.web.events24h) || []).slice().reverse();
-  const list = S.evAll ? ev : ev.slice(0, 4);
-  $('events').innerHTML = ev.length ? list.map((e) => {
+function evHtml(e) {
     const v = eventVerdict(e);
     const c = v && v.verdict === '排除' ? C.mut : e.c === '🔴' ? C.red : e.c === '🟡' ? (e.code === 'H' ? C.vio : C.yel) : C.mut;
     const vt = v ? { '排除': ['已排除', 'n'], '待定': ['待定', 'y'], '属实': ['属实', 'r'] }[v.verdict] : null;
     const vtag = vt ? ' ' + chip(vt[1], 'AI ' + vt[0], v.note) : (e.c === '🔴' && e.issue ? ' ' + chip('b', 'AI 核实中') : '');
     const lk = e.tx ? ` <a href="https://mempool.space/tx/${esc(e.tx)}" target="_blank" rel="noopener noreferrer" class="small">交易 ↗</a>` : '';
-    return `<div class="ev"><span class="t">${jst(e.ts)}</span><span class="d" style="background:${c};box-shadow:0 0 8px ${c}"></span><span class="et"${v && v.verdict === '排除' ? ' style="color:var(--mut)"' : ''}><span class="clamp" title="${esc(e.text)}">${esc(e.text)}</span>${vtag}${lk}${v && v.note && v.verdict !== '排除' ? `<div class="note">${esc(v.note)}</div>` : ''}</span></div>`;
-  }).join('') : '<div class="small muted">24 小时内没有触发提醒。</div>';
+    return `<div class="ev"><span class="t">${jst(e.ts)}</span><span class="d" style="background:${c};box-shadow:0 0 8px ${c}"></span><span class="et"${v && v.verdict === '排除' ? ' style="color:var(--mut)"' : ''}><span class="clamp" title="${esc(e.text)}">${esc(e.text)}</span>${vtag}${lk}${v && v.note ? `<div class="note">${esc(v.note)}</div>` : ''}</span></div>`;
+}
+function renderEvents() {
+  const ev = ((S.web && S.web.events24h) || []).slice().reverse();
+  $('events').innerHTML = ev.length ? ev.slice(0, 4).map(evHtml).join('') : '<div class="small muted">24 小时内没有触发提醒。</div>';
   const mb = $('evMore');
   mb.hidden = ev.length <= 4;
-  mb.textContent = S.evAll ? '收起' : `更多（还有 ${ev.length - 4} 条）`;
+  mb.textContent = `全部提醒（共 ${ev.length} 条）›`;
   mb.dataset.more = 'events';
 }
 
 // ---------------------------------------------------------------- main: card deck
-const DECK = [['sig', '止跌信号'], ['flow', '资金流'], ['whale', '大户'], ['voice', '言论'], ['usdt', 'USDT'], ['old', '远古钱包'], ['usg', '政府持仓'], ['crypto', '密码学']];
+const DECK = [['voice', '公开言论'], ['crypto', '密码学'], ['sig', '交易信号'], ['usdt', 'USDT'], ['usg', '政府持仓'], ['flow', '资金流'], ['whale', '大户'], ['old', '远古钱包']];
+const DKEYS = DECK.map((d) => d[0]);
+// stacking order: the front card, then the cards after it in tab order
+const deckOrder = () => { const i = Math.max(0, DKEYS.indexOf(S.deckFront)); return DKEYS.slice(i).concat(DKEYS.slice(0, i)); };
 function rssItems(topic) {
   return (((S.web && S.web.news) || {})[topic] || []).map((n) => ({ ts: n.ts, t: jst(n.ts, true), lv: '低', text: n.zh || n.title, en: n.zh ? n.title : '', src: n.src, url: n.link, rss: true }));
 }
@@ -247,7 +264,7 @@ function cardHtml(k) {
   if (k === 'sig') {
     const rg = REGIMES[fd.regime] || { title: '趋势信号', sub: '等待 AI 判断趋势', note: '' };
     const sig = fd.signals || []; const ok = sig.filter((s) => s.ok).length;
-    return `<div class="cardHead"><b>${rg.title}</b><span class="small muted">${rg.sub}</span><span class="grow"></span><span class="mono" style="font-size:22px;color:${ok >= 3 ? C.live : ok ? C.yel : C.fear}">${sig.length ? ok + ' / ' + sig.length : '—'}</span></div>`
+    return `<div class="cardHead"><b>交易信号</b>${chip(rg.tone || 'n', rg.title)}<span class="small muted">${rg.sub}</span><span class="grow"></span><span class="mono" style="font-size:22px;color:${ok >= 3 ? C.live : ok ? C.yel : C.fear}">${sig.length ? ok + ' / ' + sig.length : '—'}</span></div>`
       + (fd.regime === 'range' && fd.range ? `<div class="box2"><div><div class="k">区间上沿 · 向上突破</div><div class="v">${num(fd.range.hi)}</div></div><div><div class="k">区间下沿 · 向下跌破</div><div class="v">${num(fd.range.lo)}</div></div></div>` : '')
       + `<div class="vstack" style="gap:7px;margin-top:6px">${sig.length ? sig.map((s) => `<div class="sigItem ${s.ok ? 'ok' : ''}"><span class="c"></span><span class="n">${esc(s.n)}</span><span class="v">${esc(s.v)}</span></div>`).join('') : '<div class="small muted">等待第一份带结构化卡片的 AI 分析。</div>'}</div>`
       + `<div class="small muted" style="margin-top:12px;line-height:1.6">${rg.note}</div>`;
@@ -343,14 +360,14 @@ function deckSig(k) {
 function updateDeck() {
   if (!S.web) return;
   const keys = DECK.map((d) => d[0]);
-  if (!S.deckOrder) S.deckOrder = store.get('deckOrder', keys).filter((k) => keys.includes(k)).concat(keys.filter((k) => !store.get('deckOrder', keys).includes(k)));
+  if (!S.deckFront) S.deckFront = DKEYS.includes(store.get('deckFront')) ? store.get('deckFront') : DKEYS[0];
   const sigs = {}; keys.forEach((k) => { sigs[k] = deckSig(k); });
   if (!S.deckSeen) { S.deckSeen = sigs; store.set('deckSeen', sigs); }
   const fresh = keys.filter((k) => k !== 'flow' && sigs[k] && S.deckSeen[k] !== sigs[k] && !S.deckUnread.includes(k));
   S.deckSigs = sigs;
   if (fresh.length) {
     S.deckUnread = S.deckUnread.concat(fresh);
-    S.deckOrder = fresh.concat(S.deckOrder.filter((k) => !fresh.includes(k)));
+    S.deckFront = fresh[0];
     restartRotation();
   }
 }
@@ -360,9 +377,9 @@ function markRead(k) {
   store.set('deckSeen', S.deckSeen);
 }
 function renderDeck() {
-  if (!S.deckOrder) return;
-  const order = S.deckOrder;
-  const name = (k) => (k === 'sig' && REGIMES[S.feed && S.feed.regime] ? REGIMES[S.feed.regime].title : DECK.find((d) => d[0] === k)[1]);
+  if (!S.deckFront) return;
+  const order = deckOrder();
+  const name = (k) => DECK.find((d) => d[0] === k)[1];
   $('chips').innerHTML = DECK.map(([k]) => {
     const un = S.deckUnread.includes(k);
     return `<button type="button" class="dchip ${order[0] === k ? 'on' : ''} ${un ? 'un' : ''}" data-card="${k}" aria-pressed="${order[0] === k}">${esc(name(k))}${un ? '<span class="pip" aria-label="有更新"></span>' : ''}</button>`;
@@ -382,7 +399,7 @@ function renderDeck() {
     el.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
   });
   const n = S.deckUnread.length;
-  $('deckInfo').textContent = (n ? `${n} 张有更新，优先轮播` : '全部已读') + ' · 每 10 秒切换';
+  $('deckInfo').textContent = (n ? `${n} 张有更新，优先轮播` : '全部已读') + ' · 每 20 秒切换';
 }
 let rotTimer = null;
 function restartRotation() {
@@ -391,18 +408,16 @@ function restartRotation() {
   const pb = $('progBar'); pb.classList.remove('run'); void pb.offsetWidth; pb.classList.add('run');
 }
 function rotate() {
-  if (!S.deckOrder || document.hidden || S.tab !== 'main') return restartRotation();
-  const seen = S.deckOrder[0];
+  if (!S.deckFront || document.hidden || S.tab !== 'main') return restartRotation();
+  const seen = S.deckFront;
   if (S.deckUnread.includes(seen)) markRead(seen);
-  const rest = S.deckOrder.slice(1).concat(seen);
-  const nextUn = rest.find((k) => S.deckUnread.includes(k));
-  S.deckOrder = nextUn ? [nextUn].concat(rest.filter((k) => k !== nextUn)) : rest;
-  store.set('deckOrder', S.deckOrder);
+  const rest = deckOrder().slice(1);
+  S.deckFront = rest.find((k) => S.deckUnread.includes(k)) || rest[0];
+  store.set('deckFront', S.deckFront);
   renderDeck(); restartRotation();
 }
 function bringFront(k) {
-  S.deckOrder = [k].concat(S.deckOrder.filter((x) => x !== k));
-  markRead(k); store.set('deckOrder', S.deckOrder);
+  S.deckFront = k; markRead(k); store.set('deckFront', k);
   renderDeck(); restartRotation();
 }
 
@@ -589,7 +604,6 @@ function oldItems() {
       amt: num(e.btc, e.btc < 100 ? 2 : 0) + ' BTC', text: `区块 #${num(e.ph)}（${e.year} 年）的币于区块 #${num(e.h)} 被花费` + (v && v.note ? `。核实：${v.note}` : ''),
       links: `<a href="https://mempool.space/tx/${esc(e.txid)}" target="_blank" rel="noopener noreferrer">交易 ↗</a> <a href="https://blockstream.info/tx/${esc(e.txid)}" target="_blank" rel="noopener noreferrer" class="small">备用 ↗</a>` };
   }).concat(((S.feed && S.feed.old_news) || []).map((n) => ({ ts: n.ts, tag: ['v', 'AI 新闻'], amt: '', text: n.text, links: link(n.url, n.src) })))
-    .concat(rssItems('old').map((n) => ({ ts: n.ts, tag: ['n', '媒体'], amt: '', text: n.text, en: n.en, links: link(n.url, n.src) })))
     .sort((a, b) => (b.ts || 0) - (a.ts || 0));
 }
 function renderOld() {
@@ -662,13 +676,13 @@ function renderWhaleTab() {
   const show = rows.filter((r) => S.wf === '全部' || (S.wf === '方向性' ? r.type === '方向性' : r.type && r.type !== '方向性'));
   const order = { '方向性': 0, '样本不足': 1, '疑似对冲': 2 };
   show.sort((a, b) => (b.eligible ? 1 : 0) - (a.eligible ? 1 : 0) || (order[a.type] ?? 3) - (order[b.type] ?? 3) || (b.pnl30 || 0) - (a.pnl30 || 0));
-  const headRow = '<div class="wRow head"><span>大户</span><span>当前 BTC 仓位</span><span>30 天已实现盈亏</span><span>胜率（平仓次数）</span><span>盈亏比</span><span>平均持仓</span><span>杠杆</span><span>类型</span><span>纸面跟单</span><span>是否跟</span></div>';
+  const headRow = '<div class="wRow head"><span>大户</span><span>当前 BTC 仓位</span><span>30 天已实现盈亏</span><span>胜率（平仓次数）</span><span>盈亏比</span><span>平均持仓</span><span>类型</span><span>跟单</span></div>';
   $('wTable').innerHTML = headRow + (show.length ? show.map((r) => {
     const p = r.pos, long = p && p.szi > 0;
-    const posH = p ? `<span class="mono" style="color:${long ? C.live : C.fear}">${long ? '多' : '空'} ${num(Math.abs(p.szi), 1)}</span> <span class="small muted mono">@${num(p.entry)}</span>` : '<span class="small muted">无仓位</span>';
+    const posH = p ? `<span style="display:flex;flex-direction:column;gap:1px"><span class="mono" style="color:${long ? C.live : C.fear}">${long ? '多' : '空'} ${num(Math.abs(p.szi), 1)}${p.lev ? ` <span class="small muted">${p.lev}x</span>` : ''}</span><span class="small muted mono">@${num(p.entry)}</span></span>` : '<span class="small muted">无仓位</span>';
     const hold = r.hold_h == null ? '—' : r.hold_h >= 48 ? (r.hold_h / 24).toFixed(1) + ' 天' : r.hold_h.toFixed(1) + ' 小时';
     const pending = !r.type;
-    const follow = r.following ? chip('g', '跟单中') : r.eligible ? chip('v', '可跟 · 等信号') : pending ? chip('n', '统计中') : chip('n', '不跟', r.why_not);
+    const follow = r.following ? chip('g', '跟单中' + (r.paper_pnl != null ? ' ' + usd(r.paper_pnl) : '')) : r.paper_pnl != null ? chip('n', '已平 ' + usd(r.paper_pnl)) : r.eligible ? chip('v', '可跟 · 等信号') : pending ? chip('n', '统计中') : chip('n', '不跟', r.why_not);
     return `<div class="wRow ${r.type && r.type !== '方向性' ? 'dim' : ''}">
       <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:13px;font-weight:500">${esc(r.label)}</b><a class="small mono" href="https://hyperbot.network/trader/${esc(r.addr)}" target="_blank" rel="noopener noreferrer">${esc(r.addr.slice(0, 6) + '…' + r.addr.slice(-4))} ↗</a></span>
       <span>${posH}</span>
@@ -676,9 +690,7 @@ function renderWhaleTab() {
       <span class="mono" title="${r.days != null ? '统计期约 ' + (r.days >= 1 ? Math.round(r.days) + ' 天' : Math.round(r.days * 24) + ' 小时') : ''}">${r.win == null ? '—' : r.win + '%'}（${r.n == null ? '…' : r.n}）${r.days != null && r.days < 29 ? `<span class="small muted"> ${r.days >= 1 ? Math.round(r.days) + '天' : Math.max(1, Math.round(r.days * 24)) + '小时'}</span>` : ''}</span>
       <span class="mono" style="color:${r.pf == null ? C.mut : r.pf >= 1.5 ? C.live : r.pf >= 1 ? C.tx : C.fear}">${r.pf == null ? '—' : r.pf >= 99 ? '无亏损' : r.pf}</span>
       <span class="mono muted">${hold}</span>
-      <span class="mono muted">${p && p.lev ? p.lev + 'x' : '—'}</span>
       <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px">${r.type ? chip(W_TYPE[r.type], r.type, r.reason) : chip('n', '统计中')}${r.reason ? `<span class="small muted" style="font-size:11px;line-height:1.3">${esc(r.reason)}</span>` : ''}</span>
-      <span class="mono" style="color:${r.paper_pnl == null ? C.mut : updown(r.paper_pnl)}">${r.paper_pnl == null ? '—' : usd(r.paper_pnl)}</span>
       <span>${follow}</span></div>`;
   }).join('') : '<div class="small muted" style="padding:14px 20px">没有符合筛选的大户。</div>');
   const cv = P.curve || [];
@@ -731,10 +743,35 @@ function renderSettings() {
     <span class="gt">提醒</span>${tg('sound', '声音提醒', '🔴 提醒和行动 / 每日报告时响铃')}${tg('notify', '浏览器通知', '页面在后台也弹出系统通知')}${tg('yellow', '🟡 事件也响铃', '默认和邮件一致：只有 🔴、行动报告、每日简报响铃')}
     <span class="gt">消息</span>
     <div class="srow"><div class="l"><span>最新消息高亮色</span><span class="h">新 AI 判断出现时的底色</span></div><div style="display:flex;gap:8px">${sw.map(([n, c]) => `<button type="button" class="sw ${S.set.hl === c ? 'on' : ''}" style="background:${c}" data-hl="${c}" aria-label="${n}"></button>`).join('')}</div></div>
-    ${sg('pageSize', '更早判断显示条数', '其余收进「更早消息」', [3, 5, 10])}${tg('auto', '自动刷新', '每分钟检查一次新数据')}
+    ${tg('auto', '自动刷新', '每分钟检查一次新数据')}
     <span class="gt">图表</span>${sg('iv', '默认周期', '图表打开时的周期', Object.keys(IVS))}
     <span class="gt">预留</span>${soon('自定义价格提醒线', '在图上画线并接入提醒')}${soon('提醒静音时段', '例如 01:00–07:00 不响铃')}`;
 }
+// history layer: every AI judgement in feed.json, full card each
+function repCard(m, i) {
+  const tone = LV_TONE[m.level] || 'n'; const op = (m.cells || []).find((c) => c.k === '操作');
+  return `<article class="hRep" id="hrep-${i}"><div class="aiHead"><span class="aiTime" style="font-size:30px">${esc(m.time)}</span><span class="small muted">${esc(m.date)}</span>${chip(tone, m.level || '—')}<span class="grow"></span><span class="small muted">${esc(KIND[m.kind] || m.kind || '')} · ${esc(String(m.model || '').replace('claude-', '').replace(/-\d.*$/, ''))}</span></div>
+    <div style="font-size:18px;font-weight:700;margin:6px 0 4px">${esc(op ? op.v : m.title || '')}</div>
+    ${m.why ? `<div class="aiWhy"><span style="color:${TONE[tone][0]}">为什么是这个级别：</span>${esc(m.why)}</div>` : ''}
+    <div class="cells" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px">${(m.cells || []).map((c) => `<div class="cell"><div class="k">${esc(c.k)}</div><div class="v" style="color:${cellColor(c)}">${esc(c.v)}</div><div class="s">${esc(c.sub)}</div></div>`).join('')}</div></article>`;
+}
+function openLayer(title, sub, html) {
+  $('histTitle').textContent = title; $('histSub').textContent = sub;
+  $('histBody').innerHTML = html;
+  $('hist').hidden = false; document.body.style.overflow = 'hidden';
+  $('histClose').focus();
+}
+function openEvents() {
+  const ev = ((S.web && S.web.events24h) || []).slice().reverse();
+  openLayer('近 24 小时提醒', `共 ${ev.length} 条 · 红色立即发邮件，黄色只在页面 · Esc 关闭`, `<div class="hRep evAll">${ev.map(evHtml).join('')}</div>`);
+}
+function openHistory(i) {
+  const reps = (S.feed && S.feed.reports) || [];
+  openLayer('全部 AI 判断', '最新在上 · Esc 关闭', reps.map(repCard).join('') + '<div class="small muted" style="text-align:center;padding:10px">更早的完整报告在仓库的 data/reports 目录</div>');
+  const el = $('hrep-' + i);
+  if (el) { el.classList.add('focus'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 30); }
+}
+function closeHistory() { $('hist').hidden = true; document.body.style.overflow = ''; }
 function saveSettings() { store.set('settings', S.set); renderSettings(); renderAll(); }
 function toggleSettings(open) {
   const el = $('settings'); const show = open == null ? el.hidden : open;
@@ -755,9 +792,9 @@ document.addEventListener('click', async (ev) => {
   else if (d.card) bringFront(d.card);
   else if (d.iv) { S.set.iv = d.iv; store.set('settings', S.set); renderChartBar(); loadCandles(); }
   else if (d.layer) { S.layers[d.layer] = !S.layers[d.layer]; store.set('layers', S.layers); renderChartBar(); loadCandles(); drawOverlay(); }
-  else if (d.more === 'older') { S.olderShown += S.set.pageSize; renderAI(); }
-  else if (d.more === 'olderReset') { S.olderShown = S.set.pageSize; renderAI(); }
-  else if (d.more === 'events') { S.evAll = !S.evAll; $('events').parentElement.classList.toggle('open', S.evAll); renderEvents(); }
+  else if (d.hist) openHistory(+d.hist);
+  else if (b.id === 'histClose') closeHistory();
+  else if (d.more === 'events') openEvents();
   else if (d.more === 'usdt') { S.usdtShown += 5; renderUsdt(); }
   else if (d.more === 'old') { S.oldShown += 8; renderOld(); }
   else if (d.more === 'whale') { S.wShown += 10; renderWhaleTab(); }
@@ -770,13 +807,14 @@ document.addEventListener('click', async (ev) => {
     if (d.tg === 'sound' && S.set.sound) beep('中');
     saveSettings();
   }
-  else if (d.sg) { const v = isNaN(+d.v) ? d.v : +d.v; S.set[d.sg] = v; if (d.sg === 'pageSize') S.olderShown = v; if (d.sg === 'iv') { renderChartBar(); loadCandles(); } saveSettings(); }
+  else if (d.sg) { const v = isNaN(+d.v) ? d.v : +d.v; S.set[d.sg] = v; if (d.sg === 'iv') { renderChartBar(); loadCandles(); } saveSettings(); }
   else if (d.hl) { S.set.hl = d.hl; saveSettings(); }
   else if (b.id === 'btnSound') { S.set.sound = !S.set.sound; if (S.set.sound) beep('中'); saveSettings(); }
   else if (b.id === 'btnSettings') toggleSettings();
   else if (b.id === 'btnClose') toggleSettings(false);
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('settings').hidden) toggleSettings(false); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('hist').hidden) closeHistory(); else if (!$('settings').hidden) toggleSettings(false); });
+$('hist').addEventListener('click', (e) => { if (e.target.id === 'hist') closeHistory(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.tab === 'main') restartRotation(); });
 
 // ---------------------------------------------------------------- polling
@@ -828,11 +866,12 @@ function renderAll() {
 }
 
 // ---------------------------------------------------------------- boot
-S.olderShown = S.set.pageSize;
 initChart();
 renderAll();
 restartRotation();
+loadDayOpen();
 poll().then(loadCandles).then(connectLive);
+setInterval(loadDayOpen, 10 * 60 * 1000);
 // if the websocket delivers nothing, poll the REST ticker every 5 s instead
 setInterval(async () => {
   if (Date.now() / 1000 - live.ts < 15) return;
