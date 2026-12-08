@@ -887,17 +887,17 @@ function renderAll() {
 }
 
 // ---------------------------------------------------------------- aurora depth (background blobs drift with the pointer)
-const DEPTH = { '关': 0, '低': 0.5, '中': 1, '高': 1.8 };
+const DEPTH = { '关': 0, '低': 0.5, '中': 1, '高': 1.6 };
 const parallax = (() => {
   const blobs = [...document.querySelectorAll('#aurora .blob')];
-  const k = [70, -45, 30, -95]; // px at the screen edge; sign = direction, size = how near the layer looks
+  const k = [150, -90, 110, -200]; // px at the screen edge; sign = direction, size = how near the layer looks
   const tgt = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
   let raf = 0;
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches;
   const step = () => {
-    cur.x += (tgt.x - cur.x) * 0.06; cur.y += (tgt.y - cur.y) * 0.06;
+    cur.x += (tgt.x - cur.x) * 0.07; cur.y += (tgt.y - cur.y) * 0.07;
     const f = DEPTH[S.set.depth] ?? 1;
-    blobs.forEach((b, i) => { b.style.transform = `translate3d(${(cur.x * k[i] * f).toFixed(1)}px, ${(cur.y * k[i] * 0.7 * f).toFixed(1)}px, 0) scale(${(1 + Math.abs(cur.x * cur.y) * 0.04 * f * (i % 2 ? -1 : 1)).toFixed(3)})`; });
+    blobs.forEach((b, i) => { b.style.transform = `translate3d(${(cur.x * k[i] * f).toFixed(1)}px, ${(cur.y * k[i] * 0.7 * f).toFixed(1)}px, 0) scale(${(1 + (cur.x + cur.y) * 0.08 * f * (i % 2 ? -1 : 1)).toFixed(3)})`; });
     raf = Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) > 0.001 ? requestAnimationFrame(step) : 0;
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
