@@ -28,6 +28,7 @@ STEP, ENTRY_WINDOW, HOLD, MIN_N = 4, 24, 72, 15
 WIN_4H = 1200  # 1H bars used for the 4H regime (300 bars of 4H)
 WIN_1H = 300   # 1H bars handed to the simple strategy pool
 WIN_ALL = 1500  # 1H bars handed to the confluence strategies (EMA676, 4H EMA200 need the depth); same as the live collector
+NOISE_RUNS = 5  # shuffled histories per timeframe for the luck baseline
 COST = 0.0015  # fees 0.1 % round trip + 0.05 % slippage, charged on every trade
 
 
@@ -121,22 +122,33 @@ def main():
         print("not enough history", len(bars))
         return 1
     probs = run(bars[-730 * 24:])  # the simple pool: last 2 years, as before
-    found, near, tested = {}, {}, {}
+    found, near, tested, noise, passed = {}, {}, {}, {}, {}
     for tf in ("1H", "4H", "1D"):
         b = combos.tf_bars(bars, None, tf)
         t0 = time.time()
         res, every = combos.search(b, tf, with_all=True)
         found[tf] = res[:15]
+        passed[tf] = len(res)
         near[tf] = every[:10]
         tested[tf] = len(every)
-        print(f"{tf}: {len(b)} bars, {len(every)} combinations with enough trades, {len(res)} passed, {time.time() - t0:.0f}s")
+        noise_n = []
+        for seed in range(NOISE_RUNS):
+            sb = combos.tf_bars(combos.shuffled(bars, seed), None, tf)
+            noise_n.append(len(combos.search(sb, tf)))
+        noise[tf] = noise_n
+        # show this timeframe's combinations only if more of them pass than on any shuffled history
+        if len(res) <= max(noise_n):
+            found[tf] = []
+        print(f"{tf}: {len(b)} bars, {len(every)} combinations with enough trades, {len(res)} passed "
+              f"(shuffled histories: {noise_n}), {time.time() - t0:.0f}s")
     shown = {sid: {rg: v for rg, v in by.items() if v["n"] >= MIN_N} for sid, by in probs.items()}
     shown = {k: v for k, v in shown.items() if v}
     out = {"updated": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "period": [bars[0][0], bars[-1][0]],
            "bars": len(bars), "rules": {"step_h": STEP, "entry_window_h": ENTRY_WINDOW, "hold_h": HOLD, "min_n": MIN_N, "cost": COST},
            "probs": shown, "all": probs,
            "combos": [c for tf in ("1H", "4H", "1D") for c in found[tf]],
-           "combo_near": near, "combo_tested": tested,
+           "combo_near": near, "combo_tested": tested, "combo_noise": noise,
+           "combo_passed_raw": passed,
            "combo_rules": {"cost": combos.COST, "split": 0.7, "min_n": 30, "t_min": 3, "hold_bars": combos.HOLD}}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

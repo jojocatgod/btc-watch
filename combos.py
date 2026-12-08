@@ -212,9 +212,10 @@ def simulate(F, bars, i, s, x, hold):
         b = bars[j]
         if b[3] <= trail_stop:
             r = (trail_stop - entry) / risk
-            return (0.5 + 0.5 * r if half else r) - entry * COST / risk, j
+            rr = 0.5 + 0.5 * r if half else r
+            return rr - entry * COST / risk, j, rr * risk / entry - COST
         if x == "r15" and b[2] >= entry + 1.5 * risk:
-            return 1.5 - entry * COST / risk, j
+            return 1.5 - entry * COST / risk, j, 1.5 * risk / entry - COST
         if x == "half" and not half and b[2] >= entry + risk:
             half, trail_stop = True, max(trail_stop, entry)  # bank half at 1R, rest to break-even then trail
         if x in ("half", "trail") and (half or x == "trail"):
@@ -223,9 +224,11 @@ def simulate(F, bars, i, s, x, hold):
                 trail_stop = max(trail_stop, F["stl"][j])
             if b[4] < F["e20"][j] and j > i + 1:
                 r = (b[4] - entry) / risk
-                return (0.5 + 0.5 * r if half else r) - entry * COST / risk, j
+                rr = 0.5 + 0.5 * r if half else r
+                return rr - entry * COST / risk, j, rr * risk / entry - COST
     r = (bars[end - 1][4] - entry) / risk
-    return (0.5 + 0.5 * r if half else r) - entry * COST / risk, end - 1
+    rr = 0.5 + 0.5 * r if half else r
+    return rr - entry * COST / risk, end - 1, rr * risk / entry - COST
 
 
 def search(bars, tf, split=0.7, min_n=30, with_all=False):
@@ -236,6 +239,22 @@ def search(bars, tf, split=0.7, min_n=30, with_all=False):
     hold = HOLD[tf]
     warm = 700 if tf == "1H" else 210
     out = []
+    base = {}
+    for sk in STOPS:
+        for xk in EXITS:
+            tr, busy = [], -1
+            for i in range(warm, L - 1):
+                if i <= busy:
+                    continue
+                res = simulate(F, bars, i, sk, xk, hold)
+                if res is None:
+                    continue
+                tr.append((i, res[2]))
+                busy = res[1]
+            seg = lambda lo, hi: [r for i, r in tr if lo <= i < hi]
+            avg = lambda x: sum(x) / len(x) if x else 0.0
+            base[(sk, xk)] = {"all": avg([r for _, r in tr]), "train": avg(seg(0, cut)), "test": avg(seg(cut, L)),
+                              "thirds": [avg(seg(L * k / 3, L * (k + 1) / 3)) for k in range(3)]}
     for dk, dv in F["dir"].items():
         for lk, lv in F["loc"].items():
             for ek, ev in F["ent"].items():
@@ -252,37 +271,73 @@ def search(bars, tf, split=0.7, min_n=30, with_all=False):
                                 res = simulate(F, bars, i, sk, xk, hold)
                                 if res is None:
                                     continue
-                                trades.append((i, res[0], F["regime"][i]))
+                                trades.append((i, res[0], F["regime"][i], res[2]))
                                 busy = res[1]
                             if len(trades) < min_n:
                                 continue
-                            tr = [r for i, r, _ in trades if i < cut]
-                            te = [r for i, r, _ in trades if i >= cut]
+                            tr = [r for i, r, _, _ in trades if i < cut]
+                            te = [r for i, r, _, _ in trades if i >= cut]
                             if len(tr) < min_n * 0.6 or len(te) < 6:
                                 continue
                             avg_tr, avg_te = sum(tr) / len(tr), sum(te) / len(te)
-                            rs = [r for _, r, _ in trades]
+                            rs = [r for _, r, _, _ in trades]
+                            ps = [q for _, _, _, q in trades]  # % returns: comparable with the random-entry baseline
+                            pseg = lambda lo, hi: [q for i, _, _, q in trades if lo <= i < hi]
+                            pav = lambda x: sum(x) / len(x) if x else None
+                            thirds = [pseg(L * k / 3, L * (k + 1) / 3) for k in range(3)]
+                            third_avg = [round(sum(x) / len(x), 3) if x else None for x in [[r for i, r, _, _ in trades if L * k / 3 <= i < L * (k + 1) / 3] for k in range(3)]]
+                            gain = sum(r for r in rs if r > 0); loss = -sum(r for r in rs if r < 0)
+                            pf = gain / loss if loss else 9.9
                             # guard against luck: with ~1,800 combinations some pass train+test by chance,
                             # so also require the whole sample to be clearly positive (t ≥ 3, roughly what ~1,800 tries need)
-                            mu = sum(rs) / len(rs)
-                            sd = (sum((r - mu) ** 2 for r in rs) / max(1, len(rs) - 1)) ** 0.5
-                            t = mu / (sd / len(rs) ** 0.5) if sd else 0
+                            mu = sum(ps) / len(ps)
+                            sd = (sum((r - mu) ** 2 for r in ps) / max(1, len(ps) - 1)) ** 0.5
+                            bl = base[(sk, xk)]
+                            # edge over entering at random with the same stop and exit (BTC drifts up, so a long-only
+                            # rule can look good just by being long; only the part above that baseline counts)
+                            t = (mu - bl["all"]) / (sd / len(rs) ** 0.5) if sd else 0
                             by = {}
-                            for _, r, g in trades:
+                            for _, r, g, _ in trades:
                                 by.setdefault(g, []).append(r)
                             out.append({
                                 "key": f"{tf}|{dk}|{lk}|{ek}|{sk}|{xk}|{fk}", "tf": tf,
                                 "mods": {"dir": dk, "loc": lk, "ent": ek, "stop": sk, "exit": xk, "filt": fk},
                                 "n": len(rs), "win": round(sum(1 for r in rs if r > 0) / len(rs), 3),
                                 "avg_r": round(sum(rs) / len(rs), 3), "avg_train": round(avg_tr, 3), "avg_test": round(avg_te, 3),
-                                "n_test": len(te), "t": round(t, 2),
+                                "n_test": len(te), "t": round(t, 2), "pf": round(pf, 2), "thirds": third_avg,
+                                # edge in % per trade over random entries with the same stop and exit
+                                "edge": {"all": round((mu - bl["all"]) * 100, 3), "train": round((pav(pseg(0, cut)) - bl["train"]) * 100, 3),
+                                         "test": round((pav(pseg(cut, L)) - bl["test"]) * 100, 3),
+                                         "thirds": [round((pav(x) - b) * 100, 3) if x else None for x, b in zip(thirds, bl["thirds"])]},
+                                "ret_pct": round(mu * 100, 3), "base_pct": round(bl["all"] * 100, 3),
                                 "by_regime": {g: {"n": len(v), "win": round(sum(1 for r in v if r > 0) / len(v), 3), "avg_r": round(sum(v) / len(v), 3)} for g, v in by.items()},
                             })
     # rank by the worse of train / test (robust), then sample size
     out.sort(key=lambda x: (-min(x["avg_train"], x["avg_test"]), -x["n"]))
-    if with_all:
-        return [x for x in out if x["avg_train"] > 0 and x["avg_test"] > 0 and x["t"] >= 3], out
-    return [x for x in out if x["avg_train"] > 0 and x["avg_test"] > 0 and x["t"] >= 3]
+    ok = [x for x in out if passes(x)]
+    return (ok, out) if with_all else ok
+
+
+def passes(x):
+    """Must beat random entries with the same stop and exit in every period (train, test, each third of the
+    history), stay profitable after costs, profit factor ≥ 1.3, and the edge must be about 2 standard errors."""
+    e = x["edge"]
+    return (x["avg_train"] > 0 and x["avg_test"] > 0 and e["train"] > 0 and e["test"] > 0
+            and all(v is not None and v > 0 for v in e["thirds"]) and x["pf"] >= 1.3 and x["t"] >= 3)
+
+
+def shuffled(bars, seed):
+    """Same bars, random order of the hourly moves: keeps volatility and candle shapes, destroys any trend or
+    pattern. Whatever passes on these histories passed by luck — that count is the noise level."""
+    import random
+    rnd = random.Random(seed)
+    units = [(b[1] / p[4], b[2] / p[4], b[3] / p[4], b[4] / p[4], b[5]) for p, b in zip(bars, bars[1:])]
+    rnd.shuffle(units)
+    out, c = [bars[0]], bars[0][4]
+    for k, (o, h, l, cc, v) in enumerate(units):
+        out.append([bars[k + 1][0], c * o, c * h, c * l, c * cc, v])
+        c = c * cc
+    return out
 
 
 def tf_bars(c1h, c1d, tf):
