@@ -887,7 +887,7 @@ function renderAll() {
 }
 
 // ---------------------------------------------------------------- aurora bubbles
-// Five soft colour bubbles of mixed sizes floating inside the viewport. They keep drifting on their own,
+// Six soft colour bubbles of mixed sizes floating inside the viewport. They keep drifting on their own,
 // bounce off the edges and off each other (elastic, heavier bubbles push lighter ones), and the pointer
 // only stirs them: moving the mouse past a bubble nudges it along the direction of the movement.
 // No gravity, no attraction. "背景景深" scales drift speed and how hard the pointer stirs.
@@ -896,9 +896,10 @@ const parallax = (() => {
   const box = $('aurora');
   const rnd = (a, b) => a + Math.random() * (b - a);
   const W = () => innerWidth, H = () => innerHeight, D = () => Math.max(innerWidth, innerHeight);
-  const seeds = [[0.14, 0.16], [0.84, 0.82], [0.82, 0.18], [0.2, 0.8], [0.5, 0.5]]; // violet TL, teal BR, pink TR, blue BL, lilac centre
+  const seeds = [[0.14, 0.16], [0.84, 0.82], [0.82, 0.18], [0.2, 0.8], [0.5, 0.5], [0.62, 0.26]]; // violet TL, teal BR, pink TR, blue BL, lilac centre, small yellow
   const sizes = [0.28, 0.24, 0.17, 0.12, 0.08].sort(() => Math.random() - 0.5);       // big … small, shuffled
   sizes[0] = Math.max(sizes[0], 0.2); sizes[1] = Math.max(sizes[1], 0.17);            // keep the violet / teal corners strong
+  sizes.push(0.07);                                                                    // the yellow one stays small
   const B = seeds.map(([sx, sy], i) => {
     const el = document.createElement('span'); el.className = 'blob c' + i; box.appendChild(el);
     const k = sizes[i] * rnd(0.85, 1.15);

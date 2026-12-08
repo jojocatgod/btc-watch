@@ -17,19 +17,21 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .rowBetween { display: flex; justify-content: space-between; gap: 10px; }
 .vstack { display: flex; flex-direction: column; gap: 18px; }
 
-/* aurora: five colour bubbles drifting like slow water; they wander, keep apart, and lean toward the pointer */
+/* aurora: six colour bubbles drifting like slow water; they wander, keep apart, and lean toward the pointer */
 .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .blob { position: absolute; left: 0; top: 0; border-radius: 50%; filter: blur(60px); will-change: transform; transition: background 900ms ease; }
 .blob.c0 { background: radial-gradient(closest-side, rgba(130,90,255,0.62), transparent); }
-.blob.c1 { background: radial-gradient(closest-side, rgba(40,210,190,0.46), transparent); }
+.blob.c1 { background: radial-gradient(closest-side, rgba(40,210,190,0.37), transparent); }
 .blob.c2 { background: radial-gradient(closest-side, rgba(255,80,150,0.42), transparent); }
-.blob.c3 { background: radial-gradient(closest-side, rgba(90,140,255,0.38), transparent); }
+.blob.c3 { background: radial-gradient(closest-side, rgba(90,140,255,0.30), transparent); }
 .blob.c4 { background: radial-gradient(closest-side, rgba(190,120,255,0.34), transparent); }
+.blob.c5 { background: radial-gradient(closest-side, rgba(255,205,90,0.34), transparent); }
 .aurora.alarm .blob.c0 { background: radial-gradient(closest-side, rgba(255,60,80,0.66), transparent); }
 .aurora.alarm .blob.c1 { background: radial-gradient(closest-side, rgba(150,40,90,0.44), transparent); }
 .aurora.alarm .blob.c2 { background: radial-gradient(closest-side, rgba(255,90,120,0.48), transparent); }
 .aurora.alarm .blob.c3 { background: radial-gradient(closest-side, rgba(200,50,90,0.36), transparent); }
 .aurora.alarm .blob.c4 { background: radial-gradient(closest-side, rgba(255,110,140,0.30), transparent); }
+.aurora.alarm .blob.c5 { background: radial-gradient(closest-side, rgba(255,140,90,0.32), transparent); }
 .page { position: relative; z-index: 1; max-width: 1680px; margin: 0 auto; padding: 16px 28px 24px; display: flex; flex-direction: column; gap: 16px; }
 
 .glass { border-radius: 22px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
