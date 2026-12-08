@@ -9,9 +9,16 @@
 #     temp files are deleted at once, and every line is masked in the logs
 # If either secret is missing or anything fails, the PLAN_CONTEXT secret stays in use.
 
+# where the plan came from (no content), so the source can be checked from the repo
+plan_feed_mark () {
+  mkdir -p data/runs
+  echo "$(date -u +%Y-%m-%dT%H:%MZ) $1" > data/runs/plan_source.txt
+}
+
 plan_feed_load () {
   if [ -z "${PLAN_FEED_TOKEN:-}" ] || [ -z "${PLAN_FEED_KEY:-}" ]; then
     echo "plan: PLAN_CONTEXT secret (plan feed not configured)"
+    plan_feed_mark secret-unconfigured
     return 0
   fi
   local tmp plan
@@ -33,8 +40,10 @@ plan_feed_load () {
     done <<< "$plan"
     export PLAN_CONTEXT="$plan"
     echo "plan: loaded from btc-watch-plan"
+    plan_feed_mark feed
   else
     echo "plan: feed unavailable, using PLAN_CONTEXT secret"
+    plan_feed_mark secret-fallback
   fi
 }
 plan_feed_load
