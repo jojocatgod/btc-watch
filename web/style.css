@@ -350,7 +350,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .strat.on { border-color: rgba(124,245,211,0.5); background: rgba(255,255,255,0.07); }
 .stHead { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; background: transparent; color: var(--tx); font: inherit; text-align: left; cursor: pointer; }
 .stHead .d { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
-.stBody { padding: 0 12px 10px; }
+.stWrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms cubic-bezier(.2,.8,.2,1); }
+.strat.on .stWrap { grid-template-rows: 1fr; }
+.stIn { overflow: hidden; min-height: 0; }
+.stBody { padding: 0 12px 10px; opacity: 0; transition: opacity 220ms ease; }
+.strat.on .stBody { opacity: 1; transition-delay: 80ms; }
+.stArrow { display: inline-block; transition: transform 320ms ease; }
+.strat.on .stArrow { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .stWrap, .stBody, .stArrow { transition: none; } }
 .stRow { display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 12.5px; }
 
 .liqRow { display: grid; grid-template-columns: 112px 1fr 84px; gap: 8px; align-items: center; font-size: 12px; padding: 3px 0; }
