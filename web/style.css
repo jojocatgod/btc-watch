@@ -321,8 +321,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .cardSub { margin: 12px 0 4px; font-size: 12px; color: var(--mut); }
 
 /* v2: trading-signal tab, detail buttons, reserved rows */
-.sigGrid { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 18px; align-items: start; }
-.sigChart { height: 560px; margin-top: 6px; }
+.sigTopRow { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 18px; align-items: stretch; }
+.sigChartBox { display: flex; flex-direction: column; min-width: 0; }
+.sigChart { flex: 1 1 auto; min-height: 560px; margin-top: 6px; }
+.sigBottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .sigTop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 .lvRow { display: grid; grid-template-columns: 52px 76px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 13px; }
 .lvRow .chip { justify-content: center; }
@@ -336,7 +338,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .evDet { display: flex; flex-direction: column; gap: 12px; }
 .evDetTx { font-size: 16px; font-weight: 700; line-height: 1.5; }
 .snap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-@media (max-width: 1100px) { .sigGrid { grid-template-columns: minmax(0, 1fr); } .sigChart { height: 420px; } }
+@media (max-width: 1100px) { .sigTopRow, .sigBottom { grid-template-columns: minmax(0, 1fr); } .sigChart { min-height: 420px; } }
 
 .mtf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .mtf > div { padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); }
