@@ -21,11 +21,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .blob { position: absolute; left: 0; top: 0; border-radius: 50%; filter: blur(60px); will-change: transform; transition: background 900ms ease; }
 .blob.c0 { background: radial-gradient(closest-side, rgba(130,90,255,0.62), transparent); }
-.blob.c1 { background: radial-gradient(closest-side, rgba(40,210,190,0.37), transparent); }
-.blob.c2 { background: radial-gradient(closest-side, rgba(255,80,150,0.42), transparent); }
-.blob.c3 { background: radial-gradient(closest-side, rgba(90,140,255,0.30), transparent); }
+.blob.c1 { background: radial-gradient(closest-side, rgba(40,210,190,0.52), transparent); }
+.blob.c2 { background: radial-gradient(closest-side, rgba(255,80,150,0.54), transparent); }
+.blob.c3 { background: radial-gradient(closest-side, rgba(90,140,255,0.38), transparent); }
 .blob.c4 { background: radial-gradient(closest-side, rgba(190,120,255,0.34), transparent); }
-.blob.c5 { background: radial-gradient(closest-side, rgba(255,205,90,0.34), transparent); }
+.blob.c5 { background: radial-gradient(closest-side, rgba(255,205,90,0.48), transparent); }
 .aurora.alarm .blob.c0 { background: radial-gradient(closest-side, rgba(255,60,80,0.66), transparent); }
 .aurora.alarm .blob.c1 { background: radial-gradient(closest-side, rgba(150,40,90,0.44), transparent); }
 .aurora.alarm .blob.c2 { background: radial-gradient(closest-side, rgba(255,90,120,0.48), transparent); }
