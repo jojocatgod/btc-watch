@@ -1,21 +1,21 @@
-#BTC v1 2026-12-09T07:00+09
-P 47381 h47538 l47358 1h-0.2 24h-0.6 7d-20.5
-P5m 47452,47441,47465,47505,47459,47429,47388,47390,47523,47460,47406,47381
+#BTC v1 2026-12-09T07:05+09
+P 47307 h47538 l47271 1h-0.3 24h-0.9 7d-20.7
+P5m 47441,47465,47505,47459,47429,47388,47390,47523,47460,47406,47402,47307
 D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48141l46160c47395
 LOW30 40811@12-05
-ZONE - dA+18.5
-FR dr-0.0011 hl+0.0100 OIdr1h-0.3 OIdr24h+0.4 OIhl1h+0.3
-DVOL 75.9 24h-1.4
+ZONE - dA+18.3
+FR dr-0.0011 hl+0.0011 OIdr1h-0.2 OIdr24h+0.4 OIhl1h+0.0
+DVOL 76.0 24h-1.3
 FG 7 cmc3
 USDT px0.9992 mc172.23B d1+0.22 d7-0.55
-CBP~ -0.066
+CBP~ -0.061
 OLD scan#979338 24h n1 50.0BTC max50.0@2009 SAT30d n0 gaps2
 ENGINE down squeeze down1/6 up0/6 top=range mtf=down/down/range
 EVT1h 07:00🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #29,764）于区块 #979,338
-WHALES 资金榜第 131 名: BTC 多 1,479.6 入42,926 爆33,561 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 1,043.6 入50,158 爆60,982 30x｜资金榜第 36 名: BTC 空 836.1 入59,068 爆91,691 40x｜资金榜第 44 名: BTC 空 820.8 入51,588 爆61,455 25x｜资金榜第 107 名: BTC 空 773.0 入47,607 爆75,472 39x｜资金榜第 134 名: BTC 空 492.7 入70,691 爆63,185 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,877 20x｜资金榜第 20 名: BTC 空 382.7 入47,169 爆120,195 20x｜资金榜第 118 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,831 40x｜资金榜第 19 名: BTC 空 168.9 入47,100 爆276,384 20x｜资金榜第 53 名: BTC 空 160.3 入45,568 爆106,037 40x｜资金榜第 119 名: BTC 空 100.0 入43,719 爆262,333 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 144 名: BTC 空 66.1 入46,578 爆220,522 30x｜资金榜第 137 名: BTC 多 31.6 入46,714 爆0 2x｜资金榜第 62 名: BTC 空 20.0 入78,955 爆1,469,059 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,652 20x｜资金榜第 69 名: BTC 空 14.3 入76,875 爆114,028 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,334,429 15x
+WHALES 资金榜第 131 名: BTC 多 1,479.6 入42,926 爆33,561 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 1,043.0 入50,158 爆60,977 30x｜资金榜第 36 名: BTC 空 836.1 入59,068 爆91,661 40x｜资金榜第 44 名: BTC 空 820.8 入51,588 爆61,442 25x｜资金榜第 107 名: BTC 空 773.0 入47,607 爆75,519 39x｜资金榜第 134 名: BTC 空 492.7 入70,691 爆63,180 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,723 20x｜资金榜第 20 名: BTC 空 369.4 入47,169 爆122,786 20x｜资金榜第 118 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,833 40x｜资金榜第 19 名: BTC 空 168.9 入47,100 爆276,274 20x｜资金榜第 53 名: BTC 空 160.3 入45,568 爆105,962 40x｜资金榜第 119 名: BTC 空 100.0 入43,719 爆262,465 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 144 名: BTC 空 66.1 入46,578 爆220,742 30x｜资金榜第 137 名: BTC 多 31.6 入46,714 爆0 2x｜资金榜第 62 名: BTC 空 20.0 入78,955 爆1,468,249 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,826 20x｜资金榜第 69 名: BTC 空 14.3 入76,875 爆114,028 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,335,106 15x
 USG 174,514BTC in 5 addr
 VOICES 04:16 Donald Trump: The Fed Will Decide on Interest Rates Tomorrow: Here’s What to Expect｜02:21 Donald Trump: SEC closed an inquiry into Trump-backed World Liberty Financial weeks after inauguration, 
-NEWS_USDT 06:15 Architect of $62 Million Crypto and Binary Options Fraud Scheme Pleads Guilty to Wire Frau｜04:36 Tether plans stake in Ethena Labs to widen its DeFi reach｜01:18 SEC proposes broker-dealer custody and capital rules for crypto, sets test for 20% haircut
+NEWS_USDT 07:04 Circle defeats medtech company’s bid to recover $1 million in USDC lost to a typo｜06:15 Architect of $62 Million Crypto and Binary Options Fraud Scheme Pleads Guilty to Wire Frau｜04:36 Tether plans stake in Ethena Labs to widen its DeFi reach｜01:18 SEC proposes broker-dealer custody and capital rules for crypto, sets test for 20% haircut
 NEWS_CRYPTO 06:46 'Can You Shut Up Already?': Crypto World Turns on Cloudflare's 'Serial Vagueposter' Over A｜05:46 Jordi Visser: Bitcoin Isn’t Going to Zero, but Quantum Fear Will Hit Banks｜05:36 Bitcoin Developers Have a Plan B if AI or Quantum Computers Break Its Future Security｜05:30 Bitwise’s Bradley Duke: Bitcoin Will Defeat Its “Final Boss”, Investors Bought the Dip at 
 MACRO 12-10 04:00 FOMC FOMC 利率决议 (in 21h)｜12-10 22:30 CPI 美国 11 月 CPI (in 39h)｜12-18 12:00 BOJ 日银利率决议 (in 221h)
 EVT24h 07:15🟡 资金榜第 99 名 BTC 空单加仓 +87%（现 441.9 BTC 空单，入场 47,691，杠杆 39x，爆仓价 98,137）｜16:40🟡 资金榜第 107 名 BTC 空单加仓 +47%（现 648.5 BTC 空单，入场 47,626，杠杆 39x，爆仓价 80,887）｜04:00🟡 关键节点：FOMC 利率决议 约 24 小时内（12/10 04:00 JST）｜05:25🟡 资金榜第 137 名 BTC 多单减仓 -29%｜07:00🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #29,764）于区块 #979,338
