@@ -502,6 +502,32 @@ def alert_issue(color, text, code, url, web, digest, jst):
 
 
 # ---------------------------------------------------------------- main
+def calendar_upcoming(entries, now_ts):
+    """Public macro calendar from config: events from 6 h ago onwards, sorted, with a unix ts."""
+    out = []
+    for c in entries:
+        try:
+            t = int(datetime.fromisoformat(c["t"]).timestamp())
+        except Exception:  # noqa: BLE001
+            continue
+        if t >= now_ts - 6 * 3600:
+            out.append({**c, "ts": t})
+    return sorted(out, key=lambda x: x["ts"])
+
+
+def calendar_reminders(cal, now_ts):
+    """(cooldown key, text) for events ~24 h away (between 1 h and 24 h) and ~1 h away."""
+    out = []
+    for c in cal:
+        left = c["ts"] - now_ts
+        when = datetime.fromtimestamp(c["ts"], JST)
+        if 3600 < left <= 86400:
+            out.append((f"cal_{c['ts']}_86400", f"关键节点：{c['name']} 约 24 小时内（{when:%m/%d %H:%M} JST）"))
+        elif 0 < left <= 3600:
+            out.append((f"cal_{c['ts']}_3600", f"关键节点：{c['name']} 约 1 小时后（{when:%m/%d %H:%M} JST）"))
+    return out
+
+
 def main():
     now = datetime.now(timezone.utc)
     now_ts = int(now.timestamp())
@@ -697,6 +723,11 @@ def main():
         errors.append("whaletrack")
         print(f"[warn] whaletrack: {type(e).__name__}: {e}", file=sys.stderr)
 
+    # macro calendar (public dates only): 🟡 page reminders ~24 h and ~1 h before each event
+    cal = calendar_upcoming(CFG.get("calendar", []), now_ts)
+    for key, text in calendar_reminders(cal, now_ts):
+        ev("CAL", text, alert=True, key=key, cool=3 * 1440)
+
     # old-coin (P2PK) block scan
     old = safe("chainscan", lambda: chainscan.run(os.path.join(ROOT, "data"), now_ts,
                                                 readonly=bool(os.environ.get("BTCWATCH_NO_ALERTS"))), errors)
@@ -763,6 +794,11 @@ def main():
         ns = [n for n in news if t in n["topics"] and n["ts"] >= now_ts - 6 * 3600][:4]
         if ns:
             lines.append(lab + " " + "｜".join(f"{datetime.fromtimestamp(n['ts'], JST):%H:%M} {n['title'][:90]}" for n in ns))
+    nxt = [c_ for c_ in cal if c_["ts"] > now_ts][:3]
+    if nxt:
+        lines.append("MACRO " + "｜".join(
+            f"{datetime.fromtimestamp(c_['ts'], JST):%m-%d %H:%M} {c_['kind']} {c_['name']} "
+            f"(in {(c_['ts'] - now_ts) / 3600:.0f}h)" for c_ in nxt))
     e24 = evt_line(86400)
     if e24 and e24 != e1:
         lines.append("EVT24h " + e24)
@@ -802,6 +838,7 @@ def main():
         "usg": usg if usg is not None else st.get("usg_last"),
         "news": {t: [n for n in news if t in n["topics"]][:15] for t in ("usdt", "crypto", "old")},
         "usdt_hist": uh or [[s_["ts"], s_["usdt"]] for s_ in st["samples"] if s_.get("usdt")][-500:],
+        "calendar": [{k: c_[k] for k in ("ts", "kind", "name", "note")} for c_ in cal][:12],
         "errors": errors,
     }
     # ------------------------------------------------------------ alerts -> issues

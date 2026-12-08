@@ -304,3 +304,17 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .settings { width: 460px; }
 .srow .l { min-width: 0; }
 .srow .layerBtns { justify-content: flex-end; max-width: 230px; }
+
+/* macro calendar */
+.calPill { border: 0; cursor: pointer; font: inherit; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.calPill .d { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.calPill:hover { filter: brightness(1.15); }
+.calPill:focus-visible { outline: 2px solid var(--tx); outline-offset: 2px; }
+.calRow { display: grid; grid-template-columns: 150px minmax(0,1fr) 120px; gap: 14px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--line2); }
+.calRow:last-child { border-bottom: 0; }
+.calRow.past { opacity: .5; }
+.calWhen { display: flex; flex-direction: column; gap: 2px; }
+.calWhat b { font-size: 15px; }
+.calWhat .small { margin-top: 3px; }
+.calLeft { text-align: right; color: var(--tx2); }
+@media (max-width: 900px) { .calRow { grid-template-columns: 1fr; gap: 4px; } .calLeft { text-align: left; } }

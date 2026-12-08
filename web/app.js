@@ -138,6 +138,7 @@ function renderHeader() {
   }
   fp.innerHTML = `<span class="d"></span>` + (S.web ? (stale ? `数据 ${Math.round(age)} 分钟未更新` : `数据 ${jst(S.web.ts)}`) : '读取中…') + nextTxt + (S.errs.length ? ' · ⚠ ' + esc(S.errs.join(',')) : '');
   fp.title = '数据每 5 分钟采集一次；页面每分钟检查一次' + (S.set.auto ? `，${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} 后再检查` : '（自动刷新已关）');
+  renderCalPill();
   $('soundLabel').textContent = S.set.sound ? '声音开' : '声音关';
   $('btnSound').classList.toggle('off', !S.set.sound);
 }
@@ -240,7 +241,7 @@ function renderAI() {
 }
 function evHtml(e) {
     const v = eventVerdict(e);
-    const c = v && v.verdict === '排除' ? C.mut : e.c === '🔴' ? C.red : e.c === '🟡' ? (e.code === 'H' ? C.vio : C.yel) : C.mut;
+    const c = v && v.verdict === '排除' ? C.mut : e.c === '🔴' ? C.red : e.c === '🟡' ? (e.code === 'H' ? C.vio : e.code === 'CAL' ? C.blu : C.yel) : C.mut;
     const vt = v ? { '排除': ['已排除', 'n'], '待定': ['待定', 'y'], '属实': ['属实', 'r'] }[v.verdict] : null;
     const vtag = vt ? ' ' + chip(vt[1], 'AI ' + vt[0], v.note) : (e.c === '🔴' && e.issue ? ' ' + chip('b', 'AI 核实中') : '');
     const lk = e.tx ? ` <a href="https://mempool.space/tx/${esc(e.tx)}" target="_blank" rel="noopener noreferrer" class="small">交易 ↗</a>` : '';
@@ -763,6 +764,43 @@ function repCard(m, i) {
     ${m.why ? `<div class="aiWhy"><span style="color:${TONE[tone][0]}">为什么是这个级别：</span>${esc(m.why)}</div>` : ''}
     <div class="cells" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px">${(m.cells || []).map((c) => `<div class="cell"><div class="k">${esc(c.k)}</div><div class="v" style="color:${cellColor(c)}">${esc(c.v)}</div><div class="s">${esc(c.sub)}</div></div>`).join('')}</div></article>`;
 }
+// ---------------------------------------------------------------- macro calendar (public dates only)
+const CAL_KIND = { FOMC: ['美联储', 'v', 'FOMC'], CPI: ['通胀', 'y', 'CPI'], NFP: ['就业', 'b', '非农'], BOJ: ['日银', 'f', '日银'] };
+function calList() { return ((S.web && S.web.calendar) || []).slice().sort((a, b) => a.ts - b.ts); }
+function untilTxt(sec) {
+  if (sec <= 0) return '进行中';
+  const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60);
+  return d ? `${d} 天 ${h} 小时` : h ? `${h} 小时 ${m} 分` : `${m} 分 ${String(Math.floor(sec % 60)).padStart(2, '0')} 秒`;
+}
+function calDate(ts) {
+  const d = new Date((ts + 9 * 3600) * 1000);
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()} 周${'日一二三四五六'[d.getUTCDay()]} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
+}
+function renderCalPill() {
+  const el = $('calPill'); if (!el) return;
+  const now = Date.now() / 1000;
+  const n = calList().find((c) => c.ts > now - 3600);
+  if (!n) { el.hidden = true; return; }
+  el.hidden = false;
+  const left = n.ts - now;
+  const tone = left <= 3600 ? 'r' : left <= 86400 ? 'y' : 'b';
+  el.style.cssText = `background:${TONE[tone][1]};color:${TONE[tone][0]}`;
+  const short = (CAL_KIND[n.kind] || [])[2] || n.kind;
+  el.innerHTML = `<span class="d"></span>${esc(short)} ${left > 0 ? `还有 <span class="mono">${untilTxt(left)}</span>` : '刚公布 · 注意波动'}`;
+  el.title = `下个关键节点：${n.name} · ${calDate(n.ts)} JST · 点击查看全部`;
+  el.setAttribute('aria-label', el.title);
+}
+function openCalendar() {
+  const now = Date.now() / 1000;
+  const list = calList();
+  const rows = list.map((c) => {
+    const [kl, kt] = CAL_KIND[c.kind] || [c.kind, 'n'];
+    const left = c.ts - now; const past = left <= 0;
+    return `<div class="calRow${past ? ' past' : ''}"><div class="calWhen"><b>${calDate(c.ts)}</b><span class="small muted">JST</span></div><div class="calWhat">${chip(kt, kl)} <b>${esc(c.name)}</b>${c.note ? `<div class="small muted">${esc(c.note)}</div>` : ''}</div><div class="calLeft mono">${past ? '已公布' : untilTxt(left)}</div></div>`;
+  }).join('');
+  openLayer('关键节点', '宏观日程（日本时间）· 提前约 24 小时和 1 小时在提醒栏出现黄色提醒，不发邮件 · Esc 关闭',
+    `<div class="hRep">${rows || '<div class="small muted">日程表为空。</div>'}</div><div class="small muted" style="padding:10px 4px">日期来自美联储、BLS、日本银行官网。日程在仓库 config.json 的 calendar 里维护。</div>`);
+}
 function openLayer(title, sub, html) {
   $('histTitle').textContent = title; $('histSub').textContent = sub;
   $('histBody').innerHTML = html; $('histBody').scrollTop = 0;
@@ -822,6 +860,7 @@ document.addEventListener('click', async (ev) => {
   else if (d.hist) openHistory(+d.hist);
   else if (b.id === 'histClose') closeHistory();
   else if (d.more === 'events') openEvents();
+  else if (d.more === 'cal') openCalendar();
   else if (d.more === 'usdt') { S.usdtShown += 5; renderUsdt(); }
   else if (d.more === 'old') { S.oldShown += 8; renderOld(); }
   else if (d.more === 'whale') { S.wShown += 10; renderWhaleTab(); }
