@@ -191,7 +191,9 @@ function renderSig() {
     + (((eng() || {}).hidden || []).length ? `<div class="small muted" style="margin-top:8px">已隐藏：${esc(eng().hidden.join('、'))}（当前盘面回测期望为负）</div>` : '')
     + '<div class="small muted" style="margin-top:8px;line-height:1.6">点位由脚本按实时 K 线计算；胜率和期望来自过去 2 年同一盘面的回测（每周更新），样本不足的显示「回测中」。</div>';
   const hs = sigHistory();
-  $('sigHist').innerHTML = hs.length ? hs.slice(0, 12).map(histRow).join('') : '<div class="small muted">还没有历史判断。</div>';
+  // same number of rows as the price list next to it (incl. the 现价 row) so both cards line up row by row
+  const nRows = lv.length + (px ? 1 : 0);
+  $('sigHist').innerHTML = hs.length ? hs.slice(0, Math.max(8, nRows)).map(histRow).join('') : '<div class="small muted">还没有历史判断。</div>';
   $('sigIvs').innerHTML = SIG_IVS.map(([k]) => `<button type="button" class="${S.sigIv === k ? 'on' : ''}" data-sigiv="${k}">${k}</button>`).join('');
   sigChartSync();
 }

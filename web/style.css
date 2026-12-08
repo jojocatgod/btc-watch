@@ -324,7 +324,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .sigTopRow { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 18px; align-items: stretch; }
 .sigChartBox { display: flex; flex-direction: column; min-width: 0; }
 .sigChart { flex: 1 1 auto; min-height: 560px; margin-top: 6px; }
-.sigBottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.sigBottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
+/* both lists use one row height so the two cards line up row by row */
+.sigBottom .oRow, .sigBottom .lvRow { box-sizing: border-box; min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+.sigBottom .cardHead { min-height: 30px; }
 .sigTop { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 .lvRow { display: grid; grid-template-columns: 52px 76px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 13px; }
 .lvRow .chip { justify-content: center; }
@@ -364,3 +367,4 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .liqRow .bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.06); } .liqRow .bar span { display: block; height: 8px; border-radius: 4px; }
 .box3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
 .box3 > div { padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); } .box3 .k { font-size: 11px; color: var(--mut); } .box3 .v { font-family: Outfit, sans-serif; font-size: 18px; font-weight: 600; }
+.sigBottom .oRow .det { align-self: center; }
