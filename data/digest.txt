@@ -1,16 +1,16 @@
-#BTC v1 2026-12-08T20:00+09
-P 47424 h47587 l47238 1h-0.2 24h-0.3 7d-20.5
-P5m 47431,47518,47468,47557,47519,47524,47495,47517,47335,47365,47469,47424
-D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48000l46513c47559
+#BTC v1 2026-12-08T20:05+09
+P 47652 h47665 l47238 1h+0.5 24h+0.1 7d-20.1
+P5m 47518,47468,47557,47519,47524,47495,47517,47335,47365,47469,47544,47652
+D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48000l46513c47665
 LOW30 40811@12-05
-ZONE - dA+18.6
-FR dr-0.0001 hl+0.0100 OIdr1h-0.3 OIdr24h-11.5 OIhl1h+0.0
-DVOL 76.4 24h-5.3
+ZONE - dA+19.1
+FR dr-0.0001 hl+0.0100 OIdr1h-0.2 OIdr24h-11.4 OIhl1h+0.4
+DVOL 76.3 24h-5.5
 FG 7 cmc4
 USDT px0.9994 mc171.86B d1-0.01 d7-0.78
-CBP~ -0.466
+CBP~ -0.024
 OLD scan#979273 24h n48 2,400.0BTC max50.0@2009 SAT30d n0 gaps2
-WHALES 资金榜第 130 名: BTC 多 1,479.6 入42,926 爆33,556 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 904.5 入50,794 爆63,957 30x｜资金榜第 37 名: BTC 空 828.0 入59,196 爆91,293 40x｜资金榜第 45 名: BTC 空 825.7 入51,604 爆65,890 25x｜资金榜第 107 名: BTC 空 648.5 入47,626 爆81,998 39x｜资金榜第 20 名: BTC 空 536.3 入47,464 爆97,887 20x｜资金榜第 142 名: BTC 空 449.4 入72,988 爆62,263 20x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆125,927 20x｜资金榜第 117 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,507 40x｜资金榜第 19 名: BTC 空 185.7 入47,192 爆254,807 20x｜资金榜第 55 名: BTC 空 164.1 入45,568 爆103,597 40x｜资金榜第 113 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 119 名: BTC 空 100.0 入43,719 爆261,193 20x｜资金榜第 144 名: BTC 空 69.3 入46,578 爆215,781 30x｜资金榜第 137 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 63 名: BTC 空 20.0 入78,955 爆1,453,109 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,316 20x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,023 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,337,321 15x
+WHALES 资金榜第 130 名: BTC 多 1,479.6 入42,926 爆33,556 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 904.5 入50,794 爆64,025 30x｜资金榜第 37 名: BTC 空 828.0 入59,196 爆91,403 40x｜资金榜第 45 名: BTC 空 825.7 入51,604 爆65,918 25x｜资金榜第 107 名: BTC 空 648.5 入47,626 爆81,922 39x｜资金榜第 20 名: BTC 空 553.1 入47,471 爆96,406 20x｜资金榜第 142 名: BTC 空 449.4 入72,988 爆62,277 20x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆126,348 20x｜资金榜第 117 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,509 40x｜资金榜第 19 名: BTC 空 188.7 入47,199 爆251,742 20x｜资金榜第 55 名: BTC 空 164.1 入45,568 爆103,767 40x｜资金榜第 113 名: BTC 多 108.8 入43,165 爆0 40x｜资金榜第 119 名: BTC 空 100.0 入43,719 爆261,705 20x｜资金榜第 144 名: BTC 空 69.3 入46,578 爆215,046 30x｜资金榜第 137 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 63 名: BTC 空 20.0 入78,955 爆1,456,198 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,436 20x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,023 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,338,234 15x
 USG 174,514BTC in 5 addr
 VOICES 19:52 Jack Dorsey: Jack Dorsey-Backed Bitcoin Wallet Bitkey Hit by Shipping Partner Data Breach｜14:40 Michael Saylor/Elon Musk: Musk says bitcoin holders needn’t panic over quantum threats, BlackRock and others back Bi
 NEWS_CRYPTO 19:12 Anthropic, OpenAI Found Flaw in Weaker Version of Elliptic Curve Cryptography: Report｜19:03 BitTorrent creator proposes 41% smaller post-quantum Bitcoin signatures｜18:54 Aptos targets quantum-resistant wallets by year-end as crypto grapples with encryption fea｜18:48 Tempo launches post-quantum security group with Coinbase, Stripe and others
