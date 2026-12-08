@@ -838,7 +838,7 @@ def main():
         with open(WEB_PATH, "w", encoding="utf-8") as f:
             json.dump(web, f, ensure_ascii=False, separators=(",", ":"))
         if whale_page:
-            with open(os.path.join(ROOT, "data", "whales.json"), "w", encoding="utf-8") as f:
+            with open(os.path.join(DATA_DIR, "whales.json"), "w", encoding="utf-8") as f:
                 json.dump(whale_page, f, ensure_ascii=False, separators=(",", ":"))
         if c1h:
             with open(CANDLES_PATH, "w", encoding="utf-8") as f:

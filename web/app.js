@@ -301,7 +301,9 @@ function renderFeed() {
   const shown = reps.slice(0, S.shown);
   const left = reps.length - shown.length;
   $('feedInfo').textContent = '自动刷新 · 每小时 :33 后拉取' + (reps[0] ? ` · 最新 ${reps[0].date} ${reps[0].time}` : '');
-  $('feed').innerHTML = (shown.length ? shown.map((m, i) => {
+  const sk = S.feed && S.feed.skipped;
+  const skipHtml = sk && (!reps[0] || +sk.ts > +reps[0].ts) ? `<div class="small muted" style="padding:8px 12px;border:1px dashed var(--line);border-radius:8px">${esc(sk.time)} · ${esc(sk.reason)}</div>` : '';
+  $('feed').innerHTML = skipHtml + (shown.length ? shown.map((m, i) => {
     const tone = LV_TONE[m.level] || 'n';
     return `<article class="rep ${i === 0 ? 'first' : ''}" style="background:${i === 0 ? S.set.hl : '#11161d'}">
       <div class="repHead"><span class="repTime mono">${esc(m.time)}</span><span class="small muted">${esc(m.date)} JST · ${esc(m.kind)}</span>

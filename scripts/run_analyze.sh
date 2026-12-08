@@ -108,6 +108,18 @@ else
 fi
 export NOW_JST PLAN DIGEST_FILE
 
+# Nothing changed since the last AI run? Then skip the model this hour (at most 3 h in a row).
+WEBF="$FRESH/web.json"; [ -s "$WEBF" ] || WEBF="data/web.json"
+if [ "$MODE" = "hourly" ] && [ "$REQ_MODE" = "auto" ]; then
+  if WHY=$(python3 scripts/skip_check.py check "$WEBF"); then
+    echo "skip: $WHY"
+    python3 scripts/skip_check.py note "$WHY"
+    python3 -c 'import json,sys,time; print(json.dumps({"model":"skip","mode":"hourly","rc":0,"seconds":0,"turns":0,"in":0,"cache_w":0,"cache_r":0,"out":0,"usd_equiv":0,"ts":int(time.time()),"why":sys.argv[1]},ensure_ascii=False))' "$WHY" >> data/runs/usage.jsonl
+    exit 0
+  fi
+  echo "run: $WHY"
+fi
+
 if [ "$MODE" = "daily" ]; then
   run_claude "$MODEL_DEEP" daily
 else
@@ -127,4 +139,5 @@ else
   fi
 fi
 
+[ -s out/report.md ] && python3 scripts/skip_check.py mark "$WEBF"
 python3 scripts/post_report.py
