@@ -8,7 +8,7 @@ const DATA = qs.get('data') || (location.hostname === 'localhost' || location.pr
 const POLL_MS = 60 * 1000;
 const ROTATE_DEFAULT = 20;
 const SAT_MAX_H = 54316;
-const C = { live: '#7CF5D3', fear: '#FF6B9A', red: '#FF6B6B', yel: '#FFD27A', vio: '#9C7CFF', blu: '#79C0FF', mut: '#A79FC8', tx: '#F2EEFF' };
+const C = { live: '#7CF5D3', fear: '#FF7AA5', red: '#FF7676', yel: '#FFD88A', vio: '#AE94FF', blu: '#8CCBFF', mut: '#BBB4DA', tx: '#F6F3FF' };
 const TONE = { g: [C.live, 'rgba(124,245,211,0.13)'], y: [C.yel, 'rgba(255,210,122,0.14)'], r: [C.red, 'rgba(255,107,107,0.18)'], n: [C.mut, 'rgba(255,255,255,0.07)'], b: [C.blu, 'rgba(121,192,255,0.14)'], v: [C.vio, 'rgba(156,124,255,0.16)'], f: [C.fear, 'rgba(255,107,154,0.14)'] };
 const LV_TONE = { '低': 'g', '中': 'y', '高': 'r' };
 const KIND = { quiet: '每小时', hourly: '每小时', action: '行动报告', daily: '每日简报', review: 'Opus 复核' };
