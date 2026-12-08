@@ -6,7 +6,7 @@ const qs = new URLSearchParams(location.search);
 const DATA = qs.get('data') || (location.hostname === 'localhost' || location.protocol === 'file:'
   ? '../data/' : `https://raw.githubusercontent.com/${REPO}/main/data/`);
 const POLL_MS = 60 * 1000;
-const ROTATE_MS = 20 * 1000;
+const ROTATE_DEFAULT = 20;
 const SAT_MAX_H = 54316;
 const C = { live: '#7CF5D3', fear: '#FF6B9A', red: '#FF6B6B', yel: '#FFD27A', vio: '#9C7CFF', blu: '#79C0FF', mut: '#A79FC8', tx: '#F2EEFF' };
 const TONE = { g: [C.live, 'rgba(124,245,211,0.13)'], y: [C.yel, 'rgba(255,210,122,0.14)'], r: [C.red, 'rgba(255,107,107,0.18)'], n: [C.mut, 'rgba(255,255,255,0.07)'], b: [C.blu, 'rgba(121,192,255,0.14)'], v: [C.vio, 'rgba(156,124,255,0.16)'], f: [C.fear, 'rgba(255,107,154,0.14)'] };
@@ -42,7 +42,7 @@ async function getJSON(name) {
 // ---------------------------------------------------------------- state
 const S = {
   tab: store.get('tab', 'main'),
-  set: Object.assign({ sound: false, notify: false, yellow: false, hl: 'rgba(156,124,255,0.16)', pageSize: 3, auto: true, iv: '1H' }, store.get('settings', {})),
+  set: Object.assign({ sound: false, notify: false, yellow: false, hl: 'rgba(156,124,255,0.16)', auto: true, iv: '1H', rotate: ROTATE_DEFAULT, depth: '中', priceRef: 'UTC 日开' }, store.get('settings', {})),
   layers: Object.assign({ zones: true, alerts: true, low: true, vol: true }, store.get('layers', {})),
   web: null, feed: null, chain: null, verified: null, whales: null,
    usdtShown: 5, oldShown: 8, wShown: 8, wf: '全部',
@@ -143,7 +143,6 @@ function renderTabs() {
   ['main', 'usdt', 'old', 'whale'].forEach((id) => { $('view-' + id).hidden = S.tab !== id; });
   const ua = unackedSat();
   $('aurora').className = 'aurora' + (ua.length ? ' alarm' : '');
-  $('glow').classList.toggle('alarm', ua.length > 0);
   $('satBanner').innerHTML = ua.length ? (() => {
     const e = ua[ua.length - 1]; const v = (S.verified || {})[e.txid];
     return `<div class="banner" role="alert"><span class="ldot on" style="background:${C.red};box-shadow:0 0 10px ${C.red}"></span><b>中本聪钱包异动</b>
@@ -175,24 +174,34 @@ function renderPrice() {
   pills.push(chip(ot === 'r' ? 'r' : 'g', ot === 'r' ? '中本聪 异动' : '中本聪 静默'));
   $('statusPills').innerHTML = pills.join('');
 }
-let dayOpen = null;
+const ref = { utc: null, jst: null };
 async function loadDayOpen() {
   try {
-    const r = await fetch('https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400', { cache: 'no-store' });
+    const r = await fetch('https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600', { cache: 'no-store' });
     const bars = await r.json();
-    const today = bars.reduce((m, b) => (!m || b[0] > m[0] ? b : m), null);
-    if (today) dayOpen = today[3];
-  } catch (e) { /* keep the last value */ }
+    const now = Date.now() / 1000;
+    const utc0 = Math.floor(now / 86400) * 86400;
+    const jst0 = Math.floor((now + 9 * 3600) / 86400) * 86400 - 9 * 3600;
+    const at = (t) => { const b = bars.find((x) => x[0] === t); return b ? b[3] : null; };
+    ref.utc = at(utc0) ?? ref.utc; ref.jst = at(jst0) ?? ref.jst;
+  } catch (e) { /* keep the last values */ }
+}
+function priceRef() {
+  const w = S.web;
+  if (S.set.priceRef === '东京 0 点') return [ref.jst, '东京 0 点开盘价'];
+  if (S.set.priceRef === '24 小时前') return [w && w.price && w.ch24h != null ? w.price / (1 + w.ch24h / 100) : null, '24 小时前的价格'];
+  return [ref.utc, '日开（UTC 0 点 / 东京 9 点）'];
 }
 function setPrice(p) {
   if (p == null) return;
   const s = num(p, 2); const i = s.lastIndexOf('.');
   const el = $('price');
   el.innerHTML = '$' + esc(s.slice(0, i)) + `<span class="dec">${esc(s.slice(i))}</span>`;
-  const up = dayOpen ? p >= dayOpen : null;
+  const [base, label] = priceRef();
+  const up = base ? p >= base : null;
   el.style.color = up == null ? '' : up ? C.live : C.fear;
   el.style.textShadow = up == null ? '' : `0 0 30px ${up ? 'rgba(124,245,211,0.35)' : 'rgba(255,107,154,0.35)'}`;
-  el.title = dayOpen ? `日开 ${num(dayOpen, 2)}（UTC 0 点 / 东京 9 点）· ${sgn(pct(p, dayOpen), 2)}` : '';
+  el.title = base ? `对比${label} ${num(base, 2)}：${sgn(pct(p, base), 2)}（可在设置里改）` : '';
 }
 
 // ---------------------------------------------------------------- main: AI card + events
@@ -401,13 +410,16 @@ function renderDeck() {
     el.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
   });
   const n = S.deckUnread.length;
-  $('deckInfo').textContent = (n ? `${n} 张有更新，优先轮播` : '全部已读') + ' · 每 20 秒切换';
+  $('deckInfo').textContent = (n ? `${n} 张有更新，优先轮播` : '全部已读') + (+S.set.rotate ? ` · 每 ${S.set.rotate} 秒切换` : ' · 自动轮播已关');
 }
 let rotTimer = null;
 function restartRotation() {
   clearInterval(rotTimer);
-  rotTimer = setInterval(rotate, ROTATE_MS);
-  const pb = $('progBar'); pb.classList.remove('run'); void pb.offsetWidth; pb.classList.add('run');
+  const sec = +S.set.rotate || 0;
+  const pb = $('progBar'); pb.classList.remove('run');
+  if (!sec) return;
+  rotTimer = setInterval(rotate, sec * 1000);
+  pb.style.animationDuration = sec + 's'; void pb.offsetWidth; pb.classList.add('run');
 }
 function rotate() {
   if (!S.deckFront || document.hidden || S.tab !== 'main') return restartRotation();
@@ -738,42 +750,23 @@ function renderWhaleTab() {
 // ---------------------------------------------------------------- settings
 function renderSettings() {
   const tg = (k, l, h) => `<div class="srow"><div class="l"><span>${l}</span><span class="h">${h}</span></div><button type="button" class="tg ${S.set[k] ? 'on' : ''}" data-tg="${k}" aria-label="${l}" aria-pressed="${!!S.set[k]}"><span></span></button></div>`;
-  const sg = (k, l, h, vals) => `<div class="srow"><div class="l"><span>${l}</span><span class="h">${h}</span></div><div class="seg">${vals.map((v) => `<button type="button" class="${S.set[k] === v ? 'on' : ''}" data-sg="${k}" data-v="${v}">${v}</button>`).join('')}</div></div>`;
+  const sg = (k, l, h, vals, labels) => `<div class="srow"><div class="l"><span>${l}</span><span class="h">${h}</span></div><div class="seg">${vals.map((v, i) => `<button type="button" class="${String(S.set[k]) === String(v) ? 'on' : ''}" data-sg="${k}" data-v="${v}">${labels ? labels[i] : v}</button>`).join('')}</div></div>`;
   const soon = (l, h) => `<div class="srow soon"><div class="l"><span>${l}</span><span class="h">${h}</span></div><span class="soonTag">预留</span></div>`;
   const sw = [['紫', 'rgba(156,124,255,0.16)'], ['青', 'rgba(124,245,211,0.12)'], ['琥珀', 'rgba(255,210,122,0.12)'], ['玫红', 'rgba(255,107,154,0.14)']];
+  const lay = [['zones', '区间'], ['alerts', '限价线'], ['low', '30 日低'], ['vol', '成交量']];
   $('settingsBody').innerHTML = `
     <span class="gt">提醒</span>${tg('sound', '声音提醒', '🔴 提醒和行动 / 每日报告时响铃')}${tg('notify', '浏览器通知', '页面在后台也弹出系统通知')}${tg('yellow', '🟡 事件也响铃', '默认和邮件一致：只有 🔴、行动报告、每日简报响铃')}
-    <span class="gt">消息</span>
+    <span class="gt">看盘</span>
+    ${sg('priceRef', '价格红绿基准', '高于基准显示绿色，低于显示红色', ['UTC 日开', '东京 0 点', '24 小时前'])}
+    ${sg('rotate', '卡片轮播', '有更新的卡片总会跳到最前', [10, 20, 30, 0], ['10 秒', '20 秒', '30 秒', '关'])}
     <div class="srow"><div class="l"><span>最新消息高亮色</span><span class="h">新 AI 判断出现时的底色</span></div><div style="display:flex;gap:8px">${sw.map(([n, c]) => `<button type="button" class="sw ${S.set.hl === c ? 'on' : ''}" style="background:${c}" data-hl="${c}" aria-label="${n}"></button>`).join('')}</div></div>
     ${tg('auto', '自动刷新', '每分钟检查一次新数据')}
     <span class="gt">图表</span>${sg('iv', '默认周期', '图表打开时的周期', Object.keys(IVS))}
-    <span class="gt">预留</span>${soon('自定义价格提醒线', '在图上画线并接入提醒')}${soon('提醒静音时段', '例如 01:00–07:00 不响铃')}`;
+    <div class="srow"><div class="l"><span>图层</span><span class="h">也可以在图表右上角直接点</span></div><div class="layerBtns">${lay.map(([k, n]) => `<button type="button" class="${S.layers[k] ? 'on' : ''}" data-layer="${k}" aria-pressed="${!!S.layers[k]}">${n}</button>`).join('')}</div></div>
+    <span class="gt">外观</span>${sg('depth', '背景景深', '极光随鼠标移动的幅度；触屏和「减少动态效果」时自动关闭', ['关', '低', '中', '高'])}
+    <span class="gt">预留</span>${soon('自定义价格提醒线', '在图上画线并接入提醒')}${soon('提醒静音时段', '例如 01:00–07:00 不响铃')}
+    <div class="srow"><div class="l"><span>恢复默认设置</span><span class="h">只影响本浏览器</span></div><button type="button" class="btn" data-reset="1">恢复</button></div>`;
 }
-// history layer: every AI judgement in feed.json, full card each
-function repCard(m, i) {
-  const tone = LV_TONE[m.level] || 'n'; const op = (m.cells || []).find((c) => c.k === '操作');
-  return `<article class="hRep" id="hrep-${i}"><div class="aiHead"><span class="aiTime" style="font-size:30px">${esc(m.time)}</span><span class="small muted">${esc(m.date)}</span>${chip(tone, m.level || '—')}<span class="grow"></span><span class="small muted">${esc(KIND[m.kind] || m.kind || '')} · ${esc(String(m.model || '').replace('claude-', '').replace(/-\d.*$/, ''))}</span></div>
-    <div style="font-size:18px;font-weight:700;margin:6px 0 4px">${esc(op ? op.v : m.title || '')}</div>
-    ${m.why ? `<div class="aiWhy"><span style="color:${TONE[tone][0]}">为什么是这个级别：</span>${esc(m.why)}</div>` : ''}
-    <div class="cells" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px">${(m.cells || []).map((c) => `<div class="cell"><div class="k">${esc(c.k)}</div><div class="v" style="color:${cellColor(c)}">${esc(c.v)}</div><div class="s">${esc(c.sub)}</div></div>`).join('')}</div></article>`;
-}
-function openLayer(title, sub, html) {
-  $('histTitle').textContent = title; $('histSub').textContent = sub;
-  $('histBody').innerHTML = html; $('histBody').scrollTop = 0;
-  $('hist').hidden = false; document.body.style.overflow = 'hidden';
-  $('histClose').focus();
-}
-function openEvents() {
-  const ev = ((S.web && S.web.events24h) || []).slice().reverse();
-  openLayer('近 24 小时提醒', `共 ${ev.length} 条 · 红色立即发邮件，黄色只在页面 · Esc 关闭`, `<div class="hRep evAll">${ev.map(evHtml).join('')}</div>`);
-}
-function openHistory(i) {
-  const reps = (S.feed && S.feed.reports) || [];
-  openLayer('全部 AI 判断', '最新在上 · Esc 关闭', reps.map(repCard).join('') + '<div class="small muted" style="text-align:center;padding:10px">更早的完整报告在仓库的 data/reports 目录</div>');
-  const el = $('hrep-' + i);
-  if (el) { el.classList.add('focus'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 30); }
-}
-function closeHistory() { $('hist').hidden = true; document.body.style.overflow = ''; }
 function saveSettings() { store.set('settings', S.set); renderSettings(); renderAll(); }
 function toggleSettings(open) {
   const el = $('settings'); const show = open == null ? el.hidden : open;
@@ -793,7 +786,7 @@ document.addEventListener('click', async (ev) => {
   else if (d.ack) { unackedSat().forEach((e) => S.acked.push(e.txid + ':' + e.prev)); store.set('acked', S.acked); renderAll(); }
   else if (d.card) bringFront(d.card);
   else if (d.iv) { S.set.iv = d.iv; store.set('settings', S.set); renderChartBar(); loadCandles(); }
-  else if (d.layer) { S.layers[d.layer] = !S.layers[d.layer]; store.set('layers', S.layers); renderChartBar(); loadCandles(); drawOverlay(); }
+  else if (d.layer) { S.layers[d.layer] = !S.layers[d.layer]; store.set('layers', S.layers); renderChartBar(); loadCandles(); drawOverlay(); if (!$('settings').hidden) renderSettings(); }
   else if (d.hist) openHistory(+d.hist);
   else if (b.id === 'histClose') closeHistory();
   else if (d.more === 'events') openEvents();
@@ -809,7 +802,14 @@ document.addEventListener('click', async (ev) => {
     if (d.tg === 'sound' && S.set.sound) beep('中');
     saveSettings();
   }
-  else if (d.sg) { const v = isNaN(+d.v) ? d.v : +d.v; S.set[d.sg] = v; if (d.sg === 'iv') { renderChartBar(); loadCandles(); } saveSettings(); }
+  else if (d.sg) {
+    const v = isNaN(+d.v) ? d.v : +d.v; S.set[d.sg] = v;
+    if (d.sg === 'iv') { renderChartBar(); loadCandles(); }
+    if (d.sg === 'rotate') restartRotation();
+    if (d.sg === 'depth') parallax.reset();
+    saveSettings();
+  }
+  else if (d.reset) { S.set = { sound: false, notify: false, yellow: false, hl: 'rgba(156,124,255,0.16)', auto: true, iv: '1H', rotate: ROTATE_DEFAULT, depth: '中', priceRef: 'UTC 日开' }; S.layers = { zones: true, alerts: true, low: true, vol: true }; store.set('layers', S.layers); restartRotation(); parallax.reset(); saveSettings(); loadCandles(); }
   else if (d.hl) { S.set.hl = d.hl; saveSettings(); }
   else if (b.id === 'btnSound') { S.set.sound = !S.set.sound; if (S.set.sound) beep('中'); saveSettings(); }
   else if (b.id === 'btnSettings') toggleSettings();
@@ -886,21 +886,26 @@ function renderAll() {
   if (S.tab === 'whale') safe(renderWhaleTab);
 }
 
-// ---------------------------------------------------------------- pointer glow (background only)
-(function glowFollow() {
-  if (matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches) return;
-  const g = $('glow'), au = $('aurora');
-  const tgt = { x: innerWidth / 2, y: innerHeight * 0.3 }, cur = { x: tgt.x, y: tgt.y };
+// ---------------------------------------------------------------- aurora depth (background blobs drift with the pointer)
+const DEPTH = { '关': 0, '低': 0.5, '中': 1, '高': 1.8 };
+const parallax = (() => {
+  const blobs = [...document.querySelectorAll('#aurora .blob')];
+  const k = [70, -45, 30, -95]; // px at the screen edge; sign = direction, size = how near the layer looks
+  const tgt = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
   let raf = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches;
   const step = () => {
-    cur.x += (tgt.x - cur.x) * 0.09; cur.y += (tgt.y - cur.y) * 0.09;
-    g.style.setProperty('--mx', cur.x.toFixed(1) + 'px'); g.style.setProperty('--my', cur.y.toFixed(1) + 'px');
-    // the aurora drifts a little the opposite way, for depth
-    au.style.transform = `translate(${((innerWidth / 2 - cur.x) / innerWidth * 40).toFixed(1)}px, ${((innerHeight / 2 - cur.y) / innerHeight * 30).toFixed(1)}px)`;
-    raf = Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) > 0.5 ? requestAnimationFrame(step) : 0;
+    cur.x += (tgt.x - cur.x) * 0.06; cur.y += (tgt.y - cur.y) * 0.06;
+    const f = DEPTH[S.set.depth] ?? 1;
+    blobs.forEach((b, i) => { b.style.transform = `translate3d(${(cur.x * k[i] * f).toFixed(1)}px, ${(cur.y * k[i] * 0.7 * f).toFixed(1)}px, 0) scale(${(1 + Math.abs(cur.x * cur.y) * 0.04 * f * (i % 2 ? -1 : 1)).toFixed(3)})`; });
+    raf = Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) > 0.001 ? requestAnimationFrame(step) : 0;
   };
-  addEventListener('pointermove', (e) => { tgt.x = e.clientX; tgt.y = e.clientY; g.classList.add('on'); if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => g.classList.remove('on'));
+  const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+  if (!reduced) {
+    addEventListener('pointermove', (e) => { tgt.x = e.clientX / innerWidth - 0.5; tgt.y = e.clientY / innerHeight - 0.5; kick(); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { tgt.x = 0; tgt.y = 0; kick(); });
+  }
+  return { reset() { tgt.x = 0; tgt.y = 0; kick(); } };
 })();
 
 // ---------------------------------------------------------------- boot
