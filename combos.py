@@ -326,6 +326,27 @@ def passes(x):
             and all(v is not None and v > 0 for v in e["thirds"]) and x["pf"] >= 1.3 and x["t"] >= 3)
 
 
+ROLE_KEYS = {"dir": DIRS, "loc": LOCS, "ent": ENTS, "stop": STOPS, "exit": EXITS, "filt": FILTS}
+
+
+def scorecard(every):
+    """Tag every module by how the combinations that use it did: average edge over random entries (% per trade),
+    share of its combinations that beat random entries in every period, and their win rate.
+    强 = clearly helps, 中 = mixed, 弱 = no help or harmful."""
+    out = {}
+    for role, cat in ROLE_KEYS.items():
+        for k, name in cat.items():
+            xs = [x for x in every if x["mods"][role] == k]
+            if not xs:
+                continue
+            edge = sum(x["edge"]["all"] for x in xs) / len(xs)
+            cons = sum(1 for x in xs if x["edge"]["train"] > 0 and x["edge"]["test"] > 0 and all(v is not None and v > 0 for v in x["edge"]["thirds"])) / len(xs)
+            win = sum(x["win"] for x in xs) / len(xs)
+            tag = "强" if edge > 0.15 and cons >= 0.15 else "中" if edge > 0 else "弱"
+            out[f"{role}:{k}"] = {"role": role, "name": name, "n_combos": len(xs), "edge": round(edge, 3), "consistent": round(cons, 3), "win": round(win, 3), "tag": tag}
+    return out
+
+
 def candidate(x):
     """Weaker tier: beats random entries in every period and pays after costs, but t only ≥ 1.5."""
     e = x["edge"]
@@ -359,7 +380,7 @@ def name_of(m):
     return "＋".join(x for x in [DIRS[m["dir"]] if m["dir"] != "none" else "", LOCS[m["loc"]] if m["loc"] != "none" else "", ENTS[m["ent"]]] if x)
 
 
-def live(c1h, c1d, combos, regime, top=5):
+def live(c1h, c1d, combos, regime, top=5, cards=None):
     """Evaluate the validated combinations on the latest bars: which roles are met now, and the trade points."""
     if not combos:
         return []
@@ -383,11 +404,12 @@ def live(c1h, c1d, combos, regime, top=5):
         b, F = bars_by[tf], feats[tf]
         i = len(b) - 1
         recent = lambda arr: any(arr[i - k] for k in range(0, 2))  # trigger on this or the previous bar
+        tag = lambda role, k: (((cards or {}).get(tf) or {}).get(f"{role}:{k}") or {}).get("tag")
         roles = [
-            {"role": "方向", "n": DIRS[m["dir"]], "ok": F["dir"][m["dir"]][i]},
-            {"role": "位置", "n": LOCS[m["loc"]], "ok": F["loc"][m["loc"]][i]},
-            {"role": "进场", "n": ENTS[m["ent"]], "ok": recent(F["ent"][m["ent"]])},
-            {"role": "变盘", "n": FILTS[m["filt"]], "ok": F["filt"][m["filt"]][i]},
+            {"role": "方向", "n": DIRS[m["dir"]], "ok": F["dir"][m["dir"]][i], "tag": tag("dir", m["dir"])},
+            {"role": "位置", "n": LOCS[m["loc"]], "ok": F["loc"][m["loc"]][i], "tag": tag("loc", m["loc"])},
+            {"role": "进场", "n": ENTS[m["ent"]], "ok": recent(F["ent"][m["ent"]]), "tag": tag("ent", m["ent"])},
+            {"role": "变盘", "n": FILTS[m["filt"]], "ok": F["filt"][m["filt"]][i], "tag": tag("filt", m["filt"])},
         ]
         entry = F["c"][i]
         stop = stop_for(F, b, i, m["stop"])
@@ -398,7 +420,8 @@ def live(c1h, c1d, combos, regime, top=5):
         out.append({
             "id": "cb:" + cb["key"], "kind": "combo", "tf": tf, "name": f"{tf}｜{ENTS[m['ent']]}", "full": name_of(m),
             "idea": f"方向、位置、进场、变盘各由一个指标负责；止损用「{STOPS[m['stop']]}」，止盈用「{EXITS[m['exit']]}」。",
-            "roles": roles + [{"role": "止损", "n": STOPS[m["stop"]], "ok": None}, {"role": "止盈", "n": EXITS[m["exit"]], "ok": None}],
+            "roles": roles + [{"role": "止损", "n": STOPS[m["stop"]], "ok": None, "tag": tag("stop", m["stop"])},
+                              {"role": "止盈", "n": EXITS[m["exit"]], "ok": None, "tag": tag("exit", m["exit"])}],
             "conds": [{"n": f"{r['role']}：{r['n']}", "ok": bool(r["ok"])} for r in ok],
             "ready": all(r["ok"] for r in ok), "nok": sum(1 for r in ok if r["ok"]),
             "fit": [regime], "fits": True,

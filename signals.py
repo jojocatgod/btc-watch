@@ -500,7 +500,7 @@ def confluence(bars, price, s, low30):
 
 
 # ---------------------------------------------------------------- main entry
-def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, probs=None, now_ts=None, combo_list=None):
+def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, probs=None, now_ts=None, combo_list=None, modules=None):
     if not c1h or len(c1h) < 60:
         return None
     now_ts = now_ts or c1h[-1][0]
@@ -549,7 +549,7 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
     live_combos = []
     if combo_list:
         import combos  # local import: combos imports this module
-        live_combos = combos.live(c1h, c1d, combo_list, reg["r"])
+        live_combos = combos.live(c1h, c1d, combo_list, reg["r"], cards=modules)
     lv.sort(key=lambda x: -x["p"])
     ded = []
     for x in lv:  # merge levels closer than 0.3 %; the structural note wins over a plain swing
@@ -568,5 +568,6 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
         "levels": lv,
         "down": down, "up": up,
         "strategies": live_combos + pool[:max(2, 5 - len(live_combos))], "hidden": hidden, "n_combos": len(combo_list or []),
+        "module_tags": {tf: sorted(({"k": k, **v} for k, v in (modules or {}).get(tf, {}).items() if v["tag"] == "强"), key=lambda x: -x["edge"])[:6] for tf in ("1H", "4H", "1D")},
         "updated": datetime.fromtimestamp(now_ts, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }

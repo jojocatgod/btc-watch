@@ -802,7 +802,7 @@ def main():
         return signals.build(c1h_all, c1d, price, {"p": low30["l"]} if low30 else None, fl, CFG,
                              crypto_level=(fdj.get("crypto") or {}).get("level"),
                              calendar=calendar_upcoming(CFG.get("calendar", []), now_ts - 5 * 86400 + 6 * 3600),
-                             probs=probs, now_ts=now_ts, combo_list=bt.get("combos"))
+                             probs=probs, now_ts=now_ts, combo_list=bt.get("combos"), modules=bt.get("modules"))
     engine = safe("engine", _engine, errors)
     if engine:
         up = {x["n"]: x["ok"] for x in engine["up"]}
@@ -817,6 +817,11 @@ def main():
         a_hi = CFG["zones"]["A"][1]
         if n_up >= 4 and price > a_hi * 1.10:
             ev("MISS", f"错过提醒：价格高于 A 区上沿 {(price / a_hi - 1) * 100:+.1f}%，↑ 上攻已亮 {n_up}/6，是否调整计划由你决定", True, "missed", 1440, "🟡")
+    # a backtested combination has all its roles met right now -> yellow notice (page only)
+    for cbx in (engine or {}).get("strategies", []):
+        if cbx.get("kind") == "combo" and cbx.get("ready"):
+            tier = "已验证" if (cbx.get("test") or {}).get("tier") == "validated" else "候选"
+            ev("SIG", f"共振就绪（{tier}）：{cbx['name']}，进场约 {cbx['entry']:,}、止损 {cbx['stop']:,}", True, "sig_" + cbx["id"], 360, "🟡")
     # USDT early warning (yellow) before the red de-peg line, and large mints (money coming in)
     if us.get("px") is not None and th["usdt_depeg_price"] <= us["px"] < th.get("usdt_warn_price", 0.997):
         ev("U", f"USDT 跌到 ${us['px']:.4f}（低于 0.997 早期警戒线）", True, "usdtwarn", 180, "🟡")

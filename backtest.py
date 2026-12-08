@@ -122,7 +122,7 @@ def main():
         print("not enough history", len(bars))
         return 1
     probs = run(bars[-730 * 24:])  # the simple pool: last 2 years, as before
-    found, near, tested, noise, passed, cand_n = {}, {}, {}, {}, {}, {}
+    found, near, tested, noise, passed, cand_n, cards = {}, {}, {}, {}, {}, {}, {}
     for tf in ("1H", "4H", "1D"):
         b = combos.tf_bars(bars, None, tf)
         t0 = time.time()
@@ -131,6 +131,7 @@ def main():
         passed[tf] = len(res)
         near[tf] = every[:10]
         tested[tf] = len(every)
+        cards[tf] = combos.scorecard(every)
         cands = [x for x in every if combos.candidate(x) and not combos.passes(x)]
         noise_n, noise_c = [], []
         for seed in range(NOISE_RUNS):
@@ -156,7 +157,7 @@ def main():
            "probs": shown, "all": probs,
            "combos": [c for tf in ("1H", "4H", "1D") for c in found[tf]],
            "combo_near": near, "combo_tested": tested, "combo_noise": noise,
-           "combo_passed_raw": passed, "combo_candidates_raw": cand_n,
+           "combo_passed_raw": passed, "combo_candidates_raw": cand_n, "modules": cards,
            "combo_rules": {"cost": combos.COST, "split": 0.7, "min_n": 30, "t_min": 3, "hold_bars": combos.HOLD}}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

@@ -384,3 +384,4 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .role.ok { color: var(--tx); } .role.ok .c { background: var(--live); box-shadow: 0 0 8px var(--live); }
 .role.na { color: var(--tx); } .role.na .c { background: var(--blu); }
 .stHead .grow { min-width: 0; } .stHead .grow b { white-space: nowrap; } .stHead > span:not(.grow) { white-space: nowrap; }
+.mtag { font-size: 10.5px; padding: 0 6px; border-radius: 999px; margin-left: 4px; } .mtag.t强 { color: #0B0820; background: var(--live); } .mtag.t中 { color: var(--yel); border: 1px solid var(--yel); } .mtag.t弱 { color: var(--mut); border: 1px solid rgba(255,255,255,0.2); }
