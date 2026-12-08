@@ -372,6 +372,9 @@ def live(c1h, c1d, combos, regime, top=5):
 
     for cb in sorted(combos, key=lambda c: -score(c))[: top * 3]:
         tf, m = cb["tf"], cb["mods"]
+        g0 = (cb.get("by_regime") or {}).get(regime) or {}
+        if g0.get("n", 0) >= 3 and g0.get("avg_r", 0) < 0:
+            continue  # lost money in this regime in the backtest: not shown while the market is in it
         if tf not in feats:
             b = tf_bars(c1h, c1d, tf)
             if len(b) < 250:
