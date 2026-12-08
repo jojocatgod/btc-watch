@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T18:33Z",
+ "updated": "2026-12-08T18:56Z",
  "period": [
   1606672800,
   1796752800
@@ -256,11 +256,11 @@
    "edge": {
     "all": 0.251,
     "train": 0.215,
-    "test": 0.335,
+    "test": 0.334,
     "thirds": [
      0.198,
      0.163,
-     0.368
+     0.367
     ]
    },
    "ret_pct": 0.115,
@@ -529,11 +529,11 @@
     "edge": {
      "all": 0.251,
      "train": 0.215,
-     "test": 0.335,
+     "test": 0.334,
      "thirds": [
       0.198,
       0.163,
-      0.368
+      0.367
      ]
     },
     "ret_pct": 0.115,
@@ -584,7 +584,7 @@
     "edge": {
      "all": 0.668,
      "train": 0.851,
-     "test": 0.302,
+     "test": 0.301,
      "thirds": [
       1.23,
       0.919,
@@ -848,9 +848,9 @@
      0.386
     ],
     "edge": {
-     "all": 0.235,
+     "all": 0.234,
      "train": 0.159,
-     "test": 0.406,
+     "test": 0.405,
      "thirds": [
       0.138,
       0.128,
@@ -962,7 +962,7 @@
      "thirds": [
       -0.004,
       0.123,
-      0.337
+      0.336
      ]
     },
     "ret_pct": 0.035,
@@ -1406,11 +1406,11 @@
     "edge": {
      "all": 2.069,
      "train": 2.611,
-     "test": 1.091,
+     "test": 1.089,
      "thirds": [
       2.937,
       3.155,
-      0.889
+      0.888
      ]
     },
     "ret_pct": 1.938,
@@ -1455,11 +1455,11 @@
     "edge": {
      "all": 2.069,
      "train": 2.611,
-     "test": 1.091,
+     "test": 1.089,
      "thirds": [
       2.937,
       3.155,
-      0.889
+      0.888
      ]
     },
     "ret_pct": 1.938,
@@ -1504,17 +1504,17 @@
      0.271
     ],
     "edge": {
-     "all": 1.132,
+     "all": 1.131,
      "train": 1.03,
-     "test": 1.222,
+     "test": 1.219,
      "thirds": [
       -0.94,
       1.26,
-      0.309
+      0.307
      ]
     },
     "ret_pct": 1.177,
-    "base_pct": 0.045,
+    "base_pct": 0.046,
     "by_regime": {
      "up": {
       "n": 20,
@@ -1558,17 +1558,17 @@
      0.13
     ],
     "edge": {
-     "all": 0.623,
+     "all": 0.621,
      "train": 0.435,
-     "test": 0.718,
+     "test": 0.712,
      "thirds": [
       -1.571,
       0.958,
-      -0.692
+      -0.698
      ]
     },
     "ret_pct": 0.897,
-    "base_pct": 0.274,
+    "base_pct": 0.276,
     "by_regime": {
      "up": {
       "n": 18,
@@ -1607,17 +1607,17 @@
      0.106
     ],
     "edge": {
-     "all": 1.967,
+     "all": 1.964,
      "train": 1.515,
-     "test": 2.665,
+     "test": 2.657,
      "thirds": [
       0.157,
       3.455,
-      1.03
+      1.022
      ]
     },
     "ret_pct": 2.385,
-    "base_pct": 0.418,
+    "base_pct": 0.421,
     "by_regime": {
      "range": {
       "n": 25,
@@ -1656,17 +1656,17 @@
      0.106
     ],
     "edge": {
-     "all": 1.967,
+     "all": 1.964,
      "train": 1.515,
-     "test": 2.665,
+     "test": 2.657,
      "thirds": [
       0.157,
       3.455,
-      1.03
+      1.022
      ]
     },
     "ret_pct": 2.385,
-    "base_pct": 0.418,
+    "base_pct": 0.421,
     "by_regime": {
      "range": {
       "n": 25,
@@ -1754,17 +1754,17 @@
      0.342
     ],
     "edge": {
-     "all": 2.406,
+     "all": 2.405,
      "train": 2.501,
-     "test": 2.3,
+     "test": 2.297,
      "thirds": [
       1.545,
       8.536,
-      2.348
+      2.346
      ]
     },
     "ret_pct": 2.451,
-    "base_pct": 0.045,
+    "base_pct": 0.046,
     "by_regime": {
      "down": {
       "n": 29,
@@ -1950,26 +1950,26 @@
     "win": 0.434,
     "avg_r": 0.317,
     "avg_train": 0.381,
-    "avg_test": 0.227,
+    "avg_test": 0.228,
     "n_test": 22,
     "t": 0.94,
     "pf": 2.39,
     "thirds": [
      0.046,
      1.775,
-     0.227
+     0.228
     ],
     "edge": {
-     "all": 1.276,
+     "all": 1.283,
      "train": 1.071,
-     "test": 1.65,
+     "test": 1.667,
      "thirds": [
       0.265,
       5.936,
-      1.689
+      1.706
      ]
     },
-    "ret_pct": 1.294,
+    "ret_pct": 1.301,
     "base_pct": 0.018,
     "by_regime": {
      "down": {
@@ -2017,8 +2017,8 @@
     0
    ],
    "candidates": [
-    21,
-    27,
+    23,
+    26,
     8,
     1,
     30
@@ -2138,7 +2138,7 @@
     "role": "ent",
     "name": "MACD 底背离确认",
     "n_combos": 54,
-    "edge": 0.158,
+    "edge": 0.157,
     "consistent": 0.0,
     "win": 0.437,
     "tag": "中"
@@ -2258,7 +2258,7 @@
     "name": "不限方向",
     "n_combos": 297,
     "edge": 0.073,
-    "consistent": 0.067,
+    "consistent": 0.064,
     "win": 0.402,
     "tag": "中"
    },
@@ -2275,7 +2275,7 @@
     "role": "dir",
     "name": "EMA12 在 Vegas 隧道上",
     "n_combos": 129,
-    "edge": 0.249,
+    "edge": 0.248,
     "consistent": 0.14,
     "win": 0.407,
     "tag": "中"
@@ -2303,7 +2303,7 @@
     "name": "不限位置",
     "n_combos": 350,
     "edge": 0.276,
-    "consistent": 0.12,
+    "consistent": 0.117,
     "win": 0.414,
     "tag": "中"
    },
@@ -2356,7 +2356,7 @@
     "role": "ent",
     "name": "超级趋势翻多",
     "n_combos": 161,
-    "edge": 0.57,
+    "edge": 0.569,
     "consistent": 0.236,
     "win": 0.411,
     "tag": "强"
@@ -2365,7 +2365,7 @@
     "role": "ent",
     "name": "收复 EMA12",
     "n_combos": 235,
-    "edge": 0.088,
+    "edge": 0.087,
     "consistent": 0.064,
     "win": 0.382,
     "tag": "中"
@@ -2374,8 +2374,8 @@
     "role": "ent",
     "name": "扫前低后收回",
     "n_combos": 149,
-    "edge": 0.078,
-    "consistent": 0.054,
+    "edge": 0.077,
+    "consistent": 0.047,
     "win": 0.412,
     "tag": "中"
    },
@@ -2384,7 +2384,7 @@
     "name": "ATR 分档",
     "n_combos": 262,
     "edge": 0.275,
-    "consistent": 0.115,
+    "consistent": 0.111,
     "win": 0.398,
     "tag": "中"
    },
@@ -2392,7 +2392,7 @@
     "role": "stop",
     "name": "近 10 根最低点下方",
     "n_combos": 262,
-    "edge": 0.279,
+    "edge": 0.278,
     "consistent": 0.103,
     "win": 0.407,
     "tag": "中"
@@ -2401,7 +2401,7 @@
     "role": "stop",
     "name": "超级趋势线",
     "n_combos": 259,
-    "edge": 0.155,
+    "edge": 0.154,
     "consistent": 0.077,
     "win": 0.404,
     "tag": "中"
@@ -2420,7 +2420,7 @@
     "name": "1R 出一半＋剩下移动止损",
     "n_combos": 257,
     "edge": 0.347,
-    "consistent": 0.128,
+    "consistent": 0.125,
     "win": 0.493,
     "tag": "中"
    },
@@ -2447,7 +2447,7 @@
     "name": "震荡过滤（ADX < 20 不做）",
     "n_combos": 353,
     "edge": 0.206,
-    "consistent": 0.102,
+    "consistent": 0.099,
     "win": 0.402,
     "tag": "中"
    }
@@ -2457,7 +2457,7 @@
     "role": "dir",
     "name": "不限方向",
     "n_combos": 83,
-    "edge": -0.306,
+    "edge": -0.305,
     "consistent": 0.133,
     "win": 0.384,
     "tag": "弱"
@@ -2466,7 +2466,7 @@
     "role": "dir",
     "name": "价格在 EMA200 上",
     "n_combos": 41,
-    "edge": -0.839,
+    "edge": -0.841,
     "consistent": 0.0,
     "win": 0.35,
     "tag": "弱"
@@ -2475,7 +2475,7 @@
     "role": "dir",
     "name": "EMA12 在 Vegas 隧道上",
     "n_combos": 36,
-    "edge": -0.614,
+    "edge": -0.616,
     "consistent": 0.0,
     "win": 0.356,
     "tag": "弱"
@@ -2484,7 +2484,7 @@
     "role": "dir",
     "name": "超级趋势多头",
     "n_combos": 27,
-    "edge": 0.225,
+    "edge": 0.223,
     "consistent": 0.037,
     "win": 0.355,
     "tag": "中"
@@ -2493,7 +2493,7 @@
     "role": "loc",
     "name": "不限位置",
     "n_combos": 162,
-    "edge": -0.487,
+    "edge": -0.488,
     "consistent": 0.031,
     "win": 0.362,
     "tag": "弱"
@@ -2502,7 +2502,7 @@
     "role": "loc",
     "name": "折价区（近 200 根区间中线下）",
     "n_combos": 25,
-    "edge": 0.121,
+    "edge": 0.125,
     "consistent": 0.28,
     "win": 0.399,
     "tag": "中"
@@ -2520,7 +2520,7 @@
     "role": "ent",
     "name": "超级趋势翻多",
     "n_combos": 8,
-    "edge": 2.723,
+    "edge": 2.722,
     "consistent": 0.25,
     "win": 0.376,
     "tag": "强"
@@ -2529,7 +2529,7 @@
     "role": "ent",
     "name": "收复 EMA12",
     "n_combos": 67,
-    "edge": -0.076,
+    "edge": -0.078,
     "consistent": 0.09,
     "win": 0.341,
     "tag": "弱"
@@ -2538,7 +2538,7 @@
     "role": "ent",
     "name": "扫前低后收回",
     "n_combos": 33,
-    "edge": -0.952,
+    "edge": -0.951,
     "consistent": 0.0,
     "win": 0.423,
     "tag": "弱"
@@ -2556,7 +2556,7 @@
     "role": "stop",
     "name": "近 10 根最低点下方",
     "n_combos": 66,
-    "edge": -0.487,
+    "edge": -0.489,
     "consistent": 0.061,
     "win": 0.37,
     "tag": "弱"
@@ -2565,7 +2565,7 @@
     "role": "stop",
     "name": "超级趋势线",
     "n_combos": 59,
-    "edge": -0.33,
+    "edge": -0.331,
     "consistent": 0.051,
     "win": 0.356,
     "tag": "弱"
@@ -2574,7 +2574,7 @@
     "role": "exit",
     "name": "固定 1.5R 全平",
     "n_combos": 51,
-    "edge": -1.462,
+    "edge": -1.463,
     "consistent": 0.0,
     "win": 0.356,
     "tag": "弱"
@@ -2583,7 +2583,7 @@
     "role": "exit",
     "name": "1R 出一半＋剩下移动止损",
     "n_combos": 55,
-    "edge": -0.525,
+    "edge": -0.526,
     "consistent": 0.055,
     "win": 0.442,
     "tag": "弱"
@@ -2592,7 +2592,7 @@
     "role": "exit",
     "name": "收盘跌破 EMA20 才走",
     "n_combos": 81,
-    "edge": 0.34,
+    "edge": 0.341,
     "consistent": 0.111,
     "win": 0.323,
     "tag": "中"
@@ -2617,6 +2617,4788 @@
    }
   }
  },
+ "pool": [
+  {
+   "key": "1H|vegas|none|st_flip|st|half|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 103,
+   "win": 0.583,
+   "avg_r": 0.221,
+   "avg_train": 0.187,
+   "avg_test": 0.296,
+   "n_test": 32,
+   "t": 2.17,
+   "pf": 1.49,
+   "by_regime": {
+    "up": {
+     "n": 29,
+     "win": 0.655,
+     "avg_r": 0.508
+    },
+    "range": {
+     "n": 74,
+     "win": 0.554,
+     "avg_r": 0.108
+    }
+   },
+   "edge": 0.732,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "vegas|st_flip",
+   "group_name": "隧道翻多组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|atr|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 167,
+   "win": 0.569,
+   "avg_r": 0.192,
+   "avg_train": 0.18,
+   "avg_test": 0.221,
+   "n_test": 47,
+   "t": 1.74,
+   "pf": 1.39,
+   "by_regime": {
+    "up": {
+     "n": 49,
+     "win": 0.551,
+     "avg_r": 0.302
+    },
+    "range": {
+     "n": 114,
+     "win": 0.588,
+     "avg_r": 0.177
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.75
+    }
+   },
+   "edge": 0.251,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|none|st_flip|swing|half|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 105,
+   "win": 0.562,
+   "avg_r": 0.181,
+   "avg_train": 0.177,
+   "avg_test": 0.188,
+   "n_test": 35,
+   "t": 1.74,
+   "pf": 1.38,
+   "by_regime": {
+    "up": {
+     "n": 29,
+     "win": 0.621,
+     "avg_r": 0.47
+    },
+    "range": {
+     "n": 76,
+     "win": 0.539,
+     "avg_r": 0.07
+    }
+   },
+   "edge": 0.668,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|st_flip",
+   "group_name": "隧道翻多组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|swing|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 228,
+   "win": 0.202,
+   "avg_r": 0.218,
+   "avg_train": 0.162,
+   "avg_test": 0.349,
+   "n_test": 69,
+   "t": 1.23,
+   "pf": 1.49,
+   "by_regime": {
+    "up": {
+     "n": 49,
+     "win": 0.224,
+     "avg_r": 0.968
+    },
+    "range": {
+     "n": 173,
+     "win": 0.202,
+     "avg_r": 0.037
+    },
+    "down": {
+     "n": 6,
+     "win": 0.0,
+     "avg_r": -0.674
+    }
+   },
+   "edge": 0.178,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|st|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 144,
+   "win": 0.583,
+   "avg_r": 0.231,
+   "avg_train": 0.145,
+   "avg_test": 0.44,
+   "n_test": 42,
+   "t": 1.94,
+   "pf": 1.49,
+   "by_regime": {
+    "up": {
+     "n": 43,
+     "win": 0.535,
+     "avg_r": 0.355
+    },
+    "range": {
+     "n": 97,
+     "win": 0.619,
+     "avg_r": 0.215
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.719
+    }
+   },
+   "edge": 0.34,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|swing|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 126,
+   "win": 0.167,
+   "avg_r": 0.31,
+   "avg_train": 0.121,
+   "avg_test": 0.717,
+   "n_test": 40,
+   "t": 0.39,
+   "pf": 1.67,
+   "by_regime": {
+    "up": {
+     "n": 51,
+     "win": 0.235,
+     "avg_r": 0.949
+    },
+    "range": {
+     "n": 69,
+     "win": 0.13,
+     "avg_r": -0.077
+    },
+    "down": {
+     "n": 6,
+     "win": 0.0,
+     "avg_r": -0.674
+    }
+   },
+   "edge": 0.084,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|ema200|vnode|ema12|swing|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 267,
+   "win": 0.21,
+   "avg_r": 0.174,
+   "avg_train": 0.107,
+   "avg_test": 0.321,
+   "n_test": 83,
+   "t": 0.99,
+   "pf": 1.39,
+   "by_regime": {
+    "up": {
+     "n": 51,
+     "win": 0.216,
+     "avg_r": 0.918
+    },
+    "range": {
+     "n": 202,
+     "win": 0.208,
+     "avg_r": -0.009
+    },
+    "down": {
+     "n": 14,
+     "win": 0.214,
+     "avg_r": 0.093
+    }
+   },
+   "edge": 0.127,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|ema12",
+   "group_name": "长趋势收复组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|swing|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 154,
+   "win": 0.532,
+   "avg_r": 0.187,
+   "avg_train": 0.101,
+   "avg_test": 0.381,
+   "n_test": 47,
+   "t": 1.36,
+   "pf": 1.36,
+   "by_regime": {
+    "up": {
+     "n": 43,
+     "win": 0.512,
+     "avg_r": 0.519
+    },
+    "range": {
+     "n": 107,
+     "win": 0.551,
+     "avg_r": 0.087
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.72
+    }
+   },
+   "edge": 0.234,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|st|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 228,
+   "win": 0.202,
+   "avg_r": 0.134,
+   "avg_train": 0.096,
+   "avg_test": 0.222,
+   "n_test": 69,
+   "t": 1.16,
+   "pf": 1.32,
+   "by_regime": {
+    "up": {
+     "n": 49,
+     "win": 0.204,
+     "avg_r": 0.652
+    },
+    "range": {
+     "n": 173,
+     "win": 0.208,
+     "avg_r": 0.015
+    },
+    "down": {
+     "n": 6,
+     "win": 0.0,
+     "avg_r": -0.673
+    }
+   },
+   "edge": 0.168,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|ema200|vnode|ema12|atr|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 194,
+   "win": 0.552,
+   "avg_r": 0.121,
+   "avg_train": 0.095,
+   "avg_test": 0.183,
+   "n_test": 58,
+   "t": 1.28,
+   "pf": 1.24,
+   "by_regime": {
+    "up": {
+     "n": 50,
+     "win": 0.54,
+     "avg_r": 0.282
+    },
+    "range": {
+     "n": 133,
+     "win": 0.564,
+     "avg_r": 0.094
+    },
+    "down": {
+     "n": 11,
+     "win": 0.455,
+     "avg_r": -0.276
+    }
+   },
+   "edge": 0.171,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|ema12",
+   "group_name": "长趋势收复组"
+  },
+  {
+   "key": "1H|adx|vnode|ema12|swing|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "adx",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 62,
+   "win": 0.194,
+   "avg_r": 0.639,
+   "avg_train": 0.08,
+   "avg_test": 2.244,
+   "n_test": 16,
+   "t": 0.42,
+   "pf": 2.23,
+   "by_regime": {
+    "up": {
+     "n": 55,
+     "win": 0.218,
+     "avg_r": 0.774
+    },
+    "down": {
+     "n": 4,
+     "win": 0.0,
+     "avg_r": -0.314
+    },
+    "range": {
+     "n": 3,
+     "win": 0.0,
+     "avg_r": -0.577
+    }
+   },
+   "edge": 0.152,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|ema12",
+   "group_name": "强趋势收复组"
+  },
+  {
+   "key": "1H|adx|vnode|ema12|swing|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "adx",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 62,
+   "win": 0.194,
+   "avg_r": 0.639,
+   "avg_train": 0.08,
+   "avg_test": 2.244,
+   "n_test": 16,
+   "t": 0.42,
+   "pf": 2.23,
+   "by_regime": {
+    "up": {
+     "n": 55,
+     "win": 0.218,
+     "avg_r": 0.774
+    },
+    "down": {
+     "n": 4,
+     "win": 0.0,
+     "avg_r": -0.314
+    },
+    "range": {
+     "n": 3,
+     "win": 0.0,
+     "avg_r": -0.577
+    }
+   },
+   "edge": 0.152,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|ema12",
+   "group_name": "强趋势收复组"
+  },
+  {
+   "key": "1H|ema200|vnode|ema12|st|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 162,
+   "win": 0.574,
+   "avg_r": 0.162,
+   "avg_train": 0.075,
+   "avg_test": 0.365,
+   "n_test": 49,
+   "t": 1.77,
+   "pf": 1.34,
+   "by_regime": {
+    "up": {
+     "n": 44,
+     "win": 0.523,
+     "avg_r": 0.327
+    },
+    "range": {
+     "n": 110,
+     "win": 0.6,
+     "avg_r": 0.116
+    },
+    "down": {
+     "n": 8,
+     "win": 0.5,
+     "avg_r": -0.108
+    }
+   },
+   "edge": 0.297,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "ema200|ema12",
+   "group_name": "长趋势收复组"
+  },
+  {
+   "key": "1H|vegas|vnode|st_flip|atr|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 32,
+   "win": 0.562,
+   "avg_r": 0.568,
+   "avg_train": 0.07,
+   "avg_test": 1.294,
+   "n_test": 13,
+   "t": 1.17,
+   "pf": 2.09,
+   "by_regime": {
+    "up": {
+     "n": 3,
+     "win": 0.667,
+     "avg_r": 4.587
+    },
+    "range": {
+     "n": 29,
+     "win": 0.552,
+     "avg_r": 0.152
+    }
+   },
+   "edge": 0.602,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|st_flip",
+   "group_name": "隧道翻多组"
+  },
+  {
+   "key": "1H|ema200|vnode|ema12|swing|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 151,
+   "win": 0.179,
+   "avg_r": 0.252,
+   "avg_train": 0.069,
+   "avg_test": 0.601,
+   "n_test": 52,
+   "t": 0.1,
+   "pf": 1.56,
+   "by_regime": {
+    "up": {
+     "n": 53,
+     "win": 0.226,
+     "avg_r": 0.902
+    },
+    "range": {
+     "n": 84,
+     "win": 0.143,
+     "avg_r": -0.131
+    },
+    "down": {
+     "n": 14,
+     "win": 0.214,
+     "avg_r": 0.093
+    }
+   },
+   "edge": 0.019,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|ema12",
+   "group_name": "长趋势收复组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|atr|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 230,
+   "win": 0.204,
+   "avg_r": 0.096,
+   "avg_train": 0.053,
+   "avg_test": 0.198,
+   "n_test": 69,
+   "t": 1.13,
+   "pf": 1.17,
+   "by_regime": {
+    "up": {
+     "n": 50,
+     "win": 0.22,
+     "avg_r": 0.662
+    },
+    "range": {
+     "n": 174,
+     "win": 0.207,
+     "avg_r": -0.033
+    },
+    "down": {
+     "n": 6,
+     "win": 0.0,
+     "avg_r": -0.852
+    }
+   },
+   "edge": 0.161,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|st|half|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 98,
+   "win": 0.561,
+   "avg_r": 0.218,
+   "avg_train": 0.051,
+   "avg_test": 0.597,
+   "n_test": 30,
+   "t": 1.23,
+   "pf": 1.44,
+   "by_regime": {
+    "up": {
+     "n": 45,
+     "win": 0.511,
+     "avg_r": 0.288
+    },
+    "range": {
+     "n": 49,
+     "win": 0.633,
+     "avg_r": 0.231
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.719
+    }
+   },
+   "edge": 0.271,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|st|r15|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 132,
+   "win": 0.477,
+   "avg_r": 0.05,
+   "avg_train": 0.05,
+   "avg_test": 0.05,
+   "n_test": 39,
+   "t": 1.33,
+   "pf": 1.08,
+   "by_regime": {
+    "up": {
+     "n": 44,
+     "win": 0.455,
+     "avg_r": -0.015
+    },
+    "range": {
+     "n": 85,
+     "win": 0.506,
+     "avg_r": 0.124
+    },
+    "down": {
+     "n": 3,
+     "win": 0.0,
+     "avg_r": -1.09
+    }
+   },
+   "edge": 0.237,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|swing|half|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 103,
+   "win": 0.515,
+   "avg_r": 0.218,
+   "avg_train": 0.049,
+   "avg_test": 0.594,
+   "n_test": 32,
+   "t": 0.99,
+   "pf": 1.41,
+   "by_regime": {
+    "up": {
+     "n": 45,
+     "win": 0.489,
+     "avg_r": 0.442
+    },
+    "range": {
+     "n": 54,
+     "win": 0.556,
+     "avg_r": 0.101
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.72
+    }
+   },
+   "edge": 0.218,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|discount|ema12|atr|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "discount",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 90,
+   "win": 0.211,
+   "avg_r": 0.096,
+   "avg_train": 0.131,
+   "avg_test": 0.046,
+   "n_test": 37,
+   "t": 0.82,
+   "pf": 1.17,
+   "by_regime": {
+    "range": {
+     "n": 66,
+     "win": 0.197,
+     "avg_r": 0.202
+    },
+    "up": {
+     "n": 19,
+     "win": 0.211,
+     "avg_r": -0.555
+    },
+    "down": {
+     "n": 5,
+     "win": 0.4,
+     "avg_r": 1.176
+    }
+   },
+   "edge": 0.156,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|ema200|vnode|ema12|st|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 267,
+   "win": 0.21,
+   "avg_r": 0.092,
+   "avg_train": 0.045,
+   "avg_test": 0.196,
+   "n_test": 83,
+   "t": 0.94,
+   "pf": 1.22,
+   "by_regime": {
+    "up": {
+     "n": 51,
+     "win": 0.196,
+     "avg_r": 0.595
+    },
+    "range": {
+     "n": 202,
+     "win": 0.213,
+     "avg_r": -0.024
+    },
+    "down": {
+     "n": 14,
+     "win": 0.214,
+     "avg_r": -0.058
+    }
+   },
+   "edge": 0.121,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|ema12",
+   "group_name": "长趋势收复组"
+  },
+  {
+   "key": "1H|vegas|none|st_flip|st|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 221,
+   "win": 0.534,
+   "avg_r": 0.053,
+   "avg_train": 0.057,
+   "avg_test": 0.043,
+   "n_test": 74,
+   "t": 1.61,
+   "pf": 1.1,
+   "by_regime": {
+    "range": {
+     "n": 192,
+     "win": 0.516,
+     "avg_r": -0.016
+    },
+    "up": {
+     "n": 29,
+     "win": 0.655,
+     "avg_r": 0.508
+    }
+   },
+   "edge": 0.318,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|st_flip",
+   "group_name": "隧道翻多组"
+  },
+  {
+   "key": "1H|vegas|none|st_flip|swing|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 210,
+   "win": 0.533,
+   "avg_r": 0.052,
+   "avg_train": 0.039,
+   "avg_test": 0.078,
+   "n_test": 73,
+   "t": 1.52,
+   "pf": 1.1,
+   "by_regime": {
+    "range": {
+     "n": 182,
+     "win": 0.516,
+     "avg_r": -0.02
+    },
+    "up": {
+     "n": 28,
+     "win": 0.643,
+     "avg_r": 0.524
+    }
+   },
+   "edge": 0.35,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|st_flip",
+   "group_name": "隧道翻多组"
+  },
+  {
+   "key": "1H|ema200|none|st_flip|atr|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 212,
+   "win": 0.316,
+   "avg_r": 0.095,
+   "avg_train": 0.038,
+   "avg_test": 0.219,
+   "n_test": 67,
+   "t": 1.11,
+   "pf": 1.18,
+   "by_regime": {
+    "up": {
+     "n": 33,
+     "win": 0.455,
+     "avg_r": 0.96
+    },
+    "range": {
+     "n": 175,
+     "win": 0.291,
+     "avg_r": -0.05
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.68
+    }
+   },
+   "edge": 0.207,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|st_flip",
+   "group_name": "长趋势翻多组"
+  },
+  {
+   "key": "1H|ema200|none|st_flip|st|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 213,
+   "win": 0.315,
+   "avg_r": 0.08,
+   "avg_train": 0.034,
+   "avg_test": 0.179,
+   "n_test": 67,
+   "t": 0.84,
+   "pf": 1.23,
+   "by_regime": {
+    "up": {
+     "n": 33,
+     "win": 0.455,
+     "avg_r": 0.725
+    },
+    "range": {
+     "n": 176,
+     "win": 0.29,
+     "avg_r": -0.032
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.351
+    }
+   },
+   "edge": 0.159,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|st_flip",
+   "group_name": "长趋势翻多组"
+  },
+  {
+   "key": "1H|vegas|none|st_flip|atr|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 116,
+   "win": 0.328,
+   "avg_r": 0.202,
+   "avg_train": 0.033,
+   "avg_test": 0.577,
+   "n_test": 36,
+   "t": 1.47,
+   "pf": 1.4,
+   "by_regime": {
+    "up": {
+     "n": 31,
+     "win": 0.484,
+     "avg_r": 1.069
+    },
+    "range": {
+     "n": 85,
+     "win": 0.271,
+     "avg_r": -0.114
+    }
+   },
+   "edge": 0.397,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|st_flip",
+   "group_name": "隧道翻多组"
+  },
+  {
+   "key": "1H|ema200|none|st_flip|swing|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 213,
+   "win": 0.315,
+   "avg_r": 0.07,
+   "avg_train": 0.029,
+   "avg_test": 0.159,
+   "n_test": 67,
+   "t": 0.8,
+   "pf": 1.22,
+   "by_regime": {
+    "up": {
+     "n": 33,
+     "win": 0.455,
+     "avg_r": 0.648
+    },
+    "range": {
+     "n": 176,
+     "win": 0.29,
+     "avg_r": -0.028
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.387
+    }
+   },
+   "edge": 0.151,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|st_flip",
+   "group_name": "长趋势翻多组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|atr|half|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 107,
+   "win": 0.533,
+   "avg_r": 0.133,
+   "avg_train": 0.025,
+   "avg_test": 0.396,
+   "n_test": 31,
+   "t": 0.79,
+   "pf": 1.24,
+   "by_regime": {
+    "up": {
+     "n": 50,
+     "win": 0.54,
+     "avg_r": 0.271
+    },
+    "range": {
+     "n": 53,
+     "win": 0.547,
+     "avg_r": 0.069
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.75
+    }
+   },
+   "edge": 0.149,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|atr|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 127,
+   "win": 0.173,
+   "avg_r": 0.152,
+   "avg_train": 0.02,
+   "avg_test": 0.439,
+   "n_test": 40,
+   "t": 0.4,
+   "pf": 1.27,
+   "by_regime": {
+    "up": {
+     "n": 52,
+     "win": 0.231,
+     "avg_r": 0.651
+    },
+    "range": {
+     "n": 69,
+     "win": 0.145,
+     "avg_r": -0.136
+    },
+    "down": {
+     "n": 6,
+     "win": 0.0,
+     "avg_r": -0.852
+    }
+   },
+   "edge": 0.086,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|vegas|vnode|ema12|st|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 126,
+   "win": 0.167,
+   "avg_r": 0.187,
+   "avg_train": 0.018,
+   "avg_test": 0.549,
+   "n_test": 40,
+   "t": 0.39,
+   "pf": 1.42,
+   "by_regime": {
+    "up": {
+     "n": 51,
+     "win": 0.216,
+     "avg_r": 0.639
+    },
+    "range": {
+     "n": 69,
+     "win": 0.145,
+     "avg_r": -0.073
+    },
+    "down": {
+     "n": 6,
+     "win": 0.0,
+     "avg_r": -0.673
+    }
+   },
+   "edge": 0.083,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "1H|ema200|vnode|ema12|atr|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 269,
+   "win": 0.212,
+   "avg_r": 0.084,
+   "avg_train": 0.017,
+   "avg_test": 0.236,
+   "n_test": 83,
+   "t": 0.88,
+   "pf": 1.16,
+   "by_regime": {
+    "up": {
+     "n": 52,
+     "win": 0.212,
+     "avg_r": 0.613
+    },
+    "range": {
+     "n": 203,
+     "win": 0.212,
+     "avg_r": -0.063
+    },
+    "down": {
+     "n": 14,
+     "win": 0.214,
+     "avg_r": 0.263
+    }
+   },
+   "edge": 0.112,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|ema12",
+   "group_name": "长趋势收复组"
+  },
+  {
+   "key": "1H|ema200|vnode|ema12|swing|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 170,
+   "win": 0.518,
+   "avg_r": 0.106,
+   "avg_train": 0.017,
+   "avg_test": 0.289,
+   "n_test": 56,
+   "t": 0.8,
+   "pf": 1.2,
+   "by_regime": {
+    "up": {
+     "n": 44,
+     "win": 0.5,
+     "avg_r": 0.48
+    },
+    "range": {
+     "n": 118,
+     "win": 0.525,
+     "avg_r": -0.024
+    },
+    "down": {
+     "n": 8,
+     "win": 0.5,
+     "avg_r": -0.027
+    }
+   },
+   "edge": 0.132,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|ema12",
+   "group_name": "长趋势收复组"
+  },
+  {
+   "key": "1H|vegas|none|st_flip|swing|trail|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 116,
+   "win": 0.328,
+   "avg_r": 0.137,
+   "avg_train": 0.017,
+   "avg_test": 0.404,
+   "n_test": 36,
+   "t": 1.34,
+   "pf": 1.45,
+   "by_regime": {
+    "up": {
+     "n": 31,
+     "win": 0.484,
+     "avg_r": 0.718
+    },
+    "range": {
+     "n": 85,
+     "win": 0.271,
+     "avg_r": -0.075
+    }
+   },
+   "edge": 0.365,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|st_flip",
+   "group_name": "隧道翻多组"
+  },
+  {
+   "key": "1H|ema200|none|st_flip|st|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 404,
+   "win": 0.304,
+   "avg_r": 0.024,
+   "avg_train": 0.029,
+   "avg_test": 0.013,
+   "n_test": 136,
+   "t": 0.78,
+   "pf": 1.07,
+   "by_regime": {
+    "range": {
+     "n": 367,
+     "win": 0.292,
+     "avg_r": -0.035
+    },
+    "up": {
+     "n": 33,
+     "win": 0.455,
+     "avg_r": 0.725
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.351
+    }
+   },
+   "edge": 0.094,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|st_flip",
+   "group_name": "长趋势翻多组"
+  },
+  {
+   "key": "1H|none|vnode|st_flip|atr|r15|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "none",
+    "loc": "vnode",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 114,
+   "win": 0.465,
+   "avg_r": 0.015,
+   "avg_train": 0.016,
+   "avg_test": 0.012,
+   "n_test": 39,
+   "t": 0.65,
+   "pf": 1.02,
+   "by_regime": {
+    "range": {
+     "n": 95,
+     "win": 0.453,
+     "avg_r": -0.012
+    },
+    "down": {
+     "n": 15,
+     "win": 0.533,
+     "avg_r": 0.15
+    },
+    "up": {
+     "n": 4,
+     "win": 0.5,
+     "avg_r": 0.147
+    }
+   },
+   "edge": 0.146,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "1H|st|vnode|st_flip|atr|r15|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "st",
+    "loc": "vnode",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 114,
+   "win": 0.465,
+   "avg_r": 0.015,
+   "avg_train": 0.016,
+   "avg_test": 0.012,
+   "n_test": 39,
+   "t": 0.65,
+   "pf": 1.02,
+   "by_regime": {
+    "range": {
+     "n": 95,
+     "win": 0.453,
+     "avg_r": -0.012
+    },
+    "down": {
+     "n": 15,
+     "win": 0.533,
+     "avg_r": 0.15
+    },
+    "up": {
+     "n": 4,
+     "win": 0.5,
+     "avg_r": 0.147
+    }
+   },
+   "edge": 0.146,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "1H|ema200|vnode|ema12|st|half|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 111,
+   "win": 0.559,
+   "avg_r": 0.142,
+   "avg_train": 0.012,
+   "avg_test": 0.413,
+   "n_test": 36,
+   "t": 1.12,
+   "pf": 1.29,
+   "by_regime": {
+    "up": {
+     "n": 46,
+     "win": 0.5,
+     "avg_r": 0.262
+    },
+    "range": {
+     "n": 57,
+     "win": 0.614,
+     "avg_r": 0.08
+    },
+    "down": {
+     "n": 8,
+     "win": 0.5,
+     "avg_r": -0.108
+    }
+   },
+   "edge": 0.232,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|ema12",
+   "group_name": "长趋势收复组"
+  },
+  {
+   "key": "1H|ema200|vnode|st_flip|swing|half|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 52,
+   "win": 0.5,
+   "avg_r": 0.132,
+   "avg_train": 0.01,
+   "avg_test": 0.406,
+   "n_test": 16,
+   "t": 1.23,
+   "pf": 1.24,
+   "by_regime": {
+    "range": {
+     "n": 47,
+     "win": 0.468,
+     "avg_r": -0.077
+    },
+    "up": {
+     "n": 4,
+     "win": 0.75,
+     "avg_r": 2.487
+    },
+    "down": {
+     "n": 1,
+     "win": 1.0,
+     "avg_r": 0.527
+    }
+   },
+   "edge": 0.621,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|st_flip",
+   "group_name": "长趋势翻多组"
+  },
+  {
+   "key": "1H|ema200|none|st_flip|swing|trail|none",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 404,
+   "win": 0.304,
+   "avg_r": 0.02,
+   "avg_train": 0.025,
+   "avg_test": 0.009,
+   "n_test": 136,
+   "t": 0.73,
+   "pf": 1.06,
+   "by_regime": {
+    "range": {
+     "n": 367,
+     "win": 0.292,
+     "avg_r": -0.032
+    },
+    "up": {
+     "n": 33,
+     "win": 0.455,
+     "avg_r": 0.648
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.387
+    }
+   },
+   "edge": 0.088,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|st_flip",
+   "group_name": "长趋势翻多组"
+  },
+  {
+   "key": "1H|ema200|vnode|ema12|atr|half|adx20",
+   "tf": "1H",
+   "mods": {
+    "dir": "ema200",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 126,
+   "win": 0.54,
+   "avg_r": 0.089,
+   "avg_train": 0.002,
+   "avg_test": 0.278,
+   "n_test": 40,
+   "t": 0.65,
+   "pf": 1.16,
+   "by_regime": {
+    "up": {
+     "n": 51,
+     "win": 0.529,
+     "avg_r": 0.252
+    },
+    "range": {
+     "n": 64,
+     "win": 0.562,
+     "avg_r": 0.023
+    },
+    "down": {
+     "n": 11,
+     "win": 0.455,
+     "avg_r": -0.276
+    }
+   },
+   "edge": 0.11,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "ema200|ema12",
+   "group_name": "长趋势收复组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|atr|trail|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 69,
+   "win": 0.319,
+   "avg_r": 1.004,
+   "avg_train": 0.619,
+   "avg_test": 1.724,
+   "n_test": 24,
+   "t": 1.15,
+   "pf": 3.53,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 2.66
+    },
+    "range": {
+     "n": 52,
+     "win": 0.346,
+     "avg_r": 0.462
+    }
+   },
+   "edge": 1.026,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|atr|trail|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 69,
+   "win": 0.319,
+   "avg_r": 1.004,
+   "avg_train": 0.619,
+   "avg_test": 1.724,
+   "n_test": 24,
+   "t": 1.15,
+   "pf": 3.53,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 2.66
+    },
+    "range": {
+     "n": 52,
+     "win": 0.346,
+     "avg_r": 0.462
+    }
+   },
+   "edge": 1.026,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|atr|trail|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 31,
+   "win": 0.355,
+   "avg_r": 1.887,
+   "avg_train": 0.596,
+   "avg_test": 4.236,
+   "n_test": 11,
+   "t": 1.37,
+   "pf": 6.14,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.36,
+     "avg_r": 0.376
+    },
+    "down": {
+     "n": 6,
+     "win": 0.333,
+     "avg_r": 8.186
+    }
+   },
+   "edge": 2.36,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|atr|trail|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 31,
+   "win": 0.355,
+   "avg_r": 1.887,
+   "avg_train": 0.596,
+   "avg_test": 4.236,
+   "n_test": 11,
+   "t": 1.37,
+   "pf": 6.14,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.36,
+     "avg_r": 0.376
+    },
+    "down": {
+     "n": 6,
+     "win": 0.333,
+     "avg_r": 8.186
+    }
+   },
+   "edge": 2.36,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|atr|trail|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 98,
+   "win": 0.296,
+   "avg_r": 0.738,
+   "avg_train": 0.531,
+   "avg_test": 1.165,
+   "n_test": 32,
+   "t": 1.08,
+   "pf": 2.67,
+   "by_regime": {
+    "range": {
+     "n": 81,
+     "win": 0.309,
+     "avg_r": 0.335
+    },
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 2.66
+    }
+   },
+   "edge": 0.745,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|atr|trail|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 98,
+   "win": 0.296,
+   "avg_r": 0.738,
+   "avg_train": 0.531,
+   "avg_test": 1.165,
+   "n_test": 32,
+   "t": 1.08,
+   "pf": 2.67,
+   "by_regime": {
+    "range": {
+     "n": 81,
+     "win": 0.309,
+     "avg_r": 0.335
+    },
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 2.66
+    }
+   },
+   "edge": 0.745,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|st|trail|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 69,
+   "win": 0.319,
+   "avg_r": 0.553,
+   "avg_train": 0.515,
+   "avg_test": 0.626,
+   "n_test": 24,
+   "t": 1.17,
+   "pf": 3.09,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 1.228
+    },
+    "range": {
+     "n": 52,
+     "win": 0.346,
+     "avg_r": 0.333
+    }
+   },
+   "edge": 1.042,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|st|trail|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 69,
+   "win": 0.319,
+   "avg_r": 0.553,
+   "avg_train": 0.515,
+   "avg_test": 0.626,
+   "n_test": 24,
+   "t": 1.17,
+   "pf": 3.09,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 1.228
+    },
+    "range": {
+     "n": 52,
+     "win": 0.346,
+     "avg_r": 0.333
+    }
+   },
+   "edge": 1.042,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|atr|half|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 31,
+   "win": 0.613,
+   "avg_r": 1.084,
+   "avg_train": 0.512,
+   "avg_test": 2.125,
+   "n_test": 11,
+   "t": 1.68,
+   "pf": 3.7,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.6,
+     "avg_r": 0.292
+    },
+    "down": {
+     "n": 6,
+     "win": 0.667,
+     "avg_r": 4.385
+    }
+   },
+   "edge": 2.069,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|atr|half|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 31,
+   "win": 0.613,
+   "avg_r": 1.084,
+   "avg_train": 0.512,
+   "avg_test": 2.125,
+   "n_test": 11,
+   "t": 1.68,
+   "pf": 3.7,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.6,
+     "avg_r": 0.292
+    },
+    "down": {
+     "n": 6,
+     "win": 0.667,
+     "avg_r": 4.385
+    }
+   },
+   "edge": 2.069,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|st|trail|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 31,
+   "win": 0.355,
+   "avg_r": 0.937,
+   "avg_train": 0.511,
+   "avg_test": 1.714,
+   "n_test": 11,
+   "t": 1.41,
+   "pf": 4.63,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.36,
+     "avg_r": 0.233
+    },
+    "down": {
+     "n": 6,
+     "win": 0.333,
+     "avg_r": 3.871
+    }
+   },
+   "edge": 2.418,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|st|trail|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 31,
+   "win": 0.355,
+   "avg_r": 0.937,
+   "avg_train": 0.511,
+   "avg_test": 1.714,
+   "n_test": 11,
+   "t": 1.41,
+   "pf": 4.63,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.36,
+     "avg_r": 0.233
+    },
+    "down": {
+     "n": 6,
+     "win": 0.333,
+     "avg_r": 3.871
+    }
+   },
+   "edge": 2.418,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|swing|trail|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 69,
+   "win": 0.319,
+   "avg_r": 0.515,
+   "avg_train": 0.504,
+   "avg_test": 0.536,
+   "n_test": 24,
+   "t": 1.19,
+   "pf": 3.16,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 1.069
+    },
+    "range": {
+     "n": 52,
+     "win": 0.346,
+     "avg_r": 0.334
+    }
+   },
+   "edge": 1.053,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|swing|trail|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 69,
+   "win": 0.319,
+   "avg_r": 0.515,
+   "avg_train": 0.504,
+   "avg_test": 0.536,
+   "n_test": 24,
+   "t": 1.19,
+   "pf": 3.16,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 1.069
+    },
+    "range": {
+     "n": 52,
+     "win": 0.346,
+     "avg_r": 0.334
+    }
+   },
+   "edge": 1.053,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|st|vnode|ema12|swing|r15|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "vnode",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 30,
+   "win": 0.633,
+   "avg_r": 0.489,
+   "avg_train": 0.489,
+   "avg_test": 0.488,
+   "n_test": 9,
+   "t": 1.62,
+   "pf": 2.28,
+   "by_regime": {
+    "range": {
+     "n": 21,
+     "win": 0.81,
+     "avg_r": 0.983
+    },
+    "down": {
+     "n": 4,
+     "win": 0.25,
+     "avg_r": -0.516
+    },
+    "up": {
+     "n": 5,
+     "win": 0.2,
+     "avg_r": -0.781
+    }
+   },
+   "edge": 1.154,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|ema12",
+   "group_name": "超级趋势收复组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|swing|trail|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 31,
+   "win": 0.355,
+   "avg_r": 0.821,
+   "avg_train": 0.466,
+   "avg_test": 1.467,
+   "n_test": 11,
+   "t": 1.42,
+   "pf": 4.47,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.36,
+     "avg_r": 0.22
+    },
+    "down": {
+     "n": 6,
+     "win": 0.333,
+     "avg_r": 3.327
+    }
+   },
+   "edge": 2.429,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|swing|trail|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 31,
+   "win": 0.355,
+   "avg_r": 0.821,
+   "avg_train": 0.466,
+   "avg_test": 1.467,
+   "n_test": 11,
+   "t": 1.42,
+   "pf": 4.47,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.36,
+     "avg_r": 0.22
+    },
+    "down": {
+     "n": 6,
+     "win": 0.333,
+     "avg_r": 3.327
+    }
+   },
+   "edge": 2.429,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|vegas|tunnel|ema12|st|half|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "tunnel",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 34,
+   "win": 0.706,
+   "avg_r": 0.477,
+   "avg_train": 0.433,
+   "avg_test": 0.549,
+   "n_test": 13,
+   "t": 2.09,
+   "pf": 2.53,
+   "by_regime": {
+    "range": {
+     "n": 24,
+     "win": 0.875,
+     "avg_r": 0.892
+    },
+    "down": {
+     "n": 5,
+     "win": 0.2,
+     "avg_r": -0.717
+    },
+    "up": {
+     "n": 5,
+     "win": 0.4,
+     "avg_r": -0.321
+    }
+   },
+   "edge": 1.54,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|st|trail|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 98,
+   "win": 0.296,
+   "avg_r": 0.407,
+   "avg_train": 0.412,
+   "avg_test": 0.396,
+   "n_test": 32,
+   "t": 1.06,
+   "pf": 2.37,
+   "by_regime": {
+    "range": {
+     "n": 81,
+     "win": 0.309,
+     "avg_r": 0.234
+    },
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 1.228
+    }
+   },
+   "edge": 0.734,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|st|trail|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 98,
+   "win": 0.296,
+   "avg_r": 0.407,
+   "avg_train": 0.412,
+   "avg_test": 0.396,
+   "n_test": 32,
+   "t": 1.06,
+   "pf": 2.37,
+   "by_regime": {
+    "range": {
+     "n": 81,
+     "win": 0.309,
+     "avg_r": 0.234
+    },
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 1.228
+    }
+   },
+   "edge": 0.734,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|vegas|tunnel|ema12|atr|half|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "tunnel",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 32,
+   "win": 0.688,
+   "avg_r": 0.445,
+   "avg_train": 0.385,
+   "avg_test": 0.559,
+   "n_test": 11,
+   "t": 2.33,
+   "pf": 2.32,
+   "by_regime": {
+    "range": {
+     "n": 22,
+     "win": 0.864,
+     "avg_r": 0.843
+    },
+    "down": {
+     "n": 5,
+     "win": 0.4,
+     "avg_r": -0.193
+    },
+    "up": {
+     "n": 5,
+     "win": 0.2,
+     "avg_r": -0.67
+    }
+   },
+   "edge": 1.716,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|atr|half|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 66,
+   "win": 0.545,
+   "avg_r": 0.552,
+   "avg_train": 0.371,
+   "avg_test": 0.914,
+   "n_test": 22,
+   "t": 1.07,
+   "pf": 2.16,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.529,
+     "avg_r": 1.366
+    },
+    "range": {
+     "n": 49,
+     "win": 0.551,
+     "avg_r": 0.27
+    }
+   },
+   "edge": 0.784,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|atr|half|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 66,
+   "win": 0.545,
+   "avg_r": 0.552,
+   "avg_train": 0.371,
+   "avg_test": 0.914,
+   "n_test": 22,
+   "t": 1.07,
+   "pf": 2.16,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.529,
+     "avg_r": 1.366
+    },
+    "range": {
+     "n": 49,
+     "win": 0.551,
+     "avg_r": 0.27
+    }
+   },
+   "edge": 0.784,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|swing|half|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 59,
+   "win": 0.542,
+   "avg_r": 0.368,
+   "avg_train": 0.369,
+   "avg_test": 0.366,
+   "n_test": 20,
+   "t": 1.51,
+   "pf": 1.88,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.647,
+     "avg_r": 0.821
+    },
+    "range": {
+     "n": 42,
+     "win": 0.5,
+     "avg_r": 0.185
+    }
+   },
+   "edge": 1.428,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|swing|half|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 59,
+   "win": 0.542,
+   "avg_r": 0.368,
+   "avg_train": 0.369,
+   "avg_test": 0.366,
+   "n_test": 20,
+   "t": 1.51,
+   "pf": 1.88,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.647,
+     "avg_r": 0.821
+    },
+    "range": {
+     "n": 42,
+     "win": 0.5,
+     "avg_r": 0.185
+    }
+   },
+   "edge": 1.428,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|vegas|tunnel|ema12|atr|r15|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "tunnel",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 32,
+   "win": 0.625,
+   "avg_r": 0.484,
+   "avg_train": 0.362,
+   "avg_test": 0.717,
+   "n_test": 11,
+   "t": 2.42,
+   "pf": 2.2,
+   "by_regime": {
+    "range": {
+     "n": 22,
+     "win": 0.818,
+     "avg_r": 0.968
+    },
+    "down": {
+     "n": 5,
+     "win": 0.2,
+     "avg_r": -0.552
+    },
+    "up": {
+     "n": 5,
+     "win": 0.2,
+     "avg_r": -0.611
+    }
+   },
+   "edge": 1.715,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|st|half|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 30,
+   "win": 0.5,
+   "avg_r": 0.457,
+   "avg_train": 0.362,
+   "avg_test": 0.647,
+   "n_test": 10,
+   "t": 1.11,
+   "pf": 1.92,
+   "by_regime": {
+    "range": {
+     "n": 24,
+     "win": 0.458,
+     "avg_r": 0.001
+    },
+    "down": {
+     "n": 6,
+     "win": 0.667,
+     "avg_r": 2.283
+    }
+   },
+   "edge": 1.715,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|adx|discount|st_flip|st|half|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 30,
+   "win": 0.5,
+   "avg_r": 0.457,
+   "avg_train": 0.362,
+   "avg_test": 0.647,
+   "n_test": 10,
+   "t": 1.11,
+   "pf": 1.92,
+   "by_regime": {
+    "range": {
+     "n": 24,
+     "win": 0.458,
+     "avg_r": 0.001
+    },
+    "down": {
+     "n": 6,
+     "win": 0.667,
+     "avg_r": 2.283
+    }
+   },
+   "edge": 1.715,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|swing|trail|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 98,
+   "win": 0.296,
+   "avg_r": 0.395,
+   "avg_train": 0.421,
+   "avg_test": 0.341,
+   "n_test": 32,
+   "t": 1.06,
+   "pf": 2.45,
+   "by_regime": {
+    "range": {
+     "n": 81,
+     "win": 0.309,
+     "avg_r": 0.253
+    },
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 1.069
+    }
+   },
+   "edge": 0.734,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|swing|trail|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 98,
+   "win": 0.296,
+   "avg_r": 0.395,
+   "avg_train": 0.421,
+   "avg_test": 0.341,
+   "n_test": 32,
+   "t": 1.06,
+   "pf": 2.45,
+   "by_regime": {
+    "range": {
+     "n": 81,
+     "win": 0.309,
+     "avg_r": 0.253
+    },
+    "down": {
+     "n": 17,
+     "win": 0.235,
+     "avg_r": 1.069
+    }
+   },
+   "edge": 0.734,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|st|half|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 62,
+   "win": 0.548,
+   "avg_r": 0.391,
+   "avg_train": 0.338,
+   "avg_test": 0.502,
+   "n_test": 20,
+   "t": 1.14,
+   "pf": 1.88,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.647,
+     "avg_r": 0.907
+    },
+    "range": {
+     "n": 45,
+     "win": 0.511,
+     "avg_r": 0.196
+    }
+   },
+   "edge": 1.072,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|st|half|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 62,
+   "win": 0.548,
+   "avg_r": 0.391,
+   "avg_train": 0.338,
+   "avg_test": 0.502,
+   "n_test": 20,
+   "t": 1.14,
+   "pf": 1.88,
+   "by_regime": {
+    "down": {
+     "n": 17,
+     "win": 0.647,
+     "avg_r": 0.907
+    },
+    "range": {
+     "n": 45,
+     "win": 0.511,
+     "avg_r": 0.196
+    }
+   },
+   "edge": 1.072,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|vegas|tunnel|ema12|st|r15|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "tunnel",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 32,
+   "win": 0.562,
+   "avg_r": 0.345,
+   "avg_train": 0.323,
+   "avg_test": 0.381,
+   "n_test": 12,
+   "t": 1.32,
+   "pf": 1.74,
+   "by_regime": {
+    "range": {
+     "n": 22,
+     "win": 0.727,
+     "avg_r": 0.758
+    },
+    "down": {
+     "n": 5,
+     "win": 0.0,
+     "avg_r": -1.05
+    },
+    "up": {
+     "n": 5,
+     "win": 0.4,
+     "avg_r": -0.081
+    }
+   },
+   "edge": 1.018,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "4H|none|discount|st_flip|atr|half|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 95,
+   "win": 0.516,
+   "avg_r": 0.382,
+   "avg_train": 0.322,
+   "avg_test": 0.512,
+   "n_test": 30,
+   "t": 0.89,
+   "pf": 1.75,
+   "by_regime": {
+    "range": {
+     "n": 78,
+     "win": 0.513,
+     "avg_r": 0.168
+    },
+    "down": {
+     "n": 17,
+     "win": 0.529,
+     "avg_r": 1.366
+    }
+   },
+   "edge": 0.498,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "4H|st|discount|st_flip|atr|half|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "discount",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 95,
+   "win": 0.516,
+   "avg_r": 0.382,
+   "avg_train": 0.322,
+   "avg_test": 0.512,
+   "n_test": 30,
+   "t": 0.89,
+   "pf": 1.75,
+   "by_regime": {
+    "range": {
+     "n": 78,
+     "win": 0.513,
+     "avg_r": 0.168
+    },
+    "down": {
+     "n": 17,
+     "win": 0.529,
+     "avg_r": 1.366
+    }
+   },
+   "edge": 0.498,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "4H|vegas|tunnel|ema12|swing|r15|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "tunnel",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 35,
+   "win": 0.571,
+   "avg_r": 0.368,
+   "avg_train": 0.312,
+   "avg_test": 0.462,
+   "n_test": 13,
+   "t": 1.5,
+   "pf": 1.81,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.72,
+     "avg_r": 0.743
+    },
+    "down": {
+     "n": 5,
+     "win": 0.0,
+     "avg_r": -1.048
+    },
+    "up": {
+     "n": 5,
+     "win": 0.4,
+     "avg_r": -0.09
+    }
+   },
+   "edge": 1.225,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "4H|vegas|tunnel|ema12|swing|half|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "vegas",
+    "loc": "tunnel",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 35,
+   "win": 0.686,
+   "avg_r": 0.418,
+   "avg_train": 0.302,
+   "avg_test": 0.613,
+   "n_test": 13,
+   "t": 1.72,
+   "pf": 2.27,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.8,
+     "avg_r": 0.728
+    },
+    "down": {
+     "n": 5,
+     "win": 0.4,
+     "avg_r": -0.415
+    },
+    "up": {
+     "n": 5,
+     "win": 0.4,
+     "avg_r": -0.3
+    }
+   },
+   "edge": 1.329,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "vegas|ema12",
+   "group_name": "隧道顺势回踩组"
+  },
+  {
+   "key": "4H|adx|none|st_flip|st|half|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 52,
+   "win": 0.519,
+   "avg_r": 0.301,
+   "avg_train": 0.302,
+   "avg_test": 0.299,
+   "n_test": 17,
+   "t": 1.27,
+   "pf": 1.63,
+   "by_regime": {
+    "range": {
+     "n": 38,
+     "win": 0.553,
+     "avg_r": 0.128
+    },
+    "up": {
+     "n": 8,
+     "win": 0.25,
+     "avg_r": -0.363
+    },
+    "down": {
+     "n": 6,
+     "win": 0.667,
+     "avg_r": 2.283
+    }
+   },
+   "edge": 1.314,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|adx|none|st_flip|st|half|adx20",
+   "tf": "4H",
+   "mods": {
+    "dir": "adx",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 52,
+   "win": 0.519,
+   "avg_r": 0.301,
+   "avg_train": 0.302,
+   "avg_test": 0.299,
+   "n_test": 17,
+   "t": 1.27,
+   "pf": 1.63,
+   "by_regime": {
+    "range": {
+     "n": 38,
+     "win": 0.553,
+     "avg_r": 0.128
+    },
+    "up": {
+     "n": 8,
+     "win": 0.25,
+     "avg_r": -0.363
+    },
+    "down": {
+     "n": 6,
+     "win": 0.667,
+     "avg_r": 2.283
+    }
+   },
+   "edge": 1.314,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "adx|st_flip",
+   "group_name": "强趋势翻多组"
+  },
+  {
+   "key": "4H|st|tunnel|ema12|swing|half|none",
+   "tf": "4H",
+   "mods": {
+    "dir": "st",
+    "loc": "tunnel",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 44,
+   "win": 0.568,
+   "avg_r": 0.314,
+   "avg_train": 0.336,
+   "avg_test": 0.268,
+   "n_test": 14,
+   "t": 0.71,
+   "pf": 1.69,
+   "by_regime": {
+    "range": {
+     "n": 35,
+     "win": 0.629,
+     "avg_r": 0.53
+    },
+    "up": {
+     "n": 9,
+     "win": 0.333,
+     "avg_r": -0.524
+    }
+   },
+   "edge": 0.45,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|ema12",
+   "group_name": "超级趋势收复组"
+  },
+  {
+   "key": "1D|st|none|stoch|swing|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 43,
+   "win": 0.279,
+   "avg_r": 0.55,
+   "avg_train": 0.588,
+   "avg_test": 0.452,
+   "n_test": 12,
+   "t": 0.74,
+   "pf": 2.25,
+   "by_regime": {
+    "up": {
+     "n": 20,
+     "win": 0.2,
+     "avg_r": 0.235
+    },
+    "range": {
+     "n": 22,
+     "win": 0.364,
+     "avg_r": 0.883
+    },
+    "down": {
+     "n": 1,
+     "win": 0.0,
+     "avg_r": -0.477
+    }
+   },
+   "edge": 1.131,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|stoch",
+   "group_name": "超级趋势回调组"
+  },
+  {
+   "key": "1D|st|none|stoch|swing|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 34,
+   "win": 0.559,
+   "avg_r": 0.385,
+   "avg_train": 0.396,
+   "avg_test": 0.36,
+   "n_test": 10,
+   "t": 0.47,
+   "pf": 1.84,
+   "by_regime": {
+    "up": {
+     "n": 18,
+     "win": 0.5,
+     "avg_r": 0.152
+    },
+    "range": {
+     "n": 16,
+     "win": 0.625,
+     "avg_r": 0.647
+    }
+   },
+   "edge": 0.621,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|stoch",
+   "group_name": "超级趋势回调组"
+  },
+  {
+   "key": "1D|none|none|st_flip|atr|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 30,
+   "win": 0.567,
+   "avg_r": 0.61,
+   "avg_train": 0.719,
+   "avg_test": 0.357,
+   "n_test": 9,
+   "t": 0.95,
+   "pf": 2.42,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.64,
+     "avg_r": 0.865
+    },
+    "down": {
+     "n": 5,
+     "win": 0.2,
+     "avg_r": -0.663
+    }
+   },
+   "edge": 1.964,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "1D|st|none|st_flip|atr|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 30,
+   "win": 0.567,
+   "avg_r": 0.61,
+   "avg_train": 0.719,
+   "avg_test": 0.357,
+   "n_test": 9,
+   "t": 0.95,
+   "pf": 2.42,
+   "by_regime": {
+    "range": {
+     "n": 25,
+     "win": 0.64,
+     "avg_r": 0.865
+    },
+    "down": {
+     "n": 5,
+     "win": 0.2,
+     "avg_r": -0.663
+    }
+   },
+   "edge": 1.964,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "1D|none|discount|ema12|st|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 51,
+   "win": 0.373,
+   "avg_r": 0.553,
+   "avg_train": 0.685,
+   "avg_test": 0.348,
+   "n_test": 20,
+   "t": 1.5,
+   "pf": 3.5,
+   "by_regime": {
+    "down": {
+     "n": 29,
+     "win": 0.31,
+     "avg_r": 0.043
+    },
+    "range": {
+     "n": 22,
+     "win": 0.455,
+     "avg_r": 1.225
+    }
+   },
+   "edge": 2.398,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "none|ema12",
+   "group_name": "收复短均线组"
+  },
+  {
+   "key": "1D|none|discount|ema12|swing|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 51,
+   "win": 0.373,
+   "avg_r": 0.573,
+   "avg_train": 0.722,
+   "avg_test": 0.342,
+   "n_test": 20,
+   "t": 1.51,
+   "pf": 3.66,
+   "by_regime": {
+    "down": {
+     "n": 29,
+     "win": 0.31,
+     "avg_r": 0.078
+    },
+    "range": {
+     "n": 22,
+     "win": 0.455,
+     "avg_r": 1.227
+    }
+   },
+   "edge": 2.405,
+   "tier": "candidate",
+   "prev_tier": null,
+   "group": "none|ema12",
+   "group_name": "收复短均线组"
+  },
+  {
+   "key": "1D|st|none|stoch|st|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 43,
+   "win": 0.279,
+   "avg_r": 0.392,
+   "avg_train": 0.42,
+   "avg_test": 0.318,
+   "n_test": 12,
+   "t": 0.61,
+   "pf": 1.79,
+   "by_regime": {
+    "up": {
+     "n": 20,
+     "win": 0.2,
+     "avg_r": -0.064
+    },
+    "range": {
+     "n": 22,
+     "win": 0.364,
+     "avg_r": 0.873
+    },
+    "down": {
+     "n": 1,
+     "win": 0.0,
+     "avg_r": -1.086
+    }
+   },
+   "edge": 0.954,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|stoch",
+   "group_name": "超级趋势回调组"
+  },
+  {
+   "key": "1D|st|none|stoch|atr|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 43,
+   "win": 0.279,
+   "avg_r": 0.55,
+   "avg_train": 0.648,
+   "avg_test": 0.297,
+   "n_test": 12,
+   "t": 0.76,
+   "pf": 2.1,
+   "by_regime": {
+    "up": {
+     "n": 20,
+     "win": 0.2,
+     "avg_r": 0.246
+    },
+    "range": {
+     "n": 22,
+     "win": 0.364,
+     "avg_r": 0.88
+    },
+    "down": {
+     "n": 1,
+     "win": 0.0,
+     "avg_r": -0.658
+    }
+   },
+   "edge": 1.16,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|stoch",
+   "group_name": "超级趋势回调组"
+  },
+  {
+   "key": "1D|none|discount|ema12|atr|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 51,
+   "win": 0.373,
+   "avg_r": 0.541,
+   "avg_train": 0.73,
+   "avg_test": 0.25,
+   "n_test": 20,
+   "t": 1.43,
+   "pf": 2.67,
+   "by_regime": {
+    "down": {
+     "n": 29,
+     "win": 0.31,
+     "avg_r": -0.06
+    },
+    "range": {
+     "n": 22,
+     "win": 0.455,
+     "avg_r": 1.335
+    }
+   },
+   "edge": 2.306,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|ema12",
+   "group_name": "收复短均线组"
+  },
+  {
+   "key": "1D|none|discount|stoch|st|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "stoch",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 53,
+   "win": 0.434,
+   "avg_r": 0.317,
+   "avg_train": 0.381,
+   "avg_test": 0.228,
+   "n_test": 22,
+   "t": 0.94,
+   "pf": 2.39,
+   "by_regime": {
+    "down": {
+     "n": 24,
+     "win": 0.5,
+     "avg_r": 0.073
+    },
+    "range": {
+     "n": 29,
+     "win": 0.379,
+     "avg_r": 0.519
+    }
+   },
+   "edge": 1.283,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|stoch",
+   "group_name": "超卖反弹组"
+  },
+  {
+   "key": "1D|st|none|stoch|atr|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 30,
+   "win": 0.5,
+   "avg_r": 0.452,
+   "avg_train": 0.532,
+   "avg_test": 0.189,
+   "n_test": 7,
+   "t": 0.41,
+   "pf": 1.87,
+   "by_regime": {
+    "up": {
+     "n": 16,
+     "win": 0.438,
+     "avg_r": 0.125
+    },
+    "range": {
+     "n": 14,
+     "win": 0.571,
+     "avg_r": 0.826
+    }
+   },
+   "edge": 0.599,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|stoch",
+   "group_name": "超级趋势回调组"
+  },
+  {
+   "key": "1D|none|discount|stoch|atr|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "stoch",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 53,
+   "win": 0.434,
+   "avg_r": 0.372,
+   "avg_train": 0.524,
+   "avg_test": 0.158,
+   "n_test": 22,
+   "t": 1.12,
+   "pf": 2.24,
+   "by_regime": {
+    "down": {
+     "n": 24,
+     "win": 0.5,
+     "avg_r": 0.09
+    },
+    "range": {
+     "n": 29,
+     "win": 0.379,
+     "avg_r": 0.606
+    }
+   },
+   "edge": 1.498,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|stoch",
+   "group_name": "超卖反弹组"
+  },
+  {
+   "key": "1D|none|discount|stoch|swing|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "discount",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 53,
+   "win": 0.396,
+   "avg_r": 0.238,
+   "avg_train": 0.298,
+   "avg_test": 0.154,
+   "n_test": 22,
+   "t": 1.12,
+   "pf": 1.7,
+   "by_regime": {
+    "down": {
+     "n": 24,
+     "win": 0.458,
+     "avg_r": 0.007
+    },
+    "range": {
+     "n": 29,
+     "win": 0.345,
+     "avg_r": 0.43
+    }
+   },
+   "edge": 1.48,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|stoch",
+   "group_name": "超卖反弹组"
+  },
+  {
+   "key": "1D|st|none|stoch|st|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "st",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 33,
+   "win": 0.485,
+   "avg_r": 0.089,
+   "avg_train": 0.085,
+   "avg_test": 0.099,
+   "n_test": 10,
+   "t": 0.53,
+   "pf": 1.17,
+   "by_regime": {
+    "up": {
+     "n": 17,
+     "win": 0.353,
+     "avg_r": -0.283
+    },
+    "range": {
+     "n": 15,
+     "win": 0.6,
+     "avg_r": 0.489
+    },
+    "down": {
+     "n": 1,
+     "win": 1.0,
+     "avg_r": 0.414
+    }
+   },
+   "edge": 0.775,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|stoch",
+   "group_name": "超级趋势回调组"
+  },
+  {
+   "key": "1D|none|none|stoch|st|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 124,
+   "win": 0.355,
+   "avg_r": 0.149,
+   "avg_train": 0.201,
+   "avg_test": 0.05,
+   "n_test": 43,
+   "t": 0.65,
+   "pf": 1.47,
+   "by_regime": {
+    "down": {
+     "n": 32,
+     "win": 0.438,
+     "avg_r": -0.007
+    },
+    "range": {
+     "n": 71,
+     "win": 0.352,
+     "avg_r": 0.27
+    },
+    "up": {
+     "n": 21,
+     "win": 0.238,
+     "avg_r": -0.022
+    }
+   },
+   "edge": 0.525,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|stoch",
+   "group_name": "超卖反弹组"
+  },
+  {
+   "key": "1D|none|none|stoch|swing|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 125,
+   "win": 0.336,
+   "avg_r": 0.16,
+   "avg_train": 0.223,
+   "avg_test": 0.042,
+   "n_test": 43,
+   "t": 0.75,
+   "pf": 1.42,
+   "by_regime": {
+    "down": {
+     "n": 32,
+     "win": 0.406,
+     "avg_r": -0.035
+    },
+    "range": {
+     "n": 72,
+     "win": 0.333,
+     "avg_r": 0.2
+    },
+    "up": {
+     "n": 21,
+     "win": 0.238,
+     "avg_r": 0.322
+    }
+   },
+   "edge": 0.597,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|stoch",
+   "group_name": "超卖反弹组"
+  },
+  {
+   "key": "1D|st|none|ema12|st|r15|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 34,
+   "win": 0.441,
+   "avg_r": 0.05,
+   "avg_train": 0.039,
+   "avg_test": 0.078,
+   "n_test": 9,
+   "t": -0.01,
+   "pf": 1.09,
+   "by_regime": {
+    "up": {
+     "n": 14,
+     "win": 0.357,
+     "avg_r": -0.131
+    },
+    "down": {
+     "n": 5,
+     "win": 0.4,
+     "avg_r": -0.211
+    },
+    "range": {
+     "n": 15,
+     "win": 0.533,
+     "avg_r": 0.305
+    }
+   },
+   "edge": -0.019,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "st|ema12",
+   "group_name": "超级趋势收复组"
+  },
+  {
+   "key": "1D|none|none|ema12|st|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 122,
+   "win": 0.279,
+   "avg_r": 0.246,
+   "avg_train": 0.354,
+   "avg_test": 0.032,
+   "n_test": 41,
+   "t": 1.15,
+   "pf": 1.84,
+   "by_regime": {
+    "down": {
+     "n": 43,
+     "win": 0.256,
+     "avg_r": -0.031
+    },
+    "up": {
+     "n": 17,
+     "win": 0.176,
+     "avg_r": -0.393
+    },
+    "range": {
+     "n": 62,
+     "win": 0.323,
+     "avg_r": 0.612
+    }
+   },
+   "edge": 1.095,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|ema12",
+   "group_name": "收复短均线组"
+  },
+  {
+   "key": "1D|st|none|ema12|swing|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 48,
+   "win": 0.271,
+   "avg_r": 0.306,
+   "avg_train": 0.431,
+   "avg_test": 0.029,
+   "n_test": 15,
+   "t": 0.58,
+   "pf": 1.81,
+   "by_regime": {
+    "up": {
+     "n": 14,
+     "win": 0.214,
+     "avg_r": -0.345
+    },
+    "down": {
+     "n": 7,
+     "win": 0.143,
+     "avg_r": -0.309
+    },
+    "range": {
+     "n": 27,
+     "win": 0.333,
+     "avg_r": 0.803
+    }
+   },
+   "edge": 0.856,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|ema12",
+   "group_name": "超级趋势收复组"
+  },
+  {
+   "key": "1D|vegas|none|stoch|swing|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 56,
+   "win": 0.464,
+   "avg_r": 0.052,
+   "avg_train": 0.063,
+   "avg_test": 0.028,
+   "n_test": 17,
+   "t": -0.43,
+   "pf": 1.09,
+   "by_regime": {
+    "up": {
+     "n": 19,
+     "win": 0.474,
+     "avg_r": 0.126
+    },
+    "range": {
+     "n": 32,
+     "win": 0.438,
+     "avg_r": 0.02
+    },
+    "down": {
+     "n": 5,
+     "win": 0.6,
+     "avg_r": -0.023
+    }
+   },
+   "edge": -0.467,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "vegas|stoch",
+   "group_name": "隧道回调组"
+  },
+  {
+   "key": "1D|none|none|ema12|swing|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 122,
+   "win": 0.279,
+   "avg_r": 0.246,
+   "avg_train": 0.358,
+   "avg_test": 0.026,
+   "n_test": 41,
+   "t": 1.13,
+   "pf": 1.88,
+   "by_regime": {
+    "down": {
+     "n": 43,
+     "win": 0.256,
+     "avg_r": -0.003
+    },
+    "up": {
+     "n": 17,
+     "win": 0.176,
+     "avg_r": -0.408
+    },
+    "range": {
+     "n": 62,
+     "win": 0.323,
+     "avg_r": 0.599
+    }
+   },
+   "edge": 1.073,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|ema12",
+   "group_name": "收复短均线组"
+  },
+  {
+   "key": "1D|none|none|st_flip|swing|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 31,
+   "win": 0.323,
+   "avg_r": 0.467,
+   "avg_train": 0.679,
+   "avg_test": 0.021,
+   "n_test": 10,
+   "t": 1.21,
+   "pf": 2.73,
+   "by_regime": {
+    "range": {
+     "n": 26,
+     "win": 0.385,
+     "avg_r": 0.639
+    },
+    "down": {
+     "n": 5,
+     "win": 0.0,
+     "avg_r": -0.429
+    }
+   },
+   "edge": 3.118,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "1D|st|none|st_flip|swing|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 31,
+   "win": 0.323,
+   "avg_r": 0.467,
+   "avg_train": 0.679,
+   "avg_test": 0.021,
+   "n_test": 10,
+   "t": 1.21,
+   "pf": 2.73,
+   "by_regime": {
+    "range": {
+     "n": 26,
+     "win": 0.385,
+     "avg_r": 0.639
+    },
+    "down": {
+     "n": 5,
+     "win": 0.0,
+     "avg_r": -0.429
+    }
+   },
+   "edge": 3.118,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "1D|st|none|stoch|swing|trail|adx20",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 31,
+   "win": 0.258,
+   "avg_r": 0.029,
+   "avg_train": 0.038,
+   "avg_test": 0.009,
+   "n_test": 10,
+   "t": -0.74,
+   "pf": 1.06,
+   "by_regime": {
+    "up": {
+     "n": 23,
+     "win": 0.261,
+     "avg_r": 0.181
+    },
+    "range": {
+     "n": 7,
+     "win": 0.286,
+     "avg_r": -0.401
+    },
+    "down": {
+     "n": 1,
+     "win": 0.0,
+     "avg_r": -0.477
+    }
+   },
+   "edge": -0.835,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "st|stoch",
+   "group_name": "超级趋势回调组"
+  },
+  {
+   "key": "1D|none|none|stoch|atr|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 125,
+   "win": 0.352,
+   "avg_r": 0.142,
+   "avg_train": 0.22,
+   "avg_test": -0.005,
+   "n_test": 43,
+   "t": 0.75,
+   "pf": 1.36,
+   "by_regime": {
+    "down": {
+     "n": 32,
+     "win": 0.438,
+     "avg_r": -0.021
+    },
+    "range": {
+     "n": 72,
+     "win": 0.347,
+     "avg_r": 0.169
+    },
+    "up": {
+     "n": 21,
+     "win": 0.238,
+     "avg_r": 0.3
+    }
+   },
+   "edge": 0.595,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|stoch",
+   "group_name": "超卖反弹组"
+  },
+  {
+   "key": "1D|ema200|none|stoch|swing|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "ema200",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 56,
+   "win": 0.464,
+   "avg_r": 0.087,
+   "avg_train": 0.125,
+   "avg_test": -0.009,
+   "n_test": 16,
+   "t": -0.56,
+   "pf": 1.16,
+   "by_regime": {
+    "up": {
+     "n": 19,
+     "win": 0.474,
+     "avg_r": 0.121
+    },
+    "range": {
+     "n": 33,
+     "win": 0.455,
+     "avg_r": 0.1
+    },
+    "down": {
+     "n": 4,
+     "win": 0.5,
+     "avg_r": -0.183
+    }
+   },
+   "edge": -0.59,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "ema200|stoch",
+   "group_name": "长趋势回调组"
+  },
+  {
+   "key": "1D|none|none|stoch|swing|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 96,
+   "win": 0.479,
+   "avg_r": 0.044,
+   "avg_train": 0.084,
+   "avg_test": -0.02,
+   "n_test": 37,
+   "t": -0.06,
+   "pf": 1.08,
+   "by_regime": {
+    "down": {
+     "n": 25,
+     "win": 0.56,
+     "avg_r": -0.069
+    },
+    "up": {
+     "n": 17,
+     "win": 0.529,
+     "avg_r": 0.24
+    },
+    "range": {
+     "n": 54,
+     "win": 0.426,
+     "avg_r": 0.035
+    }
+   },
+   "edge": -0.048,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "none|stoch",
+   "group_name": "超卖反弹组"
+  },
+  {
+   "key": "1D|none|none|st_flip|st|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 31,
+   "win": 0.323,
+   "avg_r": 0.477,
+   "avg_train": 0.714,
+   "avg_test": -0.02,
+   "n_test": 10,
+   "t": 1.22,
+   "pf": 2.65,
+   "by_regime": {
+    "range": {
+     "n": 26,
+     "win": 0.385,
+     "avg_r": 0.65
+    },
+    "down": {
+     "n": 5,
+     "win": 0.0,
+     "avg_r": -0.421
+    }
+   },
+   "edge": 3.145,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|st_flip",
+   "group_name": "超级趋势翻多组"
+  },
+  {
+   "key": "1D|st|none|st_flip|st|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "st_flip",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 31,
+   "win": 0.323,
+   "avg_r": 0.477,
+   "avg_train": 0.714,
+   "avg_test": -0.02,
+   "n_test": 10,
+   "t": 1.22,
+   "pf": 2.65,
+   "by_regime": {
+    "range": {
+     "n": 26,
+     "win": 0.385,
+     "avg_r": 0.65
+    },
+    "down": {
+     "n": 5,
+     "win": 0.0,
+     "avg_r": -0.421
+    }
+   },
+   "edge": 3.145,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|st_flip",
+   "group_name": "趋势确认翻多组"
+  },
+  {
+   "key": "1D|st|none|ema12|st|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 48,
+   "win": 0.271,
+   "avg_r": 0.283,
+   "avg_train": 0.424,
+   "avg_test": -0.029,
+   "n_test": 15,
+   "t": 0.52,
+   "pf": 1.68,
+   "by_regime": {
+    "up": {
+     "n": 14,
+     "win": 0.214,
+     "avg_r": -0.295
+    },
+    "down": {
+     "n": 7,
+     "win": 0.143,
+     "avg_r": -0.321
+    },
+    "range": {
+     "n": 27,
+     "win": 0.333,
+     "avg_r": 0.739
+    }
+   },
+   "edge": 0.774,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "st|ema12",
+   "group_name": "超级趋势收复组"
+  },
+  {
+   "key": "1D|none|none|ema12|atr|trail|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "trail",
+    "filt": "none"
+   },
+   "n": 122,
+   "win": 0.279,
+   "avg_r": 0.214,
+   "avg_train": 0.339,
+   "avg_test": -0.034,
+   "n_test": 41,
+   "t": 1.04,
+   "pf": 1.61,
+   "by_regime": {
+    "down": {
+     "n": 43,
+     "win": 0.256,
+     "avg_r": -0.128
+    },
+    "up": {
+     "n": 17,
+     "win": 0.176,
+     "avg_r": -0.371
+    },
+    "range": {
+     "n": 62,
+     "win": 0.323,
+     "avg_r": 0.611
+    }
+   },
+   "edge": 0.997,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|ema12",
+   "group_name": "收复短均线组"
+  },
+  {
+   "key": "1D|st|none|ema12|atr|r15|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 37,
+   "win": 0.432,
+   "avg_r": 0.062,
+   "avg_train": 0.098,
+   "avg_test": -0.035,
+   "n_test": 10,
+   "t": -0.51,
+   "pf": 1.11,
+   "by_regime": {
+    "up": {
+     "n": 14,
+     "win": 0.429,
+     "avg_r": 0.042
+    },
+    "down": {
+     "n": 7,
+     "win": 0.286,
+     "avg_r": -0.303
+    },
+    "range": {
+     "n": 16,
+     "win": 0.5,
+     "avg_r": 0.24
+    }
+   },
+   "edge": -0.791,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "st|ema12",
+   "group_name": "超级趋势收复组"
+  },
+  {
+   "key": "1D|none|none|ema12|st|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "st",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 71,
+   "win": 0.437,
+   "avg_r": 0.116,
+   "avg_train": 0.198,
+   "avg_test": -0.044,
+   "n_test": 24,
+   "t": 0.18,
+   "pf": 1.21,
+   "by_regime": {
+    "down": {
+     "n": 24,
+     "win": 0.458,
+     "avg_r": -0.075
+    },
+    "up": {
+     "n": 15,
+     "win": 0.267,
+     "avg_r": -0.545
+    },
+    "range": {
+     "n": 32,
+     "win": 0.5,
+     "avg_r": 0.569
+    }
+   },
+   "edge": 0.24,
+   "tier": "observe",
+   "prev_tier": null,
+   "group": "none|ema12",
+   "group_name": "收复短均线组"
+  },
+  {
+   "key": "1D|vegas|none|sweep|swing|r15|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "sweep",
+    "stop": "swing",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 33,
+   "win": 0.455,
+   "avg_r": 0.092,
+   "avg_train": 0.151,
+   "avg_test": -0.044,
+   "n_test": 10,
+   "t": -1.25,
+   "pf": 1.16,
+   "by_regime": {
+    "up": {
+     "n": 4,
+     "win": 0.5,
+     "avg_r": 0.207
+    },
+    "range": {
+     "n": 27,
+     "win": 0.407,
+     "avg_r": -0.027
+    },
+    "down": {
+     "n": 2,
+     "win": 1.0,
+     "avg_r": 1.472
+    }
+   },
+   "edge": -1.316,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "vegas|sweep",
+   "group_name": "隧道扫低组"
+  },
+  {
+   "key": "1D|st|none|ema12|atr|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 34,
+   "win": 0.529,
+   "avg_r": 0.257,
+   "avg_train": 0.389,
+   "avg_test": -0.059,
+   "n_test": 10,
+   "t": -0.02,
+   "pf": 1.54,
+   "by_regime": {
+    "up": {
+     "n": 11,
+     "win": 0.545,
+     "avg_r": -0.038
+    },
+    "down": {
+     "n": 7,
+     "win": 0.286,
+     "avg_r": -0.543
+    },
+    "range": {
+     "n": 16,
+     "win": 0.625,
+     "avg_r": 0.811
+    }
+   },
+   "edge": -0.031,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "st|ema12",
+   "group_name": "超级趋势收复组"
+  },
+  {
+   "key": "1D|none|none|stoch|atr|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "none",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "atr",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 96,
+   "win": 0.458,
+   "avg_r": 0.037,
+   "avg_train": 0.099,
+   "avg_test": -0.081,
+   "n_test": 33,
+   "t": -0.58,
+   "pf": 1.07,
+   "by_regime": {
+    "down": {
+     "n": 28,
+     "win": 0.536,
+     "avg_r": -0.059
+    },
+    "range": {
+     "n": 54,
+     "win": 0.407,
+     "avg_r": 0.015
+    },
+    "up": {
+     "n": 14,
+     "win": 0.5,
+     "avg_r": 0.314
+    }
+   },
+   "edge": -0.517,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "none|stoch",
+   "group_name": "超卖反弹组"
+  },
+  {
+   "key": "1D|vegas|none|stoch|swing|trail|adx20",
+   "tf": "1D",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "trail",
+    "filt": "adx20"
+   },
+   "n": 52,
+   "win": 0.288,
+   "avg_r": 0.085,
+   "avg_train": 0.147,
+   "avg_test": -0.083,
+   "n_test": 14,
+   "t": -0.27,
+   "pf": 1.21,
+   "by_regime": {
+    "up": {
+     "n": 26,
+     "win": 0.269,
+     "avg_r": 0.197
+    },
+    "range": {
+     "n": 20,
+     "win": 0.3,
+     "avg_r": 0.0
+    },
+    "down": {
+     "n": 6,
+     "win": 0.333,
+     "avg_r": -0.117
+    }
+   },
+   "edge": -0.286,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "vegas|stoch",
+   "group_name": "隧道回调组"
+  },
+  {
+   "key": "1D|st|none|ema12|swing|r15|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "r15",
+    "filt": "none"
+   },
+   "n": 32,
+   "win": 0.406,
+   "avg_r": 0.01,
+   "avg_train": 0.043,
+   "avg_test": -0.09,
+   "n_test": 8,
+   "t": -0.49,
+   "pf": 1.02,
+   "by_regime": {
+    "up": {
+     "n": 13,
+     "win": 0.462,
+     "avg_r": 0.13
+    },
+    "down": {
+     "n": 5,
+     "win": 0.2,
+     "avg_r": -0.512
+    },
+    "range": {
+     "n": 14,
+     "win": 0.429,
+     "avg_r": 0.084
+    }
+   },
+   "edge": -0.961,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "st|ema12",
+   "group_name": "超级趋势收复组"
+  },
+  {
+   "key": "1D|vegas|none|stoch|swing|half|adx20",
+   "tf": "1D",
+   "mods": {
+    "dir": "vegas",
+    "loc": "none",
+    "ent": "stoch",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "adx20"
+   },
+   "n": 43,
+   "win": 0.465,
+   "avg_r": 0.008,
+   "avg_train": 0.042,
+   "avg_test": -0.091,
+   "n_test": 11,
+   "t": -0.57,
+   "pf": 1.01,
+   "by_regime": {
+    "up": {
+     "n": 21,
+     "win": 0.476,
+     "avg_r": 0.088
+    },
+    "range": {
+     "n": 17,
+     "win": 0.412,
+     "avg_r": -0.081
+    },
+    "down": {
+     "n": 5,
+     "win": 0.6,
+     "avg_r": -0.023
+    }
+   },
+   "edge": -0.7,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "vegas|stoch",
+   "group_name": "隧道回调组"
+  },
+  {
+   "key": "1D|st|none|ema12|swing|half|none",
+   "tf": "1D",
+   "mods": {
+    "dir": "st",
+    "loc": "none",
+    "ent": "ema12",
+    "stop": "swing",
+    "exit": "half",
+    "filt": "none"
+   },
+   "n": 34,
+   "win": 0.5,
+   "avg_r": 0.177,
+   "avg_train": 0.291,
+   "avg_test": -0.096,
+   "n_test": 10,
+   "t": -0.28,
+   "pf": 1.36,
+   "by_regime": {
+    "up": {
+     "n": 13,
+     "win": 0.538,
+     "avg_r": -0.108
+    },
+    "down": {
+     "n": 5,
+     "win": 0.2,
+     "avg_r": -0.688
+    },
+    "range": {
+     "n": 16,
+     "win": 0.562,
+     "avg_r": 0.68
+    }
+   },
+   "edge": -0.497,
+   "tier": "eliminated",
+   "prev_tier": null,
+   "group": "st|ema12",
+   "group_name": "超级趋势收复组"
+  }
+ ],
  "combo_rules": {
   "cost": 0.0015,
   "split": 0.7,
