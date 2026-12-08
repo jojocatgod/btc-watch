@@ -17,7 +17,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .rowBetween { display: flex; justify-content: space-between; gap: 10px; }
 .vstack { display: flex; flex-direction: column; gap: 18px; }
 
-.aurora { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: background 800ms ease;
+.aurora { position: fixed; inset: -60px; z-index: 0; pointer-events: none; transition: background 800ms ease; will-change: transform;
   background: radial-gradient(55% 45% at 15% 8%, rgba(255,80,140,0.36), transparent 70%), radial-gradient(45% 40% at 88% 15%, rgba(120,80,255,0.34), transparent 70%), radial-gradient(60% 50% at 55% 105%, rgba(40,200,190,0.18), transparent 70%); }
 .aurora.alarm { background: radial-gradient(55% 45% at 15% 8%, rgba(255,60,80,0.55), transparent 70%), radial-gradient(45% 40% at 88% 15%, rgba(255,80,120,0.35), transparent 70%), radial-gradient(60% 50% at 55% 105%, rgba(120,40,80,0.30), transparent 70%); }
 .aurora.calm { background: radial-gradient(55% 45% at 15% 8%, rgba(60,200,180,0.30), transparent 70%), radial-gradient(45% 40% at 88% 15%, rgba(120,80,255,0.30), transparent 70%), radial-gradient(60% 50% at 55% 105%, rgba(40,200,190,0.20), transparent 70%); }
@@ -287,3 +287,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .hRep.evAll .clamp { -webkit-line-clamp: unset; display: block; }
 .hRep.evAll .ev { padding: 8px 0; border-top: 1px solid var(--line2); }
 .ev .note { margin: 2px 0 0; padding: 0; background: none; border-radius: 0; font-size: 11px; }
+
+/* background glow that follows the pointer (background only, under the glass) */
+.glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 600ms ease;
+  --mx: 50vw; --my: 30vh; --gc: rgba(156,124,255,0.34); --gc2: rgba(124,245,211,0.12);
+  background: radial-gradient(520px circle at var(--mx) var(--my), var(--gc), transparent 62%), radial-gradient(1100px circle at var(--mx) var(--my), var(--gc2), transparent 70%); }
+.glow.on { opacity: 1; }
+.glow.alarm { --gc: rgba(255,90,110,0.30); --gc2: rgba(255,107,154,0.10); }
+@media (prefers-reduced-motion: reduce), (hover: none) { .glow { display: none; } }

@@ -143,6 +143,7 @@ function renderTabs() {
   ['main', 'usdt', 'old', 'whale'].forEach((id) => { $('view-' + id).hidden = S.tab !== id; });
   const ua = unackedSat();
   $('aurora').className = 'aurora' + (ua.length ? ' alarm' : '');
+  $('glow').classList.toggle('alarm', ua.length > 0);
   $('satBanner').innerHTML = ua.length ? (() => {
     const e = ua[ua.length - 1]; const v = (S.verified || {})[e.txid];
     return `<div class="banner" role="alert"><span class="ldot on" style="background:${C.red};box-shadow:0 0 10px ${C.red}"></span><b>中本聪钱包异动</b>
@@ -884,6 +885,23 @@ function renderAll() {
   if (S.tab === 'old') safe(renderOld);
   if (S.tab === 'whale') safe(renderWhaleTab);
 }
+
+// ---------------------------------------------------------------- pointer glow (background only)
+(function glowFollow() {
+  if (matchMedia('(prefers-reduced-motion: reduce), (hover: none)').matches) return;
+  const g = $('glow'), au = $('aurora');
+  const tgt = { x: innerWidth / 2, y: innerHeight * 0.3 }, cur = { x: tgt.x, y: tgt.y };
+  let raf = 0;
+  const step = () => {
+    cur.x += (tgt.x - cur.x) * 0.09; cur.y += (tgt.y - cur.y) * 0.09;
+    g.style.setProperty('--mx', cur.x.toFixed(1) + 'px'); g.style.setProperty('--my', cur.y.toFixed(1) + 'px');
+    // the aurora drifts a little the opposite way, for depth
+    au.style.transform = `translate(${((innerWidth / 2 - cur.x) / innerWidth * 40).toFixed(1)}px, ${((innerHeight / 2 - cur.y) / innerHeight * 30).toFixed(1)}px)`;
+    raf = Math.abs(tgt.x - cur.x) + Math.abs(tgt.y - cur.y) > 0.5 ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener('pointermove', (e) => { tgt.x = e.clientX; tgt.y = e.clientY; g.classList.add('on'); if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => g.classList.remove('on'));
+})();
 
 // ---------------------------------------------------------------- boot
 initChart();
