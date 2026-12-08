@@ -137,7 +137,6 @@ def main():
         near[tf] = every[:10]
         tested[tf] = len(every)
         cards[tf] = combos.scorecard(every)
-        pool += combos.pool_of(every, prev_tiers)
         cands = [x for x in every if combos.candidate(x) and not combos.passes(x)]
         noise_n, noise_c = [], []
         for seed in range(NOISE_RUNS):
@@ -150,6 +149,14 @@ def main():
         # a tier is shown only if more combinations reach it on real data than on every shuffled history
         if len(res) <= max(noise_n):
             found[tf] = []
+        # pool page: tiers above "observe" only count if this timeframe beats the luck level for that tier
+        tf_pool = combos.pool_of(every, prev_tiers)
+        for x in tf_pool:
+            if x["tier"] == "validated" and len(res) <= max(noise_n):
+                x["tier"] = "candidate"
+            if x["tier"] == "candidate" and len(cands) <= max(noise_c):
+                x["tier"] = "observe"
+        pool += tf_pool
         if len(cands) > max(noise_c):
             for x in cands[:8]:
                 x["tier"] = "candidate"
