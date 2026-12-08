@@ -6,7 +6,7 @@
 <title>btc-watch 看板</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=59">
+<link rel="stylesheet" href="style.css?v=60">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -180,6 +180,23 @@
   </div>
 </div>
 
+<!-- ================= 策略池 ================= -->
+<div id="view-pool" class="view poolGrid" hidden>
+  <section class="glass pad poolChartBox" aria-label="策略盘面">
+    <div class="cardHead"><b>盘面</b><span id="poolChartTitle" class="small muted"></span></div>
+    <div id="poolChart" class="poolChart"></div>
+    <a class="tvCredit" href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™</a>
+  </section>
+  <div class="vstack" style="min-width:0">
+    <section class="glass pad">
+      <div class="cardHead"><b>策略池</b><span id="poolMeta" class="small muted"></span></div>
+      <div id="poolRegs" class="seg poolRegs"></div>
+      <div id="poolFilters" class="poolFilters"></div>
+    </section>
+    <div id="poolList" class="vstack"></div>
+  </div>
+</div>
+
 <footer class="foot small muted">数据：Coinbase · Deribit · Hyperliquid · DefiLlama · alternative.me · mempool.space · 设置只保存在本浏览器，页面不显示任何持仓信息。</footer>
 </div>
 
@@ -195,6 +212,6 @@
   </div>
 </div>
 
-<script src="app.js?v=59"></script>
+<script src="app.js?v=60"></script>
 </body>
 </html>

@@ -54,3 +54,17 @@ def test_combos_search_and_live():
              "n": 40, "win": 0.5, "avg_r": 0.2, "avg_train": 0.2, "avg_test": 0.2, "n_test": 12, "t": 3.1, "by_regime": {}}]
     lv = combos.live(bars, None, fake, "up")
     assert lv and lv[0]["stop"] < lv[0]["entry"] < lv[0]["tp"][0] and len(lv[0]["roles"]) == 6
+
+def test_pool_and_live_state():
+    import random, combos
+    random.seed(4)
+    p, bars = 30000.0, []
+    for i in range(2500):
+        o = p; p *= 1 + random.gauss(0.0002, 0.006)
+        bars.append([1600000000 + i * 3600, o, max(o, p) * 1.002, min(o, p) * 0.998, p, 50 + random.random() * 50])
+    ok, every = combos.search(bars, "1H", min_n=10, with_all=True)
+    pool = combos.pool_of(every, {every[0]["key"]: "eliminated"} if every else {})
+    assert all(x["tier"] in combos.TIER_RANK and x["group_name"] for x in pool)
+    st = combos.evaluate_all(bars, None, pool[:5])
+    for v in st.values():
+        assert v["stop"] < v["entry"] and 0 <= v["nok"] <= v["nc"]

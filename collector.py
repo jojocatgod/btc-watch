@@ -19,6 +19,7 @@ import urllib.error
 
 import chainscan
 import signals
+import combos
 import extras
 import whaletrack
 from datetime import datetime, timezone, timedelta
@@ -804,6 +805,11 @@ def main():
                              calendar=calendar_upcoming(CFG.get("calendar", []), now_ts - 5 * 86400 + 6 * 3600),
                              probs=probs, now_ts=now_ts, combo_list=bt.get("combos"), modules=bt.get("modules"))
     engine = safe("engine", _engine, errors)
+
+    def _pool_live():
+        bt = json.load(open(os.path.join(DATA_DIR, "backtest.json"), encoding="utf-8"))
+        return combos.evaluate_all(c1h_all, c1d, bt.get("pool"))
+    pool_live = safe("pool", _pool_live, errors) or {}
     if engine:
         up = {x["n"]: x["ok"] for x in engine["up"]}
         n_up = sum(1 for v in up.values() if v)
@@ -933,6 +939,7 @@ def main():
         "usdt_hist": uh or [[s_["ts"], s_["usdt"]] for s_ in st["samples"] if s_.get("usdt")][-500:],
         "calendar": [{k: c_[k] for k in ("ts", "kind", "name", "note")} for c_ in cal][:12],
         "engine": engine,
+        "pool_live": pool_live,
         "extras_err": xerr,
         "errors": errors,
     }

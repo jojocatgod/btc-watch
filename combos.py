@@ -326,6 +326,41 @@ def passes(x):
             and all(v is not None and v > 0 for v in e["thirds"]) and x["pf"] >= 1.3 and x["t"] >= 3)
 
 
+# a strategy group = combinations that share the same resonance core (direction + entry trigger);
+# members differ in location, stop, exit, filter and timeframe. Names are fixed so groups can be tracked weekly.
+GROUP_NAMES = {
+    ("none", "macd_div"): "背离抄底组", ("ema200", "macd_div"): "长趋势背离组", ("vegas", "macd_div"): "隧道背离组", ("st", "macd_div"): "趋势背离组", ("adx", "macd_div"): "强趋势背离组",
+    ("none", "stoch"): "超卖反弹组", ("ema200", "stoch"): "长趋势回调组", ("vegas", "stoch"): "隧道回调组", ("st", "stoch"): "超级趋势回调组", ("adx", "stoch"): "强趋势回调组",
+    ("none", "st_flip"): "超级趋势翻多组", ("ema200", "st_flip"): "长趋势翻多组", ("vegas", "st_flip"): "隧道翻多组", ("st", "st_flip"): "趋势确认翻多组", ("adx", "st_flip"): "强趋势翻多组",
+    ("none", "ema12"): "收复短均线组", ("ema200", "ema12"): "长趋势收复组", ("vegas", "ema12"): "隧道顺势回踩组", ("st", "ema12"): "超级趋势收复组", ("adx", "ema12"): "强趋势收复组",
+    ("none", "sweep"): "扫低收回组", ("ema200", "sweep"): "长趋势扫低组", ("vegas", "sweep"): "隧道扫低组", ("st", "sweep"): "超级趋势扫低组", ("adx", "sweep"): "强趋势扫低组",
+}
+TIER_RANK = {"validated": 3, "candidate": 2, "observe": 1, "eliminated": 0}
+
+
+def tier_of(x):
+    if passes(x):
+        return "validated"
+    if candidate(x):
+        return "candidate"
+    if x["edge"]["all"] > 0 and x["avg_r"] > 0:
+        return "observe"
+    return "eliminated"
+
+
+def pool_of(every, prev=None, per_tf=40):
+    """The strategy-pool page: best combinations of one timeframe with tier, group and last week's tier."""
+    prev = prev or {}
+    out = []
+    for x in every[:per_tf]:
+        m = x["mods"]
+        g = (m["dir"], m["ent"])
+        out.append({k: x[k] for k in ("key", "tf", "mods", "n", "win", "avg_r", "avg_train", "avg_test", "n_test", "t", "pf", "by_regime")}
+                   | {"edge": x["edge"]["all"], "tier": tier_of(x), "prev_tier": prev.get(x["key"]),
+                      "group": "|".join(g), "group_name": GROUP_NAMES.get(g, "其他组")})
+    return out
+
+
 ROLE_KEYS = {"dir": DIRS, "loc": LOCS, "ent": ENTS, "stop": STOPS, "exit": EXITS, "filt": FILTS}
 
 
@@ -378,6 +413,33 @@ def tf_bars(c1h, c1d, tf):
 
 def name_of(m):
     return "＋".join(x for x in [DIRS[m["dir"]] if m["dir"] != "none" else "", LOCS[m["loc"]] if m["loc"] != "none" else "", ENTS[m["ent"]]] if x)
+
+
+def evaluate_all(c1h, c1d, pool):
+    """Live state of every pool member: how many roles are met right now and the trade points (for the pool page)."""
+    feats, bars_by, out = {}, {}, {}
+    for cb in pool or []:
+        tf, m = cb["tf"], cb["mods"]
+        if tf not in feats:
+            b = tf_bars(c1h, c1d, tf)
+            if len(b) < 250:
+                continue
+            bars_by[tf], feats[tf] = b, features(b)
+        b, F = bars_by[tf], feats[tf]
+        i = len(b) - 1
+        st = [F["dir"][m["dir"]][i], F["loc"][m["loc"]][i], F["ent"][m["ent"]][i] or F["ent"][m["ent"]][i - 1], F["filt"][m["filt"]][i]]
+        used = [m["dir"] != "none", m["loc"] != "none", True, m["filt"] != "none"]
+        ok = [v for v, u in zip(st, used) if u]
+        entry = F["c"][i]
+        stop = stop_for(F, b, i, m["stop"])
+        risk = max(1, entry - stop)
+        tp = [entry + 1.5 * risk, entry + 3 * risk] if m["exit"] == "r15" else [entry + risk, entry + 2.5 * risk]
+        out[cb["key"]] = {"nok": sum(1 for v in ok if v), "nc": len(ok), "ready": all(ok), "roles": [bool(v) for v in st],
+                          "entry": round(entry), "stop": round(stop), "tp": [round(t) for t in tp],
+                          "c1": {"p": round(entry - 0.5 * F["a"][i]), "t": LOCS[m["loc"]] if m["loc"] != "none" else "等待进场信号"},
+                          "c2": {"p": round(entry), "t": ENTS[m["ent"]]},
+                          "branch": {"p": round(stop - 0.5 * F["a"][i]), "t": "跌破止损 → 作废"}}
+    return out
 
 
 def live(c1h, c1d, combos, regime, top=5, cards=None):

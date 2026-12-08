@@ -123,6 +123,11 @@ def main():
         return 1
     probs = run(bars[-730 * 24:])  # the simple pool: last 2 years, as before
     found, near, tested, noise, passed, cand_n, cards = {}, {}, {}, {}, {}, {}, {}
+    pool = []
+    try:  # last week's tiers, for the 升级/降级 marks on the pool page
+        prev_tiers = {x["key"]: x["tier"] for x in json.load(open(OUT, encoding="utf-8")).get("pool", [])}
+    except Exception:  # noqa: BLE001
+        prev_tiers = {}
     for tf in ("1H", "4H", "1D"):
         b = combos.tf_bars(bars, None, tf)
         t0 = time.time()
@@ -132,6 +137,7 @@ def main():
         near[tf] = every[:10]
         tested[tf] = len(every)
         cards[tf] = combos.scorecard(every)
+        pool += combos.pool_of(every, prev_tiers)
         cands = [x for x in every if combos.candidate(x) and not combos.passes(x)]
         noise_n, noise_c = [], []
         for seed in range(NOISE_RUNS):
@@ -157,7 +163,7 @@ def main():
            "probs": shown, "all": probs,
            "combos": [c for tf in ("1H", "4H", "1D") for c in found[tf]],
            "combo_near": near, "combo_tested": tested, "combo_noise": noise,
-           "combo_passed_raw": passed, "combo_candidates_raw": cand_n, "modules": cards,
+           "combo_passed_raw": passed, "combo_candidates_raw": cand_n, "modules": cards, "pool": pool,
            "combo_rules": {"cost": combos.COST, "split": 0.7, "min_n": 30, "t_min": 3, "hold_bars": combos.HOLD}}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

@@ -49,6 +49,7 @@ const S = {
   seen: Object.assign({ report: 0, evt: 0 }, store.get('seen', {})),
   acked: store.get('acked', []),
   sigIv: store.get('sigIv', '1H'), sigDir: 'down', strat: null,
+  bt: null, btAt: 0, poolReg: 'all', poolF: { tier: new Set(), tf: new Set(), strong: false }, poolSel: null, poolOpen: new Set(),
   deckSeen: store.get('deckSeen', null), deckFront: null, deckUnread: [], deckSigs: {},
   newTs: 0, nextPoll: 0, errs: [],
 };
@@ -131,6 +132,10 @@ function sigInfo() {
   const nD = down.filter((x) => x.ok).length, nU = up.filter((x) => x.ok).length;
   const r = e ? e.regime : fd.regime;
   return { e, r, rg: REGIMES[r], name: RG_NAME[r], tone: RG_TONE[r] || 'n', nD, nU, down, up, aiMatch: e && fd.regime ? fd.regime === e.regime : null };
+}
+function poolStatus() {
+  const lv = Object.values((S.web || {}).pool_live || {}); const r = lv.filter((x) => x.ready).length;
+  return r ? ['g', `${r} 个就绪`] : ['n', `${((S.bt || {}).pool || []).length || '—'} 个组合`];
 }
 function sigStatus() {
   const { r, name, nD, nU } = sigInfo();
@@ -273,6 +278,126 @@ function drawStrat() {
   br.setMarkers([{ time: T(8), position: 'belowBar', color: C.fear, shape: 'square', text: '分叉：' + s.branch.t }]);
   sigPaths.push(main, br);
 }
+
+// ---------------------------------------------------------------- strategy pool (backtest.json pool + web.json pool_live)
+const TIER = { validated: ['已验证', 'g', 3], candidate: ['候选', 'y', 2], observe: ['观察中', 'b', 1], eliminated: ['已淘汰', 'n', 0] };
+const REG_TABS = [['all', '全部'], ['up', '单边上涨'], ['down', '单边下跌'], ['range', '区间盘整']];
+const MOD_NAME = {
+  dir: { none: '不限方向', ema200: '价格在 EMA200 上', vegas: 'EMA12 在 Vegas 隧道上', st: '超级趋势多头', adx: 'ADX ≥ 25 且多方占优' },
+  loc: { none: '不限位置', discount: '折价区', vnode: '成交量密集区上方', tunnel: '回到 Vegas 隧道' },
+  ent: { macd_div: 'MACD 底背离确认', stoch: '随机 RSI 从 20 下金叉', st_flip: '超级趋势翻多', ema12: '收复 EMA12', sweep: '扫前低后收回' },
+  stop: { atr: 'ATR 分档', swing: '近 10 根最低点下方', st: '超级趋势线' },
+  exit: { r15: '固定 1.5R', half: '1R 出一半＋移动止损', trail: '跌破 EMA20 才走' },
+  filt: { none: '不过滤', adx20: '震荡过滤' },
+};
+const ROLE_ZH = { dir: '方向', loc: '位置', ent: '进场', stop: '止损', exit: '止盈', filt: '变盘' };
+async function loadBacktest() {
+  if (S.bt && Date.now() - S.btAt < 3600e3) return;
+  try { S.bt = await getJSON('backtest.json'); S.btAt = Date.now(); } catch (e) { S.bt = S.bt || null; }
+}
+const modTag = (tf, role, k) => ((((S.bt || {}).modules || {})[tf] || {})[`${role}:${k}`] || {}).tag;
+const tagChip = (t) => (t ? `<span class="mtag t${t}">${t}</span>` : '');
+function memberScore(x, reg) {
+  if (reg === 'all') return x.edge;
+  const g = (x.by_regime || {})[reg];
+  return g && g.n >= 5 ? g.avg_r : -9;
+}
+function poolGroups() {
+  const pool = (S.bt && S.bt.pool) || []; const f = S.poolF; const reg = S.poolReg;
+  const keep = pool.filter((x) => (!f.tier.size || f.tier.has(x.tier)) && (!f.tf.size || f.tf.has(x.tf))
+    && (!f.strong || Object.keys(ROLE_ZH).some((r) => modTag(x.tf, r, x.mods[r]) === '强')));
+  const G = new Map();
+  keep.forEach((x) => { if (!G.has(x.group)) G.set(x.group, { key: x.group, name: x.group_name, m: [] }); G.get(x.group).m.push(x); });
+  const gs = [...G.values()];
+  gs.forEach((g) => {
+    g.m.sort((p, q) => TIER[q.tier][2] - TIER[p.tier][2] || memberScore(q, reg) - memberScore(p, reg));
+    g.best = g.m[0];
+    g.rank = Math.max(...g.m.map((x) => TIER[x.tier][2]));
+    const prev = g.m.filter((x) => x.prev_tier).map((x) => TIER[x.prev_tier][2]);
+    g.change = !g.m.some((x) => x.prev_tier) ? 'new' : g.rank > Math.max(...prev) ? 'up' : g.rank < Math.max(...prev) ? 'down' : '';
+    g.ready = g.m.filter((x) => ((S.web || {}).pool_live || {})[x.key]?.ready).length;
+  });
+  gs.sort((p, q) => q.rank - p.rank || memberScore(q.best, reg) - memberScore(p.best, reg));
+  return gs;
+}
+function poolMember(x) {
+  const lv = ((S.web || {}).pool_live || {})[x.key]; const t = TIER[x.tier]; const on = S.poolSel === x.key;
+  const ch = x.prev_tier && x.prev_tier !== x.tier ? (TIER[x.tier][2] > TIER[x.prev_tier][2] ? '<span class="up">↑升级</span>' : '<span class="dn">↓降级</span>') : !x.prev_tier ? '<span class="nw">新</span>' : '';
+  const rg = (k) => { const g = (x.by_regime || {})[k]; return g ? `<span class="${g.avg_r >= 0 ? 'pos' : 'neg'}">${g.avg_r >= 0 ? '+' : ''}${g.avg_r}R<small>·${g.n}</small></span>` : '<span class="muted">—</span>'; };
+  const neg = S.poolReg !== 'all' && memberScore(x, S.poolReg) < 0;
+  return `<button type="button" class="pMem ${on ? 'on' : ''} ${neg ? 'dim' : ''}" data-pmem="${esc(x.key)}">
+    <div class="pmTop">${chip('n', x.tf)}${chip(t[1], t[0])}${ch}<span class="grow"></span>${lv ? `<span class="small ${lv.ready ? 'rd' : 'muted'}">${lv.ready ? '共振就绪' : `亮 ${lv.nok}/${lv.nc}`}</span>` : ''}</div>
+    <div class="pmMods">${['loc', 'stop', 'exit', 'filt'].map((r) => `<span><i>${ROLE_ZH[r]}</i>${esc(MOD_NAME[r][x.mods[r]])}${tagChip(modTag(x.tf, r, x.mods[r]))}</span>`).join('')}</div>
+    <div class="pmStats"><span>胜率 <b>${Math.round(x.win * 100)}%</b></span><span>样本 <b>${x.n}</b></span><span>每笔比随机 <b class="${x.edge >= 0 ? 'pos' : 'neg'}">${x.edge >= 0 ? '+' : ''}${x.edge}%</b></span><span>平均 <b>${x.avg_r >= 0 ? '+' : ''}${x.avg_r}R</b></span><span>上涨 ${rg('up')}</span><span>下跌 ${rg('down')}</span><span>盘整 ${rg('range')}</span></div>
+  </button>`;
+}
+function renderPool() {
+  if (!S.bt) { loadBacktest().then(() => S.tab === 'pool' && renderPool()); $('poolList').innerHTML = '<div class="small muted">读取回测结果…</div>'; }
+  const f = S.poolF; const bt = S.bt || {};
+  $('poolRegs').innerHTML = REG_TABS.map(([k, l]) => `<button type="button" class="${S.poolReg === k ? 'on' : ''}" data-preg="${k}">${l}</button>`).join('');
+  const fchip = (grp, k, l) => `<button type="button" class="fch ${f[grp].has(k) ? 'on' : ''}" data-pf="${grp}" data-pv="${k}">${l}</button>`;
+  $('poolFilters').innerHTML = `<div class="frow"><span class="fl">档位</span>${Object.entries(TIER).map(([k, [l]]) => fchip('tier', k, l)).join('')}</div>`
+    + `<div class="frow"><span class="fl">时间级别</span>${['1H', '4H', '1D'].map((k) => fchip('tf', k, k)).join('')}<span class="fl" style="margin-left:10px">指标</span><button type="button" class="fch ${f.strong ? 'on' : ''}" data-pstrong="1">只看含「强」指标</button></div>`;
+  const gs = poolGroups();
+  $('poolMeta').innerHTML = bt.updated ? `回测 ${esc(bt.updated.replace('T', ' ').replace('Z', ' UTC'))} · 约 6 年历史、扣成本、对照随机进场 · ${gs.length} 组 · ${gs.reduce((n, g) => n + g.m.length, 0)} 个组合` : '';
+  if (!S.bt) return;
+  $('poolList').innerHTML = gs.length ? gs.map((g) => {
+    const b = g.best; const open = S.poolOpen.has(g.key); const shown = open ? g.m : g.m.slice(0, 3);
+    const mark = g.change === 'up' ? '<span class="up">本周升级</span>' : g.change === 'down' ? '<span class="dn">本周降级</span>' : g.change === 'new' ? '<span class="nw">新进</span>' : '';
+    const core = ['dir', 'ent'].map((r) => `<span class="core"><i>${ROLE_ZH[r]}</i>${esc(MOD_NAME[r][b.mods[r]])}${tagChip(modTag(b.tf, r, b.mods[r]))}</span>`).join('');
+    return `<section class="glass pGroup"><div class="pgHead"><b>${esc(g.name)}</b>${chip(TIER[Object.keys(TIER).find((k) => TIER[k][2] === g.rank)][1], '最高 ' + TIER[Object.keys(TIER).find((k) => TIER[k][2] === g.rank)][0])}${mark}<span class="grow"></span>${g.ready ? `<span class="small rd">${g.ready} 个共振就绪</span>` : ''}<span class="small muted">${g.m.length} 个组合</span></div>
+      <div class="pgCore">${core}</div>
+      <div class="pgList">${shown.map(poolMember).join('')}</div>
+      ${g.m.length > 3 ? `<button type="button" class="more" data-pgrp="${esc(g.key)}">${open ? '收起' : `展开其他 ${g.m.length - 3} 个`}</button>` : ''}</section>`;
+  }).join('') : '<div class="small muted">没有符合筛选的组合。</div>';
+  poolPanel.sync();
+}
+// a chart panel: own timeframe + drawing of one strategy (used by the pool tab)
+function makePanel(elId) {
+  const P = { chart: null, series: null, bars: [], tf: '', lines: [], paths: [], s: null };
+  P.sync = () => { if (!window.LightweightCharts || S.tab !== 'pool') return;
+    if (!P.chart) {
+      P.chart = LightweightCharts.createChart($(elId), { autoSize: true, layout: { background: { type: 'solid', color: 'rgba(0,0,0,0)' }, textColor: C.mut, fontFamily: 'Outfit, Noto Sans SC, sans-serif' },
+        grid: { vertLines: { color: 'rgba(255,255,255,0.04)' }, horzLines: { color: 'rgba(255,255,255,0.06)' } }, rightPriceScale: { borderColor: 'rgba(255,255,255,0.08)' },
+        timeScale: { borderColor: 'rgba(255,255,255,0.08)', timeVisible: true, secondsVisible: false, rightOffset: 14 }, crosshair: { mode: 0 },
+        localization: { timeFormatter: (t) => jst(t, true), priceFormatter: (p) => num(p, 0) } });
+      P.series = P.chart.addCandlestickSeries({ upColor: C.live, downColor: C.fear, borderVisible: false, wickUpColor: C.live, wickDownColor: C.fear });
+    }
+    const sel = ((S.bt || {}).pool || []).find((x) => x.key === S.poolSel);
+    const tf = sel ? sel.tf : '4H';
+    if (P.tf !== tf) P.load(tf); else P.draw();
+  };
+  P.load = async (tf) => {
+    P.tf = tf; const [g, n] = { '1H': [3600, 1], '4H': [3600, 4], '1D': [86400, 1] }[tf];
+    let bars = null;
+    try { const r = await fetch(`https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=${g}`); if (!r.ok) throw 0; bars = (await r.json()).map((x) => [x[0], x[3], x[2], x[1], x[4], x[5]]).sort((p, q) => p[0] - q[0]); }
+    catch (e) { try { bars = (await getJSON('candles_1h.json')).bars; if (g === 86400) bars = groupBars(bars, 86400); } catch (e2) { bars = null; } }
+    if (!bars || !bars.length) return;
+    P.bars = n > 1 ? groupBars(bars, g * n) : bars;
+    P.series.setData(P.bars.map((b) => ({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4] })));
+    P.chart.timeScale().fitContent(); P.draw();
+  };
+  P.draw = () => {
+    if (!P.series) return;
+    P.lines.forEach((l) => P.series.removePriceLine(l)); P.lines = [];
+    P.paths.forEach((x) => P.chart.removeSeries(x)); P.paths = [];
+    const lv = ((S.web || {}).pool_live || {})[S.poolSel];
+    $('poolChartTitle').textContent = lv ? (((S.bt || {}).pool || []).find((x) => x.key === S.poolSel) || {}).group_name + ' · ' + P.tf : `点任意组合，在这里画出进场、止损、止盈（${P.tf}）`;
+    if (!lv || !P.bars.length) return;
+    const line = (p, color, title, style = 2, w = 1) => P.lines.push(P.series.createPriceLine({ price: p, color, lineWidth: w, lineStyle: style, axisLabelVisible: true, title }));
+    line(lv.entry, C.blu, '进场', 0, 2); line(lv.stop, C.fear, '止损', 0, 2); line(lv.tp[0], C.live, '止盈 1', 0); line(lv.tp[1], C.live, '止盈 2', 0);
+    const sec = { '1H': 3600, '4H': 14400, '1D': 86400 }[P.tf]; const t0 = P.bars[P.bars.length - 1][0]; const p0 = P.bars[P.bars.length - 1][4]; const T = (k) => t0 + k * sec;
+    const mk = (color, style) => P.chart.addLineSeries({ color, lineWidth: 2, lineStyle: style, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
+    const main = mk(C.live, 2); main.setData([{ time: t0, value: p0 }, { time: T(3), value: lv.c1.p }, { time: T(6), value: lv.c2.p }, { time: T(10), value: lv.tp[0] }, { time: T(14), value: lv.tp[1] }]);
+    main.setMarkers([{ time: T(3), position: 'belowBar', color: C.yel, shape: 'circle', text: '① ' + lv.c1.t }, { time: T(6), position: 'aboveBar', color: C.live, shape: 'circle', text: '② ' + lv.c2.t }]);
+    const br = mk(C.fear, 1); br.setData([{ time: T(3), value: lv.c1.p }, { time: T(8), value: lv.branch.p }]);
+    br.setMarkers([{ time: T(8), position: 'belowBar', color: C.fear, shape: 'square', text: '分叉：' + lv.branch.t }]);
+    P.paths.push(main, br);
+  };
+  return P;
+}
+const poolPanel = makePanel('poolChart');
+
 // ---------------------------------------------------------------- header / tabs / banner
 function renderHeader() {
   const [tone, text] = mainStatus(); const t = TONE[tone];
@@ -298,12 +423,12 @@ function renderHeader() {
   $('btnSound').classList.toggle('off', !S.set.sound);
 }
 function renderTabs() {
-  const tabs = [['main', '看板', mainStatus()], ['sig', '交易信号', sigStatus()], ['usdt', 'USDT 危机', usdtStatus()], ['old', '中本聪 / 远古钱包', oldStatus()], ['whale', '大户跟单', ['b', '模拟中']]];
+  const tabs = [['main', '看板', mainStatus()], ['sig', '交易信号', sigStatus()], ['usdt', 'USDT 危机', usdtStatus()], ['old', '中本聪 / 远古钱包', oldStatus()], ['whale', '大户跟单', ['b', '模拟中']], ['pool', '策略池', poolStatus()]];
   $('tabs').innerHTML = tabs.map(([id, label, [tone, st]]) => {
     const c = TONE[tone][0];
     return `<button type="button" class="tab ${S.tab === id ? 'on' : ''} ${tone === 'r' ? 'red' : ''}" data-tab="${id}" aria-pressed="${S.tab === id}"><span class="d" style="background:${c};box-shadow:0 0 8px ${c}"></span>${label}<span class="st" style="color:${c}">${esc(st)}</span></button>`;
   }).join('');
-  ['main', 'sig', 'usdt', 'old', 'whale'].forEach((id) => { $('view-' + id).hidden = S.tab !== id; });
+  ['main', 'sig', 'usdt', 'old', 'whale', 'pool'].forEach((id) => { $('view-' + id).hidden = S.tab !== id; });
   const ua = unackedSat();
   $('aurora').className = 'aurora' + (ua.length ? ' alarm' : '');
   $('satBanner').innerHTML = ua.length ? (() => {
@@ -769,6 +894,7 @@ function onTick(price, t, size) {
   }
   if (S.tab === 'main') setPrice(price);
   if (S.tab === 'sig') sigTick(price, t);
+  if (S.tab === 'pool' && poolPanel.series && poolPanel.bars.length) { const b = poolPanel.bars[poolPanel.bars.length - 1]; b[4] = price; b[2] = Math.max(b[2], price); b[3] = Math.min(b[3], price); poolPanel.series.update({ time: b[0], open: b[1], high: b[2], low: b[3], close: b[4] }); }
   const ld = $('liveDot'); ld.classList.add('on'); ld.title = '实时 · ' + jst(t);
 }
 
@@ -1091,6 +1217,11 @@ document.addEventListener('click', async (ev) => {
   else if (d.hist) openHistory(+d.hist);
   else if (d.sighist) { goTab('sig'); openHistory(+d.sighist); }
   else if (d.evd) openEvDetail(+d.evd);
+  else if (d.preg) { S.poolReg = d.preg; renderPool(); }
+  else if (d.pf) { const st = S.poolF[d.pf]; st.has(d.pv) ? st.delete(d.pv) : st.add(d.pv); renderPool(); }
+  else if (d.pstrong) { S.poolF.strong = !S.poolF.strong; renderPool(); }
+  else if (d.pgrp) { S.poolOpen.has(d.pgrp) ? S.poolOpen.delete(d.pgrp) : S.poolOpen.add(d.pgrp); renderPool(); }
+  else if (d.pmem) { S.poolSel = S.poolSel === d.pmem ? null : d.pmem; document.querySelectorAll('.pMem').forEach((el) => el.classList.toggle('on', el.dataset.pmem === S.poolSel)); poolPanel.sync(); }
   else if (d.sigiv) { S.sigIv = d.sigiv; store.set('sigIv', d.sigiv); renderSig(); }
   else if (d.sigdir) { S.sigDir = d.sigdir; renderSig(); }
   else if (d.strat) {
@@ -1164,6 +1295,7 @@ async function poll() {
   if (w.status === 'fulfilled') S.web = w.value; else S.errs.push('web');
   if (f.status === 'fulfilled') S.feed = f.value; else if (!S.feed) S.feed = { reports: [] };
   if (c.status === 'fulfilled') S.chain = c.value;
+  loadBacktest();
   detectNew();
   updateDeck();
   renderAll();
@@ -1194,6 +1326,7 @@ function renderAll() {
   safe(renderHeader); safe(renderTabs); safe(renderChartBar);
   if (S.tab === 'main') { safe(renderPrice); safe(renderAI); safe(renderEvents); safe(renderDeck); requestAnimationFrame(() => safe(fitAll)); }
   if (S.tab === 'sig') safe(renderSig);
+  if (S.tab === 'pool') safe(renderPool);
   if (S.tab === 'usdt') safe(renderUsdt);
   if (S.tab === 'old') safe(renderOld);
   if (S.tab === 'whale') safe(renderWhaleTab);

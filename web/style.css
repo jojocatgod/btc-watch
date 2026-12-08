@@ -385,3 +385,29 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .role.na { color: var(--tx); } .role.na .c { background: var(--blu); }
 .stHead .grow { min-width: 0; } .stHead .grow b { white-space: nowrap; } .stHead > span:not(.grow) { white-space: nowrap; }
 .mtag { font-size: 10.5px; padding: 0 6px; border-radius: 999px; margin-left: 4px; } .mtag.t强 { color: #0B0820; background: var(--live); } .mtag.t中 { color: var(--yel); border: 1px solid var(--yel); } .mtag.t弱 { color: var(--mut); border: 1px solid rgba(255,255,255,0.2); }
+
+/* strategy pool */
+.poolGrid { display: grid; grid-template-columns: minmax(0, 1fr) 620px; gap: 18px; align-items: start; }
+.poolChartBox { position: sticky; top: 12px; display: flex; flex-direction: column; }
+.poolChart { position: relative; height: 620px; margin-top: 6px; } .poolChart > * { position: absolute !important; inset: 0; }
+.poolRegs { display: flex; margin: 6px 0 8px; } .poolRegs button { flex: 1; }
+.poolFilters .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.poolFilters .fl { font-size: 12px; color: var(--mut); margin-right: 2px; }
+.fch { min-height: 28px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: transparent; color: var(--mut); font: inherit; font-size: 12px; cursor: pointer; }
+.fch.on { background: rgba(255,255,255,0.14); color: var(--tx); border-color: rgba(255,255,255,0.35); }
+.pGroup { padding: 14px 16px; }
+.pgHead { display: flex; align-items: center; gap: 8px; } .pgHead b { font-size: 16px; }
+.pgCore { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0; font-size: 12.5px; }
+.pgCore i, .pmMods i { font-style: normal; font-size: 11px; color: var(--mut); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; padding: 0 5px; margin-right: 5px; }
+.pgList { display: flex; flex-direction: column; gap: 6px; }
+.pMem { width: 100%; text-align: left; padding: 9px 11px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: var(--tx); font: inherit; cursor: pointer; transition: background 200ms ease, border-color 200ms ease; }
+.pMem:hover { background: rgba(255,255,255,0.06); } .pMem.on { border-color: rgba(124,245,211,0.6); background: rgba(124,245,211,0.07); }
+.pMem.dim { opacity: 0.5; }
+.pmTop { display: flex; align-items: center; gap: 6px; }
+.pmMods { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 4px; font-size: 12px; color: #D9D3F2; }
+.pmStats { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--mut); } .pmStats b { color: var(--tx); font-weight: 600; }
+.pmStats small { color: var(--mut); margin-left: 1px; }
+.pos { color: var(--live) !important; } .neg { color: var(--fear) !important; }
+.up { font-size: 11px; color: var(--live); } .dn { font-size: 11px; color: var(--fear); } .nw { font-size: 11px; color: var(--blu); }
+.rd { color: var(--live); font-weight: 600; }
+@media (max-width: 1100px) { .poolGrid { grid-template-columns: minmax(0, 1fr); } .poolChartBox { position: static; } .poolChart { height: 420px; } }
