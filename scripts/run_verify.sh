@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 mkdir -p out data/reports
 rm -f out/verify.md out/verdict.txt
 export NOW_JST=$(TZ=Asia/Tokyo date "+%Y-%m-%d %H:%M (%a)")
+. scripts/plan_feed.sh   # latest plan from the private repo (falls back to the PLAN_CONTEXT secret)
 export PLAN="${PLAN_CONTEXT:-（未设置）}"
 python3 - <<'PY'
 import os

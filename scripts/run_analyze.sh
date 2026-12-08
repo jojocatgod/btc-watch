@@ -20,6 +20,7 @@ else
   MODE="$REQ_MODE"
 fi
 
+. scripts/plan_feed.sh   # latest plan from the private repo (falls back to the PLAN_CONTEXT secret)
 PLAN="${PLAN_CONTEXT:-}"
 if [ -z "$PLAN" ]; then
   PLAN="（未设置 PLAN_CONTEXT 密钥：无法取得用户持仓与计划。请照常分析市场，持仓相关栏位写「未设置」。）"
