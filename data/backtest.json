@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T18:21Z",
+ "updated": "2026-12-08T18:33Z",
  "period": [
   1606672800,
   1796752800
@@ -311,7 +311,7 @@
    "edge": {
     "all": 0.34,
     "train": 0.264,
-    "test": 0.523,
+    "test": 0.522,
     "thirds": [
      0.503,
      0.004,
@@ -421,7 +421,7 @@
    "edge": {
     "all": 0.556,
     "train": 0.444,
-    "test": 0.802,
+    "test": 0.801,
     "thirds": [
      0.573,
      0.433,
@@ -687,7 +687,7 @@
     "edge": {
      "all": 0.34,
      "train": 0.264,
-     "test": 0.523,
+     "test": 0.522,
      "thirds": [
       0.503,
       0.004,
@@ -958,7 +958,7 @@
     "edge": {
      "all": 0.171,
      "train": 0.112,
-     "test": 0.308,
+     "test": 0.307,
      "thirds": [
       -0.004,
       0.123,
@@ -1404,17 +1404,17 @@
      1.807
     ],
     "edge": {
-     "all": 2.07,
+     "all": 2.069,
      "train": 2.611,
      "test": 1.091,
      "thirds": [
       2.937,
       3.155,
-      0.89
+      0.889
      ]
     },
     "ret_pct": 1.938,
-    "base_pct": -0.132,
+    "base_pct": -0.131,
     "by_regime": {
      "range": {
       "n": 25,
@@ -1453,17 +1453,17 @@
      1.807
     ],
     "edge": {
-     "all": 2.07,
+     "all": 2.069,
      "train": 2.611,
      "test": 1.091,
      "thirds": [
       2.937,
       3.155,
-      0.89
+      0.889
      ]
     },
     "ret_pct": 1.938,
-    "base_pct": -0.132,
+    "base_pct": -0.131,
     "by_regime": {
      "range": {
       "n": 25,
@@ -1504,13 +1504,13 @@
      0.271
     ],
     "edge": {
-     "all": 1.133,
+     "all": 1.132,
      "train": 1.03,
      "test": 1.222,
      "thirds": [
       -0.94,
       1.26,
-      0.31
+      0.309
      ]
     },
     "ret_pct": 1.177,
@@ -1558,17 +1558,17 @@
      0.13
     ],
     "edge": {
-     "all": 0.624,
+     "all": 0.623,
      "train": 0.435,
-     "test": 0.72,
+     "test": 0.718,
      "thirds": [
       -1.571,
       0.958,
-      -0.69
+      -0.692
      ]
     },
     "ret_pct": 0.897,
-    "base_pct": 0.273,
+    "base_pct": 0.274,
     "by_regime": {
      "up": {
       "n": 18,
@@ -1607,17 +1607,17 @@
      0.106
     ],
     "edge": {
-     "all": 1.968,
+     "all": 1.967,
      "train": 1.515,
-     "test": 2.668,
+     "test": 2.665,
      "thirds": [
       0.157,
       3.455,
-      1.032
+      1.03
      ]
     },
     "ret_pct": 2.385,
-    "base_pct": 0.417,
+    "base_pct": 0.418,
     "by_regime": {
      "range": {
       "n": 25,
@@ -1656,17 +1656,17 @@
      0.106
     ],
     "edge": {
-     "all": 1.968,
+     "all": 1.967,
      "train": 1.515,
-     "test": 2.668,
+     "test": 2.665,
      "thirds": [
       0.157,
       3.455,
-      1.032
+      1.03
      ]
     },
     "ret_pct": 2.385,
-    "base_pct": 0.417,
+    "base_pct": 0.418,
     "by_regime": {
      "range": {
       "n": 25,
@@ -1756,11 +1756,11 @@
     "edge": {
      "all": 2.406,
      "train": 2.501,
-     "test": 2.301,
+     "test": 2.3,
      "thirds": [
       1.545,
       8.536,
-      2.349
+      2.348
      ]
     },
     "ret_pct": 2.451,
@@ -1960,22 +1960,22 @@
      0.227
     ],
     "edge": {
-     "all": 1.273,
+     "all": 1.276,
      "train": 1.071,
-     "test": 1.644,
+     "test": 1.65,
      "thirds": [
       0.265,
       5.936,
-      1.683
+      1.689
      ]
     },
-    "ret_pct": 1.291,
+    "ret_pct": 1.294,
     "base_pct": 0.018,
     "by_regime": {
      "down": {
       "n": 24,
       "win": 0.5,
-      "avg_r": 0.072
+      "avg_r": 0.073
      },
      "range": {
       "n": 29,
@@ -2017,9 +2017,9 @@
     0
    ],
    "candidates": [
-    22,
+    21,
     27,
-    7,
+    8,
     1,
     30
    ]
@@ -2050,6 +2050,572 @@
   "1H": 5,
   "4H": 11,
   "1D": 2
+ },
+ "modules": {
+  "1H": {
+   "dir:none": {
+    "role": "dir",
+    "name": "不限方向",
+    "n_combos": 324,
+    "edge": -0.018,
+    "consistent": 0.09,
+    "win": 0.401,
+    "tag": "弱"
+   },
+   "dir:ema200": {
+    "role": "dir",
+    "name": "价格在 EMA200 上",
+    "n_combos": 274,
+    "edge": 0.055,
+    "consistent": 0.157,
+    "win": 0.393,
+    "tag": "中"
+   },
+   "dir:vegas": {
+    "role": "dir",
+    "name": "EMA12 在 Vegas 隧道上",
+    "n_combos": 247,
+    "edge": 0.062,
+    "consistent": 0.178,
+    "win": 0.395,
+    "tag": "中"
+   },
+   "dir:st": {
+    "role": "dir",
+    "name": "超级趋势多头",
+    "n_combos": 270,
+    "edge": -0.04,
+    "consistent": 0.104,
+    "win": 0.364,
+    "tag": "弱"
+   },
+   "dir:adx": {
+    "role": "dir",
+    "name": "ADX ≥ 25 且多方占优",
+    "n_combos": 210,
+    "edge": -0.122,
+    "consistent": 0.029,
+    "win": 0.361,
+    "tag": "弱"
+   },
+   "loc:none": {
+    "role": "loc",
+    "name": "不限位置",
+    "n_combos": 396,
+    "edge": 0.014,
+    "consistent": 0.119,
+    "win": 0.387,
+    "tag": "中"
+   },
+   "loc:discount": {
+    "role": "loc",
+    "name": "折价区（近 200 根区间中线下）",
+    "n_combos": 324,
+    "edge": 0.053,
+    "consistent": 0.139,
+    "win": 0.392,
+    "tag": "中"
+   },
+   "loc:vnode": {
+    "role": "loc",
+    "name": "成交量密集区上方 1 ATR 内",
+    "n_combos": 296,
+    "edge": 0.043,
+    "consistent": 0.101,
+    "win": 0.389,
+    "tag": "中"
+   },
+   "loc:tunnel": {
+    "role": "loc",
+    "name": "回到 Vegas 隧道",
+    "n_combos": 309,
+    "edge": -0.154,
+    "consistent": 0.091,
+    "win": 0.367,
+    "tag": "弱"
+   },
+   "ent:macd_div": {
+    "role": "ent",
+    "name": "MACD 底背离确认",
+    "n_combos": 54,
+    "edge": 0.158,
+    "consistent": 0.0,
+    "win": 0.437,
+    "tag": "中"
+   },
+   "ent:stoch": {
+    "role": "ent",
+    "name": "随机 RSI 从 20 下金叉",
+    "n_combos": 354,
+    "edge": 0.032,
+    "consistent": 0.161,
+    "win": 0.388,
+    "tag": "中"
+   },
+   "ent:st_flip": {
+    "role": "ent",
+    "name": "超级趋势翻多",
+    "n_combos": 278,
+    "edge": -0.067,
+    "consistent": 0.115,
+    "win": 0.384,
+    "tag": "弱"
+   },
+   "ent:ema12": {
+    "role": "ent",
+    "name": "收复 EMA12",
+    "n_combos": 360,
+    "edge": 0.038,
+    "consistent": 0.164,
+    "win": 0.369,
+    "tag": "中"
+   },
+   "ent:sweep": {
+    "role": "ent",
+    "name": "扫前低后收回",
+    "n_combos": 279,
+    "edge": -0.097,
+    "consistent": 0.007,
+    "win": 0.388,
+    "tag": "弱"
+   },
+   "stop:atr": {
+    "role": "stop",
+    "name": "ATR 分档",
+    "n_combos": 445,
+    "edge": -0.032,
+    "consistent": 0.085,
+    "win": 0.39,
+    "tag": "弱"
+   },
+   "stop:swing": {
+    "role": "stop",
+    "name": "近 10 根最低点下方",
+    "n_combos": 443,
+    "edge": 0.009,
+    "consistent": 0.135,
+    "win": 0.382,
+    "tag": "中"
+   },
+   "stop:st": {
+    "role": "stop",
+    "name": "超级趋势线",
+    "n_combos": 437,
+    "edge": -0.004,
+    "consistent": 0.119,
+    "win": 0.381,
+    "tag": "弱"
+   },
+   "exit:r15": {
+    "role": "exit",
+    "name": "固定 1.5R 全平",
+    "n_combos": 439,
+    "edge": -0.047,
+    "consistent": 0.064,
+    "win": 0.394,
+    "tag": "弱"
+   },
+   "exit:half": {
+    "role": "exit",
+    "name": "1R 出一半＋剩下移动止损",
+    "n_combos": 441,
+    "edge": 0.02,
+    "consistent": 0.134,
+    "win": 0.482,
+    "tag": "中"
+   },
+   "exit:trail": {
+    "role": "exit",
+    "name": "收盘跌破 EMA20 才走",
+    "n_combos": 445,
+    "edge": -0.001,
+    "consistent": 0.142,
+    "win": 0.277,
+    "tag": "弱"
+   },
+   "filt:none": {
+    "role": "filt",
+    "name": "不过滤",
+    "n_combos": 694,
+    "edge": 0.013,
+    "consistent": 0.151,
+    "win": 0.387,
+    "tag": "中"
+   },
+   "filt:adx20": {
+    "role": "filt",
+    "name": "震荡过滤（ADX < 20 不做）",
+    "n_combos": 631,
+    "edge": -0.033,
+    "consistent": 0.071,
+    "win": 0.381,
+    "tag": "弱"
+   }
+  },
+  "4H": {
+   "dir:none": {
+    "role": "dir",
+    "name": "不限方向",
+    "n_combos": 297,
+    "edge": 0.073,
+    "consistent": 0.067,
+    "win": 0.402,
+    "tag": "中"
+   },
+   "dir:ema200": {
+    "role": "dir",
+    "name": "价格在 EMA200 上",
+    "n_combos": 130,
+    "edge": 0.273,
+    "consistent": 0.023,
+    "win": 0.403,
+    "tag": "中"
+   },
+   "dir:vegas": {
+    "role": "dir",
+    "name": "EMA12 在 Vegas 隧道上",
+    "n_combos": 129,
+    "edge": 0.249,
+    "consistent": 0.14,
+    "win": 0.407,
+    "tag": "中"
+   },
+   "dir:st": {
+    "role": "dir",
+    "name": "超级趋势多头",
+    "n_combos": 137,
+    "edge": 0.316,
+    "consistent": 0.088,
+    "win": 0.399,
+    "tag": "中"
+   },
+   "dir:adx": {
+    "role": "dir",
+    "name": "ADX ≥ 25 且多方占优",
+    "n_combos": 90,
+    "edge": 0.582,
+    "consistent": 0.267,
+    "win": 0.406,
+    "tag": "强"
+   },
+   "loc:none": {
+    "role": "loc",
+    "name": "不限位置",
+    "n_combos": 350,
+    "edge": 0.276,
+    "consistent": 0.12,
+    "win": 0.414,
+    "tag": "中"
+   },
+   "loc:discount": {
+    "role": "loc",
+    "name": "折价区（近 200 根区间中线下）",
+    "n_combos": 178,
+    "edge": 0.371,
+    "consistent": 0.135,
+    "win": 0.402,
+    "tag": "中"
+   },
+   "loc:vnode": {
+    "role": "loc",
+    "name": "成交量密集区上方 1 ATR 内",
+    "n_combos": 73,
+    "edge": -0.191,
+    "consistent": 0.041,
+    "win": 0.366,
+    "tag": "弱"
+   },
+   "loc:tunnel": {
+    "role": "loc",
+    "name": "回到 Vegas 隧道",
+    "n_combos": 182,
+    "edge": 0.198,
+    "consistent": 0.044,
+    "win": 0.397,
+    "tag": "中"
+   },
+   "ent:macd_div": {
+    "role": "ent",
+    "name": "MACD 底背离确认",
+    "n_combos": 36,
+    "edge": 0.922,
+    "consistent": 0.111,
+    "win": 0.533,
+    "tag": "中"
+   },
+   "ent:stoch": {
+    "role": "ent",
+    "name": "随机 RSI 从 20 下金叉",
+    "n_combos": 202,
+    "edge": 0.138,
+    "consistent": 0.059,
+    "win": 0.39,
+    "tag": "中"
+   },
+   "ent:st_flip": {
+    "role": "ent",
+    "name": "超级趋势翻多",
+    "n_combos": 161,
+    "edge": 0.57,
+    "consistent": 0.236,
+    "win": 0.411,
+    "tag": "强"
+   },
+   "ent:ema12": {
+    "role": "ent",
+    "name": "收复 EMA12",
+    "n_combos": 235,
+    "edge": 0.088,
+    "consistent": 0.064,
+    "win": 0.382,
+    "tag": "中"
+   },
+   "ent:sweep": {
+    "role": "ent",
+    "name": "扫前低后收回",
+    "n_combos": 149,
+    "edge": 0.078,
+    "consistent": 0.054,
+    "win": 0.412,
+    "tag": "中"
+   },
+   "stop:atr": {
+    "role": "stop",
+    "name": "ATR 分档",
+    "n_combos": 262,
+    "edge": 0.275,
+    "consistent": 0.115,
+    "win": 0.398,
+    "tag": "中"
+   },
+   "stop:swing": {
+    "role": "stop",
+    "name": "近 10 根最低点下方",
+    "n_combos": 262,
+    "edge": 0.279,
+    "consistent": 0.103,
+    "win": 0.407,
+    "tag": "中"
+   },
+   "stop:st": {
+    "role": "stop",
+    "name": "超级趋势线",
+    "n_combos": 259,
+    "edge": 0.155,
+    "consistent": 0.077,
+    "win": 0.404,
+    "tag": "中"
+   },
+   "exit:r15": {
+    "role": "exit",
+    "name": "固定 1.5R 全平",
+    "n_combos": 252,
+    "edge": 0.127,
+    "consistent": 0.083,
+    "win": 0.407,
+    "tag": "中"
+   },
+   "exit:half": {
+    "role": "exit",
+    "name": "1R 出一半＋剩下移动止损",
+    "n_combos": 257,
+    "edge": 0.347,
+    "consistent": 0.128,
+    "win": 0.493,
+    "tag": "中"
+   },
+   "exit:trail": {
+    "role": "exit",
+    "name": "收盘跌破 EMA20 才走",
+    "n_combos": 274,
+    "edge": 0.233,
+    "consistent": 0.084,
+    "win": 0.315,
+    "tag": "中"
+   },
+   "filt:none": {
+    "role": "filt",
+    "name": "不过滤",
+    "n_combos": 430,
+    "edge": 0.261,
+    "consistent": 0.095,
+    "win": 0.404,
+    "tag": "中"
+   },
+   "filt:adx20": {
+    "role": "filt",
+    "name": "震荡过滤（ADX < 20 不做）",
+    "n_combos": 353,
+    "edge": 0.206,
+    "consistent": 0.102,
+    "win": 0.402,
+    "tag": "中"
+   }
+  },
+  "1D": {
+   "dir:none": {
+    "role": "dir",
+    "name": "不限方向",
+    "n_combos": 83,
+    "edge": -0.306,
+    "consistent": 0.133,
+    "win": 0.384,
+    "tag": "弱"
+   },
+   "dir:ema200": {
+    "role": "dir",
+    "name": "价格在 EMA200 上",
+    "n_combos": 41,
+    "edge": -0.839,
+    "consistent": 0.0,
+    "win": 0.35,
+    "tag": "弱"
+   },
+   "dir:vegas": {
+    "role": "dir",
+    "name": "EMA12 在 Vegas 隧道上",
+    "n_combos": 36,
+    "edge": -0.614,
+    "consistent": 0.0,
+    "win": 0.356,
+    "tag": "弱"
+   },
+   "dir:st": {
+    "role": "dir",
+    "name": "超级趋势多头",
+    "n_combos": 27,
+    "edge": 0.225,
+    "consistent": 0.037,
+    "win": 0.355,
+    "tag": "中"
+   },
+   "loc:none": {
+    "role": "loc",
+    "name": "不限位置",
+    "n_combos": 162,
+    "edge": -0.487,
+    "consistent": 0.031,
+    "win": 0.362,
+    "tag": "弱"
+   },
+   "loc:discount": {
+    "role": "loc",
+    "name": "折价区（近 200 根区间中线下）",
+    "n_combos": 25,
+    "edge": 0.121,
+    "consistent": 0.28,
+    "win": 0.399,
+    "tag": "中"
+   },
+   "ent:stoch": {
+    "role": "ent",
+    "name": "随机 RSI 从 20 下金叉",
+    "n_combos": 79,
+    "edge": -0.774,
+    "consistent": 0.051,
+    "win": 0.364,
+    "tag": "弱"
+   },
+   "ent:st_flip": {
+    "role": "ent",
+    "name": "超级趋势翻多",
+    "n_combos": 8,
+    "edge": 2.723,
+    "consistent": 0.25,
+    "win": 0.376,
+    "tag": "强"
+   },
+   "ent:ema12": {
+    "role": "ent",
+    "name": "收复 EMA12",
+    "n_combos": 67,
+    "edge": -0.076,
+    "consistent": 0.09,
+    "win": 0.341,
+    "tag": "弱"
+   },
+   "ent:sweep": {
+    "role": "ent",
+    "name": "扫前低后收回",
+    "n_combos": 33,
+    "edge": -0.952,
+    "consistent": 0.0,
+    "win": 0.423,
+    "tag": "弱"
+   },
+   "stop:atr": {
+    "role": "stop",
+    "name": "ATR 分档",
+    "n_combos": 62,
+    "edge": -0.391,
+    "consistent": 0.081,
+    "win": 0.373,
+    "tag": "弱"
+   },
+   "stop:swing": {
+    "role": "stop",
+    "name": "近 10 根最低点下方",
+    "n_combos": 66,
+    "edge": -0.487,
+    "consistent": 0.061,
+    "win": 0.37,
+    "tag": "弱"
+   },
+   "stop:st": {
+    "role": "stop",
+    "name": "超级趋势线",
+    "n_combos": 59,
+    "edge": -0.33,
+    "consistent": 0.051,
+    "win": 0.356,
+    "tag": "弱"
+   },
+   "exit:r15": {
+    "role": "exit",
+    "name": "固定 1.5R 全平",
+    "n_combos": 51,
+    "edge": -1.462,
+    "consistent": 0.0,
+    "win": 0.356,
+    "tag": "弱"
+   },
+   "exit:half": {
+    "role": "exit",
+    "name": "1R 出一半＋剩下移动止损",
+    "n_combos": 55,
+    "edge": -0.525,
+    "consistent": 0.055,
+    "win": 0.442,
+    "tag": "弱"
+   },
+   "exit:trail": {
+    "role": "exit",
+    "name": "收盘跌破 EMA20 才走",
+    "n_combos": 81,
+    "edge": 0.34,
+    "consistent": 0.111,
+    "win": 0.323,
+    "tag": "中"
+   },
+   "filt:none": {
+    "role": "filt",
+    "name": "不过滤",
+    "n_combos": 115,
+    "edge": 0.015,
+    "consistent": 0.104,
+    "win": 0.391,
+    "tag": "中"
+   },
+   "filt:adx20": {
+    "role": "filt",
+    "name": "震荡过滤（ADX < 20 不做）",
+    "n_combos": 72,
+    "edge": -1.079,
+    "consistent": 0.0,
+    "win": 0.329,
+    "tag": "弱"
+   }
+  }
  },
  "combo_rules": {
   "cost": 0.0015,
