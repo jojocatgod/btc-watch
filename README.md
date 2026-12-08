@@ -7,7 +7,7 @@
 - **🔴 提醒发出后**：`verify` 让 Opus 立刻核实，把结论回复在同一个 Issue 下。
 - **看盘网页**：https://jojocatgod.github.io/btc-watch/
 
-这个 repo 是公开的，只放公开市场数据；持仓和计划放在私密仓库 btc-watch-plan（加密），运行时才读取，备用是 `PLAN_CONTEXT` 密钥；任何输出写进 repo / Issue 之前都会检查是否混入个人信息。
+这个 repo 是公开的，只放公开市场数据；持仓和计划放在私密仓库 btc-watch-plan，运行时才读取，备用是 `PLAN_CONTEXT` 密钥；任何输出写进 repo / Issue 之前都会检查是否混入个人信息。
 
 ---
 
@@ -198,8 +198,7 @@ GitHub 自带的定时任务在这个仓库上大约每 6 小时才触发一次�
 | 名称 | 必需 | 内容 |
 |---|---|---|
 | `CLAUDE_CODE_OAUTH_TOKEN` | 是 | 本机执行 `claude setup-token` 得到的令牌（约一年有效） |
-| `PLAN_FEED_TOKEN` | 建议 | 只读私密仓库 `btc-watch-plan` 的 fine-grained 令牌 |
-| `PLAN_FEED_KEY` | 建议 | 解密 `plan.cms` 的私钥。两项都在时，analyze / verify 每次运行用 `scripts/plan_feed.sh` 通过 HTTPS 下载加密计划、在内存里解密（日志打码、不写进 repo） |
+| `PLAN_FEED_TOKEN` | 建议 | 只读私密仓库 `btc-watch-plan` 的 fine-grained 令牌。设了之后 analyze / verify 每次运行用 `scripts/plan_feed.sh` 通过 HTTPS 读取 `plan.txt`，只在内存里用（日志打码、不写进 repo） |
 | `PLAN_CONTEXT` | 备用 | 读不到 btc-watch-plan 时使用的持仓与计划说明 |
 | `CMC_API_KEY` | 否 | CoinMarketCap 免费密钥，避免恐惧贪婪指数被限流 |
 | `BLOCKBEATS_API_KEY` | 否 | 律动新闻（尚未接入） |

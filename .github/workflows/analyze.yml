@@ -47,7 +47,6 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           PLAN_CONTEXT: ${{ secrets.PLAN_CONTEXT }}
           PLAN_FEED_TOKEN: ${{ secrets.PLAN_FEED_TOKEN }}
-          PLAN_FEED_KEY: ${{ secrets.PLAN_FEED_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MODE_INPUT: ${{ github.event.inputs.mode || 'auto' }}
         run: bash scripts/run_analyze.sh
