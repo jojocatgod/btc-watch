@@ -121,19 +121,22 @@ def main():
         print("not enough history", len(bars))
         return 1
     probs = run(bars[-730 * 24:])  # the simple pool: last 2 years, as before
-    found = {}
+    found, near, tested = {}, {}, {}
     for tf in ("1H", "4H", "1D"):
         b = combos.tf_bars(bars, None, tf)
         t0 = time.time()
-        res = combos.search(b, tf)
+        res, every = combos.search(b, tf, with_all=True)
         found[tf] = res[:15]
-        print(f"{tf}: {len(b)} bars, {len(res)} combinations passed, {time.time() - t0:.0f}s")
+        near[tf] = every[:10]
+        tested[tf] = len(every)
+        print(f"{tf}: {len(b)} bars, {len(every)} combinations with enough trades, {len(res)} passed, {time.time() - t0:.0f}s")
     shown = {sid: {rg: v for rg, v in by.items() if v["n"] >= MIN_N} for sid, by in probs.items()}
     shown = {k: v for k, v in shown.items() if v}
     out = {"updated": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "period": [bars[0][0], bars[-1][0]],
            "bars": len(bars), "rules": {"step_h": STEP, "entry_window_h": ENTRY_WINDOW, "hold_h": HOLD, "min_n": MIN_N, "cost": COST},
            "probs": shown, "all": probs,
            "combos": [c for tf in ("1H", "4H", "1D") for c in found[tf]],
+           "combo_near": near, "combo_tested": tested,
            "combo_rules": {"cost": combos.COST, "split": 0.7, "min_n": 30, "t_min": 3, "hold_bars": combos.HOLD}}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

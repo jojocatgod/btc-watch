@@ -228,7 +228,7 @@ def simulate(F, bars, i, s, x, hold):
     return (0.5 + 0.5 * r if half else r) - entry * COST / risk, end - 1
 
 
-def search(bars, tf, split=0.7, min_n=30):
+def search(bars, tf, split=0.7, min_n=30, with_all=False):
     """Try every module combination; return the ones profitable after costs in both train and test."""
     F = features(bars)
     L = len(bars)
@@ -261,16 +261,12 @@ def search(bars, tf, split=0.7, min_n=30):
                             if len(tr) < min_n * 0.6 or len(te) < 6:
                                 continue
                             avg_tr, avg_te = sum(tr) / len(tr), sum(te) / len(te)
-                            if avg_tr <= 0 or avg_te <= 0:
-                                continue
                             rs = [r for _, r, _ in trades]
                             # guard against luck: with ~1,800 combinations some pass train+test by chance,
                             # so also require the whole sample to be clearly positive (t ≥ 3, roughly what ~1,800 tries need)
                             mu = sum(rs) / len(rs)
                             sd = (sum((r - mu) ** 2 for r in rs) / max(1, len(rs) - 1)) ** 0.5
                             t = mu / (sd / len(rs) ** 0.5) if sd else 0
-                            if t < 3:
-                                continue
                             by = {}
                             for _, r, g in trades:
                                 by.setdefault(g, []).append(r)
@@ -284,7 +280,9 @@ def search(bars, tf, split=0.7, min_n=30):
                             })
     # rank by the worse of train / test (robust), then sample size
     out.sort(key=lambda x: (-min(x["avg_train"], x["avg_test"]), -x["n"]))
-    return out
+    if with_all:
+        return [x for x in out if x["avg_train"] > 0 and x["avg_test"] > 0 and x["t"] >= 3], out
+    return [x for x in out if x["avg_train"] > 0 and x["avg_test"] > 0 and x["t"] >= 3]
 
 
 def tf_bars(c1h, c1d, tf):
