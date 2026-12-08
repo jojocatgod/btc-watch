@@ -27,3 +27,4 @@
 {"model": "claude-sonnet-5-5", "mode": "hourly", "rc": 0, "seconds": 26, "turns": 8, "in": 12, "cache_w": 26724, "cache_r": 151905, "out": 3112, "usd_equiv": 0.16500479999999998, "ts": 1796726036}
 {"model": "claude-sonnet-5-5", "mode": "hourly", "rc": 0, "seconds": 20, "turns": 7, "in": 10, "cache_w": 22279, "cache_r": 146475, "out": 3064, "usd_equiv": 0.1344235, "ts": 1796729629}
 {"model": "claude-sonnet-5-5", "mode": "hourly", "rc": 0, "seconds": 18, "turns": 6, "in": 8, "cache_w": 23299, "cache_r": 115884, "out": 2937, "usd_equiv": 0.13417040000000002, "ts": 1796733234}
+{"model": "claude-sonnet-5-5", "mode": "hourly", "rc": 0, "seconds": 20, "turns": 6, "in": 8, "cache_w": 22622, "cache_r": 114548, "out": 3091, "usd_equiv": 0.13286879999999998, "ts": 1796736836}
