@@ -1,17 +1,17 @@
-#BTC v1 2026-12-09T02:10+09
-P 46284 h46537 l46221 1h-0.2 24h-2.5 7d-22.4
-P5m 46433,46403,46355,46370,46250,46455,46435,46475,46338,46241,46246,46284
-D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48141l46160c46339
+#BTC v1 2026-12-09T02:15+09
+P 46340 h46537 l46221 1h-0.2 24h-2.4 7d-22.3
+P5m 46403,46355,46370,46250,46455,46435,46475,46338,46241,46246,46327,46340
+D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48141l46160c46388
 LOW30 40811@12-05
-ZONE - dA+15.7
-FR dr-0.0012 hl+0.0100 OIdr1h+0.0 OIdr24h+2.5 OIhl1h+3.1
-DVOL 78.9 24h-0.3
+ZONE - dA+15.8
+FR dr-0.0012 hl+0.0100 OIdr1h-0.0 OIdr24h+3.2 OIhl1h+2.6
+DVOL 78.0 24h-1.2
 FG 7 cmc3
 USDT px0.9992 mc172.23B d1+0.22 d7-0.55
-CBP~ -0.117
+CBP~ -0.290
 OLD scan#979306 24h n20 1,000.0BTC max50.0@2009 SAT30d n0 gaps2
 ENGINE down down1/6 up0/6 top=range mtf=down/down/range
-WHALES 资金榜第 137 名: BTC 多 1,479.6 入42,926 爆33,559 20x｜资金榜第 106 名（BobbyBigSize）: BTC 空 995.4 入50,329 爆61,230 30x｜资金榜第 34 名: BTC 空 836.1 入59,068 爆92,906 40x｜资金榜第 44 名: BTC 空 828.3 入51,588 爆65,213 25x｜资金榜第 108 名: BTC 空 648.5 入47,626 爆78,462 39x｜资金榜第 131 名: BTC 空 492.7 入70,691 爆63,260 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆131,238 20x｜资金榜第 117 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 20 名: BTC 空 438.4 入47,263 爆113,090 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆32,688 40x｜资金榜第 19 名: BTC 空 224.6 入47,078 爆221,069 20x｜资金榜第 52 名: BTC 空 161.1 入45,568 爆106,809 40x｜资金榜第 120 名: BTC 空 100.0 入43,719 爆257,487 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 145 名: BTC 空 66.1 入46,578 爆217,394 30x｜资金榜第 139 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 60 名: BTC 空 20.0 入78,955 爆1,489,909 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆91,000 20x｜资金榜第 61 名: BTC 空 14.3 入76,875 爆114,026 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,336,453 15x
+WHALES 资金榜第 137 名: BTC 多 1,479.6 入42,926 爆33,559 20x｜资金榜第 106 名（BobbyBigSize）: BTC 空 998.0 入50,319 爆61,180 30x｜资金榜第 34 名: BTC 空 836.1 入59,068 爆92,867 40x｜资金榜第 44 名: BTC 空 828.3 入51,588 爆65,200 25x｜资金榜第 108 名: BTC 空 648.5 入47,626 爆78,527 39x｜资金榜第 131 名: BTC 空 492.7 入70,691 爆63,254 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆131,115 20x｜资金榜第 117 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 20 名: BTC 空 445.0 入47,250 爆112,043 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆32,691 40x｜资金榜第 19 名: BTC 空 224.2 入47,078 爆221,224 20x｜资金榜第 52 名: BTC 空 161.1 入45,568 爆106,741 40x｜资金榜第 120 名: BTC 空 100.0 入43,719 爆257,463 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 145 名: BTC 空 66.1 入46,578 爆217,892 30x｜资金榜第 139 名: BTC 多 44.5 入46,714 爆0 2x｜资金榜第 60 名: BTC 空 20.0 入78,955 爆1,488,436 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆90,676 20x｜资金榜第 61 名: BTC 空 14.3 入76,875 爆114,026 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,335,520 15x
 USG 174,514BTC in 5 addr
 NEWS_USDT 01:18 SEC proposes broker-dealer custody and capital rules for crypto, sets test for 20% haircut｜23:43 Ethena to lend USDT against bitcoin, ether and gold as Tether plans investment｜23:01 MetaMask Wants to Be Where Your Paycheck Lands—Starting in Brazil and the US｜22:56 Tether plans to bring stablecoins and tokenized gold deeper into DeFi with Ethena investme
 NEWS_CRYPTO 01:35 Zcash holders back post-quantum upgrades and shielded pool safeguards in near-unanimous vo｜01:30 Microsoft warns AI could crack encryption ahead of quantum computers, seeks new laws｜00:43 Should Bitcoin honor old keys if quantum computers can forge signatures?｜22:55 TD Cowen: Quantum Scare Makes ‘Cryptographic Agility’ the Next Bitcoin Infrastructure Laye
