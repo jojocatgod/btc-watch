@@ -811,10 +811,28 @@ def main():
         if num:
             evref["issue"] = num  # lets the page show the verify result next to this event
             st["issues"].append({"n": num, "ts": now_ts})
-            # immediate AI check; at most one per alert type every 20 minutes
+            # immediate AI check; at most one per alert type every 20 minutes (the backlog sweep below
+            # picks up the ones skipped here, so every 🔴 gets verified)
             if cooled(st, f"verify_{code}", 20, now_ts):
                 dispatch_verify(num, text, url)
+                st.setdefault("verify_sent", {})[str(num)] = now_ts
     st["issues"] = st["issues"][-200:]
+    # backlog: 🔴 events from the last 48 h that never got a verdict -> verify one per run
+    try:
+        ver = json.load(open(os.path.join(ROOT, "data", "verified.json"), encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        ver = {}
+    sent = st.setdefault("verify_sent", {})
+    for e in st["events"]:
+        n, tx = e.get("issue"), e.get("tx")
+        if e.get("c") != "🔴" or not n or e["ts"] < now_ts - 2 * 86400:
+            continue
+        if (tx and tx in ver) or f"#{n}" in ver or now_ts - sent.get(str(n), 0) < 30 * 60:
+            continue
+        dispatch_verify(n, e["text"], f"https://mempool.space/tx/{tx}" if tx else "")
+        sent[str(n)] = now_ts
+        break
+    st["verify_sent"] = {k: v for k, v in sent.items() if now_ts - v < 7 * 86400}
     exp = CFG.get("trigger_token_expires")
     if exp and not os.environ.get("BTCWATCH_NO_ALERTS"):
         days = (datetime.strptime(exp, "%Y-%m-%d").replace(tzinfo=JST) - jst).days
