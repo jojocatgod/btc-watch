@@ -201,7 +201,7 @@ function setPrice(p) {
   const up = base ? p >= base : null;
   el.style.color = up == null ? '' : up ? C.live : C.fear;
   el.style.textShadow = up == null ? '' : `0 0 30px ${up ? 'rgba(124,245,211,0.35)' : 'rgba(255,107,154,0.35)'}`;
-  el.title = base ? `对比${label} ${num(base, 2)}：${sgn(pct(p, base), 2)}（可在设置里改）` : '';
+  el.title = base ? `基准：${label} ${num(base, 2)} · ${sgn(pct(p, base), 2)}（可在设置里改）` : '';
 }
 
 // ---------------------------------------------------------------- main: AI card + events
@@ -748,6 +748,31 @@ function renderWhaleTab() {
 }
 
 // ---------------------------------------------------------------- settings
+// history layer: every AI judgement in feed.json, full card each
+function repCard(m, i) {
+  const tone = LV_TONE[m.level] || 'n'; const op = (m.cells || []).find((c) => c.k === '操作');
+  return `<article class="hRep" id="hrep-${i}"><div class="aiHead"><span class="aiTime" style="font-size:30px">${esc(m.time)}</span><span class="small muted">${esc(m.date)}</span>${chip(tone, m.level || '—')}<span class="grow"></span><span class="small muted">${esc(KIND[m.kind] || m.kind || '')} · ${esc(String(m.model || '').replace('claude-', '').replace(/-\d.*$/, ''))}</span></div>
+    <div style="font-size:18px;font-weight:700;margin:6px 0 4px">${esc(op ? op.v : m.title || '')}</div>
+    ${m.why ? `<div class="aiWhy"><span style="color:${TONE[tone][0]}">为什么是这个级别：</span>${esc(m.why)}</div>` : ''}
+    <div class="cells" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px">${(m.cells || []).map((c) => `<div class="cell"><div class="k">${esc(c.k)}</div><div class="v" style="color:${cellColor(c)}">${esc(c.v)}</div><div class="s">${esc(c.sub)}</div></div>`).join('')}</div></article>`;
+}
+function openLayer(title, sub, html) {
+  $('histTitle').textContent = title; $('histSub').textContent = sub;
+  $('histBody').innerHTML = html; $('histBody').scrollTop = 0;
+  $('hist').hidden = false; document.body.style.overflow = 'hidden';
+  $('histClose').focus();
+}
+function openEvents() {
+  const ev = ((S.web && S.web.events24h) || []).slice().reverse();
+  openLayer('近 24 小时提醒', `共 ${ev.length} 条 · 红色立即发邮件，黄色只在页面 · Esc 关闭`, `<div class="hRep evAll">${ev.map(evHtml).join('')}</div>`);
+}
+function openHistory(i) {
+  const reps = (S.feed && S.feed.reports) || [];
+  openLayer('全部 AI 判断', '最新在上 · Esc 关闭', reps.map(repCard).join('') + '<div class="small muted" style="text-align:center;padding:10px">更早的完整报告在仓库的 data/reports 目录</div>');
+  const el = $('hrep-' + i);
+  if (el) { el.classList.add('focus'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 30); }
+}
+function closeHistory() { $('hist').hidden = true; document.body.style.overflow = ''; }
 function renderSettings() {
   const tg = (k, l, h) => `<div class="srow"><div class="l"><span>${l}</span><span class="h">${h}</span></div><button type="button" class="tg ${S.set[k] ? 'on' : ''}" data-tg="${k}" aria-label="${l}" aria-pressed="${!!S.set[k]}"><span></span></button></div>`;
   const sg = (k, l, h, vals, labels) => `<div class="srow"><div class="l"><span>${l}</span><span class="h">${h}</span></div><div class="seg">${vals.map((v, i) => `<button type="button" class="${String(S.set[k]) === String(v) ? 'on' : ''}" data-sg="${k}" data-v="${v}">${labels ? labels[i] : v}</button>`).join('')}</div></div>`;
