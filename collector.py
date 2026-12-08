@@ -755,6 +755,42 @@ def main():
         f"{datetime.fromtimestamp(d['t'], timezone.utc):%m%d}:o{fmt_num(d['o'])}h{fmt_num(d['h'])}"
         f"l{fmt_num(d['l'])}c{fmt_num(d['c'])}" for d in days)
 
+    # ------------------------------------------------------------ trading-signal engine (pure computation, no AI)
+    def _engine():
+        try:
+            fdj = json.load(open(os.path.join(DATA_DIR, "feed.json"), encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            fdj = {}
+        try:
+            probs = json.load(open(os.path.join(DATA_DIR, "backtest.json"), encoding="utf-8")).get("probs")
+        except Exception:  # noqa: BLE001
+            probs = None
+        fl = {"frd": sample["frd"], "oi1h": oid_1h, "oi24h": oid_24, "cbp": cbp,
+              "dvol": dv.get("dvol"), "dvol24h": dv.get("dvol_24h_ago")}
+        return signals.build(c1h, c1d, price, {"p": low30["l"]} if low30 else None, fl, CFG,
+                             crypto_level=(fdj.get("crypto") or {}).get("level"),
+                             calendar=calendar_upcoming(CFG.get("calendar", []), now_ts - 5 * 86400 + 6 * 3600),
+                             probs=probs, now_ts=now_ts)
+    engine = safe("engine", _engine, errors)
+    if engine:
+        up = {x["n"]: x["ok"] for x in engine["up"]}
+        n_up = sum(1 for v in up.values() if v)
+        pre = (CFG.get("signal_levels") or {}).get("pre_crash")
+        clar = any(v for k, v in up.items() if "消息澄清" in k)
+        back = any(v for k, v in up.items() if pre and f"{pre:,}" in k)
+        # upside red: the scare is cleared AND price is back above the pre-crash close -> email
+        if clar and back:
+            ev("UP", f"↑ 消息澄清＋站回 {pre:,}（上攻 {n_up}/6）：利空被澄清且价格收复暴跌前水平", True, "up_red", 1440, "🔴")
+        # missed-move notice: price ran well above the A zone while the upside set lights up
+        a_hi = CFG["zones"]["A"][1]
+        if n_up >= 4 and price > a_hi * 1.10:
+            ev("MISS", f"错过提醒：价格高于 A 区上沿 {(price / a_hi - 1) * 100:+.1f}%，↑ 上攻已亮 {n_up}/6，是否调整计划由你决定", True, "missed", 1440, "🟡")
+    # USDT early warning (yellow) before the red de-peg line, and large mints (money coming in)
+    if us.get("px") is not None and th["usdt_depeg_price"] <= us["px"] < th.get("usdt_warn_price", 0.997):
+        ev("U", f"USDT 跌到 ${us['px']:.4f}（低于 0.997 早期警戒线）", True, "usdtwarn", 180, "🟡")
+    if us.get("d1_abs") is not None and us["d1_abs"] >= th.get("usdt_mint_usd", 1e9):
+        ev("U", f"USDT 24h 增发 {us['d1_abs'] / 1e9:.2f}B 美元（↑ 资金进场）", True, "usdtmint", 720, "🟡")
+
     lines = [
         f"#BTC v1 {jst:%Y-%m-%dT%H:%M}+09",
         f"P {fmt_num(price)} h{fmt_num(h1)} l{fmt_num(l1)} 1h{fmt_pct(m1h)} "
@@ -777,6 +813,11 @@ def main():
         f"CBP~ {fmt_pct(cbp, 3)}",
         old["line"] if old else "OLD na",
     ]
+    if engine:
+        top = (engine["strategies"] or [{}])[0]
+        lines.append(f"ENGINE {engine['regime']}{' squeeze' if engine['squeeze'] else ''} "
+                     f"down{sum(1 for x in engine['down'] if x['ok'])}/6 up{sum(1 for x in engine['up'] if x['ok'])}/6 "
+                     f"top={top.get('id', 'none')} mtf=" + "/".join(m["r"] or "na" for m in engine["mtf"]))
     e1 = evt_line(3600)
     if e1:
         lines.append("EVT1h " + e1)
@@ -842,22 +883,9 @@ def main():
         "news": {t: [n for n in news if t in n["topics"]][:15] for t in ("usdt", "crypto", "old")},
         "usdt_hist": uh or [[s_["ts"], s_["usdt"]] for s_ in st["samples"] if s_.get("usdt")][-500:],
         "calendar": [{k: c_[k] for k in ("ts", "kind", "name", "note")} for c_ in cal][:12],
+        "engine": engine,
         "errors": errors,
     }
-    # ------------------------------------------------------------ trading-signal engine (pure computation)
-    def _engine():
-        try:
-            fdj = json.load(open(os.path.join(DATA_DIR, "feed.json"), encoding="utf-8"))
-        except Exception:  # noqa: BLE001
-            fdj = {}
-        try:
-            probs = json.load(open(os.path.join(DATA_DIR, "backtest.json"), encoding="utf-8")).get("probs")
-        except Exception:  # noqa: BLE001
-            probs = None
-        return signals.build(c1h, c1d, price, web["low30"], web["flows"], CFG,
-                             crypto_level=(fdj.get("crypto") or {}).get("level"),
-                             calendar=CFG.get("calendar", []) and web["calendar"], probs=probs, now_ts=now_ts)
-    web["engine"] = safe("engine", _engine, errors)
     # ------------------------------------------------------------ alerts -> issues
     for color, text, code, url, evref in alerts:
         title, body = alert_issue(color, text, code, url, web, digest, jst)

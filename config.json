@@ -43,7 +43,9 @@
     "oi_drop_1h_pct": 8.0,
     "dvol_jump_24h": 15.0,
     "usdt_depeg_price": 0.995,
-    "usdt_daily_drop_pct": 1.2
+    "usdt_daily_drop_pct": 1.2,
+    "usdt_warn_price": 0.997,
+    "usdt_mint_usd": 1000000000.0
   },
   "cooldown_minutes": {
     "level": 360,

@@ -983,7 +983,7 @@ function openEvents() {
   S.evList = ev;
   openLayer('近 24 小时提醒', `共 ${ev.length} 条 · 红色立即发邮件，黄色只在页面 · 点「详情」展开 · Esc 关闭`, `<div class="hRep evAll">${ev.map((e, j) => evHtml(e, j)).join('')}</div>`);
 }
-const EV_KIND = { X: '价位穿越', M: '急涨急跌', L: '30 日低点', F: '资金费率', O: '未平仓', V: '波动率 DVOL', U: 'USDT', G: '政府地址', H: '大户', CAL: '宏观日程', S: '远古钱包', P: '中本聪' };
+const EV_KIND = { UP: '上涨信号', MISS: '错过提醒', X: '价位穿越', M: '急涨急跌', L: '30 日低点', F: '资金费率', O: '未平仓', V: '波动率 DVOL', U: 'USDT', G: '政府地址', H: '大户', CAL: '宏观日程', S: '远古钱包', P: '中本聪' };
 function openEvDetail(j) {
   const e = (S.evList || [])[j]; if (!e) return;
   const v = eventVerdict(e); const fd = S.feed || {}; const { name, nD, nU } = sigInfo();

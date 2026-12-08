@@ -36,6 +36,15 @@ def links(w):
     return out
 
 
+def engine_sig(w):
+    """Regime + top strategy from the script engine: the AI only needs to rewrite its view when these change."""
+    e = w.get("engine") or {}
+    if not e:
+        return ""
+    top = (e.get("strategies") or [{}])[0].get("id", "none")
+    return f"{e.get('regime')}/{top}"
+
+
 def check(w):
     last = load(LAST)
     now = time.time()
@@ -52,6 +61,9 @@ def check(w):
     fresh = links(w) - set(last.get("links", []))
     if fresh:
         return False, f"{len(fresh)} 条新新闻"
+    sig = engine_sig(w)
+    if sig and last.get("engine") and sig != last["engine"]:
+        return False, f"交易信号变化（{last['engine']} → {sig}）"
     ver = load(os.path.join(ROOT, "data", "verified.json"), {}) or {}
     if any(v.get("verdict") == "待定" for v in ver.values()):
         return False, "有待定的核实"
@@ -68,7 +80,7 @@ def main():
     if cmd == "mark":
         w = load(arg, {}) or {}
         os.makedirs(os.path.dirname(LAST), exist_ok=True)
-        json.dump({"ts": int(time.time()), "price": w.get("price"), "links": sorted(links(w))},
+        json.dump({"ts": int(time.time()), "price": w.get("price"), "links": sorted(links(w)), "engine": engine_sig(w)},
                   open(LAST, "w", encoding="utf-8"), ensure_ascii=False)
         return
     if cmd == "note":
