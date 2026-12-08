@@ -96,6 +96,35 @@ def fetch_candles_1h():
     return [[r[0], round(r[3]), round(r[2]), round(r[1]), round(r[4]), round(r[5], 1)] for r in rows]
 
 
+def fetch_candles_1h_range(start, end):
+    q = urllib.parse.urlencode({"granularity": 3600, "start": datetime.fromtimestamp(start, timezone.utc).isoformat(),
+                                "end": datetime.fromtimestamp(end, timezone.utc).isoformat()})
+    rows = http_json("https://api.exchange.coinbase.com/products/BTC-USD/candles?" + q)
+    return [[r[0], round(r[3]), round(r[2]), round(r[1]), round(r[4]), round(r[5], 1)] for r in rows]
+
+
+def candle_store(fresh, keep=1500):
+    """1H bars kept in data/candles_1h.json: merge the newest 300 with the stored ones, backfill once to `keep`
+    (the confluence strategies need ~1500 bars for EMA676 and the 4H EMA200)."""
+    try:
+        old = json.load(open(CANDLES_PATH, encoding="utf-8")).get("bars") or []
+    except Exception:  # noqa: BLE001
+        old = []
+    m = {b[0]: b for b in old}
+    m.update({b[0]: b for b in fresh})
+    bars = [m[k] for k in sorted(m)]
+    tries = 0
+    while bars and len(bars) < keep and tries < 5:
+        first = bars[0][0]
+        got = fetch_candles_1h_range(first - 300 * 3600, first - 3600)
+        if not got:
+            break
+        m.update({b[0]: b for b in got})
+        bars = [m[k] for k in sorted(m)]
+        tries += 1
+    return bars[-keep:]
+
+
 def fetch_deribit_perp():
     j = http_json("https://www.deribit.com/api/v2/public/get_book_summary_by_instrument"
                   "?instrument_name=BTC-PERPETUAL")
@@ -548,6 +577,7 @@ def main():
     us = safe("defillama", fetch_usdt, errors) or {}
     kr = safe("kraken", fetch_kraken_usdt_pair, errors)
     c1h = safe("coinbase1h", fetch_candles_1h, errors) or []
+    c1h_all = (safe("candles", lambda: candle_store(c1h), errors) or c1h) if c1h else []
     uh = safe("usdthist", fetch_usdt_hist, errors) or []
     news = safe("news", lambda: fetch_news(st), errors) or st.get("news", [])
     # CMC updates slowly; call at most every 30 min and keep the last good value
@@ -768,7 +798,7 @@ def main():
             probs = None
         fl = {"frd": sample["frd"], "oi1h": oid_1h, "oi24h": oid_24, "cbp": cbp,
               "dvol": dv.get("dvol"), "dvol24h": dv.get("dvol_24h_ago")}
-        return signals.build(c1h, c1d, price, {"p": low30["l"]} if low30 else None, fl, CFG,
+        return signals.build(c1h_all, c1d, price, {"p": low30["l"]} if low30 else None, fl, CFG,
                              crypto_level=(fdj.get("crypto") or {}).get("level"),
                              calendar=calendar_upcoming(CFG.get("calendar", []), now_ts - 5 * 86400 + 6 * 3600),
                              probs=probs, now_ts=now_ts)
@@ -954,9 +984,9 @@ def main():
         if whale_page:
             with open(os.path.join(DATA_DIR, "whales.json"), "w", encoding="utf-8") as f:
                 json.dump(whale_page, f, ensure_ascii=False, separators=(",", ":"))
-        if c1h:
+        if c1h_all:
             with open(CANDLES_PATH, "w", encoding="utf-8") as f:
-                json.dump({"t": now_ts, "bars": c1h}, f, separators=(",", ":"))
+                json.dump({"t": now_ts, "bars": c1h_all}, f, separators=(",", ":"))
 
 
     save_state(st)

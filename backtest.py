@@ -25,7 +25,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "data", "backtest.json")
 STEP, ENTRY_WINDOW, HOLD, MIN_N = 4, 24, 72, 15
 WIN_4H = 1200  # 1H bars used for the 4H regime (300 bars of 4H)
-WIN_1H = 300   # 1H bars handed to the strategy pool (same as the live collector)
+WIN_1H = 300   # 1H bars handed to the simple strategy pool
+WIN_ALL = 1500  # 1H bars handed to the confluence strategies (EMA676, 4H EMA200 need the depth); same as the live collector
+COST = 0.0015  # fees 0.1 % round trip + 0.05 % slippage, charged on every trade
 
 
 def fetch_history(days=730):
@@ -81,7 +83,7 @@ def simulate(bars, i, s):
 
 def run(bars):
     stats, busy = {}, {}
-    start = max(WIN_4H, WIN_1H)
+    start = WIN_ALL
     for i in range(start, len(bars) - 1, STEP):
         h1 = bars[i - WIN_1H + 1:i + 1]
         reg4 = signals.regime_of(signals.group(bars[i - WIN_4H + 1:i + 1], 4))
@@ -90,13 +92,16 @@ def run(bars):
         sm = signals.smc(h1[-200:], low30)
         price = h1[-1][4]
         tags = [reg4["r"]] + (["squeeze"] if (reg4.get("squeeze") or r1.get("squeeze")) else [])
-        for s in signals.strategies(h1, price, r1, sm, low30):
+        cands = signals.strategies(h1, price, r1, sm, low30)
+        cands += [x for x in signals.confluence(bars[i - WIN_ALL + 1:i + 1], price, sm, low30) if x["ready"]]
+        for s in cands:
             if busy.get(s["id"], -1) >= i or not any(t in s["fit"] for t in tags):
                 continue
             res = simulate(bars, i, s)
             if res is None:
                 continue
             r, j = res
+            r -= s["entry"] * COST / max(1, s["entry"] - s["stop"])  # costs, in R
             busy[s["id"]] = j
             g = stats.setdefault(s["id"], {}).setdefault(reg4["r"], [])
             g.append(r)
@@ -111,14 +116,14 @@ def run(bars):
 def main():
     days = int(sys.argv[1]) if len(sys.argv) > 1 else 730
     bars = fetch_history(days)
-    if len(bars) < WIN_4H + 200:
+    if len(bars) < WIN_ALL + 200:
         print("not enough history", len(bars))
         return 1
     probs = run(bars)
     shown = {sid: {rg: v for rg, v in by.items() if v["n"] >= MIN_N} for sid, by in probs.items()}
     shown = {k: v for k, v in shown.items() if v}
     out = {"updated": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "period": [bars[0][0], bars[-1][0]],
-           "bars": len(bars), "rules": {"step_h": STEP, "entry_window_h": ENTRY_WINDOW, "hold_h": HOLD, "min_n": MIN_N},
+           "bars": len(bars), "rules": {"step_h": STEP, "entry_window_h": ENTRY_WINDOW, "hold_h": HOLD, "min_n": MIN_N, "cost": COST},
            "probs": shown, "all": probs}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

@@ -88,6 +88,100 @@ def bb_width_pctile(closes, n=20, look=120):
     return 100 * sum(1 for w in ws if w <= cur) / len(ws)
 
 
+def sma(xs, n):
+    out, acc = [], 0.0
+    for i, x in enumerate(xs):
+        acc += x
+        if i >= n:
+            acc -= xs[i - n]
+        out.append(acc / min(i + 1, n))
+    return out
+
+
+def rsi(closes, n=14):
+    if len(closes) < n + 1:
+        return [50.0] * len(closes)
+    gains = [max(0, closes[i] - closes[i - 1]) for i in range(1, len(closes))]
+    losses = [max(0, closes[i - 1] - closes[i]) for i in range(1, len(closes))]
+    ag, al = sum(gains[:n]) / n, sum(losses[:n]) / n
+    out = [50.0] * (n + 1)
+    for g, l in zip(gains[n:], losses[n:]):
+        ag, al = (ag * (n - 1) + g) / n, (al * (n - 1) + l) / n
+        out.append(100 - 100 / (1 + ag / al) if al else 100.0)
+    return out
+
+
+def stoch_rsi(closes, n=14, k=3, d=3):
+    r = rsi(closes, n)
+    raw = []
+    for i in range(len(r)):
+        w = r[max(0, i - n + 1):i + 1]
+        lo, hi = min(w), max(w)
+        raw.append(100 * (r[i] - lo) / (hi - lo) if hi > lo else 50.0)
+    kk = sma(raw, k)
+    return kk, sma(kk, d)
+
+
+def macd_hist(closes):
+    m = [a - b for a, b in zip(ema(closes, 12), ema(closes, 26))]
+    sig = ema(m, 9)
+    return [a - b for a, b in zip(m, sig)]
+
+
+def bull_divergence(bars, look=120):
+    """Two below-zero histogram troughs: price makes a lower low but the second trough is clearly shallower
+    (≤ 60 % of the first). Confirmed once the bar after the second trough's deepest bar prints a shorter bar."""
+    bars = bars[-look:]
+    h = macd_hist([b[4] for b in bars])
+    segs, cur = [], None
+    for i, v in enumerate(h):
+        if v < 0:
+            if cur is None:
+                cur = [i, i]
+            cur[1] = i
+        elif cur is not None:
+            segs.append(cur)
+            cur = None
+    if cur is not None:
+        segs.append(cur)
+    segs = [g for g in segs if g[1] - g[0] >= 2]
+    if len(segs) < 2:
+        return {"ok": False}
+    (a0, a1), (b0, b1) = segs[-2], segs[-1]
+    if len(h) - 1 - b1 > 6:  # the last trough ended long ago: stale
+        return {"ok": False}
+    ia = min(range(a0, a1 + 1), key=lambda i: h[i])
+    ib = min(range(b0, b1 + 1), key=lambda i: h[i])
+    pa = min(bars[i][3] for i in range(a0, a1 + 1))
+    pb = min(bars[i][3] for i in range(b0, b1 + 1))
+    ok = pb < pa and abs(h[ib]) <= 0.6 * abs(h[ia])
+    confirmed = ok and ib < len(h) - 1 and h[-1] > h[ib]
+    return {"ok": ok, "confirmed": confirmed, "low1": round(pa), "low2": round(pb), "ratio": round(abs(h[ib]) / abs(h[ia]), 2) if h[ia] else None}
+
+
+def volume_nodes(bars, bins=60, top=3):
+    """Price levels with the most traded volume (a coarse volume profile from bar typical prices)."""
+    if not bars:
+        return []
+    lo, hi = min(b[3] for b in bars), max(b[2] for b in bars)
+    if hi <= lo:
+        return []
+    step = (hi - lo) / bins
+    vol = [0.0] * bins
+    for b in bars:
+        i = min(bins - 1, int(((b[2] + b[3] + b[4]) / 3 - lo) / step))
+        vol[i] += b[5]
+    idx = sorted(range(bins), key=lambda i: -vol[i])[:top]
+    return [round(lo + (i + 0.5) * step) for i in idx]
+
+
+def atr_tier_stop(entry, bar, a):
+    """Stop distance by the size of the entry bar: < 1 ATR → 1 ATR, 1–2 ATR → 2 ATR, larger → 2.5 ATR (only if very sure)."""
+    r = bar[2] - bar[3]
+    k = 1 if r < a else 2 if r < 2 * a else 2.5
+    return entry - k * a, k
+
+
 def to_bars(d):
     """1D dict rows → [t, o, h, l, c, v]."""
     return [[r["t"], r["o"], r["h"], r["l"], r["c"], r.get("v", 0)] for r in d]
@@ -317,6 +411,94 @@ def strategies(bars, price, reg, s, low30):
     return [x for x in out if x["rr"] >= 1]  # a setup paying less than it risks is not worth showing
 
 
+def confluence(bars, price, s, low30):
+    """Strategies built from several conditions that each do a different job (direction / location / trigger / stop).
+    Each returns 'conds' and 'ready' (all conditions met); points are shown even while waiting."""
+    out = []
+    closes = [b[4] for b in bars]
+    a1 = atr(bars)[-1]
+    b4 = group(bars, 4)
+    a4 = atr(b4)[-1] if len(b4) > 15 else a1 * 2
+    last = bars[-1]
+
+    # A) 4H MACD bullish divergence at a support level, ATR-tier stop, take profit at 1.1 R
+    div = bull_divergence(b4)
+    sup = [x for x in volume_nodes(bars[-720:]) if x <= price] + [x for x in [(low30 or {}).get("p"), (s.get("ob") or {}).get("hi")] if x and x <= price] + [x for x in (s.get("swing_lo") or []) if x <= price]
+    near = min(sup, key=lambda x: price - x) if sup else None
+    at_sup = bool(near) and price - near <= 1.5 * a4
+    stop, k = atr_tier_stop(price, b4[-1], a4)
+    risk = max(1, price - stop)
+    out.append({"id": "macd_div", "name": "MACD 底背离共振", "fit": ["down", "range"], "trigger": "market",
+                "idea": "4 小时价格创新低、MACD 柱子却明显变浅（底背离），并且价格落在支撑附近；止损按进场那根 K 线的 ATR 分档放。",
+                "conds": [{"n": "4H MACD 底背离（第二个波谷 ≤ 第一个的 60%）", "ok": bool(div.get("ok"))},
+                          {"n": "缩短的柱子收完确认", "ok": bool(div.get("confirmed"))},
+                          {"n": f"位于支撑附近（{_r(near):,}）" if near else "位于支撑附近", "ok": at_sup}],
+                "c1": {"p": _r(div.get("low2") or price - a4), "t": "第二个波谷（柱子更浅）"}, "c2": {"p": _r(price), "t": "柱子缩短确认，收盘进场"},
+                "entry": _r(price), "stop": _r(stop), "tp": [_r(price + 1.1 * risk), _r(price + 2 * risk)],
+                "branch": {"p": _r(stop - 0.5 * a4), "t": "跌破止损 → 背离失效"}, "atr_k": k})
+
+    # B) trend pullback: above 4H EMA200, strong 1H trend, stochastic RSI back up from below 20
+    e200 = ema([b[4] for b in b4], 200)[-1] if len(b4) >= 200 else None
+    e20, e50 = ema(closes, 20)[-1], ema(closes, 50)[-1]
+    ax = adx(bars[-200:])
+    kk, dd = stoch_rsi(closes[-200:])
+    cross = any(kk[-i - 1] > dd[-i - 1] and kk[-i - 2] <= dd[-i - 2] and min(kk[-i - 6:-i - 1]) < 20 for i in range(3))
+    stop, k = atr_tier_stop(price, last, a1)
+    risk = max(1, price - stop)
+    out.append({"id": "trend_pb", "name": "趋势回踩共振", "fit": ["up"], "trigger": "market",
+                "idea": "大方向在 4 小时 EMA200 上，1 小时趋势强，回调让随机 RSI 掉到 20 以下再金叉时进场。",
+                "conds": [{"n": f"价格在 4H EMA200 上（{_r(e200):,}）" if e200 else "价格在 4H EMA200 上（数据不足）", "ok": bool(e200) and price > e200},
+                          {"n": f"1H 趋势强（ADX {ax:.0f} ≥ 30 且 EMA20 > 50）", "ok": ax >= 30 and e20 > e50},
+                          {"n": "随机 RSI 从 20 以下金叉（3 根内）", "ok": cross}],
+                "c1": {"p": _r(price - 0.5 * a1), "t": "回调，随机 RSI < 20"}, "c2": {"p": _r(price), "t": "金叉，收盘进场"},
+                "entry": _r(price), "stop": _r(stop), "tp": [_r(price + 1.5 * risk), _r(price + 3 * risk)],
+                "branch": {"p": _r(e200 or stop - a1), "t": "跌回 4H EMA200 下 → 大方向失效"}, "atr_k": k})
+
+    # C) Vegas tunnel retest (EMA144/169, stop at EMA676, EMA12 filter, volume filter)
+    if len(closes) >= 700:
+        e12, e144, e169, e676 = ema(closes, 12)[-1], ema(closes, 144)[-1], ema(closes, 169)[-1], ema(closes, 676)[-1]
+        top, bot = max(e144, e169), min(e144, e169)
+        touch = next((b for b in bars[-3:] if b[3] <= top * 1.003 and b[4] > bot), None)
+        avgv = sum(b[5] for b in bars[-23:-3]) / 20 if len(bars) > 23 else 0
+        calm = bool(touch) and (not avgv or touch[5] < 3 * avgv)
+        stop = e676 if 0.005 <= (price - e676) / price <= 0.08 else price - 2 * a1
+        risk = max(1, price - stop)
+        out.append({"id": "vegas", "name": "Vegas 隧道回踩", "fit": ["up"], "trigger": "market",
+                    "idea": "EMA12 在 144/169 隧道上方＝多头；价格回到隧道、成交量不异常时进场；跌破 676 必须走。",
+                    "conds": [{"n": "EMA12 在隧道上方（多头）", "ok": e12 > top},
+                              {"n": f"回踩隧道 {_r(bot):,}–{_r(top):,}", "ok": bool(touch)},
+                              {"n": "回踩那根量 < 平均 3 倍", "ok": calm}],
+                    "box": {"lo": _r(bot), "hi": _r(top), "label": "Vegas 隧道"},
+                    "c1": {"p": _r(top), "t": "回到隧道"}, "c2": {"p": _r(price), "t": "收在隧道上，进场"},
+                    "entry": _r(price), "stop": _r(stop), "tp": [_r(price + risk), _r(price + 2 * risk)],
+                    "branch": {"p": _r(e676), "t": "跌破 EMA676 → 必须走"}})
+
+    # D) SMC discount zone + bullish order block retest + structure turning up
+    ob, mid = s.get("ob"), s.get("mid")
+    if ob and mid:
+        in_ob = ob["lo"] <= price <= ob["hi"] + 0.5 * a1
+        turned = (s.get("choch") or {}).get("dir") == "up" or bool(s.get("sweep"))
+        entry = ob["hi"]
+        stop = ob["lo"] - 0.5 * a1
+        tp1 = max(mid, entry + 1.2 * (entry - stop))
+        out.append({"id": "smc_ob", "name": "SMC 折价区订单块", "fit": ["down", "range", "up"], "trigger": "limit",
+                    "idea": "只在平衡区下半段（折价区）找做多；价格回踩多头订单块、结构出现转多（CHoCH 或扫流动性后收回）时进场，目标看平衡区中线。",
+                    "conds": [{"n": f"在折价区（中线 {mid:,} 下方）", "ok": price < mid},
+                              {"n": f"回踩订单块 {ob['lo']:,}–{ob['hi']:,}", "ok": in_ob},
+                              {"n": "结构转多（CHoCH 向上或扫低收回）", "ok": turned}],
+                    "box": {"lo": ob["lo"], "hi": ob["hi"], "label": "订单块"},
+                    "c1": {"p": _r(ob["hi"]), "t": "回踩订单块"}, "c2": {"p": _r(ob["hi"] + 0.5 * a1), "t": "结构转多确认"},
+                    "entry": _r(entry), "stop": _r(stop), "tp": [_r(tp1), _r(max(s.get("hi") or tp1, tp1 + (tp1 - entry)))],
+                    "branch": {"p": _r(stop - a1), "t": "跌破订单块 → 作废"}})
+
+    for x in out:
+        x["ready"] = all(c["ok"] for c in x["conds"])
+        x["nok"] = sum(1 for c in x["conds"] if c["ok"])
+        r = max(1, x["entry"] - x["stop"])
+        x["rr"] = round((x["tp"][0] - x["entry"]) / r, 1)
+    return [x for x in out if x["stop"] < x["entry"] < x["tp"][0]]
+
+
 # ---------------------------------------------------------------- main entry
 def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, probs=None, now_ts=None):
     if not c1h or len(c1h) < 60:
@@ -324,7 +506,7 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
     now_ts = now_ts or c1h[-1][0]
     b4 = group(c1h, 4)
     bd = to_bars(c1d or [])
-    r1, r4, rd = regime_of(c1h), regime_of(b4), regime_of(bd) if bd else {"r": "range"}
+    r1, r4, rd = regime_of(c1h[-300:]), regime_of(b4[-300:]), regime_of(bd) if bd else {"r": "range"}
     s = smc(c1h[-200:], low30)
     cal_past = None
     for e in sorted(calendar or [], key=lambda e: e["ts"]):
@@ -337,7 +519,10 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
     if r1.get("squeeze"):
         reg["squeeze"] = True
     tags = [reg["r"]] + (["squeeze"] if reg.get("squeeze") else [])
-    pool = strategies(c1h, price, r1, s, low30)
+    pool = strategies(c1h[-300:], price, r1, s, low30)
+    for x in pool:
+        x.setdefault("ready", True)
+    pool += confluence(c1h, price, s, low30)
     probs = probs or {}
     for x in pool:
         x["fits"] = any(t in x["fit"] for t in tags)
@@ -346,7 +531,7 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
     # backtested with a negative expectancy in this regime -> not an edge, keep it off the list
     hidden = [x["name"] for x in pool if x["avg_r"] is not None and x["avg_r"] < 0]
     pool = [x for x in pool if x["avg_r"] is None or x["avg_r"] >= 0]
-    pool.sort(key=lambda x: (not x["fits"], -(x["avg_r"] if x["avg_r"] is not None else -0.01), -(x["prob"] or 0), -x["rr"]))
+    pool.sort(key=lambda x: (not x["fits"], -(x["avg_r"] if x["avg_r"] is not None else -0.01), -x.get("nok", 0), -(x["prob"] or 0), -x["rr"]))
     lv = []
     for p in s.get("swing_hi", []):
         if p > price:
@@ -377,6 +562,6 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
         "smc": {k: s.get(k) for k in ("trend", "bos", "choch", "flip", "sweep", "ob", "fvg", "mid", "hi", "lo")},
         "levels": lv,
         "down": down, "up": up,
-        "strategies": pool[:4], "hidden": hidden,
+        "strategies": pool[:5], "hidden": hidden,
         "updated": datetime.fromtimestamp(now_ts, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }
