@@ -27,3 +27,15 @@ def test_build_shapes():
 
 def test_build_needs_data():
     assert signals.build([], [], 1, None, {}, {}) is None
+
+def test_backtest_runs_on_synthetic_history():
+    import random, backtest
+    random.seed(1)
+    p, bars = 50000.0, []
+    for i in range(1700):
+        o = p; p *= 1 + random.gauss(0, 0.006)
+        bars.append([1700000000 + i * 3600, o, max(o, p) * 1.002, min(o, p) * 0.998, p, 10])
+    probs = backtest.run(bars)
+    for by in probs.values():
+        for v in by.values():
+            assert 0 <= v["win"] <= 1 and v["n"] > 0
