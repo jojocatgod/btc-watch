@@ -1,5 +1,5 @@
 {
- "time": "2026-12-09T12:33:46.684267+09:00",
+ "time": "2026-12-09T13:33:52.334239+09:00",
  "ok": true,
  "kind": "quiet",
  "runs": [
@@ -10,13 +10,13 @@
    "seconds": 20,
    "turns": 6,
    "in": 8,
-   "cache_w": 25092,
-   "cache_r": 83446,
-   "out": 2791,
-   "usd_equiv": 0.1366386
+   "cache_w": 22816,
+   "cache_r": 115894,
+   "out": 3070,
+   "usd_equiv": 0.13356939999999998
   }
  ],
- "report_chars": 468,
+ "report_chars": 490,
  "context": "n/a",
  "reverify": [],
  "card": "ok"
