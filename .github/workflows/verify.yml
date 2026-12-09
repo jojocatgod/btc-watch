@@ -55,4 +55,5 @@ jobs:
         if: always()
         # data/runs (not just usage.jsonl): plan_feed.sh rewrites data/runs/plan_source.txt, and a dirty
         # tracked file made every rebase fail, so verified.json never landed and #20 was re-verified 5 times
-        run: bash scripts/commit_push.sh "verify #${{ inputs.issue }}" data/reports data/runs data/verified.json
+        run: |
+          bash scripts/commit_push.sh "verify #${{ inputs.issue }}" data/reports data/runs data/verified.json
