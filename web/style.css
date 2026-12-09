@@ -389,7 +389,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 /* strategy pool */
 .poolGrid { display: grid; grid-template-columns: minmax(0, 1fr) 620px; gap: 18px; align-items: start; }
 .poolChartBox { position: sticky; top: 12px; display: flex; flex-direction: column; }
-.poolChart { position: relative; height: 620px; margin-top: 6px; } .poolChart > * { position: absolute !important; inset: 0; }
+.poolChartBox { max-height: calc(100vh - 24px); }
+.poolChart { position: relative; height: clamp(380px, calc(100vh - 110px), 900px); margin-top: 6px; } .poolChart > * { position: absolute !important; inset: 0; }
 .poolRegs { display: flex; margin: 6px 0 8px; } .poolRegs button { flex: 1; }
 .poolFilters .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
 .poolFilters .fl { font-size: 12px; color: var(--mut); margin-right: 2px; }
@@ -408,6 +409,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .pmStats { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--mut); } .pmStats b { color: var(--tx); font-weight: 600; }
 .pmStats small { color: var(--mut); margin-left: 1px; }
 .pos { color: var(--live) !important; } .neg { color: var(--fear) !important; }
+.thin { font-size: 11px; color: var(--mut, #9aa); padding: 1px 7px; border-radius: 999px; border: 1px dashed rgba(255,255,255,0.22); }
 .up { font-size: 11px; color: var(--live); } .dn { font-size: 11px; color: var(--fear); } .nw { font-size: 11px; color: var(--blu); }
 .rd { color: var(--live); font-weight: 600; }
-@media (max-width: 1100px) { .poolGrid { grid-template-columns: minmax(0, 1fr); } .poolChartBox { position: static; } .poolChart { height: 420px; } }
+@media (max-width: 1100px) { .poolGrid { grid-template-columns: minmax(0, 1fr); } .poolChartBox { position: static; } .poolChart { height: clamp(300px, 55vh, 460px); } .poolChartBox { max-height: none; } }
+@media (max-width: 600px) { .poolGrid { gap: 12px; } .poolChart { height: clamp(260px, 50vh, 380px); } .pmMods, .pmStats { flex-wrap: wrap; } }

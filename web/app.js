@@ -300,8 +300,9 @@ const tagChip = (t) => (t ? `<span class="mtag t${t}">${t}</span>` : '');
 function memberScore(x, reg) {
   if (reg === 'all') return x.edge;
   const g = (x.by_regime || {})[reg];
-  return g && g.n >= 5 ? g.avg_r : -9;
+  return g && g.n >= POOL_MIN_N ? g.avg_r : -9 + (g ? g.n / 100 : 0);
 }
+const POOL_MIN_N = 10; // a member only ranks by a regime's result once it has this many trades there
 function poolGroups() {
   const pool = (S.bt && S.bt.pool) || []; const f = S.poolF; const reg = S.poolReg;
   const keep = pool.filter((x) => (!f.tier.size || f.tier.has(x.tier)) && (!f.tf.size || f.tf.has(x.tf))
@@ -324,9 +325,11 @@ function poolMember(x) {
   const lv = ((S.web || {}).pool_live || {})[x.key]; const t = TIER[x.tier]; const on = S.poolSel === x.key;
   const ch = x.prev_tier && x.prev_tier !== x.tier ? (TIER[x.tier][2] > TIER[x.prev_tier][2] ? '<span class="up">↑升级</span>' : '<span class="dn">↓降级</span>') : !x.prev_tier ? '<span class="nw">新</span>' : '';
   const rg = (k) => { const g = (x.by_regime || {})[k]; return g ? `<span class="${g.avg_r >= 0 ? 'pos' : 'neg'}">${g.avg_r >= 0 ? '+' : ''}${g.avg_r}R<small>·${g.n}</small></span>` : '<span class="muted">—</span>'; };
+  const rgx = S.poolReg !== 'all' ? (x.by_regime || {})[S.poolReg] : null;
+  const thin = S.poolReg !== 'all' && !(rgx && rgx.n >= POOL_MIN_N);
   const neg = S.poolReg !== 'all' && memberScore(x, S.poolReg) < 0;
   return `<button type="button" class="pMem ${on ? 'on' : ''} ${neg ? 'dim' : ''}" data-pmem="${esc(x.key)}">
-    <div class="pmTop">${chip('n', x.tf)}${chip(t[1], t[0])}${ch}<span class="grow"></span>${lv ? `<span class="small ${lv.ready ? 'rd' : 'muted'}">${lv.ready ? '共振就绪' : `亮 ${lv.nok}/${lv.nc}`}</span>` : ''}</div>
+    <div class="pmTop">${chip('n', x.tf)}${chip(t[1], t[0])}${ch}${thin ? `<span class="thin">样本不足（${rgx ? rgx.n : 0}/${POOL_MIN_N}）</span>` : ''}<span class="grow"></span>${lv ? `<span class="small ${lv.ready ? 'rd' : 'muted'}">${lv.ready ? '共振就绪' : `亮 ${lv.nok}/${lv.nc}`}</span>` : ''}</div>
     <div class="pmMods">${['loc', 'stop', 'exit', 'filt'].map((r) => `<span><i>${ROLE_ZH[r]}</i>${esc(MOD_NAME[r][x.mods[r]])}${tagChip(modTag(x.tf, r, x.mods[r]))}</span>`).join('')}</div>
     <div class="pmStats"><span>胜率 <b>${Math.round(x.win * 100)}%</b></span><span>样本 <b>${x.n}</b></span><span>每笔比随机 <b class="${x.edge >= 0 ? 'pos' : 'neg'}">${x.edge >= 0 ? '+' : ''}${x.edge}%</b></span><span>平均 <b>${x.avg_r >= 0 ? '+' : ''}${x.avg_r}R</b></span><span>上涨 ${rg('up')}</span><span>下跌 ${rg('down')}</span><span>盘整 ${rg('range')}</span></div>
   </button>`;
@@ -1221,7 +1224,8 @@ document.addEventListener('click', async (ev) => {
   else if (d.pf) { const st = S.poolF[d.pf]; st.has(d.pv) ? st.delete(d.pv) : st.add(d.pv); renderPool(); }
   else if (d.pstrong) { S.poolF.strong = !S.poolF.strong; renderPool(); }
   else if (d.pgrp) { S.poolOpen.has(d.pgrp) ? S.poolOpen.delete(d.pgrp) : S.poolOpen.add(d.pgrp); renderPool(); }
-  else if (d.pmem) { S.poolSel = S.poolSel === d.pmem ? null : d.pmem; document.querySelectorAll('.pMem').forEach((el) => el.classList.toggle('on', el.dataset.pmem === S.poolSel)); poolPanel.sync(); }
+  else if (d.pmem) { S.poolSel = S.poolSel === d.pmem ? null : d.pmem; document.querySelectorAll('.pMem').forEach((el) => el.classList.toggle('on', el.dataset.pmem === S.poolSel)); poolPanel.sync();
+    if (S.poolSel && matchMedia('(max-width: 1100px)').matches) document.querySelector('.poolChartBox').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   else if (d.sigiv) { S.sigIv = d.sigiv; store.set('sigIv', d.sigiv); renderSig(); }
   else if (d.sigdir) { S.sigDir = d.sigdir; renderSig(); }
   else if (d.strat) {
