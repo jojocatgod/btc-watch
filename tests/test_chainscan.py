@@ -31,7 +31,16 @@ block = b"\x00" * 80 + vi(5) + cb + p2pk + p2pkh + sw + mixed
 hits = list(cs.parse_block(block))
 assert [h[0] for h in hits] == [p2pk_id, mixed_id], hits
 assert hits[0][1] == [(A, 0)] and hits[1][1] == [(A, 0)]
-assert cs.classify(9214, True, 50, pat=True)[0] == "🔴"
+assert cs.classify(9214, True, 50, pat=True) == ("🟡", "Patoshi 特征挖矿奖励（疑似中本聪）")
+assert cs.classify(9214, True, 1500, pat=True)[0] == "🔴"
+_NOW = 1_800_000_000
+_ev = lambda ts, pat=True: {"ts": ts, "pat": pat, "btc": 50.0, "ph": 9000, "txid": "ab" * 32, "color": "🟡"}
+_st = {"events": [_ev(_NOW - 3600 * i) for i in range(9)] + [_ev(_NOW, pat=False)]}
+assert cs.pat_burst(_st, _NOW) is None                      # 450 BTC < 500
+_st["events"].append(_ev(_NOW))
+_b = cs.pat_burst(_st, _NOW)
+assert _b and _b[0] == "🔴" and "500 BTC" in _b[1] and sum(e["color"] == "🔴" for e in _st["events"]) == 1
+assert cs.pat_burst(_st, _NOW + 3600) is None               # once per 24 h
 assert cs.classify(32009, True, 50, pat=False) == ("🟡", "早期 P2PK（早期矿工挖矿奖励）")
 assert cs.classify(61207, True, 50) == ("🟡", "早期 P2PK（早期矿工挖矿奖励）")
 assert cs.classify(30000, False, 1)[0] == "🟡"

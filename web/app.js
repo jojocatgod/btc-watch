@@ -93,7 +93,7 @@ function usdtStatus() {
   return ['g', '锚定正常'];
 }
 const verdictOf = (e) => ((S.verified || {})[e.txid] || {}).verdict;
-const isSat = (e) => !!e.pat && verdictOf(e) !== '排除';
+const isSat = (e) => !!e.pat && e.color === '🔴' && verdictOf(e) !== '排除'; // single Patoshi-like spends are 🟡 since ?v=63
 const satEvents = () => ((S.chain && S.chain.events) || []).filter(isSat);
 const unackedSat = () => satEvents().filter((e) => !S.acked.includes(e.txid + ':' + e.prev));
 function oldStatus() {

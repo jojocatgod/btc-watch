@@ -45,6 +45,7 @@ def setup(tmp_path):
     (a / "data" / "verified.json").write_text("{}\n")
     (a / "data" / "runs" / "plan_source.txt").write_text("old\n")
     (a / "data" / "web.json").write_text("1\n")
+    (a / ".gitattributes").write_text(open(os.path.join(ROOT, ".gitattributes")).read())
     git(a, "add", "."); git(a, "commit", "-qm", "init"); git(a, "push", "-q", "origin", "HEAD:main")
     git(tmp_path, "clone", "-q", str(remote), str(b))
     git(b, "config", "user.name", "t"); git(b, "config", "user.email", "t@t")
@@ -73,9 +74,9 @@ def test_push_survives_dirty_tree_and_concurrent_push(tmp_path):
 
 def test_push_failure_exits_nonzero(tmp_path):
     remote, a, b = setup(tmp_path)
-    (a / "data" / "verified.json").write_text('{"x": 1}\n'); git(a, "commit", "-qam", "other"); git(a, "push", "-q", "origin", "HEAD:main")
-    (b / "data" / "verified.json").write_text('{"#20": {}}\n')
-    r = run(b, "data/verified.json")  # same lines changed on both sides -> rebase conflict every try
+    (a / "data" / "web.json").write_text("other\n"); git(a, "commit", "-qam", "other"); git(a, "push", "-q", "origin", "HEAD:main")
+    (b / "data" / "web.json").write_text("mine\n")
+    r = run(b, "data/web.json")  # same line changed on both sides, no merge rule -> rebase conflict every try
     assert r.returncode == 1
     assert "push failed" in r.stdout
     assert git(remote, "log", "-1", "--format=%s", "main").strip() == "other"
@@ -99,5 +100,42 @@ def test_workflow_commit_steps_parse_whole_command():
                 if "commit_push.sh" in run:
                     seen += 1
                     args = shlex.split(run.strip())
-                    assert len(args) >= 4 and args[2].split()[0] in ("verify", "report", "backtest"), (p, run)
-    assert seen == 3
+                    assert len(args) >= 4 and args[2].split()[0] in ("verify", "report", "backtest", "data"), (p, run)
+    assert seen == 4
+
+
+def test_concurrent_logs_and_verdicts_merge(tmp_path):
+    """analyze and verify both append usage.jsonl / reports and both edit verified.json: no conflict."""
+    import json
+    remote, a, b = setup(tmp_path)
+    for d in (a, b):
+        git(d, "pull", "-q", "origin", "main")
+    base_usage = '{"mode":"hourly"}\n'
+    (a / "data" / "runs" / "usage.jsonl").write_text(base_usage)
+    (a / "data" / "reports").mkdir()
+    (a / "data" / "reports" / "2026-12-09.md").write_text("## 10:33 hourly\n")
+    (a / "data" / "verified.json").write_text(json.dumps({"#1": {"verdict": "待定", "ts": 1}}, indent=1))
+    git(a, "add", "."); git(a, "commit", "-qm", "base"); git(a, "push", "-q", "origin", "HEAD:main")
+    git(b, "pull", "-q", "origin", "main")
+    # analyze (a): appends its run, re-checks #1 -> 排除, adds plan_source
+    (a / "data" / "runs" / "usage.jsonl").write_text(base_usage + '{"mode":"hourly2"}\n')
+    (a / "data" / "reports" / "2026-12-09.md").write_text("## 10:33 hourly\n## 11:33 hourly\n")
+    (a / "data" / "verified.json").write_text(json.dumps({"#1": {"verdict": "排除", "ts": 5}}, indent=1))
+    (a / "data" / "runs" / "plan_source.txt").write_text("analyze\n")
+    r = run(a, "data")
+    assert r.returncode == 0, r.stderr
+    # verify (b), started from the older commit: appends its run, adds #2, rewrites plan_source
+    (b / "data" / "runs" / "usage.jsonl").write_text(base_usage + '{"mode":"verify"}\n')
+    (b / "data" / "reports" / "2026-12-09.md").write_text("## 10:33 hourly\n## 11:40 verify #2\n")
+    (b / "data" / "verified.json").write_text(json.dumps({"#1": {"verdict": "待定", "ts": 1}, "#2": {"verdict": "排除", "ts": 6}}, indent=1))
+    (b / "data" / "runs" / "plan_source.txt").write_text("verify\n")
+    r = run(b, "data")
+    assert r.returncode == 0, r.stdout + r.stderr
+    show = lambda f: git(remote, "show", "main:" + f)
+    usage = show("data/runs/usage.jsonl")
+    assert "hourly2" in usage and "verify" in usage
+    rep = show("data/reports/2026-12-09.md")
+    assert "11:33 hourly" in rep and "11:40 verify #2" in rep
+    ver = json.loads(show("data/verified.json"))
+    assert ver["#1"]["verdict"] == "排除" and ver["#2"]["verdict"] == "排除"
+    assert show("data/runs/plan_source.txt") == "verify\n"
