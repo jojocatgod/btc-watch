@@ -43,7 +43,28 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 /* header */
 .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .brand { font-family: var(--num); font-size: 22px; font-weight: 600; margin-right: 12px; }
-.tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; }
+.brand { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+/* tabs: one row that scrolls sideways (smooth, snap, edge fades + arrows when it overflows) + a home button */
+.tabsWrap { position: relative; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; min-width: 0; flex: 0 1 auto; max-width: 100%; }
+.tabs { display: flex; flex-wrap: nowrap; gap: 4px; min-width: 0; overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 999px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs .tab { flex: 0 0 auto; white-space: nowrap; }
+.tabsWrap.fadeL .tabs { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36px); mask-image: linear-gradient(90deg, transparent 0, #000 36px); }
+.tabsWrap.fadeR .tabs { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent 100%); }
+.tabsWrap.fadeL.fadeR .tabs { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); }
+@media (min-width: 1201px) { .top { flex-wrap: nowrap; } .top > .pill, .top > .btn { flex: 0 0 auto; } }
+@media (max-width: 1200px) { .tabsWrap { order: 5; flex: 1 1 100%; } }
+.tabHome, .tabArrow { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--mut); cursor: pointer; font-size: 18px; line-height: 1; }
+.tabHome:hover, .tabArrow:hover { background: rgba(255,255,255,0.10); color: var(--tx); }
+.tabHome.on { color: var(--tx); }
+.tabArrow[hidden] { display: none; }
+button.pill { border: 0; cursor: pointer; font: inherit; font-size: 12px; }
+/* system health (settings panel) */
+.hlRow { display: grid; grid-template-columns: 14px 92px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line2); font-size: 12px; }
+.hlRow .d { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.hlRow .v { color: var(--mut); line-height: 1.5; overflow-wrap: anywhere; }
+.hlRow .v a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .tabs { scroll-behavior: auto; } }
 .tab { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; color: var(--mut); cursor: pointer; font-size: 13px; }
 .tab.on { background: rgba(255,255,255,0.14); color: var(--tx); }
 .tab .d { width: 7px; height: 7px; border-radius: 50%; }

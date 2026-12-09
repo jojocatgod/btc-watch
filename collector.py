@@ -18,6 +18,7 @@ import urllib.parse
 import urllib.error
 
 import chainscan
+import health
 import signals
 import combos
 import extras
@@ -1015,6 +1016,7 @@ def main():
                    "如果显示 401，说明 GitHub 令牌过期或失效，需要重新生成并替换。\n\n"
                    "在这期间提醒和 AI 分析都会延迟。\n", labels=("alert",))
     web["events24h"] = [e for e in st["events"] if e["ts"] >= now_ts - 86400][-40:]
+    web["health"] = safe("health", lambda: health.build(st, st["events"], errors, now_ts), [])
     if not os.environ.get("BTCWATCH_NO_ALERTS"):
         with open(WEB_PATH, "w", encoding="utf-8") as f:
             json.dump(web, f, ensure_ascii=False, separators=(",", ":"))

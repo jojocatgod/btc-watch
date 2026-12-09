@@ -435,18 +435,94 @@ function renderHeader() {
     const rem = Math.round(next - Date.now() / 1000);
     nextTxt = !S.set.auto ? ' · 自动刷新已关' : rem > 0 ? ` · 下次 ${jst(next)} · <span class="mono">${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}</span>` : ' · 更新中…';
   }
-  fp.innerHTML = `<span class="d"></span>` + (S.web ? (stale ? `数据 ${Math.round(age)} 分钟未更新` : `数据 ${jst(S.web.ts)}`) : '读取中…') + nextTxt + (S.errs.length ? ' · ⚠ ' + esc(S.errs.join(',')) : '');
-  fp.title = '数据每 5 分钟采集一次；页面每分钟检查一次' + (S.set.auto ? `，${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} 后再检查` : '（自动刷新已关）');
+  const ht = healthTone();
+  fp.innerHTML = `<span class="d"${ht === 'r' || ht === 'y' ? ` style="background:${TONE[ht][0]}"` : ''}></span>` + (S.web ? (stale ? `数据 ${Math.round(age)} 分钟未更新` : `数据 ${jst(S.web.ts)}`) : '读取中…') + nextTxt + (S.errs.length ? ' · ⚠ ' + esc(S.errs.join(',')) : '');
+  fp.title = (ht === 'r' ? '系统状态有异常，点开查看。' : ht === 'y' ? '系统状态有提醒，点开查看。' : '点开查看系统状态。') + '数据每 5 分钟采集一次；页面每分钟检查一次' + (S.set.auto ? `，${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} 后再检查` : '（自动刷新已关）');
   renderCalPill();
   $('soundLabel').textContent = S.set.sound ? '声音开' : '声音关';
   $('btnSound').classList.toggle('off', !S.set.sound);
 }
+// one-row tab strip: smooth sideways scroll, edge fades + arrows only when it overflows, active tab kept in view
+const tabStrip = {
+  shown: null,
+  html: '',
+  at: 0,
+  el: () => $('tabs'),
+  arrows() {
+    const el = this.el(); const w = $('tabsWrap'); if (!el || !w) return;
+    const l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+    w.classList.toggle('fadeL', l); w.classList.toggle('fadeR', r);
+    document.querySelector('.tabArrow.l').hidden = !l; document.querySelector('.tabArrow.r').hidden = !r;
+  },
+  reveal() {
+    const el = this.el(); const b = el && el.querySelector('.tab.on'); if (!b) return;
+    const r = b.getBoundingClientRect(), er = el.getBoundingClientRect();
+    const x = el.scrollLeft + (r.left - er.left) - (el.clientWidth - r.width) / 2;
+    el.scrollTo({ left: Math.max(0, x), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  },
+  page(dir) { this.at = 0; const el = this.el(); el.scrollBy({ left: dir * Math.max(120, el.clientWidth * 0.7), behavior: 'smooth' }); },
+};
+(() => {
+  const el = $('tabs');
+  el.addEventListener('scroll', () => tabStrip.arrows(), { passive: true });
+  el.addEventListener('touchstart', () => { tabStrip.at = 0; }, { passive: true }); // the user scrolls by hand: stop auto-revealing
+  // a plain mouse wheel scrolls the strip sideways while the pointer is over it
+  el.addEventListener('wheel', (e) => {
+    if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault(); tabStrip.at = 0; el.scrollBy({ left: e.deltaY, behavior: 'auto' });
+  }, { passive: false });
+  window.addEventListener('resize', () => tabStrip.arrows());
+  // the strip's width settles after the header re-renders: keep the just-chosen tab in view meanwhile
+  if (window.ResizeObserver) new ResizeObserver(() => { tabStrip.arrows(); if (Date.now() - tabStrip.at < 3000) tabStrip.reveal(); }).observe(el);
+})();
+
+// ---------------------------------------------------------------- system health (web.json "health", written by collect)
+function healthItems() {
+  const h = S.web && S.web.health; if (!h) return null;
+  const now = Date.now() / 1000; const ago = (ts) => { if (!ts) return '无记录'; const m = Math.round((now - ts) / 60); return `${jst(ts)}（${m < 90 ? m + ' 分钟' : m < 2880 ? Math.round(m / 60) + ' 小时' : Math.round(m / 1440) + ' 天'}前）`; };
+  const items = [];
+  const gap = (h.collect || {}).gap_min, errs = (h.collect || {}).errors || [];
+  const dataAge = (now - S.web.ts) / 60;
+  items.push(['采集', dataAge > 30 || (gap || 0) >= 30 ? 'r' : errs.length ? 'y' : 'g',
+    `每 5 分钟 · 最近 ${jst(S.web.ts)}${gap != null ? ` · 上次间隔 ${gap} 分钟` : ''}${errs.length ? ` · 失败来源：${esc(errs.join(', '))}` : ' · 数据源全部正常'}`]);
+  const ai = h.ai || {}; const chk = ai.last_check;
+  const aiTone = !chk || now - chk > 4 * 3600 ? 'r' : ai.last_ok === false || ai.today_fail ? 'y' : 'g';
+  items.push(['AI 分析', aiTone, `最近检查 ${ago(chk)} · 最近调用模型 ${ago(ai.last_ai)}${ai.last_ok === false ? ' · 上次失败' : ''}`]);
+  const rate = ai.today_hourly ? Math.round(ai.today_skip / ai.today_hourly * 100) : 0;
+  items.push(['今日用量', ai.today_fail ? 'y' : 'g', `每小时检查 ${ai.today_hourly || 0} 次，跳过 ${ai.today_skip || 0} 次（${rate}%）· Sonnet ${ai.today_sonnet || 0} 次 · Opus ${ai.today_opus || 0} 次 · 折算约 $${(ai.today_usd || 0).toFixed(2)}${ai.today_fail ? ` · 失败 ${ai.today_fail} 次` : ''}`]);
+  const v = h.verify || {}; const bl = v.backlog || [], pd = v.pending || [];
+  items.push(['🔴 核实', bl.length ? 'y' : 'g', `${bl.length ? `等待核实 ${bl.map((n) => '#' + n).join(' ')}` : '没有积压'}${pd.length ? ` · 待定（每小时复查）${pd.map((n) => '#' + n).join(' ')}` : ''} · 最近核实 ${ago(ai.last_verify)}`]);
+  const bt = (h.backtest || {}).updated; const btAge = bt ? (now - Date.parse(bt.replace(/T(\d\d:\d\d)Z$/, 'T$1:00Z')) / 1000) / 86400 : null;
+  items.push(['回测', btAge == null || btAge > 8 ? 'y' : 'g', bt ? `每周一 03:17 · 最近 ${esc(bt)}` : '尚无结果']);
+  const wf = h.workflows || {}; const names = Object.keys(wf);
+  if (names.length) {
+    const bad = names.filter((n) => wf[n].c && !['success', 'skipped', 'cancelled'].includes(wf[n].c));
+    items.push(['GitHub Actions', bad.length ? 'r' : 'g', names.map((n) => `<a href="${esc(wf[n].url || '#')}" target="_blank" rel="noopener noreferrer">${esc(n)}</a> ${wf[n].c === 'success' ? '✓' : wf[n].c === 'cancelled' ? '略过' : '✗ ' + esc(wf[n].c || '')}`).join(' · ')]);
+  }
+  return items;
+}
+function healthTone() {
+  const it = healthItems(); if (!it) return 'n';
+  return it.some((x) => x[1] === 'r') ? 'r' : it.some((x) => x[1] === 'y') ? 'y' : 'g';
+}
+function healthHtml() {
+  const it = healthItems();
+  if (!it) return '<div class="small muted" style="padding:8px 0">等下一次采集写入系统状态…</div>';
+  return it.map(([k, t, v]) => `<div class="hlRow"><span class="d" style="background:${TONE[t][0]}"></span><span>${k}</span><span class="v">${v}</span></div>`).join('');
+}
+
 function renderTabs() {
   const tabs = [['main', '看板', mainStatus()], ['sig', '交易信号', sigStatus()], ['usdt', 'USDT 危机', usdtStatus()], ['old', '中本聪 / 远古钱包', oldStatus()], ['whale', '大户跟单', ['b', '模拟中']], ['pool', '策略池', poolStatus()]];
-  $('tabs').innerHTML = tabs.map(([id, label, [tone, st]]) => {
+  const tabHtml = tabs.map(([id, label, [tone, st]]) => {
     const c = TONE[tone][0];
     return `<button type="button" class="tab ${S.tab === id ? 'on' : ''} ${tone === 'r' ? 'red' : ''}" data-tab="${id}" aria-pressed="${S.tab === id}"><span class="d" style="background:${c};box-shadow:0 0 8px ${c}"></span>${label}<span class="st" style="color:${c}">${esc(st)}</span></button>`;
   }).join('');
+  // unchanged: keep the DOM so a smooth scroll is not interrupted; changed right after a tab switch: scroll again
+  let redo = false;
+  if (tabStrip.html !== tabHtml) { tabStrip.html = tabHtml; $('tabs').innerHTML = tabHtml; redo = Date.now() - tabStrip.at < 3000; }
+  document.querySelector('.tabHome').classList.toggle('on', S.tab === 'main');
+  if (tabStrip.shown !== S.tab) { tabStrip.shown = S.tab; tabStrip.at = Date.now(); tabStrip.reveal(); } else if (redo) tabStrip.reveal();
+  tabStrip.arrows();
   ['main', 'sig', 'usdt', 'old', 'whale', 'pool'].forEach((id) => { $('view-' + id).hidden = S.tab !== id; });
   const ua = unackedSat();
   $('aurora').className = 'aurora' + (ua.length ? ' alarm' : '');
@@ -1201,6 +1277,7 @@ function renderSettings() {
   const sw = [['紫', 'rgba(156,124,255,0.16)'], ['青', 'rgba(124,245,211,0.12)'], ['琥珀', 'rgba(255,210,122,0.12)'], ['玫红', 'rgba(255,107,154,0.14)']];
   const lay = [['zones', '区间'], ['alerts', '限价线'], ['low', '30 日低'], ['vol', '成交量']];
   $('settingsBody').innerHTML = `
+    <span class="gt" id="healthTop">系统状态</span><div id="healthBox">${healthHtml()}</div>
     <span class="gt">提醒</span>${tg('sound', '声音提醒', '🔴 提醒和行动 / 每日报告时响铃')}${tg('notify', '浏览器通知', '页面在后台也弹出系统通知')}${tg('yellow', '🟡 事件也响铃', '默认和邮件一致：只有 🔴、行动报告、每日简报响铃')}
     <span class="gt">看盘</span>
     ${sg('priceRef', '价格红绿基准', '高于基准显示绿色，低于显示红色', ['UTC 日开', '东京 0 点', '24 小时前'])}
@@ -1227,6 +1304,8 @@ document.addEventListener('click', async (ev) => {
   if (!b) { if (!$('settings').hidden && !ev.target.closest('#settings')) toggleSettings(false); return; }
   const d = b.dataset;
   if (d.tab) goTab(d.tab);
+  else if (d.tabscroll) tabStrip.page(+d.tabscroll);
+  else if (d.health) { toggleSettings(true); setTimeout(() => $('healthTop') && $('healthTop').scrollIntoView({ block: 'start', behavior: 'smooth' }), 30); }
   else if (d.go) { goTab(d.go); setTimeout(() => $('satCard').scrollIntoView({ behavior: 'smooth' }), 60); }
   else if (d.goWhale) goTab('whale');
   else if (d.ack) { unackedSat().forEach((e) => S.acked.push(e.txid + ':' + e.prev)); store.set('acked', S.acked); renderAll(); }
@@ -1278,6 +1357,10 @@ document.addEventListener('click', async (ev) => {
   else if (b.id === 'btnSound') { S.set.sound = !S.set.sound; if (S.set.sound) beep('中'); saveSettings(); }
   else if (b.id === 'btnSettings') toggleSettings();
   else if (b.id === 'btnClose') toggleSettings(false);
+});
+document.addEventListener('keydown', (e) => {
+  // Home = back to 看板 (not while typing, not with modifiers, not when a layer is open)
+  if (e.key === 'Home' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) && $('hist').hidden) { if (S.tab !== 'main') { e.preventDefault(); goTab('main'); } }
 });
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('hist').hidden) closeHistory(); else if (!$('settings').hidden) toggleSettings(false); });
 $('hist').addEventListener('click', (e) => { if (e.target.id === 'hist') closeHistory(); });
