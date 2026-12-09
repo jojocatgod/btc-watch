@@ -466,6 +466,26 @@ def open_issue(title, body, labels=("alert",)):
         return None
 
 
+VERIFY_MAX_TRIES = 3  # dispatches per alert (first one included); stops a lost verdict from burning Opus all day
+
+
+def verify_backlog(events, ver, sent, tries, now_ts):
+    """The 🔴 event (last 48 h) that should get another verify run now, or None.
+
+    Skips events that already have a verdict in verified.json, were dispatched in the last 30 minutes,
+    or already used VERIFY_MAX_TRIES dispatches (an Issue with an old first dispatch counts as 1)."""
+    for e in events:
+        n, tx = e.get("issue"), e.get("tx")
+        if e.get("c") != "🔴" or not n or e["ts"] < now_ts - 2 * 86400:
+            continue
+        if (tx and tx in ver) or f"#{n}" in ver or now_ts - sent.get(str(n), 0) < 30 * 60:
+            continue
+        if tries.get(str(n), 1 if str(n) in sent else 0) >= VERIFY_MAX_TRIES:
+            continue
+        return e
+    return None
+
+
 def dispatch_verify(num, text, url):
     """Start the verify workflow (Opus) for a 🔴 alert; it replies on the same Issue."""
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
@@ -955,6 +975,7 @@ def main():
             if cooled(st, f"verify_{code}", 20, now_ts):
                 dispatch_verify(num, text, url)
                 st.setdefault("verify_sent", {})[str(num)] = now_ts
+                st.setdefault("verify_tries", {})[str(num)] = 1
     st["issues"] = st["issues"][-200:]
     # backlog: 🔴 events from the last 48 h that never got a verdict -> verify one per run
     try:
@@ -962,16 +983,15 @@ def main():
     except Exception:  # noqa: BLE001
         ver = {}
     sent = st.setdefault("verify_sent", {})
-    for e in st["events"]:
-        n, tx = e.get("issue"), e.get("tx")
-        if e.get("c") != "🔴" or not n or e["ts"] < now_ts - 2 * 86400:
-            continue
-        if (tx and tx in ver) or f"#{n}" in ver or now_ts - sent.get(str(n), 0) < 30 * 60:
-            continue
+    tries = st.setdefault("verify_tries", {})
+    e = verify_backlog(st["events"], ver, sent, tries, now_ts)
+    if e:
+        n, tx = e["issue"], e.get("tx")
         dispatch_verify(n, e["text"], f"https://mempool.space/tx/{tx}" if tx else "")
+        tries[str(n)] = tries.get(str(n), 1 if str(n) in sent else 0) + 1
         sent[str(n)] = now_ts
-        break
     st["verify_sent"] = {k: v for k, v in sent.items() if now_ts - v < 7 * 86400}
+    st["verify_tries"] = {k: v for k, v in tries.items() if k in st["verify_sent"]}
     exp = CFG.get("trigger_token_expires")
     if exp and not os.environ.get("BTCWATCH_NO_ALERTS"):
         days = (datetime.strptime(exp, "%Y-%m-%d").replace(tzinfo=JST) - jst).days

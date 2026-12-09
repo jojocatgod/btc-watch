@@ -27,11 +27,4 @@ jobs:
       - name: Run backtest (about 6 years of Coinbase 1H candles)
         run: python backtest.py 2200
       - name: Commit result
-        run: |
-          git config user.name "btc-watch-bot"
-          git config user.email "btc-watch-bot@users.noreply.github.com"
-          git add data/backtest.json
-          if git diff --cached --quiet; then echo "no changes"; else
-            git commit -m "backtest $(date -u +%Y-%m-%dT%H:%MZ)" -q
-            for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 7; done
-          fi
+        run: bash scripts/commit_push.sh "backtest $(date -u +%Y-%m-%dT%H:%MZ)" data/backtest.json

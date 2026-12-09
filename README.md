@@ -36,6 +36,7 @@ GitHub Pages（web/）◀── 浏览器直接读 raw.githubusercontent.com 上
 | `prompts/verify.md` | 🔴 提醒核实指令 |
 | `scripts/run_analyze.sh` · `post_report.py` | 组装指令、调用 Claude、校验卡片、写报告和 feed、开 Issue、处理复核结果 |
 | `scripts/run_verify.sh` · `post_verify.py` | 核实流程：回复 Issue、打「已排除」标签、写 `data/verified.json` |
+| `scripts/commit_push.sh` | verify / analyze / backtest 共用的提交推送：rebase 时自动暂存无关改动，推不上去就让工作流报错 |
 | `scripts/usage.py` | 把每次调用的 token 用量追加到 `data/runs/usage.jsonl` |
 | `scripts/preview_alert.py` | 生成示例邮件，供 `test-email` 工作流预览格式 |
 | `web/` | 看盘网页（index.html / app.js / style.css，资源带 `?v=N` 防缓存） |
@@ -138,7 +139,7 @@ RSS 按主题（USDT / 密码学 / 远古币 / 人物言论）分类，存 7 天
 
 **邮件格式**：🔴 邮件开头写「发生了什么 / 要做什么」、当前市场表格、网页链接，原始摘要折叠在最后。
 
-**核实**：`verify` 用 Opus 判断「排除 / 待定 / 属实」，附证据和是否需要操作，回复在同一个 Issue 下；排除的会加「已排除」标签。同类提醒 20 分钟内最多核实一次。「待定」的会在之后每小时分析里重新核实，结论变化会再回复一次。
+**核实**：`verify` 用 Opus 判断「排除 / 待定 / 属实」，附证据和是否需要操作，回复在同一个 Issue 下；排除的会加「已排除」标签。同类提醒 20 分钟内最多核实一次；48 小时内没有结论的 🔴 由 collector 补派，每条最多派 3 次。「待定」的会在之后每小时分析里重新核实，结论变化会再回复一次。
 
 同一类提醒有冷却时间，不会连续轰炸。
 
