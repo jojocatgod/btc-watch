@@ -85,3 +85,19 @@ def test_no_changes_is_ok(tmp_path):
     _, _, b = setup(tmp_path)
     r = run(b, "data/verified.json")
     assert r.returncode == 0 and "no changes" in r.stdout
+
+
+# ------------------------------------------------------------ workflows call it intact
+def test_workflow_commit_steps_parse_whole_command():
+    # a plain YAML scalar ends at " #": `run: bash x "verify #1"` became `bash x "verify` (run 12/9 03:10Z)
+    import glob, shlex, yaml
+    seen = 0
+    for p in glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml")):
+        for job in yaml.safe_load(open(p, encoding="utf-8"))["jobs"].values():
+            for step in job["steps"]:
+                run = step.get("run", "")
+                if "commit_push.sh" in run:
+                    seen += 1
+                    args = shlex.split(run.strip())
+                    assert len(args) >= 4 and args[2].split()[0] in ("verify", "report", "backtest"), (p, run)
+    assert seen == 3
