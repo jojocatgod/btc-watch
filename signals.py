@@ -406,9 +406,66 @@ def strategies(bars, price, reg, s, low30):
                     "branch": {"p": _r(lo), "t": "向下突破 → 改看止跌信号"}})
 
     for x in out:
+        x["side"], x["mkts"] = "long", ["spot", "fut"]
         risk = max(1, x["entry"] - x["stop"])
         x["rr"] = round((x["tp"][0] - x["entry"]) / risk, 1)
     return [x for x in out if x["rr"] >= 1]  # a setup paying less than it risks is not worth showing
+
+
+def strategies_short(bars, price, reg, s, high30):
+    """Mirrors of strategies() for the contract market: sell the top of a range, the opening-range breakdown,
+    the sweep above a high, selling the rally into EMA20 in a downtrend, and the squeeze breaking down."""
+    a = atr(bars)[-1]
+    out = []
+    w = bars[-72:]
+    hi, lo = max(b[2] for b in w), min(b[3] for b in w)
+    mid = (hi + lo) / 2
+    if hi - lo > 3 * a:
+        entry, stop = hi - 0.12 * (hi - lo), hi + 0.6 * a
+        out.append({"id": "range_s", "name": "区间高抛（做空）", "fit": ["range"],
+                    "idea": f"近 3 天在 {_r(lo):,}–{_r(hi):,} 之间来回；上沿附近滞涨就开空，中线和下沿分批止盈。",
+                    "box": {"lo": _r(lo), "hi": _r(hi), "label": "盘整区间"},
+                    "c1": {"p": _r(hi - 0.05 * (hi - lo)), "t": "上沿附近缩量滞涨"}, "c2": {"p": _r(entry - 0.3 * a), "t": "回落确认"},
+                    "entry": _r(entry), "stop": _r(stop), "tp": [_r(mid), _r(lo + 0.08 * (hi - lo))],
+                    "branch": {"p": _r(hi + 1.5 * a), "t": f"放量突破 {_r(hi):,} → 盘面转单边，作废"}})
+    day0 = bars[-1][0] - bars[-1][0] % 86400
+    orb = [b for b in bars if day0 <= b[0] < day0 + 4 * 3600]
+    if len(orb) >= 4:
+        oh, ol = max(b[2] for b in orb), min(b[3] for b in orb)
+        rng = max(oh - ol, a)
+        out.append({"id": "orb_s", "name": "开盘区间跌破（做空）", "fit": ["down", "range", "squeeze"],
+                    "idea": f"今天 UTC 0 点后 4 小时的区间 {_r(ol):,}–{_r(oh):,}；带量跌破下沿，反抽不过再开空。",
+                    "box": {"lo": _r(ol), "hi": _r(oh), "label": "开盘区间"},
+                    "c1": {"p": _r(ol - 0.2 * a), "t": "1 小时收盘跌破下沿"}, "c2": {"p": _r(ol), "t": "反抽下沿不过"},
+                    "entry": _r(ol - 0.1 * a), "stop": _r((oh + ol) / 2), "tp": [_r(ol - rng), _r(ol - 2 * rng)],
+                    "branch": {"p": _r(oh + 0.5 * a), "t": "跌破后收回区间 → 作废，不追"}})
+    liq = (high30 or {}).get("p") or (max(s.get("swing_hi") or [price]) if s else price)
+    if liq and liq > price:
+        lows = [x for x in (s.get("swing_lo") or []) if x < liq - 2 * a] if s else []
+        out.append({"id": "sweep_s", "name": "SMC 扫高回落（做空）", "fit": ["up", "range"],
+                    "idea": f"{_r(liq):,} 上面堆着空头止损；价格先扫上去再快速跌回，说明买盘被吃掉。",
+                    "liq": _r(liq),
+                    "c1": {"p": _r(liq + 0.4 * a), "t": f"扫到 {_r(liq):,} 以上"}, "c2": {"p": _r(liq - 0.5 * a), "t": "1 小时跌回（CHoCH）"},
+                    "entry": _r(liq - 0.6 * a), "stop": _r(liq + 1.2 * a), "tp": [_r(liq - 2 * a), _r(min(lows[-1] if lows else liq - 4 * a, liq - 4 * a))],
+                    "branch": {"p": _r(liq + 3 * a), "t": "扫高后站稳 → 作废"}})
+    e20 = reg.get("e20")
+    if e20 and reg["r"] == "down":
+        out.append({"id": "pullback_s", "name": "下跌反弹 EMA20（做空）", "fit": ["down"],
+                    "idea": "下跌趋势中反弹到 EMA20 不过、重新收低时开空。",
+                    "c1": {"p": _r(e20), "t": "反弹到 EMA20"}, "c2": {"p": _r(e20 - 0.5 * a), "t": "重新收低"},
+                    "entry": _r(e20 - 0.5 * a), "stop": _r(e20 + 1.2 * a), "tp": [_r(price - 2 * a), _r(price - 4 * a)],
+                    "branch": {"p": _r(e20 + 2 * a), "t": "收在 EMA50 上方 → 趋势减弱，作废"}})
+    if reg.get("squeeze"):
+        out.append({"id": "squeeze_s", "name": "布林收窄跌破（做空）", "fit": ["squeeze", "range"],
+                    "idea": "布林带宽处于近期最低 15%，常见于变盘前；等放量跌破下沿再跟空。",
+                    "c1": {"p": _r(lo), "t": "放量跌破近 3 天低点"}, "c2": {"p": _r(lo + 0.3 * a), "t": "反抽确认"},
+                    "entry": _r(lo - 0.2 * a), "stop": _r(mid), "tp": [_r(lo - 2 * a), _r(lo - 4 * a)],
+                    "branch": {"p": _r(hi), "t": "向上突破 → 改看上攻信号"}})
+    for x in out:
+        x["side"], x["mkts"] = "short", ["fut"]
+        risk = max(1, x["stop"] - x["entry"])
+        x["rr"] = round((x["entry"] - x["tp"][0]) / risk, 1)
+    return [x for x in out if x["rr"] >= 1 and x["tp"][1] <= x["tp"][0] < x["entry"] < x["stop"]]
 
 
 def confluence(bars, price, s, low30):
@@ -496,11 +553,12 @@ def confluence(bars, price, s, low30):
         x["nok"] = sum(1 for c in x["conds"] if c["ok"])
         r = max(1, x["entry"] - x["stop"])
         x["rr"] = round((x["tp"][0] - x["entry"]) / r, 1)
+        x["side"], x["mkts"] = "long", ["spot", "fut"]
     return [x for x in out if x["stop"] < x["entry"] < x["tp"][0]]
 
 
 # ---------------------------------------------------------------- main entry
-def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, probs=None, now_ts=None, combo_list=None, modules=None):
+def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, probs=None, now_ts=None, combo_list=None, modules=None, fund_pts=None):
     if not c1h or len(c1h) < 60:
         return None
     now_ts = now_ts or c1h[-1][0]
@@ -522,6 +580,8 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
     pool = strategies(c1h[-300:], price, r1, s, low30)
     for x in pool:
         x.setdefault("ready", True)
+    high30 = {"p": max(b[2] for b in c1h[-720:])}
+    pool += strategies_short(c1h[-300:], price, r1, s, high30)
     pool += confluence(c1h, price, s, low30)
     probs = probs or {}
     for x in pool:
@@ -549,7 +609,7 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
     live_combos = []
     if combo_list:
         import combos  # local import: combos imports this module
-        live_combos = combos.live(c1h, c1d, combo_list, reg["r"], cards=modules)
+        live_combos = combos.live(c1h, c1d, combo_list, reg["r"], cards=modules, fund_pts=fund_pts)
     lv.sort(key=lambda x: -x["p"])
     ded = []
     for x in lv:  # merge levels closer than 0.3 %; the structural note wins over a plain swing
@@ -567,7 +627,9 @@ def build(c1h, c1d, price, low30, flows, cfg, crypto_level=None, calendar=None, 
         "smc": {k: s.get(k) for k in ("trend", "bos", "choch", "flip", "sweep", "ob", "fvg", "mid", "hi", "lo")},
         "levels": lv,
         "down": down, "up": up,
-        "strategies": live_combos + pool[:max(2, 5 - len(live_combos))], "hidden": hidden, "n_combos": len(combo_list or []),
+        # both markets: the page filters 现货 (long only) / 合约 (long + short) and shows the first few of each
+        "strategies": live_combos + [x for x in pool if x["side"] == "long"][:5] + [x for x in pool if x["side"] == "short"][:5], "hidden": hidden, "n_combos": len(combo_list or []),
+        "n_combos_mkt": {m: sum(1 for c in combo_list or [] if c.get("mkt", "spot") == m) for m in ("spot", "fut")},
         "module_tags": {tf: sorted(({"k": k, **v} for k, v in (modules or {}).get(tf, {}).items() if v["tag"] == "强"), key=lambda x: -x["edge"])[:6] for tf in ("1H", "4H", "1D")},
         "updated": datetime.fromtimestamp(now_ts, timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
     }

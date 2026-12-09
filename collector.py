@@ -823,12 +823,15 @@ def main():
         return signals.build(c1h_all, c1d, price, {"p": low30["l"]} if low30 else None, fl, CFG,
                              crypto_level=(fdj.get("crypto") or {}).get("level"),
                              calendar=calendar_upcoming(CFG.get("calendar", []), now_ts - 5 * 86400 + 6 * 3600),
-                             probs=probs, now_ts=now_ts, combo_list=bt.get("combos"), modules=bt.get("modules"))
+                             probs=probs, now_ts=now_ts, combo_list=bt.get("combos"), modules=bt.get("modules"),
+                             fund_pts=fund_pts)
+    # recent Deribit funding (per 8h) from our own 5-minute samples: feeds the 多头拥挤 short module
+    fund_pts = [(s_["ts"], s_["frd"]) for s_ in st["samples"] if s_.get("frd") is not None]
     engine = safe("engine", _engine, errors)
 
     def _pool_live():
         bt = json.load(open(os.path.join(DATA_DIR, "backtest.json"), encoding="utf-8"))
-        return combos.evaluate_all(c1h_all, c1d, bt.get("pool"))
+        return combos.evaluate_all(c1h_all, c1d, bt.get("pool"), fund_pts=fund_pts)
     pool_live = safe("pool", _pool_live, errors) or {}
     if engine:
         up = {x["n"]: x["ok"] for x in engine["up"]}
@@ -847,7 +850,8 @@ def main():
     for cbx in (engine or {}).get("strategies", []):
         if cbx.get("kind") == "combo" and cbx.get("ready"):
             tier = "已验证" if (cbx.get("test") or {}).get("tier") == "validated" else "候选"
-            ev("SIG", f"共振就绪（{tier}）：{cbx['name']}，进场约 {cbx['entry']:,}、止损 {cbx['stop']:,}", True, "sig_" + cbx["id"], 360, "🟡")
+            mk = ("合约" + ("做空" if cbx.get("side") == "short" else "做多")) if "fut" in (cbx.get("mkts") or []) else "现货"
+            ev("SIG", f"共振就绪（{tier}·{mk}）：{cbx['name']}，进场约 {cbx['entry']:,}、止损 {cbx['stop']:,}", True, "sig_" + cbx["id"], 360, "🟡")
     # USDT early warning (yellow) before the red de-peg line, and large mints (money coming in)
     if us.get("px") is not None and th["usdt_depeg_price"] <= us["px"] < th.get("usdt_warn_price", 0.997):
         ev("U", f"USDT 跌到 ${us['px']:.4f}（低于 0.997 早期警戒线）", True, "usdtwarn", 180, "🟡")

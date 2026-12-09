@@ -6,6 +6,12 @@ backtest.py tries every combination on 1H / 4H / 1D, keeps the ones that make mo
 the older 70 % of the history (train) and the newer 30 % (test), and the live engine evaluates those
 combinations on the latest bars. Pure computation, no network, no AI.
 
+Two markets (2026-12-09):
+  现货 spot     = long only, no funding.
+  合约 fut      = long and short on the perpetual; every hour held pays (long) or receives (short) the funding rate.
+Short combinations use mirrored modules plus a few short-only ones (death cross, crowded longs by funding,
+volume breakdown, bearish engulfing).
+
 Bars: [t, open, high, low, close, volume], oldest first.
 """
 
@@ -22,6 +28,47 @@ ENTS = {"macd_div": "MACD 底背离确认", "stoch": "随机 RSI 从 20 下金�
 STOPS = {"atr": "ATR 分档", "swing": "近 10 根最低点下方", "st": "超级趋势线"}
 EXITS = {"r15": "固定 1.5R 全平", "half": "1R 出一半＋剩下移动止损", "trail": "收盘跌破 EMA20 才走"}
 FILTS = {"none": "不过滤", "adx20": "震荡过滤（ADX < 20 不做）"}
+# short side: mirrors of the long modules + short-only ones (marked 专用 on the page)
+DIRS_S = {"none": "不限方向", "ema200": "价格在 EMA200 下", "vegas": "EMA12 在 Vegas 隧道下", "st": "超级趋势空头", "adx": "ADX ≥ 25 且空方占优",
+          "death": "EMA50 在 EMA200 下（死叉排列）"}
+LOCS_S = {"none": "不限位置", "premium": "溢价区（近 200 根区间中线上）", "vnode": "成交量密集区下方 1 ATR 内", "tunnel": "反弹到 Vegas 隧道",
+          "fund_hot": "多头拥挤（24h 资金费率 ≥ 0.02%/8h）"}
+ENTS_S = {"macd_div": "MACD 顶背离确认", "stoch": "随机 RSI 从 80 上死叉", "st_flip": "超级趋势翻空", "ema12": "跌破 EMA12", "sweep": "扫前高后收回",
+          "breakdown": "放量跌破前 20 根低点", "engulf": "高位空头吞没"}
+STOPS_S = {"atr": "ATR 分档", "swing": "近 10 根最高点上方", "st": "超级趋势线"}
+EXITS_S = {"r15": "固定 1.5R 全平", "half": "1R 出一半＋剩下移动止损", "trail": "收盘站上 EMA20 才走"}
+SHORT_ONLY = {"dir:death", "loc:fund_hot", "ent:breakdown", "ent:engulf"}
+CAT = {"long": {"dir": DIRS, "loc": LOCS, "ent": ENTS, "stop": STOPS, "exit": EXITS, "filt": FILTS},
+       "short": {"dir": DIRS_S, "loc": LOCS_S, "ent": ENTS_S, "stop": STOPS_S, "exit": EXITS_S, "filt": FILTS}}
+MARKETS = (("spot", "long"), ("fut", "long"), ("fut", "short"))  # 现货只做多；合约多空都做
+FUND_HOT = 0.0002      # 24h average funding (per 8h) at or above this = crowded longs
+FUND_ASSUMED = 0.0001  # per 8h, used when no funding history could be fetched (long pays, short receives)
+
+
+def cat_key(tf, mkt="spot", side="long"):
+    """Key of a (timeframe, market, side) category: spot keeps the plain timeframe so older files still read."""
+    return tf if mkt == "spot" else f"{tf}|{mkt}-{side}"
+
+
+def align_fund(bars, pts):
+    """Funding per bar from [(ts, rate per 8h), ...]: the average of the points inside each bar, carried forward
+    over gaps; None before the first point."""
+    if not bars:
+        return []
+    pts = sorted(pts or [])
+    sec = bars[1][0] - bars[0][0] if len(bars) > 1 else 3600
+    out, k, last = [], 0, None
+    for i, b in enumerate(bars):
+        t2 = bars[i + 1][0] if i + 1 < len(bars) else b[0] + sec
+        while k < len(pts) and pts[k][0] < b[0]:
+            k += 1
+        acc = []
+        while k < len(pts) and pts[k][0] < t2:
+            acc.append(pts[k][1]); k += 1
+        if acc:
+            last = sum(acc) / len(acc)
+        out.append(last)
+    return out
 
 
 # ---------------------------------------------------------------- series
@@ -88,6 +135,12 @@ def rolling(xs, w, fn):
     return out
 
 
+def macd_top_flags(bars, ratio=0.6):
+    """Mirror of macd_div_flags: bearish divergence (higher high, shallower positive histogram)."""
+    m = [[b[0], -b[1], -b[3], -b[2], -b[4], b[5]] for b in bars]  # price flipped: highs become lows
+    return macd_div_flags(m, ratio)
+
+
 def macd_div_flags(bars, ratio=0.6):
     """True on the bar that confirms a bullish divergence: inside (or ≤3 bars after) a below-zero histogram
     segment whose lowest price undercuts the previous segment's while its deepest bar is ≤ 60 % as deep,
@@ -123,9 +176,11 @@ def macd_div_flags(bars, ratio=0.6):
 
 
 def volume_node_flags(bars, a, window=720, every=24, bins=60):
-    """True when the close sits within 1 ATR above one of the 3 highest-volume price levels of the last `window` bars."""
+    """(above, below): the close sits within 1 ATR above (support) / below (resistance) one of the 3 highest-volume
+    price levels of the last `window` bars."""
     L = len(bars)
     out = [False] * L
+    below = [False] * L
     nodes = []
     for i in range(L):
         if i % every == 0 and i >= 50:
@@ -140,26 +195,50 @@ def volume_node_flags(bars, a, window=720, every=24, bins=60):
                 nodes = [lo + (k + 0.5) * step for k in sorted(range(bins), key=lambda k: -vol[k])[:3]]
         c = bars[i][4]
         out[i] = any(0 <= c - n <= a[i] for n in nodes)
-    return out
+        below[i] = any(0 <= n - c <= a[i] for n in nodes)
+    return out, below
 
 
-def features(bars):
-    """All module states for every bar (no look-ahead: bar i only uses bars ≤ i)."""
+def features(bars, fund=None):
+    """All module states for every bar (no look-ahead: bar i only uses bars ≤ i).
+    fund: funding per bar (rate per 8h, None = unknown) from align_fund(); None = no history → assumed rate."""
     L = len(bars)
     c = [b[4] for b in bars]
+    o = [b[1] for b in bars]
     lo = [b[3] for b in bars]
     hi = [b[2] for b in bars]
+    vol = [b[5] for b in bars]
     a = atr(bars)
     e12, e20, e50, e144, e169, e200, e676 = (ema(c, n) for n in (12, 20, 50, 144, 169, 200, 676))
     ax, pdi, ndi = adx_series(bars)
     stl, std = supertrend(bars)
     k, d = stoch_rsi(c)
     div = macd_div_flags(bars)
+    top = macd_top_flags(bars)
     hh, ll = rolling(hi, 200, "max"), rolling(lo, 200, "min")
-    low20 = rolling(lo, 20, "min")
-    low10 = rolling(lo, 10, "min")
-    vn = volume_node_flags(bars, a)
-    F = {"c": c, "a": a, "e20": e20, "e676": e676, "stl": stl, "std": std, "low10": low10,
+    low20, high20 = rolling(lo, 20, "min"), rolling(hi, 20, "max")
+    low10, high10 = rolling(lo, 10, "min"), rolling(hi, 10, "max")
+    vn, vn_below = volume_node_flags(bars, a)
+    v20 = [0.0] * L
+    acc = 0.0
+    for i in range(L):  # 20-bar average volume of the bars before i
+        v20[i] = acc / min(i, 20) if i else 0.0
+        acc += vol[i] - (vol[i - 20] if i >= 20 else 0)
+    hours = (bars[1][0] - bars[0][0]) / 3600 if L > 1 else 1
+    # funding: cost a long pays per bar (fraction of notional); a short receives it
+    f8 = [(x if x is not None else (FUND_ASSUMED if fund is None else 0.0)) for x in (fund or [None] * L)]
+    fcum, run = [0.0] * L, 0.0
+    for i in range(L):
+        run += f8[i] / 8 * hours
+        fcum[i] = run
+    w = max(1, round(24 / hours))
+    hot = [False] * L
+    if fund:
+        for i in range(L):
+            xs = [x for x in fund[max(0, i - w + 1):i + 1] if x is not None]
+            hot[i] = bool(xs) and sum(xs) / len(xs) >= FUND_HOT
+    F = {"c": c, "a": a, "e20": e20, "e676": e676, "stl": stl, "std": std, "low10": low10, "high10": high10, "fcum": fcum,
+         "fund_src": "history" if fund else "assumed",
          "tun_top": [max(x, y) for x, y in zip(e144, e169)], "tun_bot": [min(x, y) for x, y in zip(e144, e169)]}
     F["dir"] = {
         "none": [True] * L,
@@ -181,6 +260,31 @@ def features(bars):
         "ema12": [i > 0 and c[i] > e12[i] and c[i - 1] <= e12[i - 1] for i in range(L)],
         "sweep": [i > 21 and lo[i] < low20[i - 1] and c[i] > low20[i - 1] for i in range(L)],
     }
+    # short side (mirrors + short-only modules)
+    F["dir_s"] = {
+        "none": [True] * L,
+        "ema200": [i >= 200 and c[i] < e200[i] for i in range(L)],
+        "vegas": [i >= 170 and e12[i] < F["tun_bot"][i] for i in range(L)],
+        "st": [std[i] == -1 for i in range(L)],
+        "adx": [ax[i] >= 25 and ndi[i] > pdi[i] for i in range(L)],
+        "death": [i >= 200 and e50[i] < e200[i] for i in range(L)],
+    }
+    F["loc_s"] = {
+        "none": [True] * L,
+        "premium": [c[i] > (hh[i] + ll[i]) / 2 for i in range(L)],
+        "vnode": vn_below,
+        "tunnel": [i >= 170 and hi[i] >= F["tun_bot"][i] * 0.997 and c[i] < F["tun_top"][i] for i in range(L)],
+        "fund_hot": hot,
+    }
+    F["ent_s"] = {
+        "macd_div": top,
+        "stoch": [i > 6 and k[i] < d[i] and k[i - 1] >= d[i - 1] and max(k[i - 6:i]) > 80 for i in range(L)],
+        "st_flip": [i > 0 and std[i] == -1 and std[i - 1] == 1 for i in range(L)],
+        "ema12": [i > 0 and c[i] < e12[i] and c[i - 1] >= e12[i - 1] for i in range(L)],
+        "sweep": [i > 21 and hi[i] > high20[i - 1] and c[i] < high20[i - 1] for i in range(L)],
+        "breakdown": [i > 21 and c[i] < low20[i - 1] and v20[i] > 0 and vol[i] > 1.5 * v20[i] for i in range(L)],
+        "engulf": [i > 11 and c[i] < o[i] and c[i - 1] > o[i - 1] and o[i] >= c[i - 1] and c[i] <= o[i - 1] and hi[i] >= max(hi[i - 10:i]) for i in range(L)],
+    }
     F["filt"] = {"none": [True] * L, "adx20": [ax[i] >= 20 for i in range(L)]}
     # regime label per bar, same rule as the live engine
     F["regime"] = ["down" if ax[i] >= 25 and e20[i] < e50[i] and c[i] < e50[i] else
@@ -188,65 +292,86 @@ def features(bars):
     return F
 
 
-def stop_for(F, bars, i, s):
+def arr(F, side, role):
+    """Per-bar flags of one role's modules for a side: {module id: [bool, ...]}."""
+    if role == "filt" or side == "long":
+        return F[role]
+    return F[role + "_s"]
+
+
+def stop_for(F, bars, i, s, side="long"):
     c, a = F["c"][i], F["a"][i]
+    sg = 1 if side == "long" else -1
     if s == "atr":
         r = bars[i][2] - bars[i][3]
-        return c - (1 if r < a else 2 if r < 2 * a else 2.5) * a
+        return c - sg * (1 if r < a else 2 if r < 2 * a else 2.5) * a
     if s == "swing":
-        return F["low10"][i] - 0.2 * a
+        return F["low10"][i] - 0.2 * a if sg > 0 else F["high10"][i] + 0.2 * a
     st = F["stl"][i]
-    return st if F["std"][i] == 1 and st < c - 0.2 * a else c - 2 * a
+    if sg > 0:
+        return st if F["std"][i] == 1 and st < c - 0.2 * a else c - 2 * a
+    return st if F["std"][i] == -1 and st > c + 0.2 * a else c + 2 * a
 
 
-def simulate(F, bars, i, s, x, hold):
-    """R multiple (after costs) of a long entered at the close of bar i; also the exit index."""
+def simulate(F, bars, i, s, x, hold, side="long", fut=False):
+    """R multiple (after costs) of a trade entered at the close of bar i, its exit index and its % return.
+    fut: perpetual contract, funding is paid (long) or received (short) for every bar held."""
+    sg = 1 if side == "long" else -1
     entry = F["c"][i]
-    stop = stop_for(F, bars, i, s)
-    risk = entry - stop
+    stop = stop_for(F, bars, i, s, side)
+    risk = sg * (entry - stop)
     if risk <= entry * 0.002:
         return None
     end = min(len(bars), i + 1 + hold)
     half, trail_stop = False, stop
+
+    def done(px, j):
+        r = sg * (px - entry) / risk
+        rr = 0.5 + 0.5 * r if half else r
+        cost = COST + (sg * (F["fcum"][j] - F["fcum"][i]) if fut else 0.0)  # long pays funding, short receives it
+        return rr - entry * cost / risk, j, rr * risk / entry - cost
+
     for j in range(i + 1, end):
         b = bars[j]
-        if b[3] <= trail_stop:
-            r = (trail_stop - entry) / risk
-            rr = 0.5 + 0.5 * r if half else r
-            return rr - entry * COST / risk, j, rr * risk / entry - COST
-        if x == "r15" and b[2] >= entry + 1.5 * risk:
-            return 1.5 - entry * COST / risk, j, 1.5 * risk / entry - COST
-        if x == "half" and not half and b[2] >= entry + risk:
-            half, trail_stop = True, max(trail_stop, entry)  # bank half at 1R, rest to break-even then trail
+        if (b[3] <= trail_stop) if sg > 0 else (b[2] >= trail_stop):
+            return done(trail_stop, j)
+        tgt = entry + sg * 1.5 * risk
+        if x == "r15" and ((b[2] >= tgt) if sg > 0 else (b[3] <= tgt)):
+            return done(tgt, j)
+        one = entry + sg * risk
+        if x == "half" and not half and ((b[2] >= one) if sg > 0 else (b[3] <= one)):
+            half = True  # bank half at 1R, rest to break-even then trail
+            trail_stop = max(trail_stop, entry) if sg > 0 else min(trail_stop, entry)
         if x in ("half", "trail") and (half or x == "trail"):
-            # trail: the supertrend line while it is long, and a close below EMA20 exits
-            if F["std"][j] == 1:
+            # trail: the supertrend line while it points our way, and a close through EMA20 exits
+            if sg > 0 and F["std"][j] == 1:
                 trail_stop = max(trail_stop, F["stl"][j])
-            if b[4] < F["e20"][j] and j > i + 1:
-                r = (b[4] - entry) / risk
-                rr = 0.5 + 0.5 * r if half else r
-                return rr - entry * COST / risk, j, rr * risk / entry - COST
-    r = (bars[end - 1][4] - entry) / risk
-    rr = 0.5 + 0.5 * r if half else r
-    return rr - entry * COST / risk, end - 1, rr * risk / entry - COST
+            if sg < 0 and F["std"][j] == -1:
+                trail_stop = min(trail_stop, F["stl"][j])
+            if ((b[4] < F["e20"][j]) if sg > 0 else (b[4] > F["e20"][j])) and j > i + 1:
+                return done(b[4], j)
+    return done(bars[end - 1][4], end - 1)
 
 
-def search(bars, tf, split=0.7, min_n=30, with_all=False):
-    """Try every module combination; return the ones profitable after costs in both train and test."""
-    F = features(bars)
+def search(bars, tf, split=0.7, min_n=30, with_all=False, side="long", mkt="spot", F=None, fund=None):
+    """Try every module combination of one side / market; return the ones that beat random entries after costs
+    in every period (with_all: also every combination with enough trades)."""
+    F = F or features(bars, fund)
+    fut = mkt == "fut"
+    cat = CAT[side]
     L = len(bars)
     cut = int(L * split)
     hold = HOLD[tf]
     warm = 700 if tf == "1H" else 210
     out = []
     base = {}
-    for sk in STOPS:
-        for xk in EXITS:
+    for sk in cat["stop"]:
+        for xk in cat["exit"]:
             tr, busy = [], -1
             for i in range(warm, L - 1):
                 if i <= busy:
                     continue
-                res = simulate(F, bars, i, sk, xk, hold)
+                res = simulate(F, bars, i, sk, xk, hold, side, fut)
                 if res is None:
                     continue
                 tr.append((i, res[2]))
@@ -255,20 +380,21 @@ def search(bars, tf, split=0.7, min_n=30, with_all=False):
             avg = lambda x: sum(x) / len(x) if x else 0.0
             base[(sk, xk)] = {"all": avg([r for _, r in tr]), "train": avg(seg(0, cut)), "test": avg(seg(cut, L)),
                               "thirds": [avg(seg(L * k / 3, L * (k + 1) / 3)) for k in range(3)]}
-    for dk, dv in F["dir"].items():
-        for lk, lv in F["loc"].items():
-            for ek, ev in F["ent"].items():
+    prefix = tf if mkt == "spot" else f"{tf}|{mkt}-{side}"
+    for dk, dv in arr(F, side, "dir").items():
+        for lk, lv in arr(F, side, "loc").items():
+            for ek, ev in arr(F, side, "ent").items():
                 for fk, fv in F["filt"].items():
                     sig = [i for i in range(warm, L - 1) if ev[i] and dv[i] and lv[i] and fv[i]]
                     if len(sig) < min_n:
                         continue
-                    for sk in STOPS:
-                        for xk in EXITS:
+                    for sk in cat["stop"]:
+                        for xk in cat["exit"]:
                             trades, busy = [], -1
                             for i in sig:
                                 if i <= busy:
                                     continue
-                                res = simulate(F, bars, i, sk, xk, hold)
+                                res = simulate(F, bars, i, sk, xk, hold, side, fut)
                                 if res is None:
                                     continue
                                 trades.append((i, res[0], F["regime"][i], res[2]))
@@ -288,24 +414,21 @@ def search(bars, tf, split=0.7, min_n=30, with_all=False):
                             third_avg = [round(sum(x) / len(x), 3) if x else None for x in [[r for i, r, _, _ in trades if L * k / 3 <= i < L * (k + 1) / 3] for k in range(3)]]
                             gain = sum(r for r in rs if r > 0); loss = -sum(r for r in rs if r < 0)
                             pf = gain / loss if loss else 9.9
-                            # guard against luck: with ~1,800 combinations some pass train+test by chance,
-                            # so also require the whole sample to be clearly positive (t ≥ 3, roughly what ~1,800 tries need)
                             mu = sum(ps) / len(ps)
                             sd = (sum((r - mu) ** 2 for r in ps) / max(1, len(ps) - 1)) ** 0.5
                             bl = base[(sk, xk)]
-                            # edge over entering at random with the same stop and exit (BTC drifts up, so a long-only
-                            # rule can look good just by being long; only the part above that baseline counts)
+                            # edge over entering at random (same side, stop, exit and costs): BTC drifts up, so a
+                            # long-only rule can look good just by being long — and a short one bad just by being short
                             t = (mu - bl["all"]) / (sd / len(rs) ** 0.5) if sd else 0
                             by = {}
                             for _, r, g, _ in trades:
                                 by.setdefault(g, []).append(r)
                             out.append({
-                                "key": f"{tf}|{dk}|{lk}|{ek}|{sk}|{xk}|{fk}", "tf": tf,
+                                "key": f"{prefix}|{dk}|{lk}|{ek}|{sk}|{xk}|{fk}", "tf": tf, "mkt": mkt, "side": side,
                                 "mods": {"dir": dk, "loc": lk, "ent": ek, "stop": sk, "exit": xk, "filt": fk},
                                 "n": len(rs), "win": round(sum(1 for r in rs if r > 0) / len(rs), 3),
                                 "avg_r": round(sum(rs) / len(rs), 3), "avg_train": round(avg_tr, 3), "avg_test": round(avg_te, 3),
                                 "n_test": len(te), "t": round(t, 2), "pf": round(pf, 2), "thirds": third_avg,
-                                # edge in % per trade over random entries with the same stop and exit
                                 "edge": {"all": round((mu - bl["all"]) * 100, 3), "train": round((pav(pseg(0, cut)) - bl["train"]) * 100, 3),
                                          "test": round((pav(pseg(cut, L)) - bl["test"]) * 100, 3),
                                          "thirds": [round((pav(x) - b) * 100, 3) if x else None for x, b in zip(thirds, bl["thirds"])]},
@@ -335,6 +458,20 @@ GROUP_NAMES = {
     ("none", "ema12"): "收复短均线组", ("ema200", "ema12"): "长趋势收复组", ("vegas", "ema12"): "隧道顺势回踩组", ("st", "ema12"): "超级趋势收复组", ("adx", "ema12"): "强趋势收复组",
     ("none", "sweep"): "扫低收回组", ("ema200", "sweep"): "长趋势扫低组", ("vegas", "sweep"): "隧道扫低组", ("st", "sweep"): "超级趋势扫低组", ("adx", "sweep"): "强趋势扫低组",
 }
+_GD = {"none": "", "ema200": "长趋势", "vegas": "隧道", "st": "超级趋势", "adx": "强趋势", "death": "死叉"}
+_GE = {"macd_div": "顶背离做空", "stoch": "超买回落", "st_flip": "翻空", "ema12": "跌破短均线", "sweep": "扫高回落", "breakdown": "放量破位", "engulf": "吞没做空"}
+GROUP_NAMES_S = {(d, e): f"{dn}{en}组" for d, dn in _GD.items() for e, en in _GE.items()}
+
+
+def group_of(x):
+    """(group key, group name): combinations sharing market, side, direction and entry trigger."""
+    m, side, mkt = x["mods"], x.get("side", "long"), x.get("mkt", "spot")
+    g = (m["dir"], m["ent"])
+    name = (GROUP_NAMES if side == "long" else GROUP_NAMES_S).get(g, "其他组")
+    key = "|".join(g) if mkt == "spot" else f"{mkt}-{side}|" + "|".join(g)
+    return key, name
+
+
 TIER_RANK = {"validated": 3, "candidate": 2, "observe": 1, "eliminated": 0}
 
 
@@ -353,23 +490,25 @@ def pool_of(every, prev=None, per_tf=40):
     prev = prev or {}
     out = []
     for x in every[:per_tf]:
-        m = x["mods"]
-        g = (m["dir"], m["ent"])
+        side = x.get("side", "long")
+        gk, gn = group_of(x)
         out.append({k: x[k] for k in ("key", "tf", "mods", "n", "win", "avg_r", "avg_train", "avg_test", "n_test", "t", "pf", "by_regime")}
-                   | {"edge": x["edge"]["all"], "tier": tier_of(x), "prev_tier": prev.get(x["key"]),
-                      "group": "|".join(g), "group_name": GROUP_NAMES.get(g, "其他组")})
+                   | {"mkt": x.get("mkt", "spot"), "side": side,
+                      "names": {r: CAT[side][r][k] for r, k in x["mods"].items()},
+                      "edge": x["edge"]["all"], "tier": tier_of(x), "prev_tier": prev.get(x["key"]),
+                      "group": gk, "group_name": gn})
     return out
 
 
 ROLE_KEYS = {"dir": DIRS, "loc": LOCS, "ent": ENTS, "stop": STOPS, "exit": EXITS, "filt": FILTS}
 
 
-def scorecard(every):
+def scorecard(every, side="long"):
     """Tag every module by how the combinations that use it did: average edge over random entries (% per trade),
     share of its combinations that beat random entries in every period, and their win rate.
     强 = clearly helps, 中 = mixed, 弱 = no help or harmful."""
     out = {}
-    for role, cat in ROLE_KEYS.items():
+    for role, cat in CAT[side].items():
         for k, name in cat.items():
             xs = [x for x in every if x["mods"][role] == k]
             if not xs:
@@ -378,7 +517,7 @@ def scorecard(every):
             cons = sum(1 for x in xs if x["edge"]["train"] > 0 and x["edge"]["test"] > 0 and all(v is not None and v > 0 for v in x["edge"]["thirds"])) / len(xs)
             win = sum(x["win"] for x in xs) / len(xs)
             tag = "强" if edge > 0.15 and cons >= 0.15 else "中" if edge > 0 else "弱"
-            out[f"{role}:{k}"] = {"role": role, "name": name, "n_combos": len(xs), "edge": round(edge, 3), "consistent": round(cons, 3), "win": round(win, 3), "tag": tag}
+            out[f"{role}:{k}"] = {"role": role, "name": name, "special": f"{role}:{k}" in SHORT_ONLY if side == "short" else False, "n_combos": len(xs), "edge": round(edge, 3), "consistent": round(cons, 3), "win": round(win, 3), "tag": tag}
     return out
 
 
@@ -413,43 +552,66 @@ def tf_bars(c1h, c1d, tf):
     return group(c1h, 24)
 
 
-def name_of(m):
-    return "＋".join(x for x in [DIRS[m["dir"]] if m["dir"] != "none" else "", LOCS[m["loc"]] if m["loc"] != "none" else "", ENTS[m["ent"]]] if x)
+def name_of(m, side="long"):
+    c = CAT[side]
+    return "＋".join(x for x in [c["dir"][m["dir"]] if m["dir"] != "none" else "", c["loc"][m["loc"]] if m["loc"] != "none" else "", c["ent"][m["ent"]]] if x)
 
 
-def evaluate_all(c1h, c1d, pool):
-    """Live state of every pool member: how many roles are met right now and the trade points (for the pool page)."""
-    feats, bars_by, out = {}, {}, {}
+def points(F, b, i, m, side="long"):
+    """Entry / stop / take-profits and the chart path of one combination on bar i."""
+    sg = 1 if side == "long" else -1
+    c = CAT[side]
+    entry = F["c"][i]
+    stop = stop_for(F, b, i, m["stop"], side)
+    risk = max(1, sg * (entry - stop))
+    k1, k2 = (1.5, 3) if m["exit"] == "r15" else (1, 2.5)
+    a = F["a"][i]
+    return {"entry": round(entry), "stop": round(stop), "tp": [round(entry + sg * k1 * risk), round(entry + sg * k2 * risk)],
+            "c1": {"p": round(entry - sg * 0.5 * a), "t": c["loc"][m["loc"]] if m["loc"] != "none" else "等待进场信号"},
+            "c2": {"p": round(entry), "t": c["ent"][m["ent"]]},
+            "branch": {"p": round(stop - sg * 0.5 * a), "t": ("跌破" if sg > 0 else "涨破") + "止损 → 作废"},
+            "rr": round(k1, 1)}
+
+
+class _Feats:
+    """features() per (timeframe), computed once per call."""
+    def __init__(self, c1h, c1d, fund_pts):
+        self.c1h, self.c1d, self.fund_pts, self.cache = c1h, c1d, fund_pts, {}
+
+    def get(self, tf):
+        if tf not in self.cache:
+            b = tf_bars(self.c1h, self.c1d, tf)
+            self.cache[tf] = (b, features(b, align_fund(b, self.fund_pts) if self.fund_pts else None)) if len(b) >= 250 else (None, None)
+        return self.cache[tf]
+
+
+def evaluate_all(c1h, c1d, pool, fund_pts=None):
+    """Live state of every pool member: how many roles are met right now and the trade points (for the pool page).
+    fund_pts: recent funding [(ts, rate per 8h)] for the 多头拥挤 module."""
+    fe, out = _Feats(c1h, c1d, fund_pts), {}
     for cb in pool or []:
-        tf, m = cb["tf"], cb["mods"]
-        if tf not in feats:
-            b = tf_bars(c1h, c1d, tf)
-            if len(b) < 250:
-                continue
-            bars_by[tf], feats[tf] = b, features(b)
-        b, F = bars_by[tf], feats[tf]
+        tf, m, side = cb["tf"], cb["mods"], cb.get("side", "long")
+        b, F = fe.get(tf)
+        if not b:
+            continue
         i = len(b) - 1
-        st = [F["dir"][m["dir"]][i], F["loc"][m["loc"]][i], F["ent"][m["ent"]][i] or F["ent"][m["ent"]][i - 1], F["filt"][m["filt"]][i]]
+        ent = arr(F, side, "ent")[m["ent"]]
+        st = [arr(F, side, "dir")[m["dir"]][i], arr(F, side, "loc")[m["loc"]][i], ent[i] or ent[i - 1], F["filt"][m["filt"]][i]]
         used = [m["dir"] != "none", m["loc"] != "none", True, m["filt"] != "none"]
         ok = [v for v, u in zip(st, used) if u]
-        entry = F["c"][i]
-        stop = stop_for(F, b, i, m["stop"])
-        risk = max(1, entry - stop)
-        tp = [entry + 1.5 * risk, entry + 3 * risk] if m["exit"] == "r15" else [entry + risk, entry + 2.5 * risk]
-        out[cb["key"]] = {"nok": sum(1 for v in ok if v), "nc": len(ok), "ready": all(ok), "roles": [bool(v) for v in st],
-                          "entry": round(entry), "stop": round(stop), "tp": [round(t) for t in tp],
-                          "c1": {"p": round(entry - 0.5 * F["a"][i]), "t": LOCS[m["loc"]] if m["loc"] != "none" else "等待进场信号"},
-                          "c2": {"p": round(entry), "t": ENTS[m["ent"]]},
-                          "branch": {"p": round(stop - 0.5 * F["a"][i]), "t": "跌破止损 → 作废"}}
+        p = points(F, b, i, m, side)
+        p.pop("rr")
+        out[cb["key"]] = {"nok": sum(1 for v in ok if v), "nc": len(ok), "ready": all(ok), "roles": [bool(v) for v in st], "side": side} | p
     return out
 
 
-def live(c1h, c1d, combos, regime, top=5, cards=None):
-    """Evaluate the validated combinations on the latest bars: which roles are met now, and the trade points."""
+def live(c1h, c1d, combos, regime, top=8, cards=None, fund_pts=None):
+    """Evaluate the backtested combinations (spot and contract, long and short) on the latest bars: which roles are
+    met now, and the trade points."""
     if not combos:
         return []
-    feats, bars_by = {}, {}
-    out = []
+    fe = _Feats(c1h, c1d, fund_pts)
+    out, seen = [], set()
 
     def score(cb):
         g = (cb.get("by_regime") or {}).get(regime) or {}
@@ -457,43 +619,42 @@ def live(c1h, c1d, combos, regime, top=5, cards=None):
 
     for cb in sorted(combos, key=lambda c: -score(c))[: top * 3]:
         tf, m = cb["tf"], cb["mods"]
+        side, mkt = cb.get("side", "long"), cb.get("mkt", "spot")
+        cat = CAT[side]
         g0 = (cb.get("by_regime") or {}).get(regime) or {}
         if g0.get("n", 0) >= 3 and g0.get("avg_r", 0) < 0:
             continue  # lost money in this regime in the backtest: not shown while the market is in it
-        if tf not in feats:
-            b = tf_bars(c1h, c1d, tf)
-            if len(b) < 250:
-                continue
-            bars_by[tf], feats[tf] = b, features(b)
-        b, F = bars_by[tf], feats[tf]
+        core = (tf, mkt, side, m["dir"], m["ent"])
+        if core in seen:
+            continue  # one member per resonance core: the others differ only in location / stop / exit
+        b, F = fe.get(tf)
+        if not b:
+            continue
+        seen.add(core)
         i = len(b) - 1
-        recent = lambda arr: any(arr[i - k] for k in range(0, 2))  # trigger on this or the previous bar
-        tag = lambda role, k: (((cards or {}).get(tf) or {}).get(f"{role}:{k}") or {}).get("tag")
+        recent = lambda a: any(a[i - k] for k in range(0, 2))  # trigger on this or the previous bar
+        ck = cat_key(tf, mkt, side)
+        tag = lambda role, k: (((cards or {}).get(ck) or {}).get(f"{role}:{k}") or {}).get("tag")
         roles = [
-            {"role": "方向", "n": DIRS[m["dir"]], "ok": F["dir"][m["dir"]][i], "tag": tag("dir", m["dir"])},
-            {"role": "位置", "n": LOCS[m["loc"]], "ok": F["loc"][m["loc"]][i], "tag": tag("loc", m["loc"])},
-            {"role": "进场", "n": ENTS[m["ent"]], "ok": recent(F["ent"][m["ent"]]), "tag": tag("ent", m["ent"])},
+            {"role": "方向", "n": cat["dir"][m["dir"]], "ok": arr(F, side, "dir")[m["dir"]][i], "tag": tag("dir", m["dir"])},
+            {"role": "位置", "n": cat["loc"][m["loc"]], "ok": arr(F, side, "loc")[m["loc"]][i], "tag": tag("loc", m["loc"])},
+            {"role": "进场", "n": cat["ent"][m["ent"]], "ok": recent(arr(F, side, "ent")[m["ent"]]), "tag": tag("ent", m["ent"])},
             {"role": "变盘", "n": FILTS[m["filt"]], "ok": F["filt"][m["filt"]][i], "tag": tag("filt", m["filt"])},
         ]
-        entry = F["c"][i]
-        stop = stop_for(F, b, i, m["stop"])
-        risk = max(1, entry - stop)
+        p = points(F, b, i, m, side)
         g = (cb.get("by_regime") or {}).get(regime) or {}
-        tp = [entry + 1.5 * risk, entry + 3 * risk] if m["exit"] == "r15" else [entry + risk, entry + 2.5 * risk]
-        ok = [r for r in roles if r["n"] not in ("不限方向", "不限位置", "不过滤")]
-        out.append({
-            "id": "cb:" + cb["key"], "kind": "combo", "tf": tf, "name": f"{tf}｜{ENTS[m['ent']]}", "full": name_of(m),
-            "idea": f"方向、位置、进场、变盘各由一个指标负责；止损用「{STOPS[m['stop']]}」，止盈用「{EXITS[m['exit']]}」。",
-            "roles": roles + [{"role": "止损", "n": STOPS[m["stop"]], "ok": None, "tag": tag("stop", m["stop"])},
-                              {"role": "止盈", "n": EXITS[m["exit"]], "ok": None, "tag": tag("exit", m["exit"])}],
+        ok = [r for r, k in zip(roles, (m["dir"], m["loc"], "x", m["filt"])) if k != "none"]
+        word = "做空" if side == "short" else "做多"
+        out.append(p | {
+            "id": "cb:" + cb["key"], "kind": "combo", "tf": tf, "side": side, "mkts": [mkt],
+            "name": f"{tf}｜{group_of(cb)[1]}" + ("（做空）" if side == "short" else ""), "full": name_of(m, side),
+            "idea": f"{'合约' if mkt == 'fut' else '现货'}{word}：方向、位置、进场、变盘各由一个指标负责；止损用「{cat['stop'][m['stop']]}」，止盈用「{cat['exit'][m['exit']]}」"
+                    + ("；回测已计入资金费率。" if mkt == "fut" else "。"),
+            "roles": roles + [{"role": "止损", "n": cat["stop"][m["stop"]], "ok": None, "tag": tag("stop", m["stop"])},
+                              {"role": "止盈", "n": cat["exit"][m["exit"]], "ok": None, "tag": tag("exit", m["exit"])}],
             "conds": [{"n": f"{r['role']}：{r['n']}", "ok": bool(r["ok"])} for r in ok],
             "ready": all(r["ok"] for r in ok), "nok": sum(1 for r in ok if r["ok"]),
             "fit": [regime], "fits": True,
-            "entry": round(entry), "stop": round(stop), "tp": [round(t) for t in tp],
-            "c1": {"p": round(entry - 0.5 * F["a"][i]), "t": LOCS[m["loc"]] if m["loc"] != "none" else "等待进场信号"},
-            "c2": {"p": round(entry), "t": ENTS[m["ent"]]},
-            "branch": {"p": round(stop - 0.5 * F["a"][i]), "t": "跌破止损 → 作废"},
-            "rr": round((tp[0] - entry) / risk, 1),
             "prob": g.get("win") if g.get("n", 0) >= 8 else cb["win"], "n": g.get("n") if g.get("n", 0) >= 8 else cb["n"],
             "avg_r": g.get("avg_r") if g.get("n", 0) >= 8 else cb["avg_test"],
             "test": {"train": cb["avg_train"], "test": cb["avg_test"], "n_test": cb["n_test"], "n_all": cb["n"], "t": cb.get("t"),

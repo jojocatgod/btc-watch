@@ -48,8 +48,8 @@ const S = {
    usdtShown: 5, oldShown: 8, wShown: 8, wf: '全部',
   seen: Object.assign({ report: 0, evt: 0 }, store.get('seen', {})),
   acked: store.get('acked', []),
-  sigIv: store.get('sigIv', '1H'), sigDir: 'down', strat: null,
-  bt: null, btAt: 0, poolReg: 'all', poolF: { tier: new Set(), tf: new Set(), strong: false }, poolSel: null, poolOpen: new Set(),
+  sigIv: store.get('sigIv', '1H'), sigDir: 'down', strat: null, sigMkt: store.get('sigMkt', 'spot'),
+  bt: null, btAt: 0, poolReg: 'all', poolF: { tier: new Set(), tf: new Set(), mkt: new Set(), side: new Set(), strong: false }, poolSel: null, poolOpen: new Set(),
   deckSeen: store.get('deckSeen', null), deckFront: null, deckUnread: [], deckSigs: {},
   newTs: 0, nextPoll: 0, errs: [],
 };
@@ -163,7 +163,10 @@ const sigHistory = () => ((S.feed && S.feed.reports) || []).map((r, i) => {
 });
 const histRow = (h) => `<button type="button" class="oRow" data-sighist="${h.i}" title="${esc(h.sum)}"><span class="t">${esc(h.t)}</span>${chip(LV_TONE[h.lv] || 'n', h.lv || '—')}<span class="x">${esc(h.sum)}</span><span class="det">详情 ›</span></button>`;
 const LV_K = { '压力': 'f', '支撑': 'g', '计划': 'y' };
-const stratList = () => ((eng() || {}).strategies || []);
+// 现货 = long only; 合约 = long + short on the perpetual (funding counted in the backtest)
+const MKT = { spot: '现货', fut: '合约' };
+const sideChip = (s) => (s.side === 'short' ? chip('f', '做空') : chip('g', '做多'));
+const stratList = () => ((eng() || {}).strategies || []).filter((s) => (s.mkts || ['spot', 'fut']).includes(S.sigMkt)).slice(0, 6);
 const probTxt = (s) => (s.prob != null ? Math.round(s.prob * 100) + '%' : '回测中');
 const expTxt = (s) => (s.avg_r != null ? `期望 ${s.avg_r >= 0 ? '+' : ''}${s.avg_r}R` : '');
 const condRows = (arr, up) => arr.map((x) => `<div class="sigItem ${x.ok ? 'ok' : ''} ${up ? 'upc' : ''} ${x.ok === null ? 'na' : ''}"><span class="c"></span><span class="n">${esc(x.n)}</span><span class="v">${esc(x.v)}</span></div>`).join('');
@@ -186,17 +189,20 @@ function renderSig() {
     return pre + `<div class="lvRow">${chip(LV_K[x.k], x.k)}<span class="mono">${num(x.p)}</span><span class="small muted">${esc(x.note)}</span></div>`;
   }).join('');
   const st = stratList();
+  const nMk = ((eng() || {}).n_combos_mkt || {})[S.sigMkt];
   $('sigStrats').innerHTML = head('策略及概率', '按当前盘面从策略池筛选 · 点一下在图上画线')
+    + `<div class="seg mktSeg" role="group" aria-label="市场"><button type="button" class="${S.sigMkt === 'spot' ? 'on' : ''}" data-sigmkt="spot">现货 · 只做多</button><button type="button" class="${S.sigMkt === 'fut' ? 'on' : ''}" data-sigmkt="fut">合约 · 多＋空</button></div>`
     + (st.length ? st.map((s) => {
       const on = S.strat === s.id; const col = s.fits ? C.live : C.mut;
       const P = [['确认点 ①', `${num(s.c1.p)} · ${s.c1.t}`, C.yel], ['确认点 ②', `${num(s.c2.p)} · ${s.c2.t}`, C.live], ['建议进场', num(s.entry), C.blu], ['止损', num(s.stop), C.fear], ['止盈', `TP1 ${num(s.tp[0])} · TP2 ${num(s.tp[1])}`, C.live], ['分叉', `${num(s.branch.p)} · ${s.branch.t}`, C.fear]];
-      return `<div class="strat ${on ? 'on' : ''}" data-id="${esc(s.id)}"><button type="button" class="stHead" data-strat="${esc(s.id)}" aria-expanded="${on}"><span class="d" style="background:${col};box-shadow:0 0 8px ${col}"></span><span class="grow"><b>${esc(s.name)}</b><span class="small muted">　${s.conds ? (s.ready ? '<b style="color:var(--live)">共振已就绪</b>' : `共振 ${s.nok}/${s.conds.length}`) : s.fits ? '适合当前盘面' : '备选'}</span></span><span class="mono" style="color:${s.prob != null ? C.live : C.mut}">${probTxt(s)}</span><span class="small muted">盈亏比 ${s.rr}</span><span class="muted stArrow">▸</span></button>`
+      return `<div class="strat ${on ? 'on' : ''}" data-id="${esc(s.id)}"><button type="button" class="stHead" data-strat="${esc(s.id)}" aria-expanded="${on}"><span class="d" style="background:${col};box-shadow:0 0 8px ${col}"></span><span class="grow">${S.sigMkt === 'fut' ? sideChip(s) + ' ' : ''}<b>${esc(S.sigMkt === 'fut' ? s.name.replace('（做空）', '') : s.name)}</b><span class="small muted">　${s.conds ? (s.ready ? '<b style="color:var(--live)">共振已就绪</b>' : `共振 ${s.nok}/${s.conds.length}`) : s.fits ? '适合当前盘面' : '备选'}</span></span><span class="mono" style="color:${s.prob != null ? C.live : C.mut}">${probTxt(s)}</span><span class="small muted">盈亏比 ${s.rr}</span><span class="muted stArrow">▸</span></button>`
         + (`<div class="stWrap"><div class="stIn"><div class="stBody"><div class="small" style="line-height:1.6;margin-bottom:6px">${esc(s.idea)}</div>${s.roles ? `<div class="roles">${s.roles.map((r) => `<div class="role ${r.ok ? 'ok' : r.ok === null ? 'na' : ''}"><span class="rk">${esc(r.role)}</span><span class="c"></span><span>${esc(r.n)}${r.tag ? ` <span class="mtag t${r.tag}">${r.tag}</span>` : ''}</span></div>`).join('')}</div>` : s.conds ? `<div class="conds">${s.conds.map((c) => `<div class="cond ${c.ok ? 'ok' : ''}"><span class="c"></span>${esc(c.n)}</div>`).join('')}</div>` : ''}${s.test ? `<div class="small muted" style="margin-bottom:6px">${s.test.tier === 'candidate' ? '<b style="color:var(--yel)">候选</b>：各时间段都优于随机进场，但统计上还不够确定（t ' + s.test.t + '）。' : '<b style="color:var(--live)">已验证</b>（t ' + s.test.t + '）。'}回测约 6 年、扣成本：训练期 ${s.test.train >= 0 ? '+' : ''}${s.test.train}R · 检验期 ${s.test.test >= 0 ? '+' : ''}${s.test.test}R（${s.test.n_test} 笔）· 共 ${s.test.n_all} 笔 · 每笔比随机进场多 ${s.test.edge}%</div>` : ''}${s.atr_k ? `<div class="small muted" style="margin-bottom:4px">止损按 ATR 分档：进场 K 线长度 → 放 ${s.atr_k} 个 ATR</div>` : ''}${P.map(([k, v, cc]) => `<div class="stRow"><span style="color:${cc}">${k}</span><span>${esc(v)}</span></div>`).join('')}<div class="small muted" style="margin-top:6px">胜率 ${probTxt(s)}${s.n ? ` · 样本 ${s.n}` : ''} · 盈亏比 ${s.rr}${s.avg_r != null ? ' · ' + expTxt(s) : ''}${s.test ? '（当前盘面）' : '（过去 2 年同一盘面回测）'}</div></div></div></div>`) + '</div>';
     }).join('') : '<div class="small muted">当前盘面没有符合条件的策略（盈亏比低于 1 的不显示）。</div>')
-    + `<div class="small muted" style="margin-top:8px">${(eng() || {}).n_combos ? `入选的模块组合 ${eng().n_combos} 个（方向／位置／进场／止损／止盈／变盘各选一个；扣成本后各时间段都优于随机进场）` : '还没有模块组合通过检验（要求扣成本后各时间段都优于随机进场，且数量多于打乱历史的运气水平）'}</div>`
+    + `<div class="small muted" style="margin-top:8px">${nMk != null ? (nMk ? `${MKT[S.sigMkt]}入选的模块组合 ${nMk} 个` : `${MKT[S.sigMkt]}还没有模块组合通过检验（要求扣成本后各时间段都优于随机进场，且数量多于打乱历史的运气水平）`) : (eng() || {}).n_combos ? `入选的模块组合 ${eng().n_combos} 个（方向／位置／进场／止损／止盈／变盘各选一个；扣成本后各时间段都优于随机进场）` : '还没有模块组合通过检验（要求扣成本后各时间段都优于随机进场，且数量多于打乱历史的运气水平）'}</div>`
     + (() => { const mt = (eng() || {}).module_tags || {}; const rows = Object.entries(mt).filter(([, l]) => l.length); return rows.length ? `<div class="small muted" style="margin-top:8px;line-height:1.7">回测标为「强」的指标：${rows.map(([tf, l]) => `<b>${tf}</b> ${l.map((x) => esc(x.name) + `（+${x.edge}%）`).join('、')}`).join('；')}</div>` : ''; })()
-    + (((eng() || {}).hidden || []).length ? `<div class="small muted" style="margin-top:8px">已隐藏：${esc(eng().hidden.join('、'))}（当前盘面回测期望为负）</div>` : '')
-    + '<div class="small muted" style="margin-top:8px;line-height:1.6">点位由脚本按实时 K 线计算；胜率和期望来自过去 2 年同一盘面的回测（每周更新），样本不足的显示「回测中」。</div>';
+    + ((() => { const hd = ((eng() || {}).hidden || []).filter((n) => S.sigMkt === 'fut' || !n.includes('做空')); return hd.length ? `<div class="small muted" style="margin-top:8px">已隐藏：${esc(hd.join('、'))}（当前盘面回测期望为负）</div>` : ''; })())
+    + '<div class="small muted" style="margin-top:8px;line-height:1.6">点位由脚本按实时 K 线计算；胜率和期望来自过去 2 年同一盘面的回测（每周更新），样本不足的显示「回测中」。'
+    + (S.sigMkt === 'fut' ? '合约：做空的回测按永续合约的资金费率逐小时计入（做多付、做空收），另扣 0.15% 手续费和滑点；做多的简单策略沿用现货回测。' : '现货：只做多，不涉及资金费率。') + '</div>';
   const hs = sigHistory();
   // same number of rows as the price list next to it (incl. the 现价 row) so both cards line up row by row
   const nRows = lv.length + (px ? 1 : 0);
@@ -272,10 +278,11 @@ function drawStrat() {
   const mk = (color, style) => sigChart.addLineSeries({ color, lineWidth: 2, lineStyle: style, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
   const main = mk(C.live, 2);
   main.setData([{ time: t0, value: p0 }, { time: T(3), value: s.c1.p }, { time: T(6), value: s.c2.p }, { time: T(10), value: s.tp[0] }, { time: T(14), value: s.tp[1] }]);
-  main.setMarkers([{ time: T(3), position: s.c1.p < p0 ? 'belowBar' : 'aboveBar', color: C.yel, shape: 'circle', text: '① ' + s.c1.t }, { time: T(6), position: 'aboveBar', color: C.live, shape: 'circle', text: '② ' + s.c2.t }]);
+  const sh = s.side === 'short';
+  main.setMarkers([{ time: T(3), position: s.c1.p < p0 ? 'belowBar' : 'aboveBar', color: C.yel, shape: 'circle', text: '① ' + s.c1.t }, { time: T(6), position: sh ? 'belowBar' : 'aboveBar', color: C.live, shape: 'circle', text: '② ' + s.c2.t }]);
   const br = mk(C.fear, 1);
   br.setData([{ time: T(3), value: s.c1.p }, { time: T(8), value: s.branch.p }]);
-  br.setMarkers([{ time: T(8), position: 'belowBar', color: C.fear, shape: 'square', text: '分叉：' + s.branch.t }]);
+  br.setMarkers([{ time: T(8), position: sh ? 'aboveBar' : 'belowBar', color: C.fear, shape: 'square', text: '分叉：' + s.branch.t }]);
   sigPaths.push(main, br);
 }
 
@@ -295,7 +302,12 @@ async function loadBacktest() {
   if (S.bt && Date.now() - S.btAt < 3600e3) return;
   try { S.bt = await getJSON('backtest.json'); S.btAt = Date.now(); } catch (e) { S.bt = S.bt || null; }
 }
-const modTag = (tf, role, k) => ((((S.bt || {}).modules || {})[tf] || {})[`${role}:${k}`] || {}).tag;
+const modCard = (ck, role, k) => (((S.bt || {}).modules || {})[ck] || {})[`${role}:${k}`] || {};
+const modTag = (ck, role, k) => modCard(ck, role, k).tag;
+// backtest category of a pool member: spot keeps the bare timeframe; contract = "1H|fut-long" / "1H|fut-short"
+const catKey = (x) => (x.mkt === 'fut' ? `${x.tf}|fut-${x.side}` : x.tf);
+const mName = (x, r) => (x.names && x.names[r]) || (MOD_NAME[r] || {})[x.mods[r]] || x.mods[r];
+const modExtra = (x, r) => tagChip(modTag(catKey(x), r, x.mods[r])) + (modCard(catKey(x), r, x.mods[r]).special ? '<span class="mtag tsp">做空专用</span>' : '');
 const tagChip = (t) => (t ? `<span class="mtag t${t}">${t}</span>` : '');
 function memberScore(x, reg) {
   if (reg === 'all') return x.edge;
@@ -306,7 +318,8 @@ const POOL_MIN_N = 10; // a member only ranks by a regime's result once it has t
 function poolGroups() {
   const pool = (S.bt && S.bt.pool) || []; const f = S.poolF; const reg = S.poolReg;
   const keep = pool.filter((x) => (!f.tier.size || f.tier.has(x.tier)) && (!f.tf.size || f.tf.has(x.tf))
-    && (!f.strong || Object.keys(ROLE_ZH).some((r) => modTag(x.tf, r, x.mods[r]) === '强')));
+    && (!f.mkt.size || f.mkt.has(x.mkt || 'spot')) && (!f.side.size || f.side.has(x.side || 'long'))
+    && (!f.strong || Object.keys(ROLE_ZH).some((r) => modTag(catKey(x), r, x.mods[r]) === '强')));
   const G = new Map();
   keep.forEach((x) => { if (!G.has(x.group)) G.set(x.group, { key: x.group, name: x.group_name, m: [] }); G.get(x.group).m.push(x); });
   const gs = [...G.values()];
@@ -329,8 +342,8 @@ function poolMember(x) {
   const thin = S.poolReg !== 'all' && !(rgx && rgx.n >= POOL_MIN_N);
   const neg = S.poolReg !== 'all' && memberScore(x, S.poolReg) < 0;
   return `<button type="button" class="pMem ${on ? 'on' : ''} ${neg ? 'dim' : ''}" data-pmem="${esc(x.key)}">
-    <div class="pmTop">${chip('n', x.tf)}${chip(t[1], t[0])}${ch}${thin ? `<span class="thin">样本不足（${rgx ? rgx.n : 0}/${POOL_MIN_N}）</span>` : ''}<span class="grow"></span>${lv ? `<span class="small ${lv.ready ? 'rd' : 'muted'}">${lv.ready ? '共振就绪' : `亮 ${lv.nok}/${lv.nc}`}</span>` : ''}</div>
-    <div class="pmMods">${['loc', 'stop', 'exit', 'filt'].map((r) => `<span><i>${ROLE_ZH[r]}</i>${esc(MOD_NAME[r][x.mods[r]])}${tagChip(modTag(x.tf, r, x.mods[r]))}</span>`).join('')}</div>
+    <div class="pmTop">${chip('n', x.tf)}${x.mkt === 'fut' ? chip('b', '合约') + sideChip(x) : chip('n', '现货')}${chip(t[1], t[0])}${ch}${thin ? `<span class="thin">样本不足（${rgx ? rgx.n : 0}/${POOL_MIN_N}）</span>` : ''}<span class="grow"></span>${lv ? `<span class="small ${lv.ready ? 'rd' : 'muted'}">${lv.ready ? '共振就绪' : `亮 ${lv.nok}/${lv.nc}`}</span>` : ''}</div>
+    <div class="pmMods">${['loc', 'stop', 'exit', 'filt'].map((r) => `<span><i>${ROLE_ZH[r]}</i>${esc(mName(x, r))}${modExtra(x, r)}</span>`).join('')}</div>
     <div class="pmStats"><span>胜率 <b>${Math.round(x.win * 100)}%</b></span><span>样本 <b>${x.n}</b></span><span>每笔比随机 <b class="${x.edge >= 0 ? 'pos' : 'neg'}">${x.edge >= 0 ? '+' : ''}${x.edge}%</b></span><span>平均 <b>${x.avg_r >= 0 ? '+' : ''}${x.avg_r}R</b></span><span>上涨 ${rg('up')}</span><span>下跌 ${rg('down')}</span><span>盘整 ${rg('range')}</span></div>
   </button>`;
 }
@@ -340,15 +353,16 @@ function renderPool() {
   $('poolRegs').innerHTML = REG_TABS.map(([k, l]) => `<button type="button" class="${S.poolReg === k ? 'on' : ''}" data-preg="${k}">${l}</button>`).join('');
   const fchip = (grp, k, l) => `<button type="button" class="fch ${f[grp].has(k) ? 'on' : ''}" data-pf="${grp}" data-pv="${k}">${l}</button>`;
   $('poolFilters').innerHTML = `<div class="frow"><span class="fl">档位</span>${Object.entries(TIER).map(([k, [l]]) => fchip('tier', k, l)).join('')}</div>`
+    + `<div class="frow"><span class="fl">市场</span>${fchip('mkt', 'spot', '现货（只做多）')}${fchip('mkt', 'fut', '合约（多＋空）')}<span class="fl" style="margin-left:10px">方向</span>${fchip('side', 'long', '做多')}${fchip('side', 'short', '做空')}</div>`
     + `<div class="frow"><span class="fl">时间级别</span>${['1H', '4H', '1D'].map((k) => fchip('tf', k, k)).join('')}<span class="fl" style="margin-left:10px">指标</span><button type="button" class="fch ${f.strong ? 'on' : ''}" data-pstrong="1">只看含「强」指标</button></div>`;
   const gs = poolGroups();
-  $('poolMeta').innerHTML = bt.updated ? `回测 ${esc(bt.updated.replace('T', ' ').replace('Z', ' UTC'))} · 约 6 年历史、扣成本、对照随机进场 · ${gs.length} 组 · ${gs.reduce((n, g) => n + g.m.length, 0)} 个组合` : '';
+  $('poolMeta').innerHTML = bt.updated ? `回测 ${esc(bt.updated.replace('T', ' ').replace('Z', ' UTC'))} · 约 6 年历史、扣成本、对照随机进场${bt.funding ? (bt.funding.src === 'deribit' ? ' · 合约计入 Deribit 资金费率' : ' · 合约按 0.01%/8h 资金费率估算') : ''} · ${gs.length} 组 · ${gs.reduce((n, g) => n + g.m.length, 0)} 个组合` : '';
   if (!S.bt) return;
   $('poolList').innerHTML = gs.length ? gs.map((g) => {
     const b = g.best; const open = S.poolOpen.has(g.key); const shown = open ? g.m : g.m.slice(0, 3);
     const mark = g.change === 'up' ? '<span class="up">本周升级</span>' : g.change === 'down' ? '<span class="dn">本周降级</span>' : g.change === 'new' ? '<span class="nw">新进</span>' : '';
-    const core = ['dir', 'ent'].map((r) => `<span class="core"><i>${ROLE_ZH[r]}</i>${esc(MOD_NAME[r][b.mods[r]])}${tagChip(modTag(b.tf, r, b.mods[r]))}</span>`).join('');
-    return `<section class="glass pGroup"><div class="pgHead"><b>${esc(g.name)}</b>${chip(TIER[Object.keys(TIER).find((k) => TIER[k][2] === g.rank)][1], '最高 ' + TIER[Object.keys(TIER).find((k) => TIER[k][2] === g.rank)][0])}${mark}<span class="grow"></span>${g.ready ? `<span class="small rd">${g.ready} 个共振就绪</span>` : ''}<span class="small muted">${g.m.length} 个组合</span></div>
+    const core = ['dir', 'ent'].map((r) => `<span class="core"><i>${ROLE_ZH[r]}</i>${esc(mName(b, r))}${modExtra(b, r)}</span>`).join('');
+    return `<section class="glass pGroup"><div class="pgHead">${b.mkt === 'fut' ? chip('b', '合约') + sideChip(b) : chip('n', '现货')}<b>${esc(g.name)}</b>${chip(TIER[Object.keys(TIER).find((k) => TIER[k][2] === g.rank)][1], '最高 ' + TIER[Object.keys(TIER).find((k) => TIER[k][2] === g.rank)][0])}${mark}<span class="grow"></span>${g.ready ? `<span class="small rd">${g.ready} 个共振就绪</span>` : ''}<span class="small muted">${g.m.length} 个组合</span></div>
       <div class="pgCore">${core}</div>
       <div class="pgList">${shown.map(poolMember).join('')}</div>
       ${g.m.length > 3 ? `<button type="button" class="more" data-pgrp="${esc(g.key)}">${open ? '收起' : `展开其他 ${g.m.length - 3} 个`}</button>` : ''}</section>`;
@@ -385,16 +399,18 @@ function makePanel(elId) {
     P.lines.forEach((l) => P.series.removePriceLine(l)); P.lines = [];
     P.paths.forEach((x) => P.chart.removeSeries(x)); P.paths = [];
     const lv = ((S.web || {}).pool_live || {})[S.poolSel];
-    $('poolChartTitle').textContent = lv ? (((S.bt || {}).pool || []).find((x) => x.key === S.poolSel) || {}).group_name + ' · ' + P.tf : `点任意组合，在这里画出进场、止损、止盈（${P.tf}）`;
+    const sx = ((S.bt || {}).pool || []).find((x) => x.key === S.poolSel) || {};
+    $('poolChartTitle').textContent = lv ? `${sx.mkt === 'fut' ? '合约' + (sx.side === 'short' ? '做空' : '做多') : '现货'} · ${sx.group_name} · ${P.tf}` : `点任意组合，在这里画出进场、止损、止盈（${P.tf}）`;
     if (!lv || !P.bars.length) return;
     const line = (p, color, title, style = 2, w = 1) => P.lines.push(P.series.createPriceLine({ price: p, color, lineWidth: w, lineStyle: style, axisLabelVisible: true, title }));
     line(lv.entry, C.blu, '进场', 0, 2); line(lv.stop, C.fear, '止损', 0, 2); line(lv.tp[0], C.live, '止盈 1', 0); line(lv.tp[1], C.live, '止盈 2', 0);
     const sec = { '1H': 3600, '4H': 14400, '1D': 86400 }[P.tf]; const t0 = P.bars[P.bars.length - 1][0]; const p0 = P.bars[P.bars.length - 1][4]; const T = (k) => t0 + k * sec;
     const mk = (color, style) => P.chart.addLineSeries({ color, lineWidth: 2, lineStyle: style, lastValueVisible: false, priceLineVisible: false, crosshairMarkerVisible: false });
     const main = mk(C.live, 2); main.setData([{ time: t0, value: p0 }, { time: T(3), value: lv.c1.p }, { time: T(6), value: lv.c2.p }, { time: T(10), value: lv.tp[0] }, { time: T(14), value: lv.tp[1] }]);
-    main.setMarkers([{ time: T(3), position: 'belowBar', color: C.yel, shape: 'circle', text: '① ' + lv.c1.t }, { time: T(6), position: 'aboveBar', color: C.live, shape: 'circle', text: '② ' + lv.c2.t }]);
+    const sh = lv.side === 'short';
+    main.setMarkers([{ time: T(3), position: sh ? 'aboveBar' : 'belowBar', color: C.yel, shape: 'circle', text: '① ' + lv.c1.t }, { time: T(6), position: sh ? 'belowBar' : 'aboveBar', color: C.live, shape: 'circle', text: '② ' + lv.c2.t }]);
     const br = mk(C.fear, 1); br.setData([{ time: T(3), value: lv.c1.p }, { time: T(8), value: lv.branch.p }]);
-    br.setMarkers([{ time: T(8), position: 'belowBar', color: C.fear, shape: 'square', text: '分叉：' + lv.branch.t }]);
+    br.setMarkers([{ time: T(8), position: sh ? 'aboveBar' : 'belowBar', color: C.fear, shape: 'square', text: '分叉：' + lv.branch.t }]);
     P.paths.push(main, br);
   };
   return P;
@@ -1228,6 +1244,7 @@ document.addEventListener('click', async (ev) => {
     if (S.poolSel && matchMedia('(max-width: 1100px)').matches) document.querySelector('.poolChartBox').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
   else if (d.sigiv) { S.sigIv = d.sigiv; store.set('sigIv', d.sigiv); renderSig(); }
   else if (d.sigdir) { S.sigDir = d.sigdir; renderSig(); }
+  else if (d.sigmkt) { S.sigMkt = d.sigmkt; store.set('sigMkt', d.sigmkt); S.strat = null; renderSig(); }
   else if (d.strat) {
     // toggle in place so the CSS height transition runs (re-rendering would jump straight to the end state)
     S.strat = S.strat === d.strat ? null : d.strat;
