@@ -6,6 +6,8 @@
 #   (e.g. data/runs/plan_source.txt) is auto-stashed during the rebase instead of
 #   blocking it ("cannot pull with rebase: You have unstaged changes").
 # - Missing paths are skipped, not fatal.
+# - Concurrent writes to the shared logs (usage.jsonl, reports/*.md, verified.json) are merged
+#   by the drivers in .gitattributes instead of failing the rebase.
 # - Exits 1 (the workflow step turns red) if the commit never reaches the remote,
 #   so a lost result can no longer hide behind a green run.
 # Env (tests): PUSH_BRANCH (main), PUSH_TRIES (5), PUSH_SLEEP (7 seconds).
@@ -15,6 +17,14 @@ msg="$1"; shift
 branch="${PUSH_BRANCH:-main}"
 tries="${PUSH_TRIES:-5}"
 pause="${PUSH_SLEEP:-7}"
+
+# merge drivers named in .gitattributes: append-only logs use git's built-in union;
+# verified.json merges by key; plan_source.txt keeps the version being pushed
+here="$(cd "$(dirname "$0")" && pwd)"
+git config merge.jsondict.name "merge JSON objects by key"
+git config merge.jsondict.driver "python3 '$here/merge_json.py' %O %A %B"
+git config merge.takenew.name "keep the version being pushed"
+git config merge.takenew.driver "cp %B %A"
 
 git config user.name >/dev/null || git config user.name "btc-watch-bot"
 git config user.email >/dev/null || git config user.email "btc-watch-bot@users.noreply.github.com"

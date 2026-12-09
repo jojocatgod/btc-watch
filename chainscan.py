@@ -27,6 +27,7 @@ Y2009_MAX_HEIGHT = 32489        # last block of 2009
 EARLY_MAX_HEIGHT = 250000       # ~2013; newer P2PK outputs are ignored unless large
 MIN_BTC_NEW = 10.0              # P2PK outputs newer than EARLY_MAX_HEIGHT need this much
 RED_BTC = 1000.0
+PAT_RED_24H_BTC = 500.0         # Patoshi-like coins spent within 24 h before it becomes 🔴 (one spend = 50 BTC)
 MAX_BLOCKS_PER_RUN = 6
 MAX_LOOKUPS_PER_RUN = 40
 KEEP_DAYS = 30
@@ -147,15 +148,31 @@ def patoshi_like(height):
 
 def classify(height, coinbase, btc, pat=False):
     """Return (color, label) or None if not interesting."""
-    if coinbase and height <= SAT_ERA_MAX_HEIGHT and pat:
-        return "🔴", "Patoshi 特征挖矿奖励（疑似中本聪）"
     if btc >= RED_BTC:
         return "🔴", "大额早期 P2PK"
+    if coinbase and height <= SAT_ERA_MAX_HEIGHT and pat:
+        # nonce heuristic alone: ~1 in 5 non-Patoshi blocks match too, and 13 of 13 such 🔴 alerts
+        # (12/6-12/9) were ruled out -> 🟡; pat_burst() raises 🔴 when many are spent within 24 h
+        return "🟡", "Patoshi 特征挖矿奖励（疑似中本聪）"
     if height <= EARLY_MAX_HEIGHT:
         return "🟡", "早期 P2PK" + ("（早期矿工挖矿奖励）" if coinbase else "")
     if btc >= MIN_BTC_NEW:
         return "🟡", "P2PK（较新）"
     return None
+
+
+def pat_burst(st, now_ts):
+    """🔴 alert when Patoshi-like coins spent in the last 24 h reach PAT_RED_24H_BTC (at most once per 24 h).
+    The newest such event is marked 🔴 so the page and the verify run treat it as the alert."""
+    pats = [e for e in st["events"] if e.get("pat") and e["ts"] >= now_ts - 86400]
+    total = sum(e["btc"] for e in pats)
+    if total < PAT_RED_24H_BTC or now_ts - st.get("pat_red_ts", 0) < 86400:
+        return None
+    st["pat_red_ts"] = now_ts
+    last = max(pats, key=lambda e: e["ts"])
+    last["color"] = "🔴"
+    return ("🔴", f"Patoshi 特征挖矿奖励 24h 累计被花费 {total:,.0f} BTC（{len(pats)} 笔，最新来源区块 #{last['ph']:,}）",
+            "https://mempool.space/tx/" + last["txid"])
 
 
 def year_of(height):
@@ -236,6 +253,9 @@ def run(data_dir, now_ts=None, readonly=False):
                                       f"来源区块 #{ph:,}）于区块 #{nh:,}",
                                "https://mempool.space/tx/" + txid))
         h = nh
+    burst = pat_burst(st, now_ts)
+    if burst:
+        alerts.append(burst)
     st["height"] = h
     st["tip"] = tip
     st["updated"] = now_ts
@@ -253,7 +273,7 @@ def summarize(st, now_ts, alerts):
         ver = json.load(open(os.path.join(ROOT, "data", "verified.json"), encoding="utf-8"))
     except Exception:  # noqa: BLE001
         ver = {}
-    sat30 = [e for e in st["events"] if e.get("pat") and (ver.get(e["txid"]) or {}).get("verdict") != "排除"]
+    sat30 = [e for e in st["events"] if e.get("pat") and e.get("color") == "🔴" and (ver.get(e["txid"]) or {}).get("verdict") != "排除"]
     btc24 = sum(e["btc"] for e in ev24)
     big = max(ev24, key=lambda e: e["btc"]) if ev24 else None
     line = (f"OLD scan#{h} 24h n{len(ev24)} {btc24:,.1f}BTC"

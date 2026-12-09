@@ -40,16 +40,5 @@ jobs:
         run: python collector.py
 
       - name: Commit data
-        run: |
-          git config user.name "btc-watch-bot"
-          git config user.email "btc-watch-bot@users.noreply.github.com"
-          git add data/
-          if git diff --cached --quiet; then
-            echo "no changes"
-          else
-            git commit -m "data $(date -u +%Y-%m-%dT%H:%MZ)" -q
-            for i in 1 2 3; do
-              git pull --rebase -q origin main && git push -q origin HEAD:main && break
-              sleep 5
-            done
-          fi
+        # same retry / merge / fail-loudly logic as analyze and verify (was a silent 3-try loop)
+        run: bash scripts/commit_push.sh "data $(date -u +%Y-%m-%dT%H:%MZ)" data

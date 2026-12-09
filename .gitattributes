@@ -1,0 +1,7 @@
+# Several workflows (collect, analyze, verify, backtest) push to main at the same time.
+# These merge rules let `git pull --rebase` in scripts/commit_push.sh combine their writes
+# instead of stopping on a conflict (custom drivers are registered by commit_push.sh).
+data/runs/usage.jsonl     merge=union
+data/reports/*.md         merge=union
+data/verified.json        merge=jsondict
+data/runs/plan_source.txt merge=takenew
