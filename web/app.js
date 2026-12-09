@@ -472,6 +472,39 @@ const tabStrip = {
     e.preventDefault(); tabStrip.at = 0; el.scrollBy({ left: e.deltaY, behavior: 'auto' });
   }, { passive: false });
   window.addEventListener('resize', () => tabStrip.arrows());
+  // mouse: press and drag sideways like a touch screen, with a short glide after release;
+  // a drag (moved > 5 px) swallows the click that follows, so no tab opens by accident
+  let drag = null, glide = 0, eatClick = false;
+  const canDrag = () => el.classList.toggle('canDrag', el.scrollWidth > el.clientWidth + 2);
+  new MutationObserver(canDrag).observe(el, { childList: true }); window.addEventListener('resize', canDrag);
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || el.scrollWidth <= el.clientWidth) return;
+    cancelAnimationFrame(glide); el.style.scrollBehavior = '';
+    drag = { x: e.clientX, left: el.scrollLeft, moved: false, v: 0, t: performance.now(), lx: e.clientX, id: e.pointerId };
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 5) return;
+    if (!drag.moved) { drag.moved = true; tabStrip.at = 0; el.classList.add('dragging'); el.style.scrollBehavior = 'auto'; el.setPointerCapture(e.pointerId); }
+    el.scrollLeft = drag.left - dx;
+    const now = performance.now(), dt = now - drag.t;
+    if (dt > 0) { drag.v = 0.8 * ((drag.lx - e.clientX) / dt) + 0.2 * drag.v; drag.t = now; drag.lx = e.clientX; }
+  });
+  const end = (e) => {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    const d = drag; drag = null;
+    if (!d.moved) return;
+    eatClick = true; setTimeout(() => { eatClick = false; }, 0);
+    el.classList.remove('dragging');
+    let v = performance.now() - d.t > 80 ? 0 : d.v * 16; // px per frame; a pause before release = no glide
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) v = 0;
+    const step = () => { if (Math.abs(v) < 0.5) { el.style.scrollBehavior = ''; return; } el.scrollLeft += v; v *= 0.92; glide = requestAnimationFrame(step); };
+    glide = requestAnimationFrame(step);
+  };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('click', (e) => { if (eatClick) { e.stopPropagation(); e.preventDefault(); eatClick = false; } }, true);
+  el.addEventListener('dragstart', (e) => e.preventDefault());
   // the strip's width settles after the header re-renders: keep the just-chosen tab in view meanwhile
   if (window.ResizeObserver) new ResizeObserver(() => { tabStrip.arrows(); if (Date.now() - tabStrip.at < 3000) tabStrip.reveal(); }).observe(el);
 })();
@@ -1135,18 +1168,18 @@ function renderWhaleTab() {
   const show = rows.filter((r) => S.wf === '全部' || (S.wf === '方向性' ? r.type === '方向性' : r.type && r.type !== '方向性'));
   const order = { '方向性': 0, '样本不足': 1, '疑似对冲': 2 };
   show.sort((a, b) => (b.eligible ? 1 : 0) - (a.eligible ? 1 : 0) || (order[a.type] ?? 3) - (order[b.type] ?? 3) || (b.pnl30 || 0) - (a.pnl30 || 0));
-  const headRow = '<div class="wRow head"><span>大户</span><span>当前 BTC 仓位</span><span>30 天已实现盈亏</span><span>胜率（平仓次数）</span><span>盈亏比</span><span>平均持仓</span><span>类型</span><span>跟单</span></div>';
+  const headRow = '<div class="wRow head"><span>大户</span><span>BTC 仓位</span><span title="30 天已实现盈亏">30 天盈亏</span><span title="胜率（平仓次数）">胜率（平仓）</span><span>盈亏比</span><span>平均持仓</span><span>类型</span><span>跟单</span></div>';
   $('wTable').innerHTML = headRow + (show.length ? show.map((r) => {
     const p = r.pos, long = p && p.szi > 0;
-    const posH = p ? `<span style="display:flex;flex-direction:column;gap:1px"><span class="mono" style="color:${long ? C.live : C.fear}">${long ? '多' : '空'} ${num(Math.abs(p.szi), 1)}${p.lev ? ` <span class="small muted">${p.lev}x</span>` : ''}</span><span class="small muted mono">@${num(p.entry)}</span></span>` : '<span class="small muted">无仓位</span>';
+    const posH = p ? `<span class="wc"><span class="mono" style="color:${long ? C.live : C.fear}">${long ? '多' : '空'} ${num(Math.abs(p.szi), 1)}</span><span class="small muted mono">@${num(p.entry)}${p.lev ? ` · ${p.lev}x` : ''}</span></span>` : '<span class="small muted">无仓位</span>';
     const hold = r.hold_h == null ? '—' : r.hold_h >= 48 ? (r.hold_h / 24).toFixed(1) + ' 天' : r.hold_h.toFixed(1) + ' 小时';
     const pending = !r.type;
     const follow = r.following ? chip('g', '跟单中' + (r.paper_pnl != null ? ' ' + usd(r.paper_pnl) : '')) : r.paper_pnl != null ? chip('n', '已平 ' + usd(r.paper_pnl)) : r.eligible ? chip('v', '可跟 · 等信号') : pending ? chip('n', '统计中') : chip('n', '不跟', r.why_not);
     return `<div class="wRow ${r.type && r.type !== '方向性' ? 'dim' : ''}">
-      <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:13px;font-weight:500">${esc(r.label)}</b><a class="small mono" href="https://hyperbot.network/trader/${esc(r.addr)}" target="_blank" rel="noopener noreferrer">${esc(r.addr.slice(0, 6) + '…' + r.addr.slice(-4))} ↗</a></span>
+      <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:13px;font-weight:500;white-space:nowrap">${esc(r.label)}</b><a class="small mono" href="https://hyperbot.network/trader/${esc(r.addr)}" target="_blank" rel="noopener noreferrer">${esc(r.addr.slice(0, 6) + '…' + r.addr.slice(-4))} ↗</a></span>
       <span>${posH}</span>
       <span class="mono" style="color:${updown(r.pnl30)}">${pending ? '…' : usd(r.pnl30)}</span>
-      <span class="mono" title="${r.days != null ? '统计期约 ' + (r.days >= 1 ? Math.round(r.days) + ' 天' : Math.round(r.days * 24) + ' 小时') : ''}">${r.win == null ? '—' : r.win + '%'}（${r.n == null ? '…' : r.n}）${r.days != null && r.days < 29 ? `<span class="small muted"> ${r.days >= 1 ? Math.round(r.days) + '天' : Math.max(1, Math.round(r.days * 24)) + '小时'}</span>` : ''}</span>
+      <span class="mono wc" title="${r.days != null ? '统计期约 ' + (r.days >= 1 ? Math.round(r.days) + ' 天' : Math.round(r.days * 24) + ' 小时') : ''}"><span>${r.win == null ? '—' : r.win + '%'}（${r.n == null ? '…' : r.n}）</span>${r.days != null && r.days < 29 ? `<span class="small muted">统计 ${r.days >= 1 ? Math.round(r.days) + ' 天' : Math.max(1, Math.round(r.days * 24)) + ' 小时'}</span>` : ''}</span>
       <span class="mono" style="color:${r.pf == null ? C.mut : r.pf >= 1.5 ? C.live : r.pf >= 1 ? C.tx : C.fear}">${r.pf == null ? '—' : r.pf >= 99 ? '无亏损' : r.pf}</span>
       <span class="mono muted">${hold}</span>
       <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px">${r.type ? chip(W_TYPE[r.type], r.type, r.reason) : chip('n', '统计中')}${r.reason ? `<span class="small muted" style="font-size:11px;line-height:1.3">${esc(r.reason)}</span>` : ''}</span>
