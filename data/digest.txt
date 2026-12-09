@@ -1,17 +1,17 @@
-#BTC v1 2026-12-09T09:00+09
-P 47226 h47554 l47184 1h-0.4 24h-1.2 7d-20.8
-P5m 47446,47362,47489,47459,47321,47407,47406,47432,47524,47268,47190,47226
-D 1206:o43021h47268l42884c46391 1207:o46391h48737l45829c47399 1208:o47397h48141l46160c47271
+#BTC v1 2026-12-09T09:05+09
+P 47370 h47554 l47180 1h-0.2 24h-1.2 7d-19.5
+P5m 47362,47489,47459,47321,47407,47406,47432,47524,47268,47190,47284,47370
+D 1207:o46391h48737l45829c47399 1208:o47397h48141l46160c47284 1209:o47284h47311l47265c47301
 LOW30 40811@12-05
-ZONE - dA+18.1
-FR dr-0.0007 hl+0.0029 OIdr1h+0.5 OIdr24h-1.2 OIhl1h+0.5
+ZONE - dA+18.4
+FR dr-0.0007 hl+0.0010 OIdr1h+0.5 OIdr24h-1.2 OIhl1h+0.4
 DVOL 75.8 24h-4.3
 FG 5 cmc3
 USDT px0.9992 mc172.23B d1+0.22 d7-0.55
-CBP~ -0.091
+CBP~ +0.051
 OLD scan#979348 24h n2 100.0BTC max50.0@2009 SAT30d n0 gaps2
-ENGINE down squeeze down1/6 up0/6 top=range mtf=down/down/range
-WHALES 资金榜第 131 名: BTC 多 1,479.6 入42,926 爆33,562 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 1,042.9 入50,158 爆61,017 30x｜资金榜第 36 名: BTC 空 836.1 入59,068 爆91,877 40x｜资金榜第 50 名: BTC 空 820.8 入51,588 爆61,504 25x｜资金榜第 107 名: BTC 空 773.0 入47,607 爆75,359 39x｜资金榜第 133 名: BTC 空 492.7 入70,691 爆63,183 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,832 20x｜资金榜第 118 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 20 名: BTC 空 257.0 入47,210 爆156,413 20x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,890 40x｜资金榜第 19 名: BTC 空 166.9 入47,100 爆279,278 20x｜资金榜第 53 名: BTC 空 160.3 入45,568 爆105,944 40x｜资金榜第 120 名: BTC 空 100.0 入43,719 爆259,372 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 145 名: BTC 空 66.1 入46,578 爆220,999 30x｜资金榜第 139 名: BTC 多 31.6 入46,714 爆0 2x｜资金榜第 61 名: BTC 空 20.0 入78,955 爆1,470,656 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆98,400 20x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,029 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,334,839 15x
+ENGINE down squeeze down2/6 up1/6 top=range mtf=down/down/range
+WHALES 资金榜第 131 名: BTC 多 1,479.6 入42,926 爆33,562 20x｜资金榜第 108 名（BobbyBigSize）: BTC 空 1,042.9 入50,158 爆60,979 30x｜资金榜第 36 名: BTC 空 836.1 入59,068 爆91,805 40x｜资金榜第 50 名: BTC 空 820.8 入51,588 爆61,481 25x｜资金榜第 107 名: BTC 空 773.0 入47,607 爆75,401 39x｜资金榜第 133 名: BTC 空 492.7 入70,691 爆63,182 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,746 20x｜资金榜第 118 名: BTC 多 373.3 入48,948 爆0 19x｜资金榜第 20 名: BTC 空 255.7 入47,210 爆156,808 20x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆32,892 40x｜资金榜第 19 名: BTC 空 166.9 入47,100 爆279,164 20x｜资金榜第 53 名: BTC 空 160.3 入45,568 爆105,927 40x｜资金榜第 120 名: BTC 空 100.0 入43,719 爆259,870 20x｜资金榜第 115 名: BTC 多 88.8 入43,165 爆0 40x｜资金榜第 145 名: BTC 空 66.1 入46,578 爆221,033 30x｜资金榜第 139 名: BTC 多 31.6 入46,714 爆0 2x｜资金榜第 61 名: BTC 空 20.0 入78,955 爆1,469,894 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆98,501 20x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,029 5x｜资金榜第 42 名: BTC 空 10.5 入47,575 爆2,335,485 15x
 USG 174,514BTC in 5 addr
 VOICES 08:23 Michael Saylor: GameStop (GME) Sells 3,858 Bitcoin, Exits Treasury Strategy at 20% Below Cost｜07:16 Michael Saylor: Strategy says Bitcoin quantum upgrade could take until mid-2027 as dormant coins pose chal｜04:16 Donald Trump: The Fed Will Decide on Interest Rates Tomorrow: Here’s What to Expect
 NEWS_USDT 07:04 Circle defeats medtech company’s bid to recover $1 million in USDC lost to a typo｜06:15 Architect of $62 Million Crypto and Binary Options Fraud Scheme Pleads Guilty to Wire Frau｜04:36 Tether plans stake in Ethena Labs to widen its DeFi reach
