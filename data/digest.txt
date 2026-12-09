@@ -1,18 +1,18 @@
-#BTC v1 2026-12-10T04:00+09
-P 50848 h51081 l50690 1h+0.1 24h+6.8 7d-13.6
-P5m 50930,50865,50842,50803,50745,50780,50873,50739,50693,50764,50912,50848
-D 1207:o46391h48737l45829c47399 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50900
+#BTC v1 2026-12-10T04:05+09
+P 50679 h51081 l50498 1h-0.5 24h+6.4 7d-13.9
+P5m 50865,50842,50803,50745,50780,50873,50739,50693,50764,50912,50913,50679
+D 1207:o46391h48737l45829c47399 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50539
 LOW30 40811@12-05
-ZONE - dA+27.1
-FR dr-0.0030 hl-0.0078 OIdr1h+0.0 OIdr24h-0.8 OIhl1h-1.5
-DVOL 69.9 24h-5.8
+ZONE - dA+26.7
+FR dr-0.0031 hl-0.0096 OIdr1h+0.0 OIdr24h-0.8 OIhl1h-0.2
+DVOL 70.0 24h-5.8
 FG 5 cmc5
 USDT px0.9996 mc172.31B d1+0.30 d7-0.57
-CBP~ +0.450
-OLD scan#979457 24h n28 1,400.0BTC max50.0@2009 SAT30d n1 gaps2
-ENGINE range down3/6 up1/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/up
-EVT1h 03:00🟡 关键节点：FOMC 利率决议 约 1 小时后（12/10 04:00 JST）｜03:25🟡 资金榜第 103 名 BTC 空单减仓 -98%（现 6.9 BTC 空单，入场 49,445，杠杆 39x，爆仓价 3,420,425）
-WHALES 资金榜第 116 名: BTC 多 1,479.6 入42,926 爆33,566 20x｜资金榜第 39 名: BTC 空 863.6 入58,691 爆90,014 40x｜资金榜第 109 名（BobbyBigSize）: BTC 空 825.1 入50,105 爆68,318 30x｜资金榜第 150 名: BTC 空 492.7 入70,691 爆62,972 20x｜资金榜第 42 名: BTC 空 400.0 入77,002 爆121,325 20x｜资金榜第 104 名: BTC 空 377.1 入51,447 爆76,043 25x｜资金榜第 99 名: BTC 多 327.1 入46,537 爆33,460 40x｜资金榜第 22 名: BTC 空 325.2 入50,338 爆131,152 20x｜资金榜第 122 名: BTC 空 200.0 入50,743 爆166,431 40x｜资金榜第 59 名: BTC 空 141.4 入45,694 爆111,722 40x｜资金榜第 120 名: BTC 空 100.0 入43,719 爆275,441 20x｜资金榜第 105 名: BTC 空 98.2 入50,648 爆283,575 39x｜资金榜第 146 名: BTC 空 91.1 入47,340 爆179,779 30x｜资金榜第 19 名: BTC 多 70.2 入50,684 爆0 20x｜资金榜第 66 名: BTC 空 20.0 入78,955 爆1,405,622 20x｜资金榜第 35 名: BTC 空 18.5 入66,491 爆109,393 20x｜资金榜第 111 名: BTC 空 15.0 入48,868 爆1,090,556 40x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,031 5x｜资金榜第 70 名: BTC 多 0.9 入50,469 爆0 40x｜资金榜第 18 名: BTC 空 7.9 入50,751 爆95,624 3x
+CBP~ +1.400
+OLD scan#979458 24h n28 1,400.0BTC max50.0@2009 SAT30d n1 gaps2
+ENGINE range down4/6 up1/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/up
+EVT1h 03:25🟡 资金榜第 103 名 BTC 空单减仓 -98%（现 6.9 BTC 空单，入场 49,445，杠杆 39x，爆仓价 3,420,425）
+WHALES 资金榜第 116 名: BTC 多 1,479.6 入42,926 爆33,566 20x｜资金榜第 39 名: BTC 空 863.6 入58,691 爆90,845 40x｜资金榜第 109 名（BobbyBigSize）: BTC 空 816.3 入50,105 爆68,958 30x｜资金榜第 150 名: BTC 空 492.7 入70,691 爆63,016 20x｜资金榜第 42 名: BTC 空 400.0 入77,002 爆123,455 20x｜资金榜第 104 名: BTC 空 377.1 入51,447 爆76,674 25x｜资金榜第 99 名: BTC 多 327.1 入46,537 爆33,462 40x｜资金榜第 22 名: BTC 空 225.9 入50,378 爆169,059 20x｜资金榜第 122 名: BTC 空 200.0 入50,743 爆169,266 40x｜资金榜第 59 名: BTC 空 139.1 入45,694 爆113,298 40x｜资金榜第 120 名: BTC 空 100.0 入43,719 爆273,671 20x｜资金榜第 105 名: BTC 空 98.2 入50,648 爆274,912 39x｜资金榜第 146 名: BTC 空 91.1 入47,340 爆177,888 30x｜资金榜第 19 名: BTC 多 70.2 入50,684 爆0 20x｜资金榜第 66 名: BTC 空 20.0 入78,955 爆1,423,554 20x｜资金榜第 35 名: BTC 空 18.5 入66,491 爆110,151 20x｜资金榜第 111 名: BTC 空 15.0 入48,868 爆1,082,686 40x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,030 5x｜资金榜第 70 名: BTC 多 14.0 入50,104 爆0 40x｜资金榜第 18 名: BTC 多 1.0 入49,945 爆0 3x
 USG 174,514BTC in 5 addr
 NEWS_USDT 03:50 Lagarde calls digital euro ‘much better’ than stablecoins as EU talks advance｜02:14 Stablecoins had a rough 2026. Wall Street and AI agents could drive their next wave of gro｜02:01 U.S. OCC, Treasury finishing GENIUS Act stablecoin rules on illicit-finance controls
 NEWS_CRYPTO 03:35 Bitcoin and Ethereum’s quantum race will heat up in 2027. Here’s what insiders expect｜03:21 Prediction markets, digital dollar face new curbs in Senate defense bill｜02:23 Solana aims to get ahead of quantum threats, with Mastercard, Stripe, Coinbase on board｜02:09 How parody of Cloudflare's CEO's tweets spiraled into speculation of a security breach
