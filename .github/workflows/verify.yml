@@ -53,11 +53,6 @@ jobs:
         run: bash scripts/run_verify.sh
       - name: Commit log
         if: always()
-        run: |
-          git config user.name "btc-watch-bot"
-          git config user.email "btc-watch-bot@users.noreply.github.com"
-          git add data/reports data/runs/usage.jsonl data/verified.json 2>/dev/null || git add data/reports
-          if ! git diff --cached --quiet; then
-            git commit -m "verify #${{ inputs.issue }}" -q
-            for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 7; done
-          fi
+        # data/runs (not just usage.jsonl): plan_feed.sh rewrites data/runs/plan_source.txt, and a dirty
+        # tracked file made every rebase fail, so verified.json never landed and #20 was re-verified 5 times
+        run: bash scripts/commit_push.sh "verify #${{ inputs.issue }}" data/reports data/runs data/verified.json
