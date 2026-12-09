@@ -49,6 +49,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--vio); outline-o
 .tabs { display: flex; flex-wrap: nowrap; gap: 4px; min-width: 0; overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 999px; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs .tab { flex: 0 0 auto; white-space: nowrap; }
+.tabs { user-select: none; -webkit-user-select: none; }
+.tabs.canDrag { cursor: grab; }
+.tabs.dragging, .tabs.dragging .tab { cursor: grabbing; scroll-behavior: auto; }
 .tabsWrap.fadeL .tabs { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36px); mask-image: linear-gradient(90deg, transparent 0, #000 36px); }
 .tabsWrap.fadeR .tabs { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent 100%); }
 .tabsWrap.fadeL.fadeR .tabs { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%); }
@@ -241,8 +244,9 @@ button.pill { border: 0; cursor: pointer; font: inherit; font-size: 12px; }
 
 /* whale tab */
 .wScroll { overflow-x: auto; }
-.wTbl { min-width: 980px; }
-.wRow { display: grid; grid-template-columns: 170px 140px 104px 110px 64px 76px minmax(130px, 1fr) 120px; gap: 0 10px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--line2); font-size: 13px; }
+.wTbl { min-width: 790px; }
+/* tighter columns (12/9): fits the ~860px left column of a 1366–1920 desktop without sideways scrolling */
+.wRow { display: grid; grid-template-columns: 112px 92px 76px 84px 50px 60px minmax(104px, 1fr) 104px; gap: 0 8px; align-items: center; padding: 9px 14px; border-bottom: 1px solid var(--line2); font-size: 13px; }
 .wRow.head { font-size: 11px; color: var(--mut); padding-top: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .wRow.dim { opacity: .82; }
 .wRow.dim b { color: var(--tx2); }
@@ -311,7 +315,7 @@ button.pill { border: 0; cursor: pointer; font: inherit; font-size: 12px; }
 .hRep.focus { border-color: var(--vio); box-shadow: 0 0 0 1px var(--vio), 0 0 24px rgba(156,124,255,0.3); }
 
 /* whale tab: table left, account + rules right */
-.whaleSplit { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; }
+.whaleSplit { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 380px); gap: 18px; align-items: start; }
 .whaleSide { position: sticky; top: 16px; }
 .cards2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .cards2 .kc { background: var(--glass); border-color: var(--line); backdrop-filter: blur(18px); }
@@ -342,9 +346,10 @@ button.pill { border: 0; cursor: pointer; font: inherit; font-size: 12px; }
 .cardSub { margin: 12px 0 4px; font-size: 12px; color: var(--mut); }
 
 /* v2: trading-signal tab, detail buttons, reserved rows */
-.sigTopRow { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 18px; align-items: stretch; }
-.sigChartBox { display: flex; flex-direction: column; min-width: 0; }
-.sigChart { flex: 1 1 auto; min-height: 560px; margin-top: 6px; }
+.sigTopRow { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 18px; align-items: start; }
+/* chart height follows the window only (12/9): no longer stretched by the strategy list; sticky while the list scrolls */
+.sigChartBox { display: flex; flex-direction: column; min-width: 0; position: sticky; top: 16px; height: clamp(380px, calc(100vh - 170px), 900px); }
+.sigChart { flex: 1 1 auto; min-height: 0; margin-top: 6px; }
 .sigBottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
 /* both lists use one row height so the two cards line up row by row */
 .sigBottom .oRow, .sigBottom .lvRow { box-sizing: border-box; min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
@@ -362,7 +367,7 @@ button.pill { border: 0; cursor: pointer; font: inherit; font-size: 12px; }
 .evDet { display: flex; flex-direction: column; gap: 12px; }
 .evDetTx { font-size: 16px; font-weight: 700; line-height: 1.5; }
 .snap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-@media (max-width: 1100px) { .sigTopRow, .sigBottom { grid-template-columns: minmax(0, 1fr); } .sigChart { min-height: 420px; } }
+@media (max-width: 1100px) { .sigTopRow, .sigBottom { grid-template-columns: minmax(0, 1fr); } .sigChartBox { position: static; height: clamp(360px, 60vh, 560px); } }
 
 .mtf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .mtf > div { padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.05); }
@@ -412,8 +417,8 @@ button.pill { border: 0; cursor: pointer; font: inherit; font-size: 12px; }
 /* strategy pool */
 .poolGrid { display: grid; grid-template-columns: minmax(0, 1fr) 620px; gap: 18px; align-items: start; }
 .poolChartBox { position: sticky; top: 12px; display: flex; flex-direction: column; }
-.poolChartBox { max-height: calc(100vh - 24px); }
-.poolChart { position: relative; height: clamp(380px, calc(100vh - 110px), 900px); margin-top: 6px; } .poolChart > * { position: absolute !important; inset: 0; }
+.poolChartBox { height: clamp(380px, calc(100vh - 170px), 900px); } /* same rule as the signal chart: window size only */
+.poolChart { position: relative; flex: 1 1 auto; min-height: 0; margin-top: 6px; } .poolChart > * { position: absolute !important; inset: 0; }
 .poolRegs { display: flex; margin: 6px 0 8px; } .poolRegs button { flex: 1; }
 .poolFilters .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
 .poolFilters .fl { font-size: 12px; color: var(--mut); margin-right: 2px; }
@@ -435,5 +440,8 @@ button.pill { border: 0; cursor: pointer; font: inherit; font-size: 12px; }
 .thin { font-size: 11px; color: var(--mut, #9aa); padding: 1px 7px; border-radius: 999px; border: 1px dashed rgba(255,255,255,0.22); }
 .up { font-size: 11px; color: var(--live); } .dn { font-size: 11px; color: var(--fear); } .nw { font-size: 11px; color: var(--blu); }
 .rd { color: var(--live); font-weight: 600; }
-@media (max-width: 1100px) { .poolGrid { grid-template-columns: minmax(0, 1fr); } .poolChartBox { position: static; } .poolChart { height: clamp(300px, 55vh, 460px); } .poolChartBox { max-height: none; } }
-@media (max-width: 600px) { .poolGrid { gap: 12px; } .poolChart { height: clamp(260px, 50vh, 380px); } .pmMods, .pmStats { flex-wrap: wrap; } }
+@media (max-width: 1100px) { .poolGrid { grid-template-columns: minmax(0, 1fr); } .poolChartBox { position: static; height: clamp(360px, 60vh, 560px); } }
+@media (max-width: 600px) { .poolGrid { gap: 12px; } .poolChartBox { height: clamp(320px, 55vh, 460px); } .pmMods, .pmStats { flex-wrap: wrap; } }
+
+.wRow .wc { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.wRow .chip { white-space: nowrap; }
