@@ -1,8 +1,8 @@
-===== stderr_daily.txt =====
+===== stderr_hourly.txt =====
 
 ===== fresh_collect (last lines) =====
 NEWS_CRYPTO 07:16 Strategy says Bitcoin quantum upgrade could take until mid-2027 as dormant coins pose chal｜06:46 'Can You Shut Up Already?': Crypto World Turns on Cloudflare's 'Serial Vagueposter' Over A｜06:30 TD Cowen’s Lance Vitanza: Bitcoin is BETTER Off After Quantum Test｜05:46 Jordi Visser: Bitcoin Isn’t Going to Zero, but Quantum Fear Will Hit Banks
 NEWS_OLD 07:16 Strategy says Bitcoin quantum upgrade could take until mid-2027 as dormant coins pose chal
-MACRO 12-10 04:00 FOMC FOMC 利率决议 (in 19h)｜12-10 22:30 CPI 美国 11 月 CPI (in 38h)｜12-18 12:00 BOJ 日银利率决议 (in 219h)
-EVT24h 16:40🟡 资金榜第 107 名 BTC 空单加仓 +47%（现 648.5 BTC 空单，入场 47,626，杠杆 39x，爆仓价 80,887）｜04:00🟡 关键节点：FOMC 利率决议 约 24 小时内（12/10 04:00 JST）｜05:25🟡 资金榜第 137 名 BTC 多单减仓 -29%｜07:00🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #29,764）于区块 #979,338｜07:45🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #14,646）于区块 #979,346
+MACRO 12-10 04:00 FOMC FOMC 利率决议 (in 18h)｜12-10 22:30 CPI 美国 11 月 CPI (in 37h)｜12-18 12:00 BOJ 日银利率决议 (in 218h)
+EVT24h 16:40🟡 资金榜第 107 名 BTC 空单加仓 +47%（现 648.5 BTC 空单，入场 47,626，杠杆 39x，爆仓价 80,887）｜04:00🟡 关键节点：FOMC 利率决议 约 24 小时内（12/10 04:00 JST）｜05:25🟡 资金榜第 137 名 BTC 多单减仓 -29%｜07:00🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #29,764）于区块 #979,338｜07:45🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #14,646）于区块 #979,346｜09:20🔴 Patoshi 特征挖矿奖励（疑似中本聪） 被花费：50.00 BTC（2009 年，来源区块 #29,711）于区块 #979,350｜09:20🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2009 年，来源区块 #14,050）于区块 #979,350
 ERR pool
