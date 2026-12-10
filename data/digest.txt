@@ -1,18 +1,18 @@
-#BTC v1 2026-12-10T23:45+09
-P 48265 h48670 l47918 1h+0.5 24h-3.9 7d-8.5
-P5m 47993,48059,48119,48324,48205,48201,48325,48337,48330,48156,48110,48265
-D 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50439 1210:o50437h50437l47462c48172
+#BTC v1 2026-12-10T23:50+09
+P 48007 h48670 l47918 1h+0.0 24h-4.9 7d-9.0
+P5m 48059,48119,48324,48205,48201,48325,48337,48330,48156,48110,48122,48007
+D 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50439 1210:o50437h50437l47462c48113
 LOW30 40811@12-05
-ZONE - dA+20.7
-FR dr-0.0149 hl+0.0100 OIdr1h-0.1 OIdr24h-6.2 OIhl1h+0.7
-DVOL 68.8 24h-4.0
+ZONE - dA+20.0
+FR dr-0.0148 hl+0.0100 OIdr1h-0.3 OIdr24h-6.2 OIhl1h+0.9
+DVOL 68.9 24h-3.9
 FG 5 cmc5
 USDT px0.9995 mc172.33B d1+0.02 d7-0.48
-CBP~ +0.297
+CBP~ -0.339
 OLD scan#979564 24h n1 50.0BTC max50.0@2010 SAT30d n1 gaps2
-ENGINE range down4/6 up1/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/range
+ENGINE range down3/6 up0/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/range
 EVT1h 23:35🟡 资金榜第 109 名（Penision Fund） BTC 空单减仓 -52%（现 103.4 BTC 空单，入场 50,286，杠杆 2x，爆仓价 181,770）
-WHALES 资金榜第 134 名: BTC 多 1,479.6 入42,926 爆33,570 20x｜资金榜第 20 名: BTC 空 928.1 入48,585 爆81,082 20x｜资金榜第 38 名: BTC 空 880.4 入58,489 爆89,695 40x｜资金榜第 116 名（BobbyBigSize）: BTC 空 764.9 入49,962 爆65,496 30x｜资金榜第 144 名: BTC 空 420.6 入70,691 爆65,527 20x｜资金榜第 41 名: BTC 空 400.0 入77,002 爆120,684 20x｜资金榜第 102 名: BTC 多 327.1 入46,537 爆33,907 40x｜资金榜第 100 名: BTC 空 269.9 入50,913 爆81,165 25x｜资金榜第 109 名（Penision Fund）: BTC 空 28.4 入50,286 爆536,081 2x｜资金榜第 114 名: BTC 空 200.0 入50,743 爆171,117 40x｜资金榜第 118 名: BTC 空 125.0 入44,935 爆236,692 20x｜资金榜第 105 名: BTC 空 98.5 入50,038 爆285,380 39x｜资金榜第 147 名: BTC 空 42.1 入47,340 爆341,454 30x｜资金榜第 22 名: BTC 多 22.4 入49,327 爆0 20x｜资金榜第 66 名: BTC 空 20.0 入78,955 爆1,425,963 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆111,677 20x｜资金榜第 115 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 70 名: BTC 空 14.3 入76,875 爆114,040 5x｜资金榜第 18 名: BTC 空 4.2 入48,229 爆140,761 3x｜资金榜第 130 名: BTC 多 1.0 入77,490 爆0 20x
+WHALES 资金榜第 134 名: BTC 多 1,479.6 入42,926 爆33,570 20x｜资金榜第 20 名: BTC 空 931.6 入48,583 爆80,979 20x｜资金榜第 38 名: BTC 空 881.4 入58,477 爆89,665 40x｜资金榜第 116 名（BobbyBigSize）: BTC 空 766.9 入49,958 爆64,291 30x｜资金榜第 144 名: BTC 空 418.2 入70,691 爆65,633 20x｜资金榜第 41 名: BTC 空 400.0 入77,002 爆120,742 20x｜资金榜第 102 名: BTC 多 327.1 入46,537 爆33,907 40x｜资金榜第 100 名: BTC 空 269.9 入50,913 爆81,223 25x｜资金榜第 109 名（Penision Fund）: 无 BTC 持仓｜资金榜第 114 名: BTC 空 200.0 入50,743 爆171,193 40x｜资金榜第 118 名: BTC 空 125.0 入44,935 爆237,192 20x｜资金榜第 105 名: BTC 空 98.5 入50,038 爆285,407 39x｜资金榜第 147 名: BTC 空 42.1 入47,340 爆342,166 30x｜资金榜第 22 名: BTC 多 22.4 入49,327 爆0 20x｜资金榜第 66 名: BTC 空 20.0 入78,955 爆1,427,249 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆111,661 20x｜资金榜第 115 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 70 名: BTC 空 14.3 入76,875 爆114,040 5x｜资金榜第 18 名: BTC 空 0.3 入48,112 爆1,372,184 3x｜资金榜第 130 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
 NEWS_USDT 22:26 Crypto Regulation Explained
 NEWS_CRYPTO 23:24 Coinbase Targets Jan. 19 to Make All Its Stored Bitcoin Quantum-Resistant as Exchanges Mov｜22:34 OG Bitcoin Miner Wakes After 15 Years to Move $27M in BTC｜20:30 Optimism developer OP Labs lays off roughly half its workforce, engineer says｜19:56 Coinbase, PayPal among crypto firms pledging to publish quantum security roadmaps
