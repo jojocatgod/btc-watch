@@ -1,17 +1,17 @@
-#BTC v1 2026-12-10T21:20+09
-P 48196 h48306 l48088 1h-0.0 24h-1.1 7d-8.6
-P5m 48250,48215,48161,48147,48154,48151,48174,48217,48157,48194,48236,48196
-D 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50439 1210:o50437h50437l47462c48206
+#BTC v1 2026-12-10T21:25+09
+P 48207 h48271 l48088 1h-0.1 24h-1.1 7d-8.6
+P5m 48215,48161,48147,48154,48151,48174,48217,48157,48194,48236,48181,48207
+D 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50439 1210:o50437h50437l47462c48215
 LOW30 40811@12-05
 ZONE - dA+20.5
-FR dr-0.0173 hl+0.0024 OIdr1h+0.1 OIdr24h-6.6 OIhl1h-1.4
-DVOL 70.4 24h-4.1
+FR dr-0.0172 hl+0.0038 OIdr1h+0.1 OIdr24h-6.6 OIhl1h-0.7
+DVOL 70.3 24h-4.2
 FG 5 cmc5
 USDT px0.9995 mc172.32B d1+0.02 d7-0.48
-CBP~ +0.069
-OLD scan#979544 24h n1 50.0BTC max50.0@2010 SAT30d n1 gaps2
-ENGINE range down4/6 up1/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/range
-WHALES 资金榜第 133 名: BTC 多 1,479.6 入42,926 爆33,569 20x｜资金榜第 36 名: BTC 空 866.8 入58,651 爆90,638 40x｜资金榜第 113 名（BobbyBigSize）: BTC 空 718.1 入50,078 爆66,732 30x｜资金榜第 21 名: BTC 空 674.0 入48,722 爆88,856 20x｜资金榜第 108 名（Penision Fund）: BTC 空 506.8 入50,286 爆74,991 2x｜资金榜第 141 名: BTC 空 492.7 入70,691 爆62,922 20x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆121,142 20x｜资金榜第 103 名: BTC 多 327.1 入46,537 爆33,906 40x｜资金榜第 96 名: BTC 空 244.7 入51,277 爆87,006 25x｜资金榜第 111 名: BTC 空 200.0 入50,743 爆171,282 40x｜资金榜第 117 名: BTC 空 125.0 入44,935 爆231,131 20x｜资金榜第 22 名: BTC 多 71.8 入49,577 爆0 20x｜资金榜第 147 名: BTC 空 42.1 入47,340 爆339,439 30x｜资金榜第 65 名: BTC 空 20.0 入78,955 爆1,436,444 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆112,339 20x｜资金榜第 112 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 67 名: BTC 空 14.3 入76,875 爆114,038 5x｜资金榜第 68 名: 无 BTC 持仓｜资金榜第 18 名: BTC 多 2.2 入48,166 爆0 3x｜资金榜第 127 名: BTC 多 1.0 入77,490 爆0 20x
+CBP~ -0.156
+OLD scan#979545 24h n1 50.0BTC max50.0@2010 SAT30d n1 gaps2
+ENGINE range down3/6 up0/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/range
+WHALES 资金榜第 133 名: BTC 多 1,479.6 入42,926 爆33,569 20x｜资金榜第 37 名: BTC 空 866.8 入58,651 爆90,493 40x｜资金榜第 116 名（BobbyBigSize）: BTC 空 718.1 入50,078 爆66,645 30x｜资金榜第 21 名: BTC 空 687.3 入48,713 爆87,841 20x｜资金榜第 109 名（Penision Fund）: BTC 空 506.8 入50,286 爆74,991 2x｜资金榜第 144 名: BTC 空 492.7 入70,691 爆62,912 20x｜资金榜第 41 名: BTC 空 400.0 入77,002 爆120,680 20x｜资金榜第 102 名: BTC 多 327.1 入46,537 爆33,906 40x｜资金榜第 101 名: BTC 空 244.7 入51,277 爆86,826 25x｜资金榜第 113 名: BTC 空 200.0 入50,743 爆170,829 40x｜资金榜第 117 名: BTC 空 125.0 入44,935 爆231,177 20x｜资金榜第 105 名: BTC 空 98.5 入50,038 爆287,134 39x｜资金榜第 22 名: BTC 多 71.8 入49,577 爆0 20x｜资金榜第 147 名: BTC 空 42.1 入47,340 爆340,474 30x｜资金榜第 66 名: BTC 空 20.0 入78,955 爆1,431,774 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆112,254 20x｜资金榜第 111 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 70 名: BTC 空 14.3 入76,875 爆114,039 5x｜资金榜第 129 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 68 名: BTC 多 0.9 入64,656 爆0 20x
 USG 174,514BTC in 5 addr
 NEWS_CRYPTO 20:30 Optimism developer OP Labs lays off roughly half its workforce, engineer says｜19:56 Coinbase, PayPal among crypto firms pledging to publish quantum security roadmaps｜19:51 Upbit moves bitcoin holdings to new cold wallets in preemptive security measure against cr
 NEWS_OLD 20:48 Dormant bitcoin address moves $28 million after 15 years
