@@ -1,21 +1,21 @@
-#BTC v1 2026-12-11T04:50+09
-P 47489 h47555 l47306 1h+0.2 24h-4.3 7d-10.0
-P5m 47379,47393,47386,47459,47460,47410,47423,47434,47439,47381,47399,47489
-D 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50439 1210:o50437h50437l47133c47476
+#BTC v1 2026-12-11T04:55+09
+P 47526 h47602 l47306 1h+0.3 24h-4.5 7d-9.9
+P5m 47393,47386,47459,47460,47410,47423,47434,47439,47381,47399,47516,47526
+D 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50439 1210:o50437h50437l47133c47566
 LOW30 40811@12-05
-ZONE - dA+18.7
-FR dr-0.0029 hl+0.0100 OIdr1h-0.4 OIdr24h-2.7 OIhl1h+0.1
-DVOL 72.5 24h+1.9
+ZONE - dA+18.8
+FR dr-0.0028 hl+0.0100 OIdr1h-0.4 OIdr24h-2.7 OIhl1h-0.1
+DVOL 72.4 24h+1.8
 FG 5 cmc4
 USDT px0.9993 mc172.24B d1-0.01 d7-0.51
-CBP~ -0.000
+CBP~ +0.205
 OLD scan#979596 24h n1 50.0BTC max50.0@2010 SAT30d n1 gaps2
-ENGINE range down2/6 up0/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/down
-WHALES 资金榜第 134 名: BTC 多 1,479.6 入42,926 爆33,572 20x｜资金榜第 36 名: BTC 空 884.9 入58,427 爆90,126 40x｜资金榜第 111 名（BobbyBigSize）: BTC 空 712.8 入49,907 爆62,660 30x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆124,530 20x｜资金榜第 135 名: BTC 空 380.8 入70,691 爆67,669 20x｜资金榜第 103 名: BTC 多 327.1 入46,537 爆33,910 40x｜资金榜第 105 名: BTC 空 267.5 入50,912 爆84,181 25x｜资金榜第 20 名: BTC 空 202.8 入48,280 爆188,295 20x｜资金榜第 109 名: BTC 空 200.0 入50,743 爆170,247 40x｜资金榜第 119 名: BTC 空 125.0 入44,935 爆225,453 20x｜资金榜第 149 名: BTC 空 102.1 入47,387 爆162,567 30x｜资金榜第 104 名: BTC 空 98.5 入50,038 爆287,185 39x｜资金榜第 63 名: BTC 空 20.0 入78,955 爆1,449,035 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆113,077 20x｜资金榜第 117 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 64 名: BTC 空 14.3 入76,875 爆114,040 5x｜资金榜第 22 名: BTC 多 10.3 入47,869 爆0 20x｜资金榜第 17 名: BTC 多 4.6 入47,507 爆0 3x｜资金榜第 52 名: BTC 空 3.3 入47,926 爆2,812,910 40x｜资金榜第 126 名: BTC 多 1.0 入77,490 爆0 20x
+ENGINE range down3/6 up1/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/down
+WHALES 资金榜第 134 名: BTC 多 1,479.6 入42,926 爆33,572 20x｜资金榜第 36 名: BTC 空 884.9 入58,426 爆90,460 40x｜资金榜第 111 名（BobbyBigSize）: BTC 空 712.7 入49,907 爆62,799 30x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆125,328 20x｜资金榜第 135 名: BTC 空 380.8 入70,691 爆67,692 20x｜资金榜第 103 名: BTC 多 327.1 入46,537 爆33,910 40x｜资金榜第 105 名: BTC 空 267.5 入50,912 爆84,467 25x｜资金榜第 20 名: BTC 空 202.7 入48,277 爆189,308 20x｜资金榜第 109 名: BTC 空 200.0 入50,743 爆171,440 40x｜资金榜第 119 名: BTC 空 125.0 入44,935 爆224,967 20x｜资金榜第 149 名: BTC 空 102.1 入47,387 爆162,019 30x｜资金榜第 104 名: BTC 空 98.5 入50,038 爆284,341 39x｜资金榜第 63 名: BTC 空 20.0 入78,955 爆1,454,962 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆113,387 20x｜资金榜第 117 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 64 名: BTC 空 14.3 入76,875 爆114,040 5x｜资金榜第 22 名: BTC 多 10.3 入47,869 爆0 20x｜资金榜第 17 名: BTC 空 0.8 入47,498 爆526,789 3x｜资金榜第 52 名: BTC 空 3.3 入47,926 爆2,821,782 40x｜资金榜第 126 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
 VOICES 03:55 Donald Trump: Maxine Waters Wins House Financial Services Gavel 153-107 as Democrats Target Trump Crypto｜03:41 Vitalik Buterin: Ethereum shelves non-critical upgrades to race toward quantum-safe consensus, Buterin says｜03:01 Donald Trump: How the Trump family's crypto venture became lender, borrower and depositor all at once｜02:02 Michael Saylor/Adam Back: Bitcoin’s 2026 treasury bust leaves Strategy below NAV and rivals heading for the exit｜01:58 Michael Saylor: Strategy and Strive executives say Bitcoin’s quantum threat is overblown: StoneX
 NEWS_USDT 01:25 U.S. FDIC's approval of GENIUS Act rule means most regulators are set for stablecoins
-NEWS_CRYPTO 04:01 AmericanFortress pitches free quantum shield for Bitcoin, with blind spots｜03:41 Ethereum shelves non-critical upgrades to race toward quantum-safe consensus, Buterin says｜03:36 The Bitcoin Senator's Final Crypto Bill Takes On the Quantum Fork Threat｜03:13 Bitwise CIO Matt Hougan Says Crypto Can Return to All-Time Highs if Blockchains Finish Qua
+NEWS_CRYPTO 04:46 Coinbase Aims to Make All Its Stored Bitcoin Quantum-Resistant by January｜04:01 AmericanFortress pitches free quantum shield for Bitcoin, with blind spots｜03:41 Ethereum shelves non-critical upgrades to race toward quantum-safe consensus, Buterin says｜03:36 The Bitcoin Senator's Final Crypto Bill Takes On the Quantum Fork Threat
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 175h)｜01-08 22:30 NFP 美国 12 月非农 (in 690h)｜01-13 22:30 CPI 美国 12 月 CPI (in 810h)
 EVT24h 04:55🟡 资金榜第 105 名 BTC 空单减仓 -60%（现 98.5 BTC 空单，入场 50,038，杠杆 39x，爆仓价 277,743）｜07:55🟡 资金榜第 111 名（Penision Fund） BTC 空单加仓 +389%（现 100.2 BTC 空单，入场 50,342，杠杆 2x，爆仓价 177,895）｜09:55🟡 资金榜第 117 名 BTC 空单加仓 +25%（现 125.0 BTC 空单，入场 44,935，杠杆 20x，爆仓价 234,036）｜19:35🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #68,426）于区块 #979,531｜21:30🟡 关键节点：美国 11 月 CPI 约 1 小时后（12/10 22:30 JST）｜23:35🟡 资金榜第 109 名（Penision Fund） BTC 空单减仓 -52%（现 103.4 BTC 空单，入场 50,286，杠杆 2x，爆仓价 181,770）｜03:45🟡 资金榜第 149 名 BTC 空单加仓 +142%（现 102.1 BTC 空单，入场 47,387，杠杆 30x，爆仓价 163,662）
 ERR none
