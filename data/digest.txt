@@ -1,17 +1,17 @@
-#BTC v1 2026-12-11T08:40+09
-P 47086 h47253 l46651 1h-0.3 24h-6.9 7d-10.7
-P5m 46972,47046,46978,46932,46970,47063,47216,47115,47169,47122,47024,47086
-D 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50439 1210:o50437h50437l46651c47074
+#BTC v1 2026-12-11T08:45+09
+P 47023 h47230 l46651 1h+0.1 24h-7.0 7d-10.9
+P5m 47046,46978,46932,46970,47063,47216,47115,47169,47122,47024,47063,47023
+D 1208:o47400h48148l46158c47284 1209:o47284h51081l46802c50439 1210:o50437h50437l46651c47018
 LOW30 40811@12-05
-ZONE - dA+17.7
-FR dr-0.0057 hl+0.0086 OIdr1h-0.2 OIdr24h-0.3 OIhl1h-1.6
-DVOL 73.0 24h+3.5
+ZONE - dA+17.6
+FR dr-0.0057 hl+0.0083 OIdr1h-0.1 OIdr24h+0.3 OIhl1h-1.6
+DVOL 73.1 24h+3.6
 FG 5 cmc4
 USDT px0.9993 mc172.23B d1-0.01 d7-0.52
-CBP~ +0.049
+CBP~ +0.092
 OLD scan#979617 24h n1 50.0BTC max50.0@2010 SAT30d n1 gaps2
-ENGINE range down3/6 up0/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/down
-WHALES 资金榜第 137 名: BTC 多 1,479.6 入42,926 爆33,574 20x｜资金榜第 35 名: BTC 空 885.2 入58,423 爆91,394 40x｜资金榜第 110 名（BobbyBigSize）: BTC 空 711.4 入49,906 爆63,573 30x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,703 20x｜资金榜第 133 名: BTC 空 380.8 入70,691 爆67,738 20x｜资金榜第 104 名: BTC 多 327.1 入46,537 爆33,912 40x｜资金榜第 103 名: BTC 空 267.0 入50,741 爆85,913 25x｜资金榜第 109 名: BTC 空 200.0 入50,743 爆174,106 40x｜资金榜第 117 名: BTC 空 125.0 入44,935 爆221,372 20x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆161,182 30x｜资金榜第 19 名: BTC 多 18.2 入46,969 爆0 20x｜资金榜第 61 名: BTC 空 20.0 入78,955 爆1,481,014 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆115,517 20x｜资金榜第 21 名: BTC 多 12.1 入47,668 爆0 20x｜资金榜第 118 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 60 名: BTC 空 14.3 入76,875 爆114,040 5x｜资金榜第 105 名: BTC 空 1.4 入50,038 爆15,687,218 39x｜资金榜第 51 名: BTC 空 1.2 入47,926 爆7,592,573 40x｜资金榜第 125 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 68 名: BTC 多 0.9 入64,656 爆0 20x
+ENGINE range down3/6 up1/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/down
+WHALES 资金榜第 137 名: BTC 多 1,479.6 入42,926 爆33,574 20x｜资金榜第 35 名: BTC 空 885.2 入58,423 爆91,569 40x｜资金榜第 110 名（BobbyBigSize）: BTC 空 711.4 入49,906 爆63,651 30x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆128,069 20x｜资金榜第 133 名: BTC 空 380.8 入70,691 爆67,745 20x｜资金榜第 104 名: BTC 多 327.1 入46,537 爆33,912 40x｜资金榜第 103 名: BTC 空 267.0 入50,741 爆86,099 25x｜资金榜第 109 名: BTC 空 200.0 入50,743 爆174,680 40x｜资金榜第 117 名: BTC 空 125.0 入44,935 爆220,586 20x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆160,867 30x｜资金榜第 19 名: BTC 多 19.1 入46,974 爆0 20x｜资金榜第 61 名: BTC 空 20.0 入78,955 爆1,485,774 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆115,630 20x｜资金榜第 21 名: BTC 多 12.1 入47,668 爆0 20x｜资金榜第 118 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 60 名: BTC 空 14.3 入76,875 爆114,040 5x｜资金榜第 105 名: BTC 空 1.4 入50,038 爆15,588,048 39x｜资金榜第 51 名: BTC 空 1.2 入47,926 爆7,602,189 40x｜资金榜第 125 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 68 名: BTC 多 0.9 入64,656 爆0 20x
 USG 174,514BTC in 5 addr
 VOICES 03:55 Donald Trump: Maxine Waters Wins House Financial Services Gavel 153-107 as Democrats Target Trump Crypto｜03:41 Vitalik Buterin: Ethereum shelves non-critical upgrades to race toward quantum-safe consensus, Buterin says｜03:01 Donald Trump: How the Trump family's crypto venture became lender, borrower and depositor all at once
 NEWS_USDT 06:14 US regulators push ahead with crypto rules before Democrats take control
