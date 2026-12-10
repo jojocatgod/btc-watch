@@ -82,3 +82,4 @@
 {"model": "claude-sonnet-5-5", "mode": "hourly", "rc": 0, "seconds": 26, "turns": 7, "in": 10, "cache_w": 22842, "cache_r": 148980, "out": 3564, "usd_equiv": 0.14192600000000002, "ts": 1796924035}
 {"model": "claude-sonnet-5-5", "mode": "hourly", "rc": 0, "seconds": 21, "turns": 7, "in": 10, "cache_w": 22197, "cache_r": 148117, "out": 2902, "usd_equiv": 0.1326397, "ts": 1796927644}
 {"model": "claude-sonnet-5-5", "mode": "hourly", "rc": 0, "seconds": 25, "turns": 7, "in": 10, "cache_w": 24906, "cache_r": 152102, "out": 3548, "usd_equiv": 0.15033420000000003, "ts": 1796931238}
+{"model": "skip", "mode": "hourly", "rc": 0, "seconds": 0, "turns": 0, "in": 0, "cache_w": 0, "cache_r": 0, "out": 0, "usd_equiv": 0, "ts": 1796934807, "why": "无重要新事件、价格变动 -0.1%、新新闻 1 条（不足 3 条），未调用 AI（最晚 07:33 再跑）"}
