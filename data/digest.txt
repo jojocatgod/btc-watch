@@ -1,20 +1,20 @@
-#BTC v1 2026-12-12T03:10+09
-P 46871 h47026 l46648 1h-0.2 24h-1.6 7d+3.1
-P5m 46807,46753,46663,46666,46770,46790,46895,46905,46997,46946,46915,46871
-D 1209:o47284h51081l46802c50439 1210:o50437h50437l46651c46884 1211:o46883h47432l45617c46909
+#BTC v1 2026-12-12T03:15+09
+P 46821 h47020 l46648 1h+0.0 24h-1.4 7d+3.0
+P5m 46753,46663,46666,46770,46790,46895,46905,46997,46946,46915,46872,46821
+D 1209:o47284h51081l46802c50439 1210:o50437h50437l46651c46884 1211:o46883h47432l45617c46869
 LOW30 40811@12-05
-ZONE - dA+17.2
-FR dr-0.0114 hl+0.0099 OIdr1h+0.8 OIdr24h-2.7 OIhl1h+0.4
+ZONE - dA+17.1
+FR dr-0.0112 hl+0.0090 OIdr1h+0.9 OIdr24h-2.7 OIhl1h+0.4
 DVOL 71.7 24h+1.0
 FG 5 cmc4
 USDT px0.9992 mc172.16B d1-0.04 d7-0.46
-CBP~ -0.048
+CBP~ -0.085
 OLD scan#979711 24h n0 0.0BTC SAT30d n1 gaps2
 ENGINE range squeeze down2/6 up0/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/down
-WHALES 资金榜第 141 名: BTC 多 1,479.6 入42,926 爆33,580 20x｜资金榜第 34 名: BTC 空 909.7 入57,791 爆89,974 40x｜资金榜第 124 名（BobbyBigSize）: BTC 空 848.7 入49,115 爆57,363 30x｜资金榜第 19 名: BTC 空 470.0 入46,572 爆106,452 20x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆131,016 20x｜资金榜第 103 名: BTC 多 327.1 入46,537 爆33,917 40x｜资金榜第 136 名: BTC 空 237.7 入70,691 爆76,839 20x｜资金榜第 104 名: BTC 空 224.9 入50,385 爆75,163 25x｜资金榜第 107 名: BTC 空 200.0 入50,743 爆172,365 40x｜资金榜第 146 名: BTC 空 138.0 入85,057 爆82,440 20x｜资金榜第 111 名: BTC 空 125.0 入44,935 爆229,013 20x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆156,373 30x｜资金榜第 112 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 57 名: BTC 空 20.0 入78,955 爆1,508,783 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆114,827 20x｜资金榜第 23 名: BTC 空 13.2 入46,272 爆1,679,825 20x｜资金榜第 114 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 55 名: BTC 空 14.3 入76,875 爆114,047 5x｜资金榜第 17 名: BTC 空 0.9 入46,985 爆503,246 3x｜资金榜第 105 名: BTC 空 1.4 入50,038 爆15,601,803 39x
+WHALES 资金榜第 141 名: BTC 多 1,479.6 入42,926 爆33,580 20x｜资金榜第 34 名: BTC 空 909.7 入57,791 爆90,074 40x｜资金榜第 124 名（BobbyBigSize）: BTC 空 851.6 入49,107 爆57,352 30x｜资金榜第 19 名: BTC 空 467.5 入46,572 爆106,980 20x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆131,377 20x｜资金榜第 103 名: BTC 多 327.1 入46,537 爆33,917 40x｜资金榜第 136 名: BTC 空 237.7 入70,691 爆76,855 20x｜资金榜第 104 名: BTC 空 224.9 入50,385 爆75,277 25x｜资金榜第 107 名: BTC 空 200.0 入50,743 爆172,682 40x｜资金榜第 146 名: BTC 空 138.0 入85,057 爆82,440 20x｜资金榜第 111 名: BTC 空 125.0 入44,935 爆228,988 20x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆155,975 30x｜资金榜第 112 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 57 名: BTC 空 20.0 入78,955 爆1,511,500 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆114,873 20x｜资金榜第 23 名: BTC 空 13.2 入46,272 爆1,679,978 20x｜资金榜第 114 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 55 名: BTC 空 14.3 入76,875 爆114,047 5x｜资金榜第 17 名: BTC 空 2.6 入46,901 爆201,627 3x｜资金榜第 105 名: BTC 空 1.4 入50,038 爆15,502,850 39x
 USG 174,514BTC in 5 addr
 VOICES 01:15 Michael Saylor: TD Cowen Cuts 2027 Bitcoin Target to $104,000 After Quantum Selloff
-NEWS_CRYPTO 01:15 TD Cowen Cuts 2027 Bitcoin Target to $104,000 After Quantum Selloff｜00:39 TD Cowen cuts year-end 2027 bitcoin forecast to $104,000, lowers crypto treasury stock tar｜00:03 Bitcoin Slides Under $46K as Dollar Strength and Fed Rate Hikes Weigh on Crypto｜23:55 Block (XYZ) Speeds Up Post-Quantum Security Work, Says It Is Evaluating Bitcoin Developers
+NEWS_CRYPTO 02:30 Bitcoin’s Quantum Fix Could Be Coded in Weeks. Consensus Will Take Longer｜01:15 TD Cowen Cuts 2027 Bitcoin Target to $104,000 After Quantum Selloff｜00:39 TD Cowen cuts year-end 2027 bitcoin forecast to $104,000, lowers crypto treasury stock tar｜00:03 Bitcoin Slides Under $46K as Dollar Strength and Fed Rate Hikes Weigh on Crypto
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 153h)｜01-08 22:30 NFP 美国 12 月非农 (in 667h)｜01-13 22:30 CPI 美国 12 月 CPI (in 787h)
 EVT24h 03:45🟡 资金榜第 149 名 BTC 空单加仓 +142%（现 102.1 BTC 空单，入场 47,387，杠杆 30x，爆仓价 163,662）｜05:50🟡 资金榜第 104 名 BTC 空单减仓 -98%（现 1.4 BTC 空单，入场 50,038，杠杆 39x，爆仓价 16,099,512）｜21:10🟡 资金榜第 112 名 BTC 多单加仓 +34%｜23:50🟡 资金榜第 20 名 BTC 由多翻空（现 0.6 BTC 空单，入场 45,924，杠杆 20x，爆仓价 48,494,957）
 ERR none
