@@ -1,21 +1,21 @@
-#BTC v1 2026-12-14T06:30+09
-P 47921 h47989 l47870 1h-0.1 24h+0.0 7d+3.3
-P5m 47927,47978,47935,47959,47960,47917,47943,47971,47934,47942,47915,47921
-D 1211:o46883h47432l45617c46935 1212:o46935h48291l46884c47606 1213:o47606h48721l47372c47922
+#BTC v1 2026-12-14T06:35+09
+P 47929 h47989 l47870 1h+0.0 24h+0.1 7d+3.3
+P5m 47978,47935,47959,47960,47917,47943,47971,47934,47942,47915,47924,47929
+D 1211:o46883h47432l45617c46935 1212:o46935h48291l46884c47606 1213:o47606h48721l47372c47910
 LOW30 40788@12-05
 ZONE - dA+19.8
-FR dr-0.0005 hl-0.0019 OIdr1h-0.2 OIdr24h-2.2 OIhl1h-0.7
+FR dr-0.0005 hl-0.0008 OIdr1h-0.2 OIdr24h-2.1 OIhl1h-0.8
 DVOL 66.4 24h-1.6
 FG 7 cmc6
 USDT px0.9993 mc172.30B d1+0.07 d7+0.26
-CBP~ -0.014
+CBP~ +0.045
 OLD scan#980035 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range squeeze down2/6 up0/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/range
-WHALES 资金榜第 134 名: BTC 多 1,479.6 入42,926 爆33,597 20x｜资金榜第 106 名（BobbyBigSize）: BTC 空 944.6 入48,679 爆61,175 30x｜资金榜第 35 名: BTC 空 933.5 入57,471 爆89,396 40x｜资金榜第 38 名: BTC 空 400.0 入77,002 爆126,065 20x｜资金榜第 102 名: BTC 多 327.1 入46,537 爆33,934 40x｜资金榜第 146 名: BTC 空 237.7 入70,691 爆76,457 20x｜资金榜第 119 名: BTC 空 200.0 入50,743 爆164,084 40x｜资金榜第 21 名: BTC 空 171.3 入48,011 爆203,247 20x｜资金榜第 108 名: BTC 空 161.3 入47,705 爆186,631 39x｜资金榜第 114 名: BTC 空 150.0 入45,512 爆203,488 20x｜资金榜第 150 名: BTC 空 138.0 入85,057 爆82,457 20x｜资金榜第 24 名: BTC 空 111.9 入47,691 爆238,339 20x｜资金榜第 149 名: BTC 空 102.1 入47,387 爆165,968 30x｜资金榜第 112 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 111 名: BTC 空 43.5 入48,221 爆174,537 25x｜资金榜第 63 名: BTC 空 20.0 入78,955 爆1,480,878 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆112,001 20x｜资金榜第 120 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 89 名: BTC 空 14.3 入76,875 爆114,063 5x｜资金榜第 122 名: BTC 空 3.1 入48,079 爆57,764 10x
+ENGINE range squeeze down3/6 up0/6 top=cb:4H|fut-short|death|tunnel|ema12|atr|half|adx20 mtf=down/range/range
+WHALES 资金榜第 134 名: BTC 多 1,479.6 入42,926 爆33,597 20x｜资金榜第 106 名（BobbyBigSize）: BTC 空 944.6 入48,679 爆61,163 30x｜资金榜第 35 名: BTC 空 933.5 入57,471 爆89,369 40x｜资金榜第 38 名: BTC 空 400.0 入77,002 爆125,926 20x｜资金榜第 102 名: BTC 多 327.1 入46,537 爆33,934 40x｜资金榜第 146 名: BTC 空 237.7 入70,691 爆76,439 20x｜资金榜第 119 名: BTC 空 200.0 入50,743 爆164,049 40x｜资金榜第 21 名: BTC 空 171.3 入48,011 爆203,114 20x｜资金榜第 108 名: BTC 空 161.3 入47,705 爆186,785 39x｜资金榜第 114 名: BTC 空 150.0 入45,512 爆203,496 20x｜资金榜第 150 名: BTC 空 138.0 入85,057 爆82,457 20x｜资金榜第 24 名: BTC 空 111.9 入47,691 爆238,299 20x｜资金榜第 149 名: BTC 空 102.1 入47,387 爆166,082 30x｜资金榜第 112 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 111 名: BTC 空 43.5 入48,221 爆174,542 25x｜资金榜第 63 名: BTC 空 20.0 入78,955 爆1,480,402 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆111,907 20x｜资金榜第 120 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 89 名: BTC 空 14.3 入76,875 爆114,062 5x｜资金榜第 122 名: BTC 空 3.1 入48,079 爆57,764 10x
 USG 174,514BTC in 5 addr
 VOICES 04:49 Michael Saylor: Saylor hints at another bitcoin buy as Strategy’s STRC buybacks top $2 billion this quarte
 NEWS_USDT 02:01 Sanctioned Russian firm A7 swapped Moscow cash for Tether’s USDT in $10 billion scheme: FT
-NEWS_CRYPTO 02:32 Bitcoin’s security scare raises a question for Wall Street’s tokenized stocks｜00:31 Rare bitcoin collectibles linked to $30 million in transfers amid quantum debate
+NEWS_CRYPTO 02:32 Bitcoin’s security scare raises a question for Wall Street’s tokenized stocks
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 101h)｜01-08 22:30 NFP 美国 12 月非农 (in 616h)｜01-13 22:30 CPI 美国 12 月 CPI (in 736h)
 EVT24h 19:05⚪ Deribit 资金费率翻正（+0.0000%）｜20:15🟡 资金榜第 18 名 BTC 多单减仓 -44%｜22:55⚪ Deribit 资金费率翻负（-0.0000%）
 ERR none
