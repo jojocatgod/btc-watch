@@ -1,21 +1,21 @@
-#BTC v1 2026-12-14T17:20+09
-P 47272 h47547 l47195 1h-0.4 24h-2.5 7d-0.3
-P5m 47285,47250,47388,47501,47311,47286,47344,47309,47321,47329,47287,47272
-D 1212:o46935h48291l46884c47606 1213:o47606h48721l47372c47568 1214:o47568h48002l47096c47241
+#BTC v1 2026-12-14T17:25+09
+P 47157 h47547 l47134 1h-0.3 24h-2.6 7d-0.5
+P5m 47250,47388,47501,47311,47286,47344,47309,47321,47329,47287,47267,47157
+D 1212:o46935h48291l46884c47606 1213:o47606h48721l47372c47568 1214:o47568h48002l47096c47147
 LOW30 40788@12-05
-ZONE - dA+18.2
-FR dr-0.0004 hl+0.0100 OIdr1h-0.1 OIdr24h-1.9 OIhl1h-0.9
-DVOL 66.5 24h+0.1
+ZONE - dA+17.9
+FR dr-0.0004 hl+0.0100 OIdr1h-0.0 OIdr24h-1.8 OIhl1h-0.6
+DVOL 66.6 24h+0.2
 FG 6 cmc6
 USDT px0.9993 mc172.30B d1-0.00 d7+0.26
-CBP~ +0.017
+CBP~ +0.029
 OLD scan#980106 24h n0 0.0BTC SAT30d n1 gaps2
 ENGINE range squeeze down3/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/range
-WHALES 资金榜第 136 名: BTC 多 1,479.6 入42,926 爆33,599 20x｜资金榜第 109 名（BobbyBigSize）: BTC 空 937.1 入48,676 爆61,106 30x｜资金榜第 35 名: BTC 空 935.1 入57,430 爆88,622 40x｜资金榜第 38 名: BTC 空 400.0 入77,002 爆125,716 20x｜资金榜第 20 名: BTC 空 346.5 入47,497 爆123,957 20x｜资金榜第 104 名: BTC 多 327.1 入46,537 爆33,936 40x｜资金榜第 105 名: BTC 空 287.0 入47,746 爆128,024 39x｜资金榜第 147 名: BTC 空 237.7 入70,691 爆76,462 20x｜资金榜第 120 名: BTC 空 200.0 入50,743 爆162,659 40x｜资金榜第 114 名: BTC 空 150.0 入45,512 爆202,742 20x｜资金榜第 149 名: BTC 空 102.1 入47,387 爆165,791 30x｜资金榜第 112 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 110 名: BTC 空 75.0 入47,696 爆121,691 25x｜资金榜第 25 名: BTC 空 60.3 入47,618 爆399,756 20x｜资金榜第 63 名: BTC 空 20.0 入78,955 爆1,480,316 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆112,317 20x｜资金榜第 119 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 89 名: BTC 空 14.3 入76,875 爆114,064 5x｜资金榜第 18 名: BTC 空 2.1 入47,300 爆245,787 3x｜资金榜第 69 名: 无 BTC 持仓
+WHALES 资金榜第 136 名: BTC 多 1,479.6 入42,926 爆33,599 20x｜资金榜第 109 名（BobbyBigSize）: BTC 空 937.1 入48,676 爆61,156 30x｜资金榜第 35 名: BTC 空 935.1 入57,430 爆88,800 40x｜资金榜第 38 名: BTC 空 400.0 入77,002 爆126,229 20x｜资金榜第 20 名: BTC 空 348.1 入47,496 爆123,927 20x｜资金榜第 104 名: BTC 多 327.1 入46,537 爆33,936 40x｜资金榜第 105 名: BTC 空 287.0 入47,746 爆127,554 39x｜资金榜第 147 名: BTC 空 237.7 入70,691 爆76,491 20x｜资金榜第 120 名: BTC 空 200.0 入50,743 爆163,298 40x｜资金榜第 114 名: BTC 空 150.0 入45,512 爆202,331 20x｜资金榜第 149 名: BTC 空 102.1 入47,387 爆165,385 30x｜资金榜第 112 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 110 名: BTC 空 76.9 入47,685 爆120,072 25x｜资金榜第 25 名: BTC 空 60.8 入47,614 爆396,986 20x｜资金榜第 63 名: BTC 空 20.0 入78,955 爆1,482,393 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆112,445 20x｜资金榜第 119 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 89 名: BTC 空 14.3 入76,875 爆114,064 5x｜资金榜第 18 名: BTC 空 4.2 入47,221 爆147,699 3x｜资金榜第 69 名: BTC 多 0.0 入47,251 爆0 40x
 USG 174,514BTC in 5 addr
 NEWS_USDT 16:26 South Korea’s Kbank partners with SBI Holdings for stablecoin remittance system: reports
-NEWS_CRYPTO 14:16 Bitcoin's 'SHRINCS' quantum plan could actually shrink wallet security, one crypto CEO war｜11:25 Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week
-NEWS_OLD 13:34 Bitcoin OG wallet moves $186 million worth of BTC after six years of dormancy｜11:25 Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week
+NEWS_CRYPTO 14:16 Bitcoin's 'SHRINCS' quantum plan could actually shrink wallet security, one crypto CEO war
+NEWS_OLD 13:34 Bitcoin OG wallet moves $186 million worth of BTC after six years of dormancy
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 91h)｜01-08 22:30 NFP 美国 12 月非农 (in 605h)｜01-13 22:30 CPI 美国 12 月 CPI (in 725h)
 EVT24h 19:05⚪ Deribit 资金费率翻正（+0.0000%）｜20:15🟡 资金榜第 18 名 BTC 多单减仓 -44%｜22:55⚪ Deribit 资金费率翻负（-0.0000%）｜07:45🟡 资金榜第 106 名 BTC 空单加仓 +78%（现 287.0 BTC 空单，入场 47,746，杠杆 39x，爆仓价 124,513）｜10:30🟡 资金榜第 122 名 平掉 BTC 空单 3.1 BTC
 ERR none
