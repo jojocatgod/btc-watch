@@ -1,21 +1,21 @@
-#BTC v1 2026-12-14T23:50+09
-P 46745 h47100 l46620 1h-0.5 24h-2.3 7d-1.4
-P5m 46971,46858,46849,46891,46869,46815,46833,46785,46818,46978,46733,46745
-D 1212:o46935h48291l46884c47606 1213:o47606h48721l47372c47568 1214:o47568h48002l46580c46785
+#BTC v1 2026-12-15T00:00+09
+P 46628 h46994 l46565 1h-0.5 24h-2.7 7d-1.6
+P5m 46849,46891,46869,46815,46833,46785,46818,46978,46733,46775,46620,46628
+D 1212:o46935h48291l46884c47606 1213:o47606h48721l47372c47568 1214:o47568h48002l46565c46619
 LOW30 40788@12-05
-ZONE - dA+16.9
-FR dr-0.0090 hl+0.0100 OIdr1h+0.2 OIdr24h-0.8 OIhl1h+0.9
-DVOL 67.6 24h+0.7
+ZONE - dA+16.6
+FR dr-0.0092 hl+0.0100 OIdr1h-0.9 OIdr24h-1.8 OIhl1h+0.8
+DVOL 67.7 24h+1.2
 FG 6 cmc6
 USDT px0.9993 mc172.30B d1-0.00 d7+0.26
-CBP~ -0.032
-OLD scan#980147 24h n0 0.0BTC SAT30d n1 gaps2
+CBP~ -0.062
+OLD scan#980150 24h n0 0.0BTC SAT30d n1 gaps2
 ENGINE range squeeze down2/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/range
-WHALES 资金榜第 144 名: BTC 多 1,479.6 入42,926 爆33,603 20x｜资金榜第 113 名（BobbyBigSize）: BTC 空 1,009.5 入48,534 爆57,035 30x｜资金榜第 35 名: BTC 空 934.9 入57,430 爆89,136 40x｜资金榜第 21 名: BTC 空 533.6 入47,223 爆97,597 20x｜资金榜第 38 名: BTC 空 400.0 入77,002 爆126,140 20x｜资金榜第 105 名: BTC 多 327.1 入46,537 爆33,940 40x｜资金榜第 108 名: BTC 空 287.0 入47,746 爆124,249 39x｜资金榜第 117 名: BTC 空 200.0 入50,743 爆165,937 40x｜资金榜第 118 名: BTC 空 150.0 入45,512 爆209,223 20x｜资金榜第 150 名: BTC 空 138.0 入85,057 爆82,462 20x｜资金榜第 147 名: BTC 空 102.1 入47,387 爆168,151 30x｜资金榜第 110 名: BTC 空 106.2 入47,459 爆86,639 25x｜资金榜第 116 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 26 名: BTC 空 59.4 入47,463 爆405,082 20x｜资金榜第 65 名: BTC 空 20.0 入78,955 爆1,481,668 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆112,515 20x｜资金榜第 122 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 93 名: BTC 空 14.3 入76,875 爆114,068 5x｜资金榜第 18 名: BTC 多 4.0 入46,783 爆0 3x｜资金榜第 129 名: BTC 多 1.0 入77,490 爆0 20x
+WHALES 资金榜第 144 名: BTC 多 1,479.6 入42,926 爆33,603 20x｜资金榜第 113 名（BobbyBigSize）: BTC 空 1,009.9 入48,532 爆57,064 30x｜资金榜第 35 名: BTC 空 934.9 入57,430 爆89,263 40x｜资金榜第 21 名: BTC 空 525.9 入47,220 爆98,414 20x｜资金榜第 38 名: BTC 空 400.0 入77,002 爆126,129 20x｜资金榜第 105 名: BTC 多 327.1 入46,537 爆33,941 40x｜资金榜第 108 名: BTC 空 287.0 入47,746 爆123,650 39x｜资金榜第 117 名: BTC 空 200.0 入50,743 爆166,866 40x｜资金榜第 118 名: BTC 空 150.0 入45,512 爆207,999 20x｜资金榜第 150 名: BTC 空 138.0 入85,057 爆82,463 20x｜资金榜第 147 名: BTC 空 102.1 入47,387 爆168,429 30x｜资金榜第 110 名: BTC 空 106.2 入47,459 爆86,754 25x｜资金榜第 116 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 26 名: BTC 空 61.7 入47,433 爆392,010 20x｜资金榜第 65 名: BTC 空 20.0 入78,955 爆1,482,405 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆112,328 20x｜资金榜第 122 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 93 名: BTC 空 14.3 入76,875 爆114,068 5x｜资金榜第 18 名: BTC 多 6.7 入46,654 爆0 3x｜资金榜第 129 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
 VOICES 22:31 Michael Saylor: Strategy (MSTR) Buys 500 Bitcoin at $47,590, Spends $307M on STRC Buybacks｜22:28 Michael Saylor: Strategy Buys $23.8M in Bitcoin, Adds Another 500 BTC to Holdings｜22:22 Michael Saylor: Strategy buys 500 Bitcoin, raises preferred stock buyback limit to $5B｜22:08 Michael Saylor: ‘Dots don’t panic’: Michael Saylor’s Strategy acquires another 500 bitcoin for $24 million｜22:03 Vitalik Buterin: Morning Minute: Washington Turns AI on the Hackers｜20:49 Vitalik Buterin: Vitalik Buterin floats 2-day window to cancel crypto transfers
 NEWS_USDT 22:00 UK launches inquiry into stablecoins, digital pound and tokenization｜19:54 Kremlin-backed A7 took in $10.4 billion of Tether's USDT to pay for Russian imports｜19:25 Japan’s SBI and Upbit’s banking partner eye cross-border stablecoin payments
 NEWS_CRYPTO 23:15 David Chaum Releases Q-Proof, a Post-Quantum Shadow Key for Bitcoin That Needs No Fork
-MACRO 12-18 12:00 BOJ 日银利率决议 (in 84h)｜01-08 22:30 NFP 美国 12 月非农 (in 599h)｜01-13 22:30 CPI 美国 12 月 CPI (in 719h)
+MACRO 12-18 12:00 BOJ 日银利率决议 (in 84h)｜01-08 22:30 NFP 美国 12 月非农 (in 598h)｜01-13 22:30 CPI 美国 12 月 CPI (in 718h)
 EVT24h 07:45🟡 资金榜第 106 名 BTC 空单加仓 +78%（现 287.0 BTC 空单，入场 47,746，杠杆 39x，爆仓价 124,513）｜10:30🟡 资金榜第 122 名 平掉 BTC 空单 3.1 BTC
 ERR none
