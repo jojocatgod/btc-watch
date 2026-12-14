@@ -1,17 +1,17 @@
-#BTC v1 2026-12-15T04:45+09
-P 46797 h46823 l46593 1h+0.3 24h-2.3 7d-1.3
-P5m 46720,46681,46668,46664,46663,46725,46716,46679,46719,46740,46792,46797
-D 1212:o46935h48291l46884c47606 1213:o47606h48721l47372c47568 1214:o47568h48002l46418c46783
+#BTC v1 2026-12-15T04:50+09
+P 46731 h46823 l46593 1h+0.0 24h-2.5 7d-1.4
+P5m 46681,46668,46664,46663,46725,46716,46679,46719,46740,46792,46725,46731
+D 1212:o46935h48291l46884c47606 1213:o47606h48721l47372c47568 1214:o47568h48002l46418c46739
 LOW30 40788@12-05
-ZONE - dA+17.0
-FR dr-0.0080 hl+0.0100 OIdr1h-1.1 OIdr24h-2.6 OIhl1h+0.3
-DVOL 66.0 24h-0.5
+ZONE - dA+16.8
+FR dr-0.0078 hl+0.0100 OIdr1h-0.3 OIdr24h-2.5 OIhl1h+0.2
+DVOL 65.9 24h-0.5
 FG 6 cmc6
 USDT px0.9993 mc172.29B d1-0.00 d7+0.25
-CBP~ +0.015
+CBP~ +0.034
 OLD scan#980177 24h n0 0.0BTC SAT30d n1 gaps2
 ENGINE range squeeze down3/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/range
-WHALES 资金榜第 146 名: BTC 多 1,479.6 入42,926 爆33,605 20x｜资金榜第 103 名（BobbyBigSize）: BTC 空 1,197.1 入48,244 爆56,856 30x｜资金榜第 35 名: BTC 空 937.8 入57,396 爆89,678 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆128,530 20x｜资金榜第 19 名: BTC 空 381.7 入46,978 爆120,144 20x｜资金榜第 104 名: BTC 多 327.1 入46,537 爆33,943 40x｜资金榜第 110 名: BTC 空 287.0 入47,746 爆121,841 39x｜资金榜第 115 名: BTC 空 200.0 入50,743 爆169,669 40x｜资金榜第 148 名: BTC 空 194.8 入70,691 爆72,915 20x｜资金榜第 109 名: BTC 空 182.5 入47,142 爆68,114 25x｜资金榜第 25 名: BTC 空 160.1 入46,977 爆178,832 20x｜资金榜第 114 名: BTC 空 150.0 入45,512 爆204,420 20x｜资金榜第 149 名: BTC 空 102.1 入47,387 爆167,039 30x｜资金榜第 121 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 62 名: BTC 空 20.0 入78,955 爆1,497,662 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆113,893 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 73 名: BTC 空 14.3 入76,875 爆114,069 5x｜资金榜第 18 名: BTC 空 6.4 入46,834 爆114,050 3x｜资金榜第 130 名: BTC 多 1.0 入77,490 爆0 20x
+WHALES 资金榜第 146 名: BTC 多 1,479.6 入42,926 爆33,605 20x｜资金榜第 103 名（BobbyBigSize）: BTC 空 1,200.6 入48,240 爆56,841 30x｜资金榜第 35 名: BTC 空 937.8 入57,396 爆89,732 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆128,714 20x｜资金榜第 19 名: BTC 空 376.5 入46,978 爆121,242 20x｜资金榜第 104 名: BTC 多 327.1 入46,537 爆33,943 40x｜资金榜第 110 名: BTC 空 287.0 入47,746 爆121,793 39x｜资金榜第 115 名: BTC 空 200.0 入50,743 爆169,836 40x｜资金榜第 148 名: BTC 空 194.8 入70,691 爆72,931 20x｜资金榜第 109 名: BTC 空 182.5 入47,142 爆68,132 25x｜资金榜第 25 名: BTC 空 160.1 入46,977 爆178,855 20x｜资金榜第 114 名: BTC 空 150.0 入45,512 爆204,397 20x｜资金榜第 149 名: BTC 空 102.1 入47,387 爆166,852 30x｜资金榜第 121 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 62 名: BTC 空 20.0 入78,955 爆1,498,306 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆113,737 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 73 名: BTC 空 14.3 入76,875 爆114,069 5x｜资金榜第 18 名: BTC 空 4.1 入46,806 爆152,221 3x｜资金榜第 130 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
 VOICES 03:30 Donald Trump: Trump Media (DJT) Shareholders Approve Fusion Merger With TAE: Report｜02:40 Satoshi: Jack Mallers pushes back against freezing Satoshi’s bitcoin: ‘We do not confiscate people’｜02:27 Donald Trump: Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks
 NEWS_USDT 03:18 Drift’s $150M recovery plan falls apart as successor exchange shuts down｜03:00 U.S. application window opens for stablecoin issuers, and OCC urges rapid action｜01:06 Tether froze more than 3,800 wallets in 2026, bringing its total to $7.2 billion in USDT｜00:16 Crypto exchange Kraken launches onchain USDC loans backed by bitcoin
