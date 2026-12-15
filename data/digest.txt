@@ -1,17 +1,17 @@
-#BTC v1 2026-12-15T18:40+09
-P 44655 h44794 l44282 1h+0.8 24h-4.6 7d-5.6
-P5m 44696,44587,44537,44624,44655,44655,44602,44605,44653,44690,44658,44655
-D 1213:o47606h48721l47372c47568 1214:o47568h48002l45000c45703 1215:o45703h45872l43629c44671
+#BTC v1 2026-12-15T18:45+09
+P 44716 h44794 l44282 1h+0.9 24h-4.4 7d-5.4
+P5m 44696,44587,44537,44624,44655,44655,44602,44605,44653,44690,44658,44716
+D 1213:o47606h48721l47372c47568 1214:o47568h48002l45000c45703 1215:o45703h45872l43629c44662
 LOW30 40788@12-05
-ZONE - dA+11.6
-FR hl+0.0100 OIdr1hna OIdr24hna OIhl1h+2.2
+ZONE - dA+11.8
+FR hl+0.0100 OIdr1hna OIdr24hna OIhl1h+1.3
 DVOL na
 FG 5 cmc5
 USDT px0.9991 mc172.26B d1-0.00 d7+0.32
-CBP~ -0.006
-OLD scan#980263 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down2/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/down
-WHALES 资金榜第 72 名（BobbyBigSize）: BTC 空 1,190.4 入47,852 爆55,717 30x｜资金榜第 32 名: BTC 空 917.6 入56,434 爆92,861 40x｜资金榜第 150 名: BTC 空 756.4 入56,349 爆63,418 40x｜资金榜第 35 名: BTC 空 400.0 入77,002 爆135,735 20x｜资金榜第 110 名: BTC 多 327.1 入46,537 爆33,945 40x｜资金榜第 118 名: BTC 空 271.9 入45,630 爆116,826 39x｜资金榜第 115 名: BTC 空 250.0 入45,551 爆137,894 20x｜资金榜第 106 名: BTC 空 200.0 入50,743 爆182,020 40x｜资金榜第 142 名: BTC 空 194.8 入70,691 爆73,158 20x｜资金榜第 145 名: BTC 空 138.0 入85,057 爆82,467 20x｜资金榜第 102 名: BTC 空 121.9 入46,184 爆84,588 25x｜资金榜第 19 名: BTC 空 181.0 入44,661 爆193,064 20x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆160,816 30x｜资金榜第 119 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 147 名: BTC 多 65.6 入45,750 爆0 2x｜资金榜第 23 名: BTC 空 66.7 入46,021 爆366,390 20x｜资金榜第 73 名: BTC 空 28.1 入44,615 爆114,365 40x｜资金榜第 56 名: BTC 空 20.0 入78,955 爆1,545,982 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆113,482 20x｜资金榜第 130 名: BTC 多 15.0 入49,813 爆0 40x
+CBP~ +0.005
+OLD scan#980265 24h n0 0.0BTC SAT30d n1 gaps2
+ENGINE range down3/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/down
+WHALES 资金榜第 72 名（BobbyBigSize）: BTC 空 1,190.4 入47,852 爆55,712 30x｜资金榜第 32 名: BTC 空 917.6 入56,434 爆92,876 40x｜资金榜第 150 名: BTC 空 756.4 入56,349 爆63,412 40x｜资金榜第 35 名: BTC 空 400.0 入77,002 爆135,979 20x｜资金榜第 110 名: BTC 多 327.1 入46,537 爆33,945 40x｜资金榜第 118 名: BTC 空 271.9 入45,630 爆116,765 39x｜资金榜第 115 名: BTC 空 250.0 入45,551 爆137,859 20x｜资金榜第 106 名: BTC 空 200.0 入50,743 爆181,930 40x｜资金榜第 142 名: BTC 空 194.8 入70,691 爆73,181 20x｜资金榜第 145 名: BTC 空 138.0 入85,057 爆82,467 20x｜资金榜第 102 名: BTC 空 121.9 入46,184 爆84,567 25x｜资金榜第 19 名: BTC 空 180.5 入44,661 爆193,705 20x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆160,458 30x｜资金榜第 119 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 147 名: BTC 多 65.6 入45,750 爆0 2x｜资金榜第 23 名: BTC 空 66.7 入46,021 爆366,343 20x｜资金榜第 73 名: BTC 空 27.2 入44,615 爆116,976 40x｜资金榜第 56 名: BTC 空 20.0 入78,955 爆1,546,776 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆113,620 20x｜资金榜第 130 名: BTC 多 15.0 入49,813 爆0 40x
 USG 174,514BTC in 5 addr
 VOICES 16:20 Vitalik Buterin: Vitalik Buterin proposes 160-bit security target for Ethereum to make network AI-proof｜14:38 Vitalik Buterin: ‘Rip that bandaid off’: Vitalik Buterin pitches 160-bit Ethereum security｜14:11 Satoshi: Jack Mallers opposes freezing Satoshi’s bitcoin, dormant BTC whale moves $186 million, and
 NEWS_CRYPTO 16:53 Quantum computers are prone to errors. Researchers may have a way to fix that.｜14:38 ‘Rip that bandaid off’: Vitalik Buterin pitches 160-bit Ethereum security
