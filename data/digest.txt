@@ -1,19 +1,19 @@
-#BTC v1 2026-12-16T05:10+09
-P 45423 h45725 l45331 1h-0.2 24h-2.6 7d-3.9
-P5m 45426,45523,45665,45632,45550,45554,45524,45443,45408,45411,45450,45423
-D 1213:o47606h48721l47372c47568 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c45398
+#BTC v1 2026-12-16T05:15+09
+P 45307 h45725 l45251 1h-0.3 24h-2.7 7d-4.2
+P5m 45523,45665,45632,45550,45554,45524,45443,45408,45411,45450,45346,45307
+D 1213:o47606h48721l47372c47568 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c45316
 LOW30 40788@12-05
-ZONE - dA+13.6
-FR dr-0.0004 hl+0.0100 OIdr1h-0.1 OIdr24h+3.1 OIhl1h-0.0
-DVOL 70.1 24h+4.0
+ZONE - dA+13.3
+FR dr-0.0004 hl+0.0100 OIdr1h-0.1 OIdr24h+3.2 OIhl1h-0.6
+DVOL 70.3 24h+4.2
 FG 5 cmc5
 USDT px0.9989 mc172.26B d1+0.02 d7+0.34
-CBP~ +0.164
+CBP~ -0.084
 OLD scan#980319 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE down down2/6 up1/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/down/down
-WHALES 资金榜第 102 名（BobbyBigSize）: BTC 空 1,313.0 入47,502 爆57,314 30x｜资金榜第 34 名: BTC 空 923.3 入56,360 爆90,846 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆129,502 20x｜资金榜第 21 名: BTC 空 354.1 入45,443 爆117,896 20x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆33,950 40x｜资金榜第 121 名: BTC 空 271.9 入45,630 爆120,144 39x｜资金榜第 119 名: BTC 空 250.0 入45,551 爆138,325 20x｜资金榜第 111 名: BTC 空 200.0 入50,743 爆176,991 40x｜资金榜第 147 名: BTC 空 138.0 入85,057 爆82,472 20x｜资金榜第 109 名: BTC 空 129.5 入46,095 爆80,500 25x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆174,677 30x｜资金榜第 123 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 150 名: BTC 多 33.4 入45,750 爆0 2x｜资金榜第 25 名: BTC 空 38.3 入45,369 爆606,213 20x｜资金榜第 64 名: BTC 空 20.0 入78,955 爆1,515,197 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆113,655 20x｜资金榜第 134 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 69 名: BTC 空 14.3 入76,875 爆114,074 5x｜资金榜第 18 名: BTC 多 2.4 入45,383 爆0 3x｜资金榜第 132 名: BTC 多 1.0 入77,490 爆0 20x
+ENGINE down down1/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/down/down
+WHALES 资金榜第 102 名（BobbyBigSize）: BTC 空 1,313.0 入47,502 爆57,330 30x｜资金榜第 34 名: BTC 空 923.3 入56,360 爆90,907 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆129,758 20x｜资金榜第 21 名: BTC 空 346.4 入45,443 爆119,693 20x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆33,950 40x｜资金榜第 121 名: BTC 空 271.9 入45,630 爆120,034 39x｜资金榜第 119 名: BTC 空 250.0 入45,551 爆138,156 20x｜资金榜第 111 名: BTC 空 200.0 入50,743 爆177,247 40x｜资金榜第 147 名: BTC 空 138.0 入85,057 爆82,472 20x｜资金榜第 109 名: BTC 空 129.5 入46,095 爆80,522 25x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆174,413 30x｜资金榜第 123 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 150 名: BTC 多 33.4 入45,750 爆0 2x｜资金榜第 25 名: BTC 空 38.3 入45,369 爆606,157 20x｜资金榜第 64 名: BTC 空 20.0 入78,955 爆1,516,493 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆113,698 20x｜资金榜第 134 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 69 名: BTC 空 14.3 入76,875 爆114,074 5x｜资金榜第 18 名: BTC 空 0.2 入45,354 爆2,507,797 3x｜资金榜第 132 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
-VOICES 03:16 Michael Saylor: Saylor's Strategy Admits It Overissued STRC to Fuel Its Bitcoin Buying｜02:35 Donald Trump: U.S. Senator Warren previews next year, grilling Trump banking chief over World Liberty｜01:30 Michael Saylor: Strategy (MSTR) Admits It Over-Issued STRC Preferred Stock as Buybacks Top $2.6 Billion｜23:55 Michael Saylor: Saylor's Strategy acknowledges mistakes: 'We did over-issue STRC'
+VOICES 05:00 Michael Saylor: Lyn Alden on Bitcoin & AI Hacking’s Threat to Markets｜03:16 Michael Saylor: Saylor's Strategy Admits It Overissued STRC to Fuel Its Bitcoin Buying｜02:35 Donald Trump: U.S. Senator Warren previews next year, grilling Trump banking chief over World Liberty｜01:30 Michael Saylor: Strategy (MSTR) Admits It Over-Issued STRC Preferred Stock as Buybacks Top $2.6 Billion｜23:55 Michael Saylor: Saylor's Strategy acknowledges mistakes: 'We did over-issue STRC'
 NEWS_USDT 03:19 US stablecoin rules could push Circle and SoFi toward Treasurys｜00:10 Bank of England keeps £40 billion cap in final UK stablecoin framework
 NEWS_CRYPTO 02:36 Nakamoto and UTXO Report Explains Bitcoin’s Proposed Quantum Upgrade Built on SHRINCS｜01:39 Coinbase fast-tracks post-quantum vault upgrade, cryptography chief says it’s ‘all hands o
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 55h)｜01-08 22:30 NFP 美国 12 月非农 (in 569h)｜01-13 22:30 CPI 美国 12 月 CPI (in 689h)
