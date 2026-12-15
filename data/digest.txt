@@ -1,19 +1,19 @@
-#BTC v1 2026-12-16T03:15+09
-P 45497 h45814 l44750 1h+1.3 24h-2.1 7d-3.8
-P5m 44812,44951,44867,44790,44865,45061,45114,44970,44974,45355,45589,45497
-D 1213:o47606h48721l47372c47568 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c45491
+#BTC v1 2026-12-16T03:20+09
+P 45545 h45814 l44750 1h+1.6 24h-2.1 7d-3.7
+P5m 44951,44867,44790,44865,45061,45114,44970,44974,45355,45589,45547,45545
+D 1213:o47606h48721l47372c47568 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c45657
 LOW30 40788@12-05
-ZONE - dA+13.7
-FR dr-0.0030 hl+0.0100 OIdr1h-0.4 OIdr24h+1.3 OIhl1h+1.9
-DVOL 69.6 24h+3.3
+ZONE - dA+13.9
+FR dr-0.0027 hl+0.0100 OIdr1h-0.3 OIdr24h+1.5 OIhl1h+2.7
+DVOL 69.5 24h+3.1
 FG 5 cmc5
 USDT px0.9990 mc172.28B d1+0.02 d7+0.34
-CBP~ -0.126
-OLD scan#980308 24h n0 0.0BTC SAT30d n1 gaps2
+CBP~ -0.158
+OLD scan#980309 24h n0 0.0BTC SAT30d n1 gaps2
 ENGINE range down1/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/down
-WHALES 资金榜第 100 名（BobbyBigSize）: BTC 空 1,311.9 入47,505 爆54,974 30x｜资金榜第 33 名: BTC 空 923.4 入56,360 爆90,693 40x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆129,342 20x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆33,949 40x｜资金榜第 118 名: BTC 空 271.9 入45,630 爆120,931 39x｜资金榜第 116 名: BTC 空 250.0 入45,551 爆138,543 20x｜资金榜第 19 名: BTC 空 329.0 入45,377 爆122,682 20x｜资金榜第 107 名: BTC 空 200.0 入50,743 爆176,139 40x｜资金榜第 146 名: BTC 空 138.0 入85,057 爆82,471 20x｜资金榜第 105 名: BTC 空 114.0 入46,163 爆85,210 25x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆172,799 30x｜资金榜第 122 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 147 名: BTC 多 33.4 入45,750 爆0 2x｜资金榜第 58 名: BTC 空 20.0 入78,955 爆1,512,535 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆114,178 20x｜资金榜第 23 名: BTC 空 20.4 入45,266 爆1,097,389 20x｜资金榜第 133 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 67 名: BTC 空 14.3 入76,875 爆114,073 5x｜资金榜第 128 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 68 名: BTC 多 0.9 入64,656 爆0 20x
+WHALES 资金榜第 100 名（BobbyBigSize）: BTC 空 1,311.8 入47,505 爆54,972 30x｜资金榜第 33 名: BTC 空 923.4 入56,360 爆90,707 40x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆129,635 20x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆33,949 40x｜资金榜第 118 名: BTC 空 271.9 入45,630 爆120,708 39x｜资金榜第 116 名: BTC 空 250.0 入45,551 爆138,269 20x｜资金榜第 19 名: BTC 空 330.4 入45,419 爆122,615 20x｜资金榜第 107 名: BTC 空 200.0 入50,743 爆176,113 40x｜资金榜第 146 名: BTC 空 138.0 入85,057 爆82,471 20x｜资金榜第 105 名: BTC 空 114.0 入46,163 爆85,380 25x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆172,918 30x｜资金榜第 122 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 147 名: BTC 多 33.4 入45,750 爆0 2x｜资金榜第 58 名: BTC 空 20.0 入78,955 爆1,514,304 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆114,435 20x｜资金榜第 23 名: BTC 空 16.9 入45,266 爆1,314,370 20x｜资金榜第 133 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 67 名: BTC 空 14.3 入76,875 爆114,073 5x｜资金榜第 128 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 68 名: BTC 多 0.9 入64,656 爆0 20x
 USG 174,514BTC in 5 addr
-VOICES 02:35 Donald Trump: U.S. Senator Warren previews next year, grilling Trump banking chief over World Liberty｜01:30 Michael Saylor: Strategy (MSTR) Admits It Over-Issued STRC Preferred Stock as Buybacks Top $2.6 Billion｜23:55 Michael Saylor: Saylor's Strategy acknowledges mistakes: 'We did over-issue STRC'｜22:38 Nic Carter: Morning Minute: Will Clavicular Save Bitcoin?
+VOICES 03:16 Michael Saylor: Saylor's Strategy Admits It Overissued STRC to Fuel Its Bitcoin Buying｜02:35 Donald Trump: U.S. Senator Warren previews next year, grilling Trump banking chief over World Liberty｜01:30 Michael Saylor: Strategy (MSTR) Admits It Over-Issued STRC Preferred Stock as Buybacks Top $2.6 Billion｜23:55 Michael Saylor: Saylor's Strategy acknowledges mistakes: 'We did over-issue STRC'｜22:38 Nic Carter: Morning Minute: Will Clavicular Save Bitcoin?
 NEWS_USDT 00:10 Bank of England keeps £40 billion cap in final UK stablecoin framework｜22:00 Swiss bank Swissquote signs USDC transfer with NIST post-quantum algorithm
 NEWS_CRYPTO 02:36 Nakamoto and UTXO Report Explains Bitcoin’s Proposed Quantum Upgrade Built on SHRINCS｜01:39 Coinbase fast-tracks post-quantum vault upgrade, cryptography chief says it’s ‘all hands o｜22:35 RedStone, Securitize test post-quantum signatures for data from BlackRock’s BUIDL and othe｜22:00 Swiss bank Swissquote signs USDC transfer with NIST post-quantum algorithm
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 57h)｜01-08 22:30 NFP 美国 12 月非农 (in 571h)｜01-13 22:30 CPI 美国 12 月 CPI (in 691h)
