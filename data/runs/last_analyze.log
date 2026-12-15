@@ -1,8 +1,8 @@
-===== stderr_hourly.txt =====
+===== stderr_daily.txt =====
 
 ===== fresh_collect (last lines) =====
-NEWS_CRYPTO 07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy｜06:00 StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027｜05:46 Zcash Is Preparing to Go Quantum-Resistant: Here's How｜02:36 Nakamoto and UTXO Report Explains Bitcoin’s Proposed Quantum Upgrade Built on SHRINCS
+NEWS_CRYPTO 08:00 Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe｜07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy｜06:00 StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027｜05:46 Zcash Is Preparing to Go Quantum-Resistant: Here's How
 NEWS_OLD 07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy
-MACRO 12-18 12:00 BOJ 日银利率决议 (in 52h)｜01-08 22:30 NFP 美国 12 月非农 (in 567h)｜01-13 22:30 CPI 美国 12 月 CPI (in 687h)
-EVT24h 07:35🟡 资金榜第 111 名 BTC 空单减仓 -75%（现 71.9 BTC 空单，入场 47,746，杠杆 39x，爆仓价 320,766）｜08:10🟡 资金榜第 115 名 BTC 由多翻空（现 71.9 BTC 空单，入场 45,305，杠杆 39x，爆仓价 312,523）｜08:50🟡 资金榜第 114 名 BTC 空单加仓 +278%（现 271.9 BTC 空单，入场 45,630，杠杆 39x，爆仓价 117,844）｜10:20🟡 资金榜第 115 名 BTC 空单加仓 +30%（现 194.5 BTC 空单，入场 45,532，杠杆 20x，爆仓价 162,793）｜22:10🟡 资金榜第 147 名 BTC 多单减仓 -49%
+MACRO 12-18 12:00 BOJ 日银利率决议 (in 51h)｜01-08 22:30 NFP 美国 12 月非农 (in 566h)｜01-13 22:30 CPI 美国 12 月 CPI (in 686h)
+EVT24h 08:50🟡 资金榜第 114 名 BTC 空单加仓 +278%（现 271.9 BTC 空单，入场 45,630，杠杆 39x，爆仓价 117,844）｜10:20🟡 资金榜第 115 名 BTC 空单加仓 +30%（现 194.5 BTC 空单，入场 45,532，杠杆 20x，爆仓价 162,793）｜22:10🟡 资金榜第 147 名 BTC 多单减仓 -49%
 ERR pool
