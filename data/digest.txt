@@ -1,20 +1,20 @@
-#BTC v1 2026-12-15T12:50+09
-P 45129 h45453 l45076 1h-0.3 24h-4.9 7d-4.6
-P5m 45205,45246,45277,45317,45306,45413,45268,45198,45174,45163,45117,45129
-D 1213:o47606h48721l47372c47568 1214:o47568h48002l45000c45703 1215:o45703h45872l45117c45135
+#BTC v1 2026-12-15T12:55+09
+P 45172 h45453 l45076 1h-0.2 24h-4.8 7d-4.5
+P5m 45205,45246,45277,45317,45306,45413,45268,45198,45174,45163,45117,45172
+D 1213:o47606h48721l47372c47568 1214:o47568h48002l45000c45703 1215:o45703h45872l45076c45205
 LOW30 40788@12-05
-ZONE - dA+12.8
-FR dr-0.0117 hl+0.0005 OIdr1h-0.5 OIdr24h-2.4 OIhl1h-1.6
+ZONE - dA+12.9
+FR dr-0.0117 hl+0.0006 OIdr1h-0.2 OIdr24h-2.4 OIhl1h-1.7
 DVOL 70.5 24h+4.6
 FG 5 cmc5
 USDT px0.9992 mc172.27B d1-0.00 d7+0.32
-CBP~ +0.032
+CBP~ +0.087
 OLD scan#980229 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down3/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/down
-WHALES 资金榜第 150 名: BTC 多 1,479.6 入42,926 爆33,607 20x｜资金榜第 105 名（BobbyBigSize）: BTC 空 1,185.5 入48,237 爆55,845 30x｜资金榜第 33 名: BTC 空 942.0 入57,195 爆91,939 40x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆135,805 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆33,945 40x｜资金榜第 117 名: BTC 空 271.9 入45,630 爆116,914 39x｜资金榜第 115 名: BTC 空 250.0 入45,551 爆137,233 20x｜资金榜第 106 名: BTC 空 200.0 入50,743 爆180,738 40x｜资金榜第 144 名: BTC 空 194.8 入70,691 爆73,165 20x｜资金榜第 23 名: BTC 空 163.3 入46,890 爆175,642 20x｜资金榜第 103 名: BTC 空 161.7 入46,900 爆74,957 25x｜资金榜第 145 名: BTC 空 138.0 入85,057 爆82,467 20x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆162,105 30x｜资金榜第 19 名: BTC 空 55.7 入45,338 爆596,802 20x｜资金榜第 119 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 146 名: BTC 多 65.6 入45,750 爆0 2x｜资金榜第 57 名: BTC 空 20.0 入78,955 爆1,551,071 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆114,402 20x｜资金榜第 132 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 67 名: BTC 空 14.3 入76,875 爆114,070 5x
+ENGINE range down3/6 up1/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/down
+WHALES 资金榜第 104 名（BobbyBigSize）: BTC 空 1,185.5 入48,237 爆55,810 30x｜资金榜第 33 名: BTC 空 942.0 入57,195 爆91,830 40x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆135,336 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆33,945 40x｜资金榜第 118 名: BTC 空 271.9 入45,630 爆117,186 39x｜资金榜第 115 名: BTC 空 250.0 入45,551 爆137,465 20x｜资金榜第 106 名: BTC 空 200.0 入50,743 爆180,353 40x｜资金榜第 145 名: BTC 空 194.8 入70,691 爆73,118 20x｜资金榜第 23 名: BTC 空 163.3 入46,890 爆175,623 20x｜资金榜第 105 名: BTC 空 161.7 入46,900 爆74,827 25x｜资金榜第 146 名: BTC 空 138.0 入85,057 爆82,467 20x｜资金榜第 148 名: BTC 空 102.1 入47,387 爆162,766 30x｜资金榜第 121 名: BTC 多 85.6 入46,856 爆0 3x｜资金榜第 147 名: BTC 多 65.6 入45,750 爆0 2x｜资金榜第 19 名: BTC 空 53.6 入45,338 爆617,953 20x｜资金榜第 57 名: BTC 空 20.0 入78,955 爆1,548,251 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆114,165 20x｜资金榜第 132 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 67 名: BTC 空 14.3 入76,875 爆114,070 5x｜资金榜第 18 名: BTC 多 3.0 入45,176 爆0 3x
 USG 174,514BTC in 5 addr
 VOICES 08:22 Michael Saylor: Strategy (MSTR) and Strive (ASST) Sink as Bitcoin-Linked Stocks Close at New Lows｜07:36 Satoshi: Looksmaxxing Influencer Clavicular Was About to 'Unmask' Satoshi. Then He Wasn't.
-NEWS_USDT 07:09 Stablecoin Issuers Have Five Weeks to Beat the GENIUS Act Deadline as OCC Opens Its Doors｜06:51 US regulator kicks off stablecoin licensing under new federal rules
+NEWS_USDT 07:09 Stablecoin Issuers Have Five Weeks to Beat the GENIUS Act Deadline as OCC Opens Its Doors
 NEWS_OLD 07:36 Looksmaxxing Influencer Clavicular Was About to 'Unmask' Satoshi. Then He Wasn't.
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 71h)｜01-08 22:30 NFP 美国 12 月非农 (in 586h)｜01-13 22:30 CPI 美国 12 月 CPI (in 706h)
 EVT24h 07:35🟡 资金榜第 111 名 BTC 空单减仓 -75%（现 71.9 BTC 空单，入场 47,746，杠杆 39x，爆仓价 320,766）｜08:10🟡 资金榜第 115 名 BTC 由多翻空（现 71.9 BTC 空单，入场 45,305，杠杆 39x，爆仓价 312,523）｜08:50🟡 资金榜第 114 名 BTC 空单加仓 +278%（现 271.9 BTC 空单，入场 45,630，杠杆 39x，爆仓价 117,844）｜10:20🟡 资金榜第 115 名 BTC 空单加仓 +30%（现 194.5 BTC 空单，入场 45,532，杠杆 20x，爆仓价 162,793）
