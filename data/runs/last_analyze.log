@@ -1,8 +1,8 @@
-===== stderr_daily.txt =====
+===== stderr_hourly.txt =====
 
 ===== fresh_collect (last lines) =====
-NEWS_CRYPTO 08:00 Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe｜07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy｜06:00 StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027｜05:46 Zcash Is Preparing to Go Quantum-Resistant: Here's How
+NEWS_CRYPTO 10:55 Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says｜10:25 The quantum sell-off and what’s next for crypto liquid funds｜08:00 Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe｜07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy
 NEWS_OLD 07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy
-MACRO 12-18 12:00 BOJ 日银利率决议 (in 51h)｜01-08 22:30 NFP 美国 12 月非农 (in 566h)｜01-13 22:30 CPI 美国 12 月 CPI (in 686h)
-EVT24h 08:50🟡 资金榜第 114 名 BTC 空单加仓 +278%（现 271.9 BTC 空单，入场 45,630，杠杆 39x，爆仓价 117,844）｜10:20🟡 资金榜第 115 名 BTC 空单加仓 +30%（现 194.5 BTC 空单，入场 45,532，杠杆 20x，爆仓价 162,793）｜22:10🟡 资金榜第 147 名 BTC 多单减仓 -49%
+MACRO 12-18 12:00 BOJ 日银利率决议 (in 48h)｜01-08 22:30 NFP 美国 12 月非农 (in 563h)｜01-13 22:30 CPI 美国 12 月 CPI (in 683h)
+EVT24h 22:10🟡 资金榜第 147 名 BTC 多单减仓 -49%｜11:30🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #83,582）于区块 #980,353
 ERR pool
