@@ -1,22 +1,23 @@
-#BTC v1 2026-12-16T11:25+09
-P 44618 h44746 l44360 1h+0.3 24h-2.0 7d-11.5
-P5m 44525,44531,44529,44437,44459,44543,44558,44672,44609,44557,44613,44618
-D 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c44238 1216:o44238h44746l44061c44573
+#BTC v1 2026-12-16T11:30+09
+P 44641 h44746 l44360 1h+0.3 24h-2.2 7d-11.5
+P5m 44531,44529,44437,44459,44543,44558,44672,44609,44557,44613,44617,44641
+D 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c44238 1216:o44238h44746l44061c44632
 LOW30 40788@12-05
-ZONE - dA+11.5
-FR dr-0.0187 hl-0.0067 OIdr1h+0.7 OIdr24h+2.7 OIhl1h-0.2
-DVOL 72.2 24h+2.7
+ZONE - dA+11.6
+FR dr-0.0190 hl-0.0069 OIdr1h+0.6 OIdr24h+2.7 OIhl1h-0.5
+DVOL 72.3 24h+2.8
 FG 6 cmc5
 USDT px0.9987 mc172.22B d1+0.01 d7+0.04
-CBP~ +0.002
-OLD scan#980352 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE down down2/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/down/down
-WHALES 资金榜第 59 名（BobbyBigSize）: BTC 空 1,284.8 入47,502 爆57,915 30x｜资金榜第 150 名: BTC 空 930.5 入54,250 爆61,624 40x｜资金榜第 33 名: BTC 空 896.6 入56,352 爆92,910 40x｜资金榜第 19 名: BTC 多 657.9 入44,688 爆3,354 20x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆133,390 20x｜资金榜第 109 名: BTC 多 327.1 入46,537 爆33,950 40x｜资金榜第 121 名: BTC 空 271.9 入45,630 爆116,666 39x｜资金榜第 117 名: BTC 空 250.0 入45,551 爆137,097 20x｜资金榜第 107 名: BTC 空 200.0 入50,743 爆181,219 40x｜资金榜第 145 名: BTC 空 138.0 入85,057 爆82,471 20x｜资金榜第 147 名: BTC 空 102.1 入47,387 爆168,203 30x｜资金榜第 105 名: BTC 空 95.0 入46,083 爆95,846 25x｜资金榜第 124 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 148 名: BTC 多 33.4 入45,750 爆0 2x｜资金榜第 60 名: BTC 空 20.0 入78,955 爆1,538,964 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆113,007 20x｜资金榜第 23 名: BTC 空 12.3 入44,932 爆1,785,630 20x｜资金榜第 133 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,074 5x｜资金榜第 17 名: BTC 空 4.4 入44,627 爆138,314 3x
+CBP~ +0.237
+OLD scan#980354 24h n1 50.0BTC max50.0@2010 SAT30d n1 gaps2
+ENGINE down down2/6 up1/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/down/down
+EVT1h 11:30🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #83,582）于区块 #980,353
+WHALES 资金榜第 59 名（BobbyBigSize）: BTC 空 1,284.8 入47,502 爆57,958 30x｜资金榜第 150 名: BTC 空 930.5 入54,250 爆61,673 40x｜资金榜第 33 名: BTC 空 896.6 入56,352 爆93,037 40x｜资金榜第 19 名: BTC 多 654.3 入44,688 爆2,917 20x｜资金榜第 36 名: BTC 空 400.0 入77,002 爆133,634 20x｜资金榜第 109 名: BTC 多 327.1 入46,537 爆33,950 40x｜资金榜第 121 名: BTC 空 271.9 入45,630 爆116,170 39x｜资金榜第 117 名: BTC 空 250.0 入45,551 爆137,112 20x｜资金榜第 107 名: BTC 空 200.0 入50,743 爆181,657 40x｜资金榜第 145 名: BTC 空 138.0 入85,057 爆82,471 20x｜资金榜第 147 名: BTC 空 102.1 入47,387 爆168,104 30x｜资金榜第 105 名: BTC 空 95.0 入46,083 爆96,211 25x｜资金榜第 124 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 148 名: BTC 多 33.4 入45,750 爆0 2x｜资金榜第 60 名: BTC 空 20.0 入78,955 爆1,541,512 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆113,010 20x｜资金榜第 23 名: BTC 空 12.3 入44,932 爆1,784,750 20x｜资金榜第 133 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 68 名: BTC 空 14.3 入76,875 爆114,074 5x｜资金榜第 17 名: BTC 空 5.8 入44,616 爆116,138 3x
 USG 174,514BTC in 5 addr
 VOICES 06:00 Michael Saylor: StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027
 NEWS_USDT 05:44 Bank of England lays out final terms for sterling stablecoins
 NEWS_CRYPTO 10:55 Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says｜10:25 The quantum sell-off and what’s next for crypto liquid funds｜08:00 Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe｜07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy
 NEWS_OLD 07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy
-MACRO 12-18 12:00 BOJ 日银利率决议 (in 49h)｜01-08 22:30 NFP 美国 12 月非农 (in 563h)｜01-13 22:30 CPI 美国 12 月 CPI (in 683h)
-EVT24h 22:10🟡 资金榜第 147 名 BTC 多单减仓 -49%
+MACRO 12-18 12:00 BOJ 日银利率决议 (in 48h)｜01-08 22:30 NFP 美国 12 月非农 (in 563h)｜01-13 22:30 CPI 美国 12 月 CPI (in 683h)
+EVT24h 22:10🟡 资金榜第 147 名 BTC 多单减仓 -49%｜11:30🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #83,582）于区块 #980,353
 ERR none
