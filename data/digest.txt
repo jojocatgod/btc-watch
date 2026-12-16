@@ -1,20 +1,20 @@
-#BTC v1 2026-12-16T09:15+09
-P 44171 h44774 l44102 1h-1.2 24h-3.3 7d-12.4
-P5m 44329,44383,44356,44229,44220,44383,44171,44265,44238,44362,44132,44171
-D 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c44238 1216:o44238h44367l44126c44132
+#BTC v1 2026-12-16T09:20+09
+P 44180 h44485 l44061 1h-0.3 24h-3.1 7d-12.4
+P5m 44383,44356,44229,44220,44383,44171,44265,44238,44362,44132,44095,44180
+D 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c44238 1216:o44238h44367l44061c44238
 LOW30 40788@12-05
-ZONE - dA+10.4
-FR dr-0.0093 hl-0.0120 OIdr1h+0.0 OIdr24h+1.1 OIhl1h-0.9
-DVOL 73.7 24h+5.2
+ZONE - dA+10.5
+FR dr-0.0097 hl-0.0110 OIdr1h-0.0 OIdr24h+0.8 OIhl1h+1.7
+DVOL 73.6 24h+5.1
 FG 6 cmc4
 USDT px0.9986 mc172.21B d1+0.02 d7+0.34
-CBP~ +0.201
-OLD scan#980341 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE down down2/6 up1/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/down/down
-WHALES 资金榜第 63 名（BobbyBigSize）: BTC 空 1,290.6 入47,502 爆57,992 30x｜资金榜第 33 名: BTC 空 897.4 入56,360 爆93,442 40x｜资金榜第 21 名: BTC 多 769.3 入44,692 爆8,681 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆134,724 20x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆33,950 40x｜资金榜第 120 名: BTC 空 271.9 入45,630 爆114,965 39x｜资金榜第 117 名: BTC 空 250.0 入45,551 爆135,633 20x｜资金榜第 109 名: BTC 空 200.0 入50,743 爆183,317 40x｜资金榜第 146 名: BTC 空 138.0 入85,057 爆82,472 20x｜资金榜第 147 名: BTC 空 102.1 入47,387 爆168,019 30x｜资金榜第 106 名: BTC 空 95.5 入46,083 爆96,878 25x｜资金榜第 123 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 149 名: BTC 多 33.4 入45,750 爆0 2x｜资金榜第 91 名: 无 BTC 持仓｜资金榜第 23 名: BTC 空 21.5 入45,029 爆1,036,393 20x｜资金榜第 60 名: BTC 空 20.0 入78,955 爆1,548,812 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆116,828 20x｜资金榜第 133 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 70 名: BTC 空 14.3 入76,875 爆114,073 5x｜资金榜第 18 名: BTC 多 2.1 入44,134 爆0 3x
+CBP~ -0.134
+OLD scan#980342 24h n0 0.0BTC SAT30d n1 gaps2
+ENGINE down down1/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/down/down
+WHALES 资金榜第 63 名（BobbyBigSize）: BTC 空 1,290.6 入47,502 爆57,952 30x｜资金榜第 33 名: BTC 空 897.1 入56,360 爆93,361 40x｜资金榜第 21 名: BTC 多 772.0 入44,691 爆8,894 20x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆134,625 20x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆33,950 40x｜资金榜第 120 名: BTC 空 271.9 入45,630 爆115,259 39x｜资金榜第 117 名: BTC 空 250.0 入45,551 爆135,739 20x｜资金榜第 109 名: BTC 空 200.0 入50,743 爆182,874 40x｜资金榜第 146 名: BTC 空 138.0 入85,057 爆82,472 20x｜资金榜第 147 名: BTC 空 102.1 入47,387 爆167,980 30x｜资金榜第 106 名: BTC 空 95.5 入46,083 爆96,649 25x｜资金榜第 123 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 149 名: BTC 多 33.4 入45,750 爆0 2x｜资金榜第 91 名: 无 BTC 持仓｜资金榜第 23 名: BTC 空 21.5 入45,029 爆1,036,788 20x｜资金榜第 60 名: BTC 空 20.0 入78,955 爆1,547,121 20x｜资金榜第 34 名: BTC 空 18.5 入66,491 爆116,723 20x｜资金榜第 133 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 70 名: BTC 空 14.3 入76,875 爆114,073 5x｜资金榜第 18 名: BTC 多 2.1 入44,229 爆0 3x
 USG 174,514BTC in 5 addr
-VOICES 06:00 Michael Saylor: StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027｜05:21 Donald Trump: Senators press OCC over World Liberty Financial bank charter after WLFI token fall｜05:00 Michael Saylor: Lyn Alden on Bitcoin & AI Hacking’s Threat to Markets｜03:16 Michael Saylor: Saylor's Strategy Admits It Overissued STRC to Fuel Its Bitcoin Buying
-NEWS_USDT 05:44 Bank of England lays out final terms for sterling stablecoins｜03:19 US stablecoin rules could push Circle and SoFi toward Treasurys
+VOICES 06:00 Michael Saylor: StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027｜05:21 Donald Trump: Senators press OCC over World Liberty Financial bank charter after WLFI token fall｜05:00 Michael Saylor: Lyn Alden on Bitcoin & AI Hacking’s Threat to Markets
+NEWS_USDT 05:44 Bank of England lays out final terms for sterling stablecoins
 NEWS_CRYPTO 08:00 Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe｜07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy｜06:00 StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027｜05:46 Zcash Is Preparing to Go Quantum-Resistant: Here's How
 NEWS_OLD 07:02 Bitcoin dormant for 15 years moves at record pace: Galaxy
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 51h)｜01-08 22:30 NFP 美国 12 月非农 (in 565h)｜01-13 22:30 CPI 美国 12 月 CPI (in 685h)
