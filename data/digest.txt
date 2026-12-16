@@ -1,21 +1,21 @@
-#BTC v1 2026-12-16T23:05+09
-P 43824 h44058 l43645 1h-0.5 24h-3.9 7d-13.1
-P5m 43951,43888,43870,43836,43876,43817,43794,43764,43799,43742,43742,43824
-D 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c44238 1216:o44238h45192l43360c43755
+#BTC v1 2026-12-16T23:10+09
+P 43739 h43979 l43645 1h-0.5 24h-3.9 7d-13.3
+P5m 43888,43870,43836,43876,43817,43794,43764,43799,43742,43742,43733,43739
+D 1214:o47568h48002l45000c45703 1215:o45703h46130l43629c44238 1216:o44238h45192l43360c43695
 LOW30 40788@12-05
-ZONE - dA+9.6
-FR dr-0.0145 hl+0.0100 OIdr1h+0.1 OIdr24h-0.3 OIhl1h+0.1
-DVOL 74.2 24h+3.5
+ZONE - dA+9.3
+FR dr-0.0144 hl+0.0094 OIdr1h+0.1 OIdr24h-0.3 OIhl1h+0.5
+DVOL 74.3 24h+3.6
 FG 6 cmc4
-USDT px0.9988 mc172.24B d1+0.02 d7+0.05
-CBP~ +0.222
+USDT px0.9988 mc172.25B d1+0.02 d7+0.05
+CBP~ +0.063
 OLD scan#980417 24h n1 50.0BTC max50.0@2010 SAT30d n1 gaps2
 ENGINE down down2/6 up1/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/down/down
-WHALES 资金榜第 66 名（BobbyBigSize）: BTC 空 1,180.7 入47,436 爆56,773 30x｜资金榜第 34 名: BTC 空 924.4 入55,653 爆90,813 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆134,661 20x｜资金榜第 111 名: BTC 多 327.1 入46,537 爆33,950 40x｜资金榜第 125 名: BTC 空 271.9 入45,630 爆114,447 39x｜资金榜第 116 名: BTC 空 250.0 入45,551 爆141,049 20x｜资金榜第 21 名: BTC 多 230.4 入43,769 爆0 20x｜资金榜第 107 名: BTC 空 200.0 入50,743 爆182,332 40x｜资金榜第 148 名: BTC 空 138.0 入85,057 爆82,472 20x｜资金榜第 106 名: BTC 空 128.4 入45,618 爆83,857 25x｜资金榜第 146 名: BTC 空 102.1 入47,387 爆168,384 30x｜资金榜第 25 名: BTC 空 98.4 入44,115 爆258,584 20x｜资金榜第 126 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 150 名: BTC 多 35.7 入45,650 爆0 2x｜资金榜第 61 名: BTC 空 20.0 入78,955 爆1,547,825 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆112,111 20x｜资金榜第 134 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 71 名: BTC 空 14.3 入76,875 爆114,073 5x｜资金榜第 17 名: BTC 空 0.5 入43,773 爆907,192 3x｜资金榜第 131 名: BTC 多 1.0 入77,490 爆0 20x
+WHALES 资金榜第 66 名（BobbyBigSize）: BTC 空 1,179.2 入47,436 爆56,839 30x｜资金榜第 34 名: BTC 空 924.4 入55,652 爆90,948 40x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆135,185 20x｜资金榜第 111 名: BTC 多 327.1 入46,537 爆33,950 40x｜资金榜第 125 名: BTC 空 271.9 入45,630 爆113,920 39x｜资金榜第 116 名: BTC 空 250.0 入45,551 爆141,120 20x｜资金榜第 21 名: BTC 多 230.1 入43,769 爆0 20x｜资金榜第 107 名: BTC 空 200.0 入50,743 爆182,755 40x｜资金榜第 148 名: BTC 空 138.0 入85,057 爆82,472 20x｜资金榜第 106 名: BTC 空 128.4 入45,618 爆84,014 25x｜资金榜第 146 名: BTC 空 102.1 入47,387 爆167,697 30x｜资金榜第 25 名: BTC 空 98.9 入44,113 爆257,486 20x｜资金榜第 126 名: BTC 多 85.6 入46,856 爆0 6x｜资金榜第 150 名: BTC 多 35.7 入45,650 爆0 2x｜资金榜第 61 名: BTC 空 20.0 入78,955 爆1,550,685 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆112,136 20x｜资金榜第 134 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 71 名: BTC 空 14.3 入76,875 爆114,073 5x｜资金榜第 17 名: BTC 多 1.2 入43,703 爆0 3x｜资金榜第 131 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
 VOICES 23:00 Michael Saylor: Bitcoin's obituaries are back, and that's a good thing｜19:05 Michael Saylor: Strategy admits STRC overissuance, eyes cash for Bitcoin downturns
 NEWS_USDT 21:21 Ether's slump leaves Tether's USDT as crypto's second-largest token
-NEWS_CRYPTO 22:55 AI-generated research claims new theoretical advance in breaking cryptography used by Bitc｜22:05 AI paper claims cryptographic advance, poses no immediate Bitcoin threat｜17:07 Zcash updates Zebra, clears key hurdle for quantum-resistant payments
+NEWS_CRYPTO 22:55 AI-generated research claims new theoretical advance in breaking cryptography used by Bitc｜22:05 AI paper claims cryptographic advance, poses no immediate Bitcoin threat
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 37h)｜01-08 22:30 NFP 美国 12 月非农 (in 551h)｜01-13 22:30 CPI 美国 12 月 CPI (in 671h)
 EVT24h 11:30🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #83,582）于区块 #980,353｜14:30🟡 资金榜第 24 名 BTC 空单减仓 -25%（现 1.5 BTC 空单，入场 44,947，杠杆 20x，爆仓价 14,467,509）｜15:25🟡 资金榜第 26 名 BTC 多单加仓 +100%｜20:20🟡 资金榜第 26 名 BTC 多单加仓 +200%｜20:55🟡 资金榜第 26 名 BTC 多单减仓 -50%
 ERR none
