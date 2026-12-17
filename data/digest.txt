@@ -1,19 +1,19 @@
-#BTC v1 2026-12-18T04:50+09
-P 45913 h46232 l45835 1h-0.5 24h+5.0 7d-2.1
-P5m 46174,46152,46096,46168,46130,46130,46057,45884,45933,45897,45922,45913
-D 1215:o45703h46130l43629c44238 1216:o44238h45192l42450c43982 1217:o43982h46444l43811c45900
+#BTC v1 2026-12-18T04:55+09
+P 45830 h46232 l45828 1h-0.7 24h+4.8 7d-2.2
+P5m 46152,46096,46168,46130,46130,46057,45884,45933,45897,45922,45860,45830
+D 1215:o45703h46130l43629c44238 1216:o44238h45192l42450c43982 1217:o43982h46444l43811c45881
 LOW30 40788@12-05
-ZONE - dA+14.8
-FR dr+0.0000 hl-0.0038 OIdr1h-0.7 OIdr24h-8.1 OIhl1h+1.2
-DVOL 67.7 24h-7.3
+ZONE - dA+14.6
+FR dr+0.0000 hl-0.0045 OIdr1h-0.5 OIdr24h-8.0 OIhl1h+1.2
+DVOL 67.8 24h-7.3
 FG 8 cmc6
 USDT px0.9990 mc171.48B d1-0.46 d7-0.41
-CBP~ +0.103
+CBP~ -0.090
 OLD scan#980576 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down3/6 up1/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/up
-WHALES 资金榜第 150 名: BTC 多 1,479.6 入42,926 爆33,628 20x｜资金榜第 59 名（BobbyBigSize）: BTC 空 1,285.0 入46,805 爆58,876 30x｜资金榜第 147 名: BTC 空 1,004.5 入53,400 爆63,242 40x｜资金榜第 38 名: BTC 空 934.4 入55,242 爆84,892 40x｜资金榜第 109 名: BTC 空 677.3 入44,509 爆58,155 25x｜资金榜第 20 名: BTC 多 507.6 入46,024 爆0 20x｜资金榜第 40 名: BTC 空 400.0 入77,002 爆122,000 20x｜资金榜第 105 名: BTC 多 327.1 入46,537 爆33,965 40x｜资金榜第 103 名: BTC 空 272.1 入43,393 爆136,655 39x｜资金榜第 110 名: BTC 空 250.0 入45,551 爆149,611 20x｜资金榜第 65 名: BTC 空 222.5 入43,654 爆91,184 40x｜资金榜第 36 名: BTC 空 188.1 入44,493 爆107,681 20x｜资金榜第 140 名: BTC 空 102.1 入47,387 爆183,375 30x｜资金榜第 25 名: BTC 多 50.0 入45,102 爆0 15x｜资金榜第 144 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 149 名: BTC 空 23.6 入46,737 爆53,982 40x｜资金榜第 107 名: BTC 空 20.0 入78,955 爆1,225,881 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆84,021 20x｜资金榜第 99 名: BTC 多 9.4 入45,959 爆0 40x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x
+ENGINE range down2/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/up
+WHALES 资金榜第 150 名: BTC 多 1,479.6 入42,926 爆33,628 20x｜资金榜第 59 名（BobbyBigSize）: BTC 空 1,280.9 入46,805 爆58,949 30x｜资金榜第 147 名: BTC 空 1,004.5 入53,400 爆63,256 40x｜资金榜第 38 名: BTC 空 934.4 入55,242 爆84,944 40x｜资金榜第 109 名: BTC 空 677.3 入44,509 爆58,161 25x｜资金榜第 20 名: BTC 多 514.0 入46,022 爆0 20x｜资金榜第 40 名: BTC 空 400.0 入77,002 爆122,293 20x｜资金榜第 105 名: BTC 多 327.1 入46,537 爆33,965 40x｜资金榜第 103 名: BTC 空 272.1 入43,393 爆136,549 39x｜资金榜第 110 名: BTC 空 250.0 入45,551 爆149,861 20x｜资金榜第 65 名: BTC 空 222.5 入43,654 爆91,243 40x｜资金榜第 36 名: BTC 空 186.4 入44,493 爆108,317 20x｜资金榜第 140 名: BTC 空 102.1 入47,387 爆182,859 30x｜资金榜第 25 名: BTC 多 50.0 入45,102 爆0 15x｜资金榜第 144 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 149 名: BTC 空 23.6 入46,737 爆53,815 40x｜资金榜第 107 名: BTC 空 20.0 入78,955 爆1,226,983 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆84,055 20x｜资金榜第 99 名: BTC 多 8.4 入45,959 爆0 40x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x
 USG 174,514BTC in 5 addr
-VOICES 04:19 Michael Saylor: Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10%｜01:01 CleanSpark: CleanSpark sells 7,442 BTC and secures 585 MW in Texas from ERCOT｜22:53 CleanSpark: CleanSpark (CLSK) Sells 7,442 Bitcoin for $372 Million to Fund Texas Data Centers
+VOICES 04:19 Michael Saylor: Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10%｜01:01 CleanSpark: CleanSpark sells 7,442 BTC and secures 585 MW in Texas from ERCOT
 NEWS_USDT 03:45 Russia, Brazil move to close gaps in crypto regulation
 NEWS_CRYPTO 04:08 Binance lays out post-quantum plan with infrastructure upgrades, wallet migration and $10M｜03:00 Coinbase’s Base enlists Aave, Uniswap and 31 others to prepare for quantum threats｜01:26 Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography｜00:27 Morning Minute: AI Takes Aim at Bitcoin’s Cryptography
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 7h)｜01-08 22:30 NFP 美国 12 月非农 (in 522h)｜01-13 22:30 CPI 美国 12 月 CPI (in 642h)
