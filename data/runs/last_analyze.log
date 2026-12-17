@@ -1,8 +1,8 @@
-===== stderr_daily.txt =====
+===== stderr_hourly.txt =====
 
 ===== fresh_collect (last lines) =====
-NEWS_USDT 04:17 Cathie Wood Buys the Dip Again: ARK Adds $16M of Coinbase and Circle at One-Year Lows
-NEWS_CRYPTO 06:30 Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade｜05:36 Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?｜05:10 Matt Cole: Bitcoin’s Upgrade a “Buy The News” Event｜03:22 For the first time in three years, bitcoin is falling harder than other coins
-MACRO 12-18 12:00 BOJ 日银利率决议 (in 27h)｜01-08 22:30 NFP 美国 12 月非农 (in 542h)｜01-13 22:30 CPI 美国 12 月 CPI (in 662h)
-EVT24h 11:30🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #83,582）于区块 #980,353｜14:30🟡 资金榜第 24 名 BTC 空单减仓 -25%（现 1.5 BTC 空单，入场 44,947，杠杆 20x，爆仓价 14,467,509）｜15:25🟡 资金榜第 26 名 BTC 多单加仓 +100%｜20:20🟡 资金榜第 26 名 BTC 多单加仓 +200%｜20:55🟡 资金榜第 26 名 BTC 多单减仓 -50%｜23:30🟡 资金榜第 123 名 BTC 由空翻多｜00:30🟡 资金榜第 26 名 BTC 多单减仓 -29%｜01:30🟡 资金榜第 26 名 BTC 多单加仓 +40%｜01:55🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #96,514）于区块 #980,437｜02:05🟡 资金榜第 26 名 BTC 多单减仓 -35%｜03:00🟡 资金榜第 26 名 BTC 多单加仓 +39%｜03:45🟡 资金榜第 127 名 BTC 多单加仓 +52%｜03:45🟡 资金榜第 26 名 BTC 多单减仓 -28%｜03:55🟡 资金榜第 133 名 BTC 由多翻空（现 272.1 BTC 空单，入场 43,393，杠杆 39x，爆仓价 110,828）｜05:00🟡 资金榜第 25 名 平掉 BTC 多单 36.0 BTC
+USG 174,514BTC in 5 addr
+NEWS_CRYPTO 06:30 Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade｜05:36 Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?
+MACRO 12-18 12:00 BOJ 日银利率决议 (in 24h)｜01-08 22:30 NFP 美国 12 月非农 (in 539h)｜01-13 22:30 CPI 美国 12 月 CPI (in 659h)
+EVT24h 14:30🟡 资金榜第 24 名 BTC 空单减仓 -25%（现 1.5 BTC 空单，入场 44,947，杠杆 20x，爆仓价 14,467,509）｜15:25🟡 资金榜第 26 名 BTC 多单加仓 +100%｜20:20🟡 资金榜第 26 名 BTC 多单加仓 +200%｜20:55🟡 资金榜第 26 名 BTC 多单减仓 -50%｜23:30🟡 资金榜第 123 名 BTC 由空翻多｜00:30🟡 资金榜第 26 名 BTC 多单减仓 -29%｜01:30🟡 资金榜第 26 名 BTC 多单加仓 +40%｜01:55🟡 早期 P2PK（早期矿工挖矿奖励） 被花费：50.00 BTC（2010 年，来源区块 #96,514）于区块 #980,437｜02:05🟡 资金榜第 26 名 BTC 多单减仓 -35%｜03:00🟡 资金榜第 26 名 BTC 多单加仓 +39%｜03:45🟡 资金榜第 127 名 BTC 多单加仓 +52%｜03:45🟡 资金榜第 26 名 BTC 多单减仓 -28%｜03:55🟡 资金榜第 133 名 BTC 由多翻空（现 272.1 BTC 空单，入场 43,393，杠杆 39x，爆仓价 110,828）｜05:00🟡 资金榜第 25 名 平掉 BTC 多单 36.0 BTC｜11:05⚪ Deribit 资金费率翻正（+0.0000%）
 ERR pool
