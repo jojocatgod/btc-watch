@@ -1,20 +1,20 @@
-#BTC v1 2026-12-18T06:00+09
-P 46078 h46174 l45745 1h+0.5 24h+5.3 7d-1.7
-P5m 45813,45786,45843,45989,46137,46014,46066,46080,46082,46087,46044,46078
-D 1215:o45703h46130l43629c44238 1216:o44238h45192l42450c43982 1217:o43982h46444l43811c46059
+#BTC v1 2026-12-18T06:05+09
+P 46070 h46174 l45745 1h+0.6 24h+5.3 7d-1.7
+P5m 45786,45843,45989,46137,46014,46066,46080,46082,46087,46044,46062,46070
+D 1215:o45703h46130l43629c44238 1216:o44238h45192l42450c43982 1217:o43982h46444l43811c46091
 LOW30 40788@12-05
 ZONE - dA+15.2
-FR dr+0.0000 hl+0.0100 OIdr1h-0.1 OIdr24h-7.0 OIhl1h-4.9
-DVOL 67.4 24h-7.0
+FR dr+0.0000 hl+0.0100 OIdr1h-0.3 OIdr24h-7.2 OIhl1h-4.8
+DVOL 67.2 24h-7.1
 FG 8 cmc6
 USDT px0.9990 mc171.48B d1-0.46 d7-0.41
-CBP~ -0.009
+CBP~ -0.028
 OLD scan#980586 24h n0 0.0BTC SAT30d n1 gaps2
 ENGINE range down2/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/up
-WHALES 资金榜第 57 名（BobbyBigSize）: BTC 空 1,271.6 入46,805 爆59,057 30x｜资金榜第 144 名: BTC 空 1,004.8 入53,397 爆63,195 40x｜资金榜第 38 名: BTC 空 934.5 入55,240 爆84,796 40x｜资金榜第 110 名: BTC 空 707.5 入44,575 爆57,486 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆121,614 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆33,965 40x｜资金榜第 103 名: BTC 空 272.1 入43,393 爆136,682 39x｜资金榜第 109 名: BTC 空 250.0 入45,551 爆151,026 20x｜资金榜第 65 名: BTC 空 222.5 入43,654 爆91,164 40x｜资金榜第 36 名: BTC 空 185.8 入44,571 爆108,875 20x｜资金榜第 20 名: BTC 多 66.9 入46,008 爆0 20x｜资金榜第 140 名: BTC 空 102.1 入47,387 爆182,905 30x｜资金榜第 25 名: BTC 多 50.0 入45,102 爆0 15x｜资金榜第 145 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 149 名: BTC 空 23.6 入46,737 爆53,867 40x｜资金榜第 105 名: BTC 空 20.0 入78,955 爆1,222,494 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆83,745 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 99 名: BTC 空 14.3 入76,875 爆114,096 5x｜资金榜第 21 名: BTC 空 4.6 入46,076 爆135,229 3x
+WHALES 资金榜第 57 名（BobbyBigSize）: BTC 空 1,271.6 入46,805 爆59,005 30x｜资金榜第 144 名: BTC 空 1,004.8 入53,397 爆63,152 40x｜资金榜第 38 名: BTC 空 934.5 入55,240 爆84,781 40x｜资金榜第 110 名: BTC 空 707.5 入44,575 爆57,447 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆121,515 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆33,965 40x｜资金榜第 103 名: BTC 空 272.1 入43,393 爆136,950 39x｜资金榜第 109 名: BTC 空 250.0 入45,551 爆149,807 20x｜资金榜第 65 名: BTC 空 222.5 入43,654 爆91,153 40x｜资金榜第 36 名: BTC 空 186.3 入44,575 爆108,744 20x｜资金榜第 20 名: BTC 多 48.0 入46,008 爆0 20x｜资金榜第 140 名: BTC 空 102.1 入47,387 爆182,717 30x｜资金榜第 25 名: BTC 多 50.0 入45,102 爆0 15x｜资金榜第 145 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 149 名: BTC 空 23.6 入46,737 爆53,864 40x｜资金榜第 105 名: BTC 空 20.0 入78,955 爆1,220,821 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆83,763 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 99 名: BTC 空 14.3 入76,875 爆114,096 5x｜资金榜第 21 名: BTC 空 4.7 入46,126 爆132,766 3x
 USG 174,514BTC in 5 addr
 VOICES 04:19 Michael Saylor: Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10%｜01:01 CleanSpark: CleanSpark sells 7,442 BTC and secures 585 MW in Texas from ERCOT
-NEWS_USDT 05:44 UBS joins stablecoin reserve race with new fund, plans tokenized shares for 2027｜05:05 Brazil’s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack｜03:45 Russia, Brazil move to close gaps in crypto regulation
+NEWS_USDT 05:55 Japan’s megabanks near stablecoin trading approval: Report｜05:44 UBS joins stablecoin reserve race with new fund, plans tokenized shares for 2027｜05:05 Brazil’s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack｜03:45 Russia, Brazil move to close gaps in crypto regulation
 NEWS_CRYPTO 05:22 JPMorgan says bitcoin positioning turns ‘extremely bearish’ amid quantum fears｜04:08 Binance lays out post-quantum plan with infrastructure upgrades, wallet migration and $10M｜03:00 Coinbase’s Base enlists Aave, Uniswap and 31 others to prepare for quantum threats｜01:26 Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography
 MACRO 12-18 12:00 BOJ 日银利率决议 (in 6h)｜01-08 22:30 NFP 美国 12 月非农 (in 520h)｜01-13 22:30 CPI 美国 12 月 CPI (in 640h)
 EVT24h 11:05⚪ Deribit 资金费率翻正（+0.0000%）｜12:00🟡 关键节点：日银利率决议 约 24 小时内（12/18 12:00 JST）｜17:30🟡 资金榜第 25 名 BTC 多单加仓 +100%｜18:30🟡 资金榜第 113 名 平掉 BTC 空单 200.0 BTC｜23:30🟡 资金榜第 25 名 BTC 多单加仓 +25%｜03:15🟡 资金榜第 122 名 平掉 BTC 多单 130.6 BTC
