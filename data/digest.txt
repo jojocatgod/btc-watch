@@ -1,21 +1,21 @@
-#BTC v1 2026-12-18T20:30+09
-P 44447 h44654 l44202 1h+0.5 24h-2.7 7d-5.3
-P5m 44234,44309,44451,44609,44532,44567,44608,44593,44550,44607,44497,44447
-D 1216:o44238h45192l42450c43982 1217:o43982h46444l43811c44771 1218:o44771h45456l44142c44465
+#BTC v1 2026-12-18T20:35+09
+P 44463 h44654 l44216 1h+0.5 24h-2.6 7d-5.3
+P5m 44309,44451,44609,44532,44567,44608,44593,44550,44607,44497,44455,44463
+D 1216:o44238h45192l42450c43982 1217:o43982h46444l43811c44771 1218:o44771h45456l44142c44444
 LOW30 40788@12-05
-ZONE - dA+11.1
-FR dr-0.0000 hl+0.0074 OIdr1h+0.2 OIdr24h-7.0 OIhl1h+0.5
-DVOL 66.7 24h-0.3
+ZONE - dA+11.2
+FR dr-0.0000 hl+0.0059 OIdr1h-0.3 OIdr24h-7.0 OIhl1h+0.5
+DVOL 66.8 24h-0.2
 FG 10 cmc6
 USDT px0.9989 mc171.47B d1-0.02 d7-0.38
-CBP~ +0.015
-OLD scan#980664 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down4/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/down
-WHALES 资金榜第 55 名（BobbyBigSize）: BTC 空 1,260.4 入46,792 爆56,326 30x｜资金榜第 142 名: BTC 空 1,011.8 入53,317 爆60,851 40x｜资金榜第 34 名: BTC 空 934.6 入55,190 爆87,100 40x｜资金榜第 103 名: BTC 空 692.7 入44,592 爆58,771 25x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,283 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆33,972 40x｜资金榜第 110 名: BTC 空 272.1 入43,393 爆129,223 39x｜资金榜第 109 名: BTC 空 250.0 入45,551 爆146,675 20x｜资金榜第 36 名: BTC 空 236.1 入44,690 爆94,783 20x｜资金榜第 62 名: BTC 空 203.0 入43,677 爆96,752 40x｜资金榜第 138 名: BTC 空 102.1 入47,387 爆179,157 30x｜资金榜第 25 名: BTC 多 100.0 入44,713 爆0 15x｜资金榜第 147 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆52,805 40x｜资金榜第 102 名: BTC 空 20.0 入78,955 爆1,268,864 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆84,476 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 69 名: BTC 空 14.3 入76,875 爆114,101 5x｜资金榜第 20 名: BTC 空 32.5 入44,618 爆817,343 20x｜资金榜第 21 名: BTC 多 7.7 入44,488 爆0 3x
+CBP~ -0.000
+OLD scan#980665 24h n0 0.0BTC SAT30d n1 gaps2
+ENGINE range down3/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/down
+WHALES 资金榜第 55 名（BobbyBigSize）: BTC 空 1,260.4 入46,792 爆56,326 30x｜资金榜第 142 名: BTC 空 1,011.8 入53,317 爆60,847 40x｜资金榜第 34 名: BTC 空 934.6 入55,190 爆87,089 40x｜资金榜第 103 名: BTC 空 692.7 入44,592 爆58,780 25x｜资金榜第 37 名: BTC 空 400.0 入77,002 爆127,479 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆33,972 40x｜资金榜第 110 名: BTC 空 272.1 入43,393 爆128,960 39x｜资金榜第 109 名: BTC 空 250.0 入45,551 爆146,633 20x｜资金榜第 36 名: BTC 空 236.1 入44,690 爆94,772 20x｜资金榜第 62 名: BTC 空 203.0 入43,677 爆96,821 40x｜资金榜第 138 名: BTC 空 102.1 入47,387 爆178,874 30x｜资金榜第 25 名: BTC 多 100.0 入44,713 爆0 15x｜资金榜第 147 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆52,710 40x｜资金榜第 102 名: BTC 空 20.0 入78,955 爆1,269,523 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆84,488 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 69 名: BTC 空 14.3 入76,875 爆114,100 5x｜资金榜第 20 名: BTC 空 29.8 入44,605 爆887,285 20x｜资金榜第 21 名: BTC 多 8.2 入44,484 爆0 3x
 USG 174,514BTC in 5 addr
 VOICES 15:12 Jack Dorsey: Jack Dorsey’s Block to pay $964 million to settle DOJ anti-money laundering charges
 NEWS_USDT 20:17 Japan’s ruling parties propose easing tax reporting for trust-type stablecoins, paving the｜16:24 Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K
-NEWS_CRYPTO 18:54 Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft｜14:40 JPMorgan says quantum fears turn bitcoin traders ‘extremely bearish’, Justin Drake warns o｜14:30 Bitcoin developers pitch 'Waystone' to guard against quantum computers
+NEWS_CRYPTO 18:54 Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft｜14:40 JPMorgan says quantum fears turn bitcoin traders ‘extremely bearish’, Justin Drake warns o
 NEWS_OLD 19:42 Four dormant Bitcoin addresses move nearly $92 million in BTC for the first time in over a
 MACRO 01-08 22:30 NFP 美国 12 月非农 (in 506h)｜01-13 22:30 CPI 美国 12 月 CPI (in 626h)｜01-22 12:00 BOJ 日银利率决议 (in 831h)
 EVT24h 23:30🟡 资金榜第 25 名 BTC 多单加仓 +25%｜03:15🟡 资金榜第 122 名 平掉 BTC 多单 130.6 BTC｜08:40🟡 资金榜第 25 名 BTC 多单加仓 +90%｜11:00🟡 关键节点：日银利率决议 约 1 小时后（12/18 12:00 JST）｜11:45🟡 资金榜第 25 名 BTC 多单加仓 +49%｜12:50🟡 资金榜第 25 名 BTC 多单减仓 -26%｜19:00⚪ Deribit 资金费率翻负（-0.0000%）
