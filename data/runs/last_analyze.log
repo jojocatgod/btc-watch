@@ -1,8 +1,8 @@
-===== stderr_daily.txt =====
+===== stderr_hourly.txt =====
 
 ===== fresh_collect (last lines) =====
-NEWS_USDT 05:55 Japan’s megabanks near stablecoin trading approval: Report｜05:44 UBS joins stablecoin reserve race with new fund, plans tokenized shares for 2027｜05:05 Brazil’s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack｜03:45 Russia, Brazil move to close gaps in crypto regulation
-NEWS_CRYPTO 06:44 Base forms quantum security group with Coinbase, Ledger and Uniswap｜05:22 JPMorgan says bitcoin positioning turns ‘extremely bearish’ amid quantum fears｜04:08 Binance lays out post-quantum plan with infrastructure upgrades, wallet migration and $10M｜03:00 Coinbase’s Base enlists Aave, Uniswap and 31 others to prepare for quantum threats
-MACRO 12-18 12:00 BOJ 日银利率决议 (in 3h)｜01-08 22:30 NFP 美国 12 月非农 (in 518h)｜01-13 22:30 CPI 美国 12 月 CPI (in 638h)
-EVT24h 11:05⚪ Deribit 资金费率翻正（+0.0000%）｜12:00🟡 关键节点：日银利率决议 约 24 小时内（12/18 12:00 JST）｜17:30🟡 资金榜第 25 名 BTC 多单加仓 +100%｜18:30🟡 资金榜第 113 名 平掉 BTC 空单 200.0 BTC｜23:30🟡 资金榜第 25 名 BTC 多单加仓 +25%｜03:15🟡 资金榜第 122 名 平掉 BTC 多单 130.6 BTC
+NEWS_USDT 05:55 Japan’s megabanks near stablecoin trading approval: Report｜05:44 UBS joins stablecoin reserve race with new fund, plans tokenized shares for 2027
+NEWS_CRYPTO 06:44 Base forms quantum security group with Coinbase, Ledger and Uniswap
+MACRO 12-18 12:00 BOJ 日银利率决议 (in 0h)｜01-08 22:30 NFP 美国 12 月非农 (in 515h)｜01-13 22:30 CPI 美国 12 月 CPI (in 635h)
+EVT24h 12:00🟡 关键节点：日银利率决议 约 24 小时内（12/18 12:00 JST）｜17:30🟡 资金榜第 25 名 BTC 多单加仓 +100%｜18:30🟡 资金榜第 113 名 平掉 BTC 空单 200.0 BTC｜23:30🟡 资金榜第 25 名 BTC 多单加仓 +25%｜03:15🟡 资金榜第 122 名 平掉 BTC 多单 130.6 BTC｜08:40🟡 资金榜第 25 名 BTC 多单加仓 +90%｜11:00🟡 关键节点：日银利率决议 约 1 小时后（12/18 12:00 JST）
 ERR pool

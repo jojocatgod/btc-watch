@@ -1,23 +1,23 @@
 {
- "time": "2026-12-18T08:35:21.387495+09:00",
+ "time": "2026-12-18T11:33:53.364097+09:00",
  "ok": true,
- "kind": "daily",
+ "kind": "quiet",
  "runs": [
   {
-   "model": "claude-opus-5-5",
-   "mode": "daily",
+   "model": "claude-sonnet-5-5",
+   "mode": "hourly",
    "rc": 0,
-   "seconds": 110,
-   "turns": 20,
-   "in": 20,
-   "cache_w": 50348,
-   "cache_r": 404652,
-   "out": 10465,
-   "usd_equiv": 0.800536
+   "seconds": 22,
+   "turns": 7,
+   "in": 10,
+   "cache_w": 27773,
+   "cache_r": 154746,
+   "out": 3286,
+   "usd_equiv": 0.15944660000000002
   }
  ],
- "report_chars": 1273,
- "context": "updated",
+ "report_chars": 325,
+ "context": "n/a",
  "reverify": [],
  "card": "ok"
 }
