@@ -1,17 +1,17 @@
-#BTC v1 2026-12-19T07:00+09
-P 46071 h46178 l45475 1h+0.9 24h+0.3 7d-1.8
-P5m 45535,45475,45510,45512,45518,45512,45592,45551,45752,45614,46071,46071
-D 1216:o44238h45192l42450c43982 1217:o43982h46444l43811c44771 1218:o44771h46178l43774c45979
+#BTC v1 2026-12-19T07:05+09
+P 46017 h46178 l45475 1h+1.1 24h+0.4 7d-2.0
+P5m 45475,45510,45512,45518,45512,45592,45551,45752,45614,46071,45983,46017
+D 1216:o44238h45192l42450c43982 1217:o43982h46444l43811c44771 1218:o44771h46178l43774c45982
 LOW30 40788@12-05
-ZONE - dA+15.2
-FR dr+0.0003 hl+0.0100 OIdr1h+0.2 OIdr24h-1.7 OIhl1h+0.8
-DVOL 65.2 24h-1.9
+ZONE - dA+15.0
+FR dr+0.0004 hl+0.0100 OIdr1h+0.3 OIdr24h-1.5 OIhl1h+0.9
+DVOL 65.2 24h-1.8
 FG 10 cmc6
-USDT px0.9990 mc171.04B d1-0.28 d7-0.64
-CBP~ +0.103
+USDT px0.9991 mc171.05B d1-0.28 d7-0.64
+CBP~ -0.041
 OLD scan#980715 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down3/6 up1/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/range
-WHALES 资金榜第 54 名（BobbyBigSize）: BTC 空 1,291.6 入46,631 爆57,810 30x｜资金榜第 145 名: BTC 空 1,012.3 入53,290 爆62,593 40x｜资金榜第 38 名: BTC 空 934.7 入55,180 爆83,024 40x｜资金榜第 67 名: BTC 空 689.5 入44,637 爆62,581 25x｜资金榜第 40 名: BTC 空 400.0 入77,002 爆119,263 20x｜资金榜第 109 名: BTC 多 327.1 入46,537 爆33,978 40x｜资金榜第 103 名: BTC 空 272.1 入43,393 爆140,134 39x｜资金榜第 33 名: BTC 空 278.4 入44,788 爆88,092 20x｜资金榜第 112 名: BTC 空 250.0 入45,551 爆149,192 20x｜资金榜第 60 名: BTC 空 193.5 入43,684 爆97,741 40x｜资金榜第 136 名: BTC 空 152.1 入46,704 爆139,293 30x｜资金榜第 25 名: BTC 多 75.0 入44,850 爆0 15x｜资金榜第 20 名: BTC 空 335.1 入45,939 爆129,850 20x｜资金榜第 146 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆54,689 40x｜资金榜第 107 名: BTC 空 20.0 入78,955 爆1,200,123 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆83,365 20x｜资金榜第 124 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 102 名: BTC 空 14.3 入76,875 爆114,105 5x｜资金榜第 21 名: BTC 空 4.2 入46,000 爆142,079 3x
+ENGINE range down2/6 up0/6 top=cb:4H|fut-short|death|vnode|ema12|st|r15|adx20 mtf=down/range/range
+WHALES 资金榜第 54 名（BobbyBigSize）: BTC 空 1,291.6 入46,631 爆57,804 30x｜资金榜第 145 名: BTC 空 1,012.3 入53,290 爆62,597 40x｜资金榜第 38 名: BTC 空 934.7 入55,180 爆83,138 40x｜资金榜第 67 名: BTC 空 689.5 入44,637 爆62,551 25x｜资金榜第 40 名: BTC 空 400.0 入77,002 爆119,348 20x｜资金榜第 109 名: BTC 多 327.1 入46,537 爆33,978 40x｜资金榜第 103 名: BTC 空 272.1 入43,393 爆139,768 39x｜资金榜第 33 名: BTC 空 278.9 入44,791 爆88,040 20x｜资金榜第 112 名: BTC 空 250.0 入45,551 爆149,089 20x｜资金榜第 60 名: BTC 空 193.5 入43,684 爆97,740 40x｜资金榜第 136 名: BTC 空 152.1 入46,704 爆139,462 30x｜资金榜第 25 名: BTC 多 75.0 入44,850 爆0 15x｜资金榜第 20 名: BTC 空 347.1 入45,944 爆126,959 20x｜资金榜第 146 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆54,716 40x｜资金榜第 107 名: BTC 空 20.0 入78,955 爆1,198,093 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆83,522 20x｜资金榜第 124 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 102 名: BTC 空 14.3 入76,875 爆114,105 5x｜资金榜第 21 名: BTC 空 6.9 入46,033 爆105,090 3x
 USG 174,514BTC in 5 addr
 VOICES 06:09 Donald Trump: Texas adopts new power grid fees for Bitcoin miners, AI data centers｜04:02 Brian Armstrong: Coinbase taps former Deribit CEO Luuk Strijers to lead exchange business in reorganization
 NEWS_USDT 06:16 Binance adds USDC-settled perpetuals for chip stocks, gold and silver｜05:49 French Parliament passes 2027 budget without stablecoin swap tax｜03:06 ‘Serial liar’: Witkoff and Justin Sun continue to clash over World Liberty’s USD1 stableco
