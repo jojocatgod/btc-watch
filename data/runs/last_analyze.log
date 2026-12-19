@@ -1,8 +1,8 @@
 ===== stderr_hourly.txt =====
 
 ===== fresh_collect (last lines) =====
-USG 174,514BTC in 5 addr
 NEWS_USDT 22:00 Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scruti
-MACRO 01-08 22:30 NFP 美国 12 月非农 (in 480h)｜01-13 22:30 CPI 美国 12 月 CPI (in 600h)｜01-22 12:00 BOJ 日银利率决议 (in 805h)
-EVT24h 22:50🟡 资金榜第 25 名 BTC 多单加仓 +33%｜23:45🟡 资金榜第 25 名 BTC 多单减仓 -33%｜00:20⚪ Deribit 资金费率翻正（+0.0000%）｜09:25🟡 资金榜第 24 名 BTC 多单加仓 +27%
-ERR pool
+NEWS_CRYPTO 00:01 Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027
+MACRO 01-08 22:30 NFP 美国 12 月非农 (in 477h)｜01-13 22:30 CPI 美国 12 月 CPI (in 597h)｜01-22 12:00 BOJ 日银利率决议 (in 802h)
+EVT24h 09:25🟡 资金榜第 24 名 BTC 多单加仓 +27%
+ERR coinbase5m,coinbase1d,coinbase1h,pool
