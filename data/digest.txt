@@ -1,22 +1,22 @@
-#BTC v1 2026-12-22T01:25+09
-P 45141 h45209 l44895 1h+0.0 24h-2.8 7d-1.2
-P5m 44987,44950,45039,45059,45190,45138,45133,45129,45167,45155,45128,45141
-D 1219:o45697h47438l45667c47045 1220:o47045h47383l45672c46403 1221:o46403h46436l44605c45093
+#BTC v1 2026-12-22T01:30+09
+P 45033 h45209 l44895 1h+0.1 24h-3.1 7d-1.5
+P5m 44950,45039,45059,45190,45138,45133,45129,45167,45155,45128,45068,45033
+D 1219:o45697h47438l45667c47045 1220:o47045h47383l45672c46403 1221:o46403h46436l44605c45108
 LOW30 40788@12-05
-ZONE - dA+12.9
-FR dr+0.0004 hl+0.0100 OIdr1h-1.2 OIdr24h-0.7 OIhl1h-0.3
-DVOL 66.0 24h-3.9
+ZONE - dA+12.6
+FR dr+0.0005 hl+0.0100 OIdr1h-1.4 OIdr24h-0.8 OIhl1h-0.0
+DVOL 65.9 24h-3.9
 FG 14 cmc7
 USDT px0.9989 mc169.95B d1-0.01 d7-1.33
-CBP~ +0.185
+CBP~ -0.216
 OLD scan#981087 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down3/6 up1/6 top=macd_div mtf=down/range/down
-WHALES 资金榜第 102 名（BobbyBigSize）: BTC 空 1,228.8 入46,459 爆55,153 30x｜资金榜第 36 名: BTC 空 943.0 入55,057 爆86,515 40x｜资金榜第 70 名: BTC 空 728.3 入44,819 爆59,423 25x｜资金榜第 20 名: BTC 空 445.4 入45,041 爆106,516 20x｜资金榜第 40 名: BTC 空 400.0 入77,002 爆123,125 20x｜资金榜第 112 名: BTC 多 327.1 入46,537 爆34,006 40x｜资金榜第 114 名: BTC 空 250.0 入45,551 爆147,573 20x｜资金榜第 33 名: BTC 空 245.2 入45,215 爆92,654 20x｜资金榜第 66 名: BTC 空 191.5 入43,942 爆99,536 40x｜资金榜第 24 名: BTC 多 100.0 入45,154 爆0 15x｜资金榜第 142 名: BTC 空 47.9 入46,620 爆331,821 30x｜资金榜第 148 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆54,537 40x｜资金榜第 110 名: BTC 空 20.0 入78,955 爆1,223,721 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆71,222 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 103 名: BTC 空 14.3 入76,875 爆114,471 5x｜资金榜第 21 名: BTC 空 1.3 入45,162 爆383,251 3x｜资金榜第 115 名: BTC 空 4.9 入43,393 爆4,777,932 39x｜资金榜第 137 名: BTC 多 1.0 入77,490 爆0 20x
+ENGINE range down2/6 up0/6 top=macd_div mtf=down/range/down
+WHALES 资金榜第 102 名（BobbyBigSize）: BTC 空 1,244.1 入46,443 爆55,014 30x｜资金榜第 36 名: BTC 空 943.0 入55,057 爆86,471 40x｜资金榜第 70 名: BTC 空 732.6 入44,821 爆59,342 25x｜资金榜第 20 名: BTC 空 450.7 入45,043 爆106,023 20x｜资金榜第 40 名: BTC 空 400.0 入77,002 爆123,209 20x｜资金榜第 112 名: BTC 多 327.1 入46,537 爆34,006 40x｜资金榜第 114 名: BTC 空 250.0 入45,551 爆147,785 20x｜资金榜第 33 名: BTC 空 246.2 入45,215 爆92,460 20x｜资金榜第 66 名: BTC 空 191.5 入43,942 爆99,530 40x｜资金榜第 24 名: BTC 多 100.0 入45,154 爆0 15x｜资金榜第 142 名: BTC 空 47.9 入46,620 爆331,972 30x｜资金榜第 148 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆54,546 40x｜资金榜第 110 名: BTC 空 20.0 入78,955 爆1,223,805 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆71,198 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 103 名: BTC 空 14.3 入76,875 爆114,471 5x｜资金榜第 21 名: BTC 空 2.7 入45,161 爆205,655 3x｜资金榜第 115 名: BTC 空 4.9 入43,393 爆4,780,271 39x｜资金榜第 137 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
 VOICES 00:57 Michael Saylor: Strategy buys 1,500 BTC, lifting bitcoin treasury holdings to 855,000 as Strive adds 40 mo｜23:29 Michael Saylor: Strategy (MSTR) Buys 1,500 Bitcoin at $45,551, Tripling Last Week’s Purchase｜22:35 Adam Back/Satoshi: Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?｜22:28 Michael Saylor: Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M｜22:27 Michael Saylor: 'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase｜22:01 Michael Saylor: Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantu
 NEWS_USDT 23:00 MoonPay to roll out stablecoin-linked Visa debit cards in January, hires former Kulipa exe｜21:14 Coinbase, Kakao Pay partner on Korean won stablecoin business｜19:37 Coinbase CEO Brian Armstrong Says Most Crypto Tokens Were 'Noise and Speculation'
 NEWS_CRYPTO 00:45 Bitwise Says Quantum Progress Lifts Odds of Bitcoin Upgrade in 2027 to Record 60%｜22:59 Bitcoin developers propose new ways to protect BTC without retiring existing security｜22:51 Aptos community approves post-quantum signatures with 100% support｜22:01 Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantu
 NEWS_OLD 22:35 Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?
-MACRO 01-08 22:30 NFP 美国 12 月非农 (in 429h)｜01-13 22:30 CPI 美国 12 月 CPI (in 549h)｜01-22 12:00 BOJ 日银利率决议 (in 755h)
+MACRO 01-08 22:30 NFP 美国 12 月非农 (in 429h)｜01-13 22:30 CPI 美国 12 月 CPI (in 549h)｜01-22 12:00 BOJ 日银利率决议 (in 754h)
 EVT24h 07:35🟡 资金榜第 143 名 BTC 空单减仓 -52%（现 47.9 BTC 空单，入场 46,620，杠杆 30x，爆仓价 326,413）｜13:15🟡 资金榜第 24 名 BTC 多单减仓 -26%｜13:30🟡 资金榜第 122 名（Penision Fund） 平掉 BTC 空单 443.3 BTC｜23:45🟡 资金榜第 24 名 BTC 多单加仓 +33%｜00:00🟡 资金榜第 116 名 BTC 空单减仓 -96%（现 4.9 BTC 空单，入场 43,393，杠杆 39x，爆仓价 4,818,298）
 ERR none
