@@ -1,17 +1,17 @@
-#BTC v1 2026-12-22T03:40+09
-P 44789 h45048 l44703 1h-0.5 24h-4.2 7d-2.0
-P5m 44942,44925,44882,44814,44798,44834,44782,44752,44832,44752,44797,44789
-D 1219:o45697h47438l45667c47045 1220:o47045h47383l45672c46403 1221:o46403h46436l44605c44764
+#BTC v1 2026-12-22T03:45+09
+P 44749 h44983 l44702 1h-0.4 24h-4.2 7d-2.1
+P5m 44925,44882,44814,44798,44834,44782,44752,44832,44752,44797,44743,44749
+D 1219:o45697h47438l45667c47045 1220:o47045h47383l45672c46403 1221:o46403h46436l44605c44777
 LOW30 40788@12-05
-ZONE - dA+12.0
-FR dr+0.0010 hl+0.0100 OIdr1h+0.2 OIdr24h-0.2 OIhl1h-2.1
-DVOL 66.5 24h-5.3
+ZONE - dA+11.9
+FR dr+0.0010 hl+0.0100 OIdr1h+0.2 OIdr24h-0.2 OIhl1h-2.2
+DVOL 66.5 24h-5.2
 FG 14 cmc7
 USDT px0.9990 mc169.97B d1-0.01 d7-1.32
-CBP~ +0.133
+CBP~ -0.106
 OLD scan#981097 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down4/6 up1/6 top=macd_div mtf=down/range/down
-WHALES 资金榜第 70 名（BobbyBigSize）: BTC 空 1,493.3 入46,229 爆53,301 30x｜资金榜第 36 名: BTC 空 951.9 入54,961 爆86,189 40x｜资金榜第 67 名: BTC 空 793.7 入44,850 爆58,274 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆124,887 20x｜资金榜第 20 名: BTC 空 321.4 入45,102 爆132,190 20x｜资金榜第 111 名: BTC 多 327.1 入46,537 爆34,007 40x｜资金榜第 33 名: BTC 空 299.3 入45,221 爆83,878 20x｜资金榜第 116 名: BTC 空 250.0 入45,551 爆147,828 20x｜资金榜第 66 名: BTC 空 191.5 入43,942 爆74,111 40x｜资金榜第 24 名: BTC 多 100.0 入45,154 爆0 15x｜资金榜第 142 名: BTC 空 47.9 入46,620 爆326,006 30x｜资金榜第 149 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆53,835 40x｜资金榜第 108 名: BTC 空 20.0 入78,955 爆1,232,740 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆71,120 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 98 名: BTC 空 14.3 入76,875 爆114,473 5x｜资金榜第 104 名: 无 BTC 持仓｜资金榜第 114 名: BTC 空 4.9 入43,393 爆4,771,956 39x｜资金榜第 21 名: BTC 空 1.6 入44,827 爆308,567 3x
+ENGINE range down3/6 up0/6 top=macd_div mtf=down/range/down
+WHALES 资金榜第 70 名（BobbyBigSize）: BTC 空 1,496.9 入46,226 爆53,271 30x｜资金榜第 36 名: BTC 空 951.9 入54,961 爆86,148 40x｜资金榜第 67 名: BTC 空 793.7 入44,850 爆58,264 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆124,814 20x｜资金榜第 20 名: BTC 空 321.4 入45,101 爆132,071 20x｜资金榜第 111 名: BTC 多 327.1 入46,537 爆34,007 40x｜资金榜第 33 名: BTC 空 299.3 入45,221 爆83,882 20x｜资金榜第 116 名: BTC 空 250.0 入45,551 爆148,032 20x｜资金榜第 66 名: BTC 空 191.5 入43,942 爆74,110 40x｜资金榜第 24 名: BTC 多 100.0 入45,154 爆0 15x｜资金榜第 142 名: BTC 空 47.9 入46,620 爆325,931 30x｜资金榜第 149 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆53,828 40x｜资金榜第 108 名: BTC 空 20.0 入78,955 爆1,232,137 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆71,127 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 98 名: BTC 空 14.3 入76,875 爆114,473 5x｜资金榜第 104 名: 无 BTC 持仓｜资金榜第 114 名: BTC 空 4.9 入43,393 爆4,775,450 39x｜资金榜第 21 名: BTC 多 2.1 入44,795 爆0 3x
 USG 174,514BTC in 5 addr
 VOICES 00:57 Michael Saylor: Strategy buys 1,500 BTC, lifting bitcoin treasury holdings to 855,000 as Strive adds 40 mo｜23:29 Michael Saylor: Strategy (MSTR) Buys 1,500 Bitcoin at $45,551, Tripling Last Week’s Purchase｜22:35 Adam Back/Satoshi: Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?｜22:28 Michael Saylor: Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M｜22:27 Michael Saylor: 'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase｜22:01 Michael Saylor: Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantu
 NEWS_USDT 23:00 MoonPay to roll out stablecoin-linked Visa debit cards in January, hires former Kulipa exe
