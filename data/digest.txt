@@ -1,17 +1,17 @@
-#BTC v1 2026-12-23T00:15+09
-P 45439 h45528 l45201 1h+0.2 24h+0.6 7d+2.7
-P5m 45322,45287,45222,45399,45334,45324,45371,45308,45438,45388,45461,45439
-D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h45866l44587c45484
+#BTC v1 2026-12-23T00:20+09
+P 45484 h45528 l45201 1h+0.4 24h+0.8 7d+2.8
+P5m 45287,45222,45399,45334,45324,45371,45308,45438,45388,45461,45436,45484
+D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h45866l44587c45402
 LOW30 40788@12-05
-ZONE - dA+13.6
+ZONE - dA+13.7
 FR dr+0.0015 hl+0.0100 OIdr1h-0.3 OIdr24h-1.3 OIhl1h+0.6
 DVOL 65.2 24h-1.0
 FG 12 cmc7
 USDT px0.9990 mc169.98B d1+0.00 d7-1.32
-CBP~ -0.087
+CBP~ +0.530
 OLD scan#981185 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down2/6 up0/6 top=macd_div mtf=down/range/range
-WHALES 资金榜第 77 名（BobbyBigSize）: BTC 空 1,599.5 入46,075 爆52,709 30x｜资金榜第 36 名: BTC 空 969.1 入54,787 爆86,025 40x｜资金榜第 145 名: BTC 空 966.5 入53,098 爆63,129 40x｜资金榜第 66 名: BTC 空 792.8 入44,852 爆58,415 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆125,930 20x｜资金榜第 33 名: BTC 空 326.9 入45,295 爆80,712 20x｜资金榜第 110 名: BTC 多 327.1 入46,537 爆34,015 40x｜资金榜第 120 名: BTC 空 250.0 入45,551 爆143,400 20x｜资金榜第 69 名: BTC 空 190.8 入43,942 爆74,216 40x｜资金榜第 20 名: BTC 多 130.0 入45,207 爆0 20x｜资金榜第 25 名: BTC 多 50.0 入45,112 爆0 15x｜资金榜第 144 名: BTC 空 47.9 入46,620 爆323,706 30x｜资金榜第 146 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 149 名: BTC 空 23.6 入46,737 爆54,147 40x｜资金榜第 107 名: BTC 空 20.0 入78,955 爆1,231,185 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆68,376 20x｜资金榜第 129 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 71 名: BTC 空 14.3 入76,875 爆114,481 5x｜资金榜第 116 名: BTC 空 4.9 入43,393 爆4,699,914 39x｜资金榜第 21 名: BTC 空 2.8 入45,525 爆186,484 3x
+ENGINE range down3/6 up1/6 top=macd_div mtf=down/range/range
+WHALES 资金榜第 77 名（BobbyBigSize）: BTC 空 1,600.0 入46,074 爆52,742 30x｜资金榜第 36 名: BTC 空 969.1 入54,787 爆86,314 40x｜资金榜第 145 名: BTC 空 967.0 入53,094 爆63,239 40x｜资金榜第 66 名: BTC 空 792.8 入44,852 爆58,513 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆126,840 20x｜资金榜第 33 名: BTC 空 322.9 入45,295 爆81,128 20x｜资金榜第 110 名: BTC 多 327.1 入46,537 爆34,015 40x｜资金榜第 120 名: BTC 空 250.0 入45,551 爆143,880 20x｜资金榜第 69 名: BTC 空 190.8 入43,942 爆74,392 40x｜资金榜第 20 名: BTC 多 135.7 入45,222 爆0 20x｜资金榜第 25 名: BTC 多 50.0 入45,112 爆0 15x｜资金榜第 144 名: BTC 空 47.9 入46,620 爆321,995 30x｜资金榜第 146 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 149 名: BTC 空 23.6 入46,737 爆53,901 40x｜资金榜第 107 名: BTC 空 20.0 入78,955 爆1,238,888 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆68,428 20x｜资金榜第 129 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 71 名: BTC 空 14.3 入76,875 爆114,481 5x｜资金榜第 116 名: BTC 空 4.9 入43,393 爆4,651,727 39x｜资金榜第 21 名: BTC 空 6.7 入45,355 爆104,773 3x
 USG 174,514BTC in 5 addr
 NEWS_USDT 00:07 Circle backs Variational with $300 million as Omni moves to Arc｜23:04 USDC issuer Circle commits $300M to Arc derivatives deal with Variational｜21:23 VanEck targets fintechs, stablecoin firms with new tokenized money market fund｜18:32 Binance responds to Coinbase's Armstrong: What looked like noise was actually progress in 
 NEWS_CRYPTO 22:32 Stacks moves up post-quantum upgrade target to Q1 2027｜22:00 Bitcoin’s quantum dilemma could split the network in two, Shaulov says｜21:01 Banks vs crypto: Who is more resilient to AI and quantum threats?
