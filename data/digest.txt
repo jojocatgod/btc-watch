@@ -1,18 +1,18 @@
-#BTC v1 2026-12-23T05:40+09
-P 46291 h46598 l45234 1h+2.2 24h+3.9 7d+4.6
-P5m 45257,45277,45456,45388,45388,45454,45391,45445,45502,46538,46348,46291
-D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h46598l44587c46415
+#BTC v1 2026-12-23T05:45+09
+P 46702 h46841 l45244 1h+3.2 24h+4.8 7d+5.6
+P5m 45277,45456,45388,45388,45454,45391,45445,45502,46538,46348,46436,46702
+D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h46598l44587c46410
 LOW30 40788@12-05
-ZONE - dA+15.7
-FR dr+0.0029 hl+0.0100 OIdr1h+2.1 OIdr24h+0.6 OIhl1h-4.4
-DVOL 63.7 24h-3.0
+ZONE - dA+16.8
+FR dr+0.0033 hl+0.0100 OIdr1h+2.3 OIdr24h+0.7 OIhl1h-3.5
+DVOL 63.6 24h-3.1
 FG 12 cmc7
 USDT px0.9989 mc169.86B d1-0.06 d7-1.37
-CBP~ -0.346
+CBP~ +0.086
 OLD scan#981223 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range squeeze down2/6 up0/6 top=macd_div mtf=down/range/range
+ENGINE range squeeze down3/6 up1/6 top=macd_div mtf=down/range/range
 EVT1h 05:30🟡 5 分钟 +2.1%（45502→46459）｜05:30🟡 资金榜第 25 名 平掉 BTC 多单 50.0 BTC
-WHALES 资金榜第 63 名（BobbyBigSize）: BTC 空 1,565.8 入46,068 爆55,953 30x｜资金榜第 144 名: BTC 空 985.7 入52,933 爆62,406 40x｜资金榜第 36 名: BTC 空 969.0 入54,784 爆84,151 40x｜资金榜第 68 名: BTC 空 775.3 入44,852 爆57,967 25x｜资金榜第 38 名: BTC 空 400.0 入77,002 爆119,520 20x｜资金榜第 110 名: BTC 多 327.1 入46,537 爆34,016 40x｜资金榜第 32 名: BTC 空 250.2 入45,329 爆99,307 20x｜资金榜第 118 名: BTC 空 250.0 入45,551 爆144,272 20x｜资金榜第 21 名: BTC 空 53.7 入46,444 爆541,021 20x｜资金榜第 75 名: BTC 空 187.7 入43,942 爆73,509 40x｜资金榜第 115 名: BTC 多 117.3 入45,020 爆0 39x｜资金榜第 25 名: 无 BTC 持仓｜资金榜第 145 名: BTC 空 47.9 入46,620 爆329,212 30x｜资金榜第 146 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆55,362 40x｜资金榜第 107 名: BTC 空 20.0 入78,955 爆1,196,336 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆68,276 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 70 名: BTC 空 14.3 入76,875 爆114,483 5x｜资金榜第 20 名: BTC 空 4.0 入46,460 爆141,265 3x
+WHALES 资金榜第 63 名（BobbyBigSize）: BTC 空 1,565.8 入46,068 爆55,859 30x｜资金榜第 144 名: BTC 空 985.7 入52,933 爆63,461 40x｜资金榜第 36 名: BTC 空 969.0 入54,784 爆83,672 40x｜资金榜第 68 名: BTC 空 775.3 入44,852 爆57,857 25x｜资金榜第 38 名: BTC 空 400.0 入77,002 爆118,949 20x｜资金榜第 110 名: BTC 多 327.1 入46,537 爆34,016 40x｜资金榜第 32 名: BTC 空 244.5 入45,329 爆120,762 20x｜资金榜第 118 名: BTC 空 250.0 入45,551 爆144,546 20x｜资金榜第 21 名: BTC 空 141.7 入46,645 爆231,513 20x｜资金榜第 75 名: BTC 空 187.7 入43,942 爆73,459 40x｜资金榜第 115 名: BTC 多 117.3 入45,020 爆0 39x｜资金榜第 25 名: 无 BTC 持仓｜资金榜第 145 名: BTC 空 47.9 入46,620 爆329,220 30x｜资金榜第 146 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆55,376 40x｜资金榜第 107 名: BTC 空 20.0 入78,955 爆1,189,396 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆68,273 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 70 名: BTC 空 14.3 入76,875 爆114,483 5x｜资金榜第 20 名: BTC 空 7.7 入46,736 爆94,859 3x
 USG 174,514BTC in 5 addr
 NEWS_USDT 05:24 Stripe’s Bridge Wins Final OCC Approval for National Trust Bank to Issue Stablecoins｜04:09 VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout｜01:28 Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational d｜01:00 South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit
 NEWS_CRYPTO 02:23 KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027
