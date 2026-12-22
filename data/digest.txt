@@ -1,17 +1,17 @@
-#BTC v1 2026-12-22T11:00+09
-P 44930 h45128 l44753 1h-0.1 24h-2.5 7d+1.6
-P5m 44803,44808,44843,44895,44837,44845,44816,44808,44798,45036,45004,44930
-D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h45128l44753c45000
+#BTC v1 2026-12-22T11:05+09
+P 45069 h45128 l44753 1h+0.6 24h-2.1 7d+1.9
+P5m 44808,44843,44895,44837,44845,44816,44808,44798,45036,45004,45033,45069
+D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h45128l44753c45041
 LOW30 40788@12-05
-ZONE - dA+12.3
-FR dr+0.0012 hl+0.0059 OIdr1h-2.8 OIdr24h-2.5 OIhl1h-0.2
+ZONE - dA+12.7
+FR dr+0.0013 hl+0.0062 OIdr1h-2.8 OIdr24h-2.5 OIhl1h+0.2
 DVOL 65.8 24h-4.0
 FG 12 cmc7
-USDT px0.9990 mc169.97B d1+0.00 d7-1.32
-CBP~ -0.221
-OLD scan#981125 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down2/6 up0/6 top=macd_div mtf=down/range/down
-WHALES 资金榜第 67 名（BobbyBigSize）: BTC 空 1,469.1 入46,205 爆53,581 30x｜资金榜第 149 名: BTC 空 966.8 入53,122 爆62,153 40x｜资金榜第 36 名: BTC 空 953.0 入54,949 爆85,785 40x｜资金榜第 66 名: BTC 空 792.5 入44,850 爆58,273 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆125,611 20x｜资金榜第 111 名: BTC 多 327.1 入46,537 爆34,009 40x｜资金榜第 33 名: BTC 空 280.5 入45,217 爆86,494 20x｜资金榜第 115 名: BTC 空 250.0 入45,551 爆148,493 20x｜资金榜第 20 名: BTC 多 257.3 入44,910 爆0 20x｜资金榜第 69 名: BTC 空 191.5 入43,942 爆74,234 40x｜资金榜第 25 名: BTC 多 100.0 入45,112 爆0 15x｜资金榜第 143 名: BTC 空 47.9 入46,620 爆323,045 30x｜资金榜第 145 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆53,591 40x｜资金榜第 108 名: BTC 空 20.0 入78,955 爆1,228,685 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆70,737 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 77 名: BTC 空 14.3 入76,875 爆114,475 5x｜资金榜第 113 名: BTC 空 4.9 入43,393 爆4,825,463 39x｜资金榜第 21 名: BTC 空 3.6 入45,068 爆163,311 3x
+USDT px0.9990 mc169.98B d1+0.00 d7-1.32
+CBP~ +0.058
+OLD scan#981126 24h n0 0.0BTC SAT30d n1 gaps2
+ENGINE range squeeze down3/6 up1/6 top=macd_div mtf=down/range/down
+WHALES 资金榜第 67 名（BobbyBigSize）: BTC 空 1,468.7 入46,205 爆53,580 30x｜资金榜第 149 名: BTC 空 966.8 入53,122 爆62,166 40x｜资金榜第 36 名: BTC 空 953.0 入54,949 爆85,836 40x｜资金榜第 66 名: BTC 空 792.5 入44,850 爆58,280 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆125,730 20x｜资金榜第 111 名: BTC 多 327.1 入46,537 爆34,009 40x｜资金榜第 33 名: BTC 空 280.5 入45,217 爆86,498 20x｜资金榜第 115 名: BTC 空 250.0 入45,551 爆148,550 20x｜资金榜第 20 名: BTC 多 257.2 入44,911 爆0 20x｜资金榜第 69 名: BTC 空 191.5 入43,942 爆74,272 40x｜资金榜第 25 名: BTC 多 100.0 入45,112 爆0 15x｜资金榜第 143 名: BTC 空 47.9 入46,620 爆322,350 30x｜资金榜第 145 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: BTC 空 23.6 入46,737 爆53,530 40x｜资金榜第 108 名: BTC 空 20.0 入78,955 爆1,229,426 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆70,729 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 77 名: BTC 空 14.3 入76,875 爆114,475 5x｜资金榜第 113 名: BTC 空 4.9 入43,393 爆4,815,924 39x｜资金榜第 21 名: BTC 空 2.2 入45,073 爆236,426 3x
 USG 174,514BTC in 5 addr
 VOICES 09:45 Brian Armstrong: Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Toke｜06:40 Donald Trump: US Congress passes bill to ban prediction market bets on war, death｜05:52 Donald Trump: Prediction markets get first U.S. policy bill from Congress, and it's a death bet ban｜05:33 Donald Trump: House passes bill banning prediction market bets on war and death, sending it to Trump’s d
 NEWS_CRYPTO 08:46 Former Bitcoin Core Dev Responds to Google’s Cryptography Warning｜07:00 Former Bitcoin Core Dev Responds to Google’s Cryptography Warning｜06:00 Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff
