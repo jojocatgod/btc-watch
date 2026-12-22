@@ -1,20 +1,20 @@
-#BTC v1 2026-12-22T21:20+09
-P 45331 h45544 l45188 1h-0.4 24h+0.8 7d+2.5
-P5m 45454,45476,45456,45482,45392,45391,45337,45225,45221,45267,45345,45331
-D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h45866l44587c45402
+#BTC v1 2026-12-22T21:25+09
+P 45351 h45527 l45188 1h-0.2 24h+0.7 7d+2.5
+P5m 45476,45456,45482,45392,45391,45337,45225,45221,45267,45345,45417,45351
+D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h45866l44587c45360
 LOW30 40788@12-05
-ZONE - dA+13.3
-FR dr+0.0006 hl+0.0081 OIdr1h+0.1 OIdr24h-0.0 OIhl1h-0.3
-DVOL 64.8 24h-4.4
+ZONE - dA+13.4
+FR dr+0.0006 hl+0.0097 OIdr1h-0.0 OIdr24h+0.1 OIhl1h-0.3
+DVOL 64.9 24h-4.4
 FG 12 cmc7
 USDT px0.9989 mc169.96B d1+0.00 d7-1.32
-CBP~ -0.021
+CBP~ -0.014
 OLD scan#981171 24h n0 0.0BTC SAT30d n1 gaps2
 ENGINE range down2/6 up0/6 top=macd_div mtf=down/range/range
-WHALES 资金榜第 71 名（BobbyBigSize）: BTC 空 1,631.6 入46,077 爆52,694 30x｜资金榜第 36 名: BTC 空 969.1 入54,787 爆85,941 40x｜资金榜第 148 名: BTC 空 967.1 入53,099 爆63,129 40x｜资金榜第 67 名: BTC 空 792.8 入44,852 爆58,403 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆125,211 20x｜资金榜第 33 名: BTC 空 348.3 入45,294 爆78,566 20x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆34,013 40x｜资金榜第 119 名: BTC 空 250.0 入45,551 爆144,512 20x｜资金榜第 68 名: BTC 空 191.5 入43,942 爆73,852 40x｜资金榜第 25 名: BTC 多 50.0 入45,112 爆0 15x｜资金榜第 144 名: BTC 空 47.9 入46,620 爆326,072 30x｜资金榜第 147 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 149 名: BTC 空 23.6 入46,737 爆54,419 40x｜资金榜第 109 名: BTC 空 20.0 入78,955 爆1,229,909 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆68,429 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 74 名: BTC 空 14.3 入76,875 爆114,479 5x｜资金榜第 21 名: BTC 空 2.0 入45,430 爆255,779 3x｜资金榜第 115 名: BTC 空 4.9 入43,393 爆4,732,560 39x｜资金榜第 20 名: BTC 空 50.1 入45,413 爆632,331 20x
+WHALES 资金榜第 71 名（BobbyBigSize）: BTC 空 1,632.1 入46,077 爆52,687 30x｜资金榜第 36 名: BTC 空 969.1 入54,787 爆85,907 40x｜资金榜第 148 名: BTC 空 967.1 入53,099 爆63,116 40x｜资金榜第 67 名: BTC 空 792.8 入44,852 爆58,391 25x｜资金榜第 39 名: BTC 空 400.0 入77,002 爆125,080 20x｜资金榜第 33 名: BTC 空 348.3 入45,294 爆78,563 20x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆34,013 40x｜资金榜第 119 名: BTC 空 250.0 入45,551 爆144,369 20x｜资金榜第 68 名: BTC 空 191.5 入43,942 爆73,826 40x｜资金榜第 25 名: BTC 多 50.0 入45,112 爆0 15x｜资金榜第 144 名: BTC 空 47.9 入46,620 爆326,307 30x｜资金榜第 147 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 149 名: BTC 空 23.6 入46,737 爆54,432 40x｜资金榜第 109 名: BTC 空 20.0 入78,955 爆1,229,400 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆68,428 20x｜资金榜第 128 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 74 名: BTC 空 14.3 入76,875 爆114,479 5x｜资金榜第 21 名: BTC 空 2.0 入45,436 爆249,545 3x｜资金榜第 115 名: BTC 空 4.9 入43,393 爆4,741,473 39x｜资金榜第 20 名: BTC 空 51.2 入45,414 爆619,032 20x
 USG 174,514BTC in 5 addr
 VOICES 15:27 Brian Armstrong: Speculation is part of markets and is maturing, not dying, crypto execs tell Coinbase's Br
-NEWS_USDT 18:32 Binance responds to Coinbase's Armstrong: What looked like noise was actually progress in ｜16:55 Korea's Bitmax rode the bitcoin buying boom. Now its stock jumps 30% as it plans to sell a
+NEWS_USDT 21:23 VanEck targets fintechs, stablecoin firms with new tokenized money market fund｜18:32 Binance responds to Coinbase's Armstrong: What looked like noise was actually progress in ｜16:55 Korea's Bitmax rode the bitcoin buying boom. Now its stock jumps 30% as it plans to sell a
 NEWS_CRYPTO 21:01 Banks vs crypto: Who is more resilient to AI and quantum threats?
 MACRO 01-08 22:30 NFP 美国 12 月非农 (in 409h)｜01-13 22:30 CPI 美国 12 月 CPI (in 529h)｜01-22 12:00 BOJ 日银利率决议 (in 735h)
 EVT24h 23:45🟡 资金榜第 24 名 BTC 多单加仓 +33%｜00:00🟡 资金榜第 116 名 BTC 空单减仓 -96%（现 4.9 BTC 空单，入场 43,393，杠杆 39x，爆仓价 4,818,298）｜11:25🟡 资金榜第 25 名 BTC 多单减仓 -25%
