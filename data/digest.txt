@@ -1,21 +1,21 @@
-#BTC v1 2026-12-23T07:00+09
-P 47939 h48175 l46809 1h+2.0 24h+6.8 7d+8.4
-P5m 47127,47200,47406,47197,47581,47743,47734,47635,47686,47668,48028,47939
-D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h48175l44587c47931
+#BTC v1 2026-12-23T07:05+09
+P 48141 h48209 l47080 1h+2.2 24h+7.1 7d+8.8
+P5m 47200,47406,47197,47581,47743,47734,47635,47686,47668,48028,47981,48141
+D 1220:o47045h47383l45672c46403 1221:o46403h46436l44425c44996 1222:o44996h48300l44587c48300
 LOW30 40788@12-05
-ZONE - dA+19.8
-FR dr+0.0055 hl+0.0100 OIdr1h-0.0 OIdr24h+0.7 OIhl1h+9.3
+ZONE - dA+20.4
+FR dr+0.0057 hl+0.0100 OIdr1h-0.2 OIdr24h+0.5 OIhl1h+9.3
 DVOL 65.6 24h+0.0
 FG 12 cmc9
 USDT px0.9989 mc169.85B d1-0.06 d7-1.37
-CBP~ +0.081
+CBP~ -0.366
 OLD scan#981234 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down3/6 up1/6 top=macd_div mtf=down/range/range
+ENGINE range down2/6 up0/6 top=macd_div mtf=down/range/range
 EVT1h 06:10🟡 资金榜第 150 名 平掉 BTC 空单 23.6 BTC｜06:15🟡 1 小时 +4.5%
-WHALES 资金榜第 67 名（BobbyBigSize）: BTC 空 1,565.8 入46,068 爆58,286 30x｜资金榜第 145 名: BTC 多 1,479.6 入42,926 爆33,320 20x｜资金榜第 146 名: BTC 空 986.8 入52,922 爆65,141 40x｜资金榜第 36 名: BTC 空 969.1 入54,784 爆82,083 40x｜资金榜第 72 名: BTC 空 791.2 入44,912 爆59,370 25x｜资金榜第 40 名: BTC 空 400.0 入77,002 爆113,708 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆34,017 40x｜资金榜第 120 名: BTC 空 250.0 入45,551 爆145,647 20x｜资金榜第 33 名: BTC 空 204.8 入45,344 爆154,254 20x｜资金榜第 92 名: BTC 空 173.7 入43,956 爆74,447 40x｜资金榜第 21 名: BTC 空 638.1 入47,557 爆102,851 20x｜资金榜第 115 名: BTC 多 117.3 入45,020 爆0 39x｜资金榜第 144 名: BTC 空 47.9 入46,620 爆341,204 30x｜资金榜第 147 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 150 名: 无 BTC 持仓｜资金榜第 113 名: BTC 空 20.0 入78,955 爆1,154,811 20x｜资金榜第 31 名: BTC 空 18.5 入66,491 爆68,001 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 87 名: BTC 空 14.3 入76,875 爆114,486 5x｜资金榜第 20 名: BTC 空 4.5 入48,016 爆127,578 3x
+WHALES 资金榜第 69 名（BobbyBigSize）: BTC 空 1,565.8 入46,068 爆58,168 30x｜资金榜第 141 名: BTC 多 1,479.6 入42,926 爆33,314 20x｜资金榜第 39 名: BTC 空 969.1 入54,784 爆81,472 40x｜资金榜第 101 名: BTC 空 792.9 入44,919 爆59,282 25x｜资金榜第 20 名: BTC 空 658.4 入47,600 爆105,288 20x｜资金榜第 42 名: BTC 空 400.0 入77,002 爆112,383 20x｜资金榜第 107 名: BTC 多 327.1 入46,537 爆34,017 40x｜资金榜第 123 名: BTC 空 250.0 入45,551 爆145,595 20x｜资金榜第 34 名: BTC 空 204.8 入45,344 爆226,967 20x｜资金榜第 99 名: BTC 空 173.7 入43,956 爆74,209 40x｜资金榜第 112 名: BTC 多 117.3 入45,020 爆0 39x｜资金榜第 144 名: BTC 空 47.9 入46,620 爆343,688 30x｜资金榜第 148 名: BTC 多 41.5 入45,294 爆0 2x｜资金榜第 114 名: BTC 空 20.0 入78,955 爆1,144,962 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆67,899 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 104 名: BTC 空 14.3 入76,875 爆114,486 5x｜资金榜第 21 名: BTC 空 6.1 入48,251 爆107,315 3x｜资金榜第 137 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 100 名: BTC 多 0.9 入64,656 爆0 20x
 USG 174,514BTC in 5 addr
 NEWS_USDT 05:24 Stripe’s Bridge Wins Final OCC Approval for National Trust Bank to Issue Stablecoins｜04:09 VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout｜01:28 Circle bets on booming crypto-style trading of stocks, oil with $300 million Variational d
-NEWS_CRYPTO 06:45 Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy｜06:25 Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research not｜06:02 Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgra｜02:23 KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027
+NEWS_CRYPTO 07:04 Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgr｜06:45 Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy｜06:25 Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research not｜06:02 Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgra
 MACRO 01-08 22:30 NFP 美国 12 月非农 (in 399h)｜01-13 22:30 CPI 美国 12 月 CPI (in 519h)｜01-22 12:00 BOJ 日银利率决议 (in 725h)
 EVT24h 11:25🟡 资金榜第 25 名 BTC 多单减仓 -25%｜02:35🟡 资金榜第 115 名 BTC 由空翻多｜05:30🟡 5 分钟 +2.1%（45502→46459）｜05:30🟡 资金榜第 25 名 平掉 BTC 多单 50.0 BTC｜06:10🟡 资金榜第 150 名 平掉 BTC 空单 23.6 BTC｜06:15🟡 1 小时 +4.5%
 ERR none
