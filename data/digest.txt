@@ -1,22 +1,20 @@
-#BTC v1 2026-12-23T12:10+09
-P 47279 h47454 l46635 1h+1.0 24h+3.9 7d+7.5
-P5m 46872,46945,46830,46729,46759,46982,46951,47181,47140,47400,47349,47279
-D 1221:o46403h46436l44425c44996 1222:o44996h49500l44587c47976 1223:o47973h48086l46635c47288
+#BTC v1 2026-12-23T12:15+09
+P 47219 h47454 l46635 1h+0.7 24h+3.4 7d+7.4
+P5m 46945,46830,46729,46759,46982,46951,47181,47140,47400,47349,47291,47219
+D 1221:o46403h46436l44425c44996 1222:o44996h49500l44587c47976 1223:o47973h48086l46635c47171
 LOW30 40788@12-05
-ZONE - dA+18.2
-FR dr+0.0127 hl+0.0100 OIdr1h+0.1 OIdr24h+2.2 OIhl1h-0.3
-DVOL 67.1 24h+2.0
+ZONE - dA+18.0
+FR dr+0.0128 hl+0.0100 OIdr1h+0.0 OIdr24h+2.2 OIhl1h-0.4
+DVOL 67.7 24h+2.6
 FG 10 cmc9
 USDT px0.9988 mc169.70B d1-0.15 d7-1.48
-CBP~ -0.028
+CBP~ +0.096
 OLD scan#981263 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down1/6 up0/6 top=macd_div mtf=down/range/up
+ENGINE range down2/6 up1/6 top=macd_div mtf=down/range/up
 EVT1h 12:00🟡 资金榜第 25 名 BTC 多单减仓 -64%
-WHALES 资金榜第 58 名（BobbyBigSize）: BTC 空 1,577.0 入46,076 爆58,059 30x｜资金榜第 143 名: BTC 多 1,479.6 入42,926 爆33,274 20x｜资金榜第 138 名: BTC 空 990.8 入52,897 爆67,192 40x｜资金榜第 39 名: BTC 空 969.3 入54,782 爆83,513 40x｜资金榜第 99 名: BTC 空 795.4 入44,933 爆56,297 25x｜资金榜第 42 名: BTC 空 400.0 入77,002 爆120,098 20x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆34,020 40x｜资金榜第 119 名: BTC 空 250.0 入45,551 爆144,837 20x｜资金榜第 24 名: BTC 空 192.6 入45,344 爆216,330 20x｜资金榜第 98 名: BTC 空 173.7 入43,956 爆75,888 40x｜资金榜第 25 名: BTC 多 50.0 入47,311 爆0 15x｜资金榜第 146 名: BTC 空 47.9 入46,620 爆327,364 30x｜资金榜第 21 名: BTC 空 16.4 入47,319 爆1,875,517 20x｜资金榜第 113 名: BTC 空 20.0 入78,955 爆1,203,165 20x｜资金榜第 107 名: BTC 多 19.1 入48,509 爆0 39x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆68,245 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 102 名: BTC 空 14.3 入76,875 爆114,486 5x｜资金榜第 20 名: BTC 空 0.2 入47,390 爆1,618,253 3x｜资金榜第 125 名: BTC 多 1.0 入77,490 爆0 20x
+WHALES 资金榜第 58 名（BobbyBigSize）: BTC 空 1,577.0 入46,076 爆58,045 30x｜资金榜第 143 名: BTC 多 1,479.6 入42,926 爆33,264 20x｜资金榜第 138 名: BTC 空 990.8 入52,897 爆67,220 40x｜资金榜第 39 名: BTC 空 969.3 入54,782 爆83,614 40x｜资金榜第 99 名: BTC 空 795.5 入44,933 爆56,329 25x｜资金榜第 42 名: BTC 空 400.0 入77,002 爆120,486 20x｜资金榜第 108 名: BTC 多 327.1 入46,537 爆34,020 40x｜资金榜第 119 名: BTC 空 250.0 入45,551 爆144,638 20x｜资金榜第 24 名: BTC 空 192.6 入45,344 爆216,460 20x｜资金榜第 98 名: BTC 空 173.7 入43,956 爆75,990 40x｜资金榜第 25 名: BTC 多 50.0 入47,311 爆0 15x｜资金榜第 146 名: BTC 空 47.9 入46,620 爆326,131 30x｜资金榜第 21 名: BTC 多 2.6 入47,219 爆0 20x｜资金榜第 113 名: BTC 空 20.0 入78,955 爆1,205,439 20x｜资金榜第 107 名: BTC 多 19.1 入48,509 爆0 39x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆68,247 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 102 名: BTC 空 14.3 入76,875 爆114,486 5x｜资金榜第 20 名: BTC 多 0.1 入47,222 爆0 3x｜资金榜第 125 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
-VOICES 06:11 Michael Saylor/Nic Carter/Satoshi: Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadma
 NEWS_CRYPTO 09:55 US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’｜07:11 Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum D｜07:04 Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgr｜06:45 Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy
-NEWS_OLD 06:11 Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadma
 MACRO 01-08 22:30 NFP 美国 12 月非农 (in 394h)｜01-13 22:30 CPI 美国 12 月 CPI (in 514h)｜01-22 12:00 BOJ 日银利率决议 (in 720h)
 EVT24h 02:35🟡 资金榜第 115 名 BTC 由空翻多｜05:30🟡 5 分钟 +2.1%（45502→46459）｜05:30🟡 资金榜第 25 名 平掉 BTC 多单 50.0 BTC｜06:10🟡 资金榜第 150 名 平掉 BTC 空单 23.6 BTC｜06:15🟡 1 小时 +4.5%｜07:25🟡 资金榜第 112 名 BTC 由多翻空（现 71.1 BTC 空单，入场 49,206，杠杆 39x，爆仓价 428,776）｜08:30🟡 资金榜第 147 名 BTC 多单减仓 -51%｜09:15🟡 资金榜第 24 名 BTC 多单加仓 +38%｜09:55🟡 资金榜第 24 名 BTC 多单加仓 +63%｜10:30🟡 资金榜第 24 名 BTC 多单加仓 +62%｜12:00🟡 资金榜第 25 名 BTC 多单减仓 -64%
 ERR none
