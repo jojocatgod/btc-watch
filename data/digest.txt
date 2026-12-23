@@ -1,18 +1,19 @@
-#BTC v1 2026-12-23T20:35+09
+#BTC v1 2026-12-23T20:40+09
 P 47118 h47257 l47046 1h-0.2 24h+3.6 7d+7.1
 P5m 47216,47220,47192,47149,47174,47226,47144,47164,47194,47098,47105,47118
-D 1221:o46403h46436l44425c44996 1222:o44996h49500l44587c47976 1223:o47973h48086l46635c47071
+D 1221:o46403h46436l44425c44996 1222:o44996h49500l44587c47976 1223:o47973h48086l46635c47177
 LOW30 40788@12-05
 ZONE - dA+17.8
-FR dr+0.0036 hl+0.0100 OIdr1h-0.3 OIdr24h-2.6 OIhl1h+0.0
-DVOL 68.5 24h+3.0
+FR dr+0.0036 hl+0.0100 OIdr1h-0.3 OIdr24h-2.5 OIhl1h+0.2
+DVOL 67.8 24h+2.3
 FG 10 cmc9
 USDT px0.9989 mc169.70B d1-0.15 d7-1.48
-CBP~ +0.009
+CBP~ -0.101
 OLD scan#981303 24h n0 0.0BTC SAT30d n1 gaps2
-ENGINE range down2/6 up0/6 top=macd_div mtf=down/range/up
-WHALES 资金榜第 59 名（BobbyBigSize）: BTC 空 1,656.1 入46,137 爆57,494 30x｜资金榜第 143 名: BTC 多 1,479.6 入42,926 爆33,417 20x｜资金榜第 137 名: BTC 空 990.8 入52,897 爆67,243 40x｜资金榜第 38 名: BTC 空 970.4 入54,771 爆83,738 40x｜资金榜第 91 名: BTC 空 795.5 入44,933 爆56,314 25x｜资金榜第 41 名: BTC 空 400.0 入77,002 爆120,341 20x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆34,025 40x｜资金榜第 119 名: BTC 空 250.0 入45,551 爆146,015 20x｜资金榜第 20 名: BTC 空 197.6 入47,302 爆196,485 20x｜资金榜第 23 名: BTC 空 187.6 入45,344 爆221,912 20x｜资金榜第 86 名: BTC 空 173.7 入43,956 爆75,871 40x｜资金榜第 25 名: BTC 多 50.0 入47,311 爆0 15x｜资金榜第 148 名: BTC 空 47.9 入46,620 爆323,923 30x｜资金榜第 113 名: BTC 空 20.0 入78,955 爆1,198,828 20x｜资金榜第 108 名: BTC 多 19.1 入48,509 爆0 39x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆68,119 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 101 名: BTC 空 14.3 入76,875 爆114,491 5x｜资金榜第 21 名: BTC 空 0.4 入47,128 爆864,864 3x｜资金榜第 124 名: BTC 多 1.0 入77,490 爆0 20x
+ENGINE range down1/6 up0/6 top=macd_div mtf=down/range/up
+WHALES 资金榜第 59 名（BobbyBigSize）: BTC 空 1,662.4 入46,141 爆57,455 30x｜资金榜第 143 名: BTC 多 1,479.6 入42,926 爆33,424 20x｜资金榜第 137 名: BTC 空 990.8 入52,897 爆67,230 40x｜资金榜第 38 名: BTC 空 970.4 入54,771 爆83,680 40x｜资金榜第 91 名: BTC 空 795.5 入44,933 爆56,309 25x｜资金榜第 41 名: BTC 空 400.0 入77,002 爆120,184 20x｜资金榜第 106 名: BTC 多 327.1 入46,537 爆34,025 40x｜资金榜第 119 名: BTC 空 250.0 入45,551 爆146,097 20x｜资金榜第 20 名: BTC 空 197.6 入47,302 爆196,453 20x｜资金榜第 23 名: BTC 空 187.6 入45,344 爆221,918 20x｜资金榜第 86 名: BTC 空 173.7 入43,956 爆75,795 40x｜资金榜第 25 名: BTC 多 50.0 入47,311 爆0 15x｜资金榜第 148 名: BTC 空 47.9 入46,620 爆324,817 30x｜资金榜第 113 名: BTC 空 20.0 入78,955 爆1,197,724 20x｜资金榜第 108 名: BTC 多 19.1 入48,509 爆0 39x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆68,114 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 101 名: BTC 空 14.3 入76,875 爆114,491 5x｜资金榜第 21 名: BTC 空 4.7 入47,230 爆121,816 3x｜资金榜第 124 名: BTC 多 1.0 入77,490 爆0 20x
 USG 174,514BTC in 5 addr
+VOICES 20:38 Donald Trump: Emirati Royal Gives Away 49% Stake in Trump-Backed World Liberty Financial
 NEWS_USDT 15:00 Zcash, bitcoin jump after Anthropic publishes cryptography research, Circle bets $300 mill
 NEWS_CRYPTO 20:00 How to survive a merry little crypto interrogation this Christmas｜19:43 Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts｜18:38 Bitcoin pares gains after rallying to $49K on Anthropic quantum review｜16:31 ‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness
 MACRO 01-08 22:30 NFP 美国 12 月非农 (in 386h)｜01-13 22:30 CPI 美国 12 月 CPI (in 506h)｜01-22 12:00 BOJ 日银利率决议 (in 711h)
