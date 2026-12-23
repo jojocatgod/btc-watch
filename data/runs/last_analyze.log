@@ -1,8 +1,8 @@
-===== stderr_daily.txt =====
+===== stderr_hourly.txt =====
 
 ===== fresh_collect (last lines) =====
-NEWS_CRYPTO 07:11 Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum D｜07:04 Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgr｜06:45 Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy｜06:25 Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research not
+NEWS_CRYPTO 09:55 US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’｜07:11 Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum D｜07:04 Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgr｜06:45 Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy
 NEWS_OLD 06:11 Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadma
-MACRO 01-08 22:30 NFP 美国 12 月非农 (in 398h)｜01-13 22:30 CPI 美国 12 月 CPI (in 518h)｜01-22 12:00 BOJ 日银利率决议 (in 723h)
-EVT24h 11:25🟡 资金榜第 25 名 BTC 多单减仓 -25%｜02:35🟡 资金榜第 115 名 BTC 由空翻多｜05:30🟡 5 分钟 +2.1%（45502→46459）｜05:30🟡 资金榜第 25 名 平掉 BTC 多单 50.0 BTC｜06:10🟡 资金榜第 150 名 平掉 BTC 空单 23.6 BTC｜06:15🟡 1 小时 +4.5%｜07:25🟡 资金榜第 112 名 BTC 由多翻空（现 71.1 BTC 空单，入场 49,206，杠杆 39x，爆仓价 428,776）｜08:30🟡 资金榜第 147 名 BTC 多单减仓 -51%
+MACRO 01-08 22:30 NFP 美国 12 月非农 (in 396h)｜01-13 22:30 CPI 美国 12 月 CPI (in 516h)｜01-22 12:00 BOJ 日银利率决议 (in 721h)
+EVT24h 11:25🟡 资金榜第 25 名 BTC 多单减仓 -25%｜02:35🟡 资金榜第 115 名 BTC 由空翻多｜05:30🟡 5 分钟 +2.1%（45502→46459）｜05:30🟡 资金榜第 25 名 平掉 BTC 多单 50.0 BTC｜06:10🟡 资金榜第 150 名 平掉 BTC 空单 23.6 BTC｜06:15🟡 1 小时 +4.5%｜07:25🟡 资金榜第 112 名 BTC 由多翻空（现 71.1 BTC 空单，入场 49,206，杠杆 39x，爆仓价 428,776）｜08:30🟡 资金榜第 147 名 BTC 多单减仓 -51%｜09:15🟡 资金榜第 24 名 BTC 多单加仓 +38%｜09:55🟡 资金榜第 24 名 BTC 多单加仓 +63%｜10:30🟡 资金榜第 24 名 BTC 多单加仓 +62%
 ERR pool
