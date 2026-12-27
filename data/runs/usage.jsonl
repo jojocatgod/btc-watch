@@ -493,3 +493,4 @@
 {"model": "claude-sonnet-5-5", "mode": "hourly", "rc": 0, "seconds": 18, "turns": 7, "in": 10, "cache_w": 26060, "cache_r": 149169, "out": 2751, "usd_equiv": 0.1466869, "ts": 1798403633}
 {"model": "skip", "mode": "hourly", "rc": 0, "seconds": 0, "turns": 0, "in": 0, "cache_w": 0, "cache_r": 0, "out": 0, "usd_equiv": 0, "ts": 1798407217, "why": "无重要新事件、价格变动 -1.1%、新新闻 0 条（不足 3 条），未调用 AI（最晚 08:33 再跑）"}
 {"model": "claude-sonnet-5-5", "mode": "hourly", "rc": 0, "seconds": 18, "turns": 6, "in": 8, "cache_w": 23657, "cache_r": 111687, "out": 2705, "usd_equiv": 0.1328627, "ts": 1798410844}
+{"model": "claude-opus-5-5", "mode": "daily", "rc": 0, "seconds": 94, "turns": 13, "in": 20, "cache_w": 39873, "cache_r": 364265, "out": 9055, "usd_equiv": 0.6102686999999999, "ts": 1798414510}
