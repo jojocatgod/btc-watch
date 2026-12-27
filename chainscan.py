@@ -31,6 +31,9 @@ PAT_RED_24H_BTC = 500.0         # Patoshi-like coins spent within 24 h before it
 MAX_BLOCKS_PER_RUN = 6
 MAX_LOOKUPS_PER_RUN = 40
 KEEP_DAYS = 30
+PENDING_DAYS = 7                # a 待定 verdict is closed after this many days if the coins have not moved again
+VERIFIED = os.path.join(ROOT, "data", "verified.json")
+CLEARED = ("排除", "结案")       # verdicts that no longer count as an open alert
 
 
 # ---------------------------------------------------------------- http
@@ -171,8 +174,46 @@ def pat_burst(st, now_ts):
     st["pat_red_ts"] = now_ts
     last = max(pats, key=lambda e: e["ts"])
     last["color"] = "🔴"
+    last["burst"] = True  # keeps its colour in downgrade_old()
     return ("🔴", f"Patoshi 特征挖矿奖励 24h 累计被花费 {total:,.0f} BTC（{len(pats)} 笔，最新来源区块 #{last['ph']:,}）",
             "https://mempool.space/tx/" + last["txid"])
+
+
+def downgrade_old(events):
+    """Give 🔴 events recorded under the old rule (one Patoshi-like spend = 🔴) the colour of the current rule."""
+    for e in events:
+        if e.get("color") == "🔴" and e.get("pat") and not e.get("burst"):
+            c = classify(e["ph"], e["cb"], e["btc"], True)
+            if c:
+                e["color"], e["label"] = c
+
+
+def close_stale(ver, now_ts):
+    """Close 待定 verdicts older than PENDING_DAYS whose received coins are still unspent; True if `ver` changed.
+
+    Coins that moved again are marked "moved" and stay 待定 for the AI re-check."""
+    changed = False
+    for txid in [k for k, v in ver.items() if len(k) == 64 and v.get("verdict") == "待定"]:
+        v = ver[txid]
+        if v.get("moved") or now_ts - v.get("ts", now_ts) < PENDING_DAYS * 86400:
+            continue
+        try:
+            outs = json.loads(_get(f"/tx/{txid}/outspends", timeout=10))
+        except Exception as e:  # noqa: BLE001 - unknown is not "no movement": try again next run
+            print(f"[warn] outspends {txid[:12]}: {type(e).__name__}", file=sys.stderr)
+            continue
+        if not outs:
+            continue
+        if any(o.get("spent") for o in outs):
+            new = {"moved": True}
+        else:
+            new = {"verdict": "结案", "ts": now_ts,
+                   "note": f"待定满 {PENDING_DAYS} 天，收款地址的币没有再转出，自动结案（未能确认是谁转的）"}
+        for k, o in ver.items():
+            if k == txid or (v.get("issue") and o.get("issue") == v["issue"]):
+                o.update(new)
+        changed = True
+    return changed
 
 
 def year_of(height):
@@ -183,6 +224,14 @@ def year_of(height):
 
 
 # ---------------------------------------------------------------- run
+def load_verified():
+    try:
+        with open(VERIFIED, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def load(path):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -253,6 +302,7 @@ def run(data_dir, now_ts=None, readonly=False):
                                       f"来源区块 #{ph:,}）于区块 #{nh:,}",
                                "https://mempool.space/tx/" + txid))
         h = nh
+    downgrade_old(st["events"])
     burst = pat_burst(st, now_ts)
     if burst:
         alerts.append(burst)
@@ -263,17 +313,18 @@ def run(data_dir, now_ts=None, readonly=False):
     os.makedirs(data_dir, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False, separators=(",", ":"))
+    ver = load_verified()
+    if close_stale(ver, now_ts):
+        with open(VERIFIED, "w", encoding="utf-8") as f:
+            json.dump(ver, f, ensure_ascii=False, indent=1)
     return summarize(st, now_ts, alerts)
 
 
 def summarize(st, now_ts, alerts):
     h = st["height"]
     ev24 = [e for e in st["events"] if e["ts"] >= now_ts - 86400]
-    try:
-        ver = json.load(open(os.path.join(ROOT, "data", "verified.json"), encoding="utf-8"))
-    except Exception:  # noqa: BLE001
-        ver = {}
-    sat30 = [e for e in st["events"] if e.get("pat") and e.get("color") == "🔴" and (ver.get(e["txid"]) or {}).get("verdict") != "排除"]
+    ver = load_verified()
+    sat30 = [e for e in st["events"] if e.get("pat") and e.get("color") == "🔴" and (ver.get(e["txid"]) or {}).get("verdict") not in CLEARED]
     btc24 = sum(e["btc"] for e in ev24)
     big = max(ev24, key=lambda e: e["btc"]) if ev24 else None
     line = (f"OLD scan#{h} 24h n{len(ev24)} {btc24:,.1f}BTC"

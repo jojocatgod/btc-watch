@@ -48,3 +48,37 @@ assert cs.classify(30000, False, 1500)[0] == "🔴"
 assert cs.classify(800000, False, 0.5) is None
 assert cs.year_of(61207) == "2010"
 print("ok")
+
+
+def _pend(ts, issue="22"):
+    return {"verdict": "待定", "issue": issue, "ts": ts, "note": "n"}
+
+
+def test_downgrade_old_keeps_burst_and_large():
+    base = {"ph": 14385, "cb": True, "pat": True, "color": "🔴", "label": "x"}
+    evs = [dict(base, btc=50.0), dict(base, btc=50.0, burst=True), dict(base, btc=2000.0)]
+    cs.downgrade_old(evs)
+    assert [e["color"] for e in evs] == ["🟡", "🔴", "🔴"]
+
+
+def test_close_stale(monkeypatch):
+    now, day, tx = 1_800_000_000, 86400, "a" * 64
+    outs = {"v": '[{"spent": false}]'}
+    monkeypatch.setattr(cs, "_get", lambda *a, **k: outs["v"])
+    # unspent for 7 days: both keys of the alert are closed, other alerts untouched
+    ver = {tx: _pend(now - 8 * day), "#22": _pend(now - 8 * day), "#9": _pend(now - 8 * day, "9")}
+    assert cs.close_stale(ver, now)
+    assert ver[tx]["verdict"] == ver["#22"]["verdict"] == "结案" and ver["#9"]["verdict"] == "待定"
+    assert not cs.close_stale(ver, now)
+    # too recent
+    assert not cs.close_stale({tx: _pend(now - 6 * day)}, now)
+    # coins moved again: stays open
+    outs["v"] = '[{"spent": true}]'
+    ver = {tx: _pend(now - 8 * day)}
+    assert cs.close_stale(ver, now) and ver[tx]["verdict"] == "待定" and ver[tx]["moved"]
+    # lookup failure is not treated as "no movement"
+    def boom(*a, **k):
+        raise OSError("down")
+    monkeypatch.setattr(cs, "_get", boom)
+    ver = {tx: _pend(now - 8 * day)}
+    assert not cs.close_stale(ver, now) and ver[tx]["verdict"] == "待定"
