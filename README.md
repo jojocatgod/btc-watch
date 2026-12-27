@@ -40,7 +40,7 @@ GitHub Pages（web/）◀── 浏览器直接读 raw.githubusercontent.com 上
 | `scripts/commit_push.sh` | verify / analyze / backtest 共用的提交推送：rebase 时自动暂存无关改动，推不上去就让工作流报错 |
 | `scripts/usage.py` | 把每次调用的 token 用量追加到 `data/runs/usage.jsonl` |
 | `scripts/preview_alert.py` | 生成示例邮件，供 `test-email` 工作流预览格式 |
-| `web/` | 看盘网页（index.html / app.js / style.css，资源带 `?v=N` 防缓存） |
+| `web/` | 看盘网页（index.html / app.js / style.css，资源带 `?v=N` 防缓存；图表库 Lightweight Charts 4.2.0 放在 `vendor/`，随网页一起部署，不依赖外部 CDN） |
 | `data/digest.txt` | 给 AI 读的精简摘要 |
 | `data/web.json` | 网页读的实时数据（价格、区间、资金流、事件、大户、政府持仓、新闻、USDT 历史等） |
 | `data/feed.json` | AI 卡片（每小时追加），以及 AI 整理的各类新闻、趋势判断、信号 |
