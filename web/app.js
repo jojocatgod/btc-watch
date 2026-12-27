@@ -93,7 +93,7 @@ function usdtStatus() {
   return ['g', '锚定正常'];
 }
 const verdictOf = (e) => ((S.verified || {})[e.txid] || {}).verdict;
-const isSat = (e) => !!e.pat && e.color === '🔴' && verdictOf(e) !== '排除'; // single Patoshi-like spends are 🟡 since ?v=63
+const isSat = (e) => !!e.pat && e.color === '🔴' && !['排除', '结案'].includes(verdictOf(e)); // single Patoshi-like spends are 🟡 since ?v=63
 const satEvents = () => ((S.chain && S.chain.events) || []).filter(isSat);
 const unackedSat = () => satEvents().filter((e) => !S.acked.includes(e.txid + ':' + e.prev));
 function oldStatus() {
@@ -524,7 +524,7 @@ function healthItems() {
   const rate = ai.today_hourly ? Math.round(ai.today_skip / ai.today_hourly * 100) : 0;
   items.push(['今日用量', ai.today_fail ? 'y' : 'g', `每小时检查 ${ai.today_hourly || 0} 次，跳过 ${ai.today_skip || 0} 次（${rate}%）· Sonnet ${ai.today_sonnet || 0} 次 · Opus ${ai.today_opus || 0} 次 · 折算约 $${(ai.today_usd || 0).toFixed(2)}${ai.today_fail ? ` · 失败 ${ai.today_fail} 次` : ''}`]);
   const v = h.verify || {}; const bl = v.backlog || [], pd = v.pending || [];
-  items.push(['🔴 核实', bl.length ? 'y' : 'g', `${bl.length ? `等待核实 ${bl.map((n) => '#' + n).join(' ')}` : '没有积压'}${pd.length ? ` · 待定（每小时复查）${pd.map((n) => '#' + n).join(' ')}` : ''} · 最近核实 ${ago(ai.last_verify)}`]);
+  items.push(['🔴 核实', bl.length ? 'y' : 'g', `${bl.length ? `等待核实 ${bl.map((n) => '#' + n).join(' ')}` : '没有积压'}${pd.length ? ` · 待定（AI 复查中，7 天无动静自动结案）${pd.map((n) => '#' + n).join(' ')}` : ''} · 最近核实 ${ago(ai.last_verify)}`]);
   const bt = (h.backtest || {}).updated; const btAge = bt ? (now - Date.parse(bt.replace(/T(\d\d:\d\d)Z$/, 'T$1:00Z')) / 1000) / 86400 : null;
   items.push(['回测', btAge == null || btAge > 8 ? 'y' : 'g', bt ? `每周一 03:17 · 最近 ${esc(bt)}` : '尚无结果']);
   const wf = h.workflows || {}; const names = Object.keys(wf);
@@ -562,7 +562,7 @@ function renderTabs() {
   $('satBanner').innerHTML = ua.length ? (() => {
     const e = ua[ua.length - 1]; const v = (S.verified || {})[e.txid];
     return `<div class="banner" role="alert"><span class="ldot on" style="background:${C.red};box-shadow:0 0 10px ${C.red}"></span><b>中本聪钱包异动</b>
-      <span class="x">${jst(e.ts)} 区块 #${num(e.h)}：区块 #${num(e.ph)} 的挖矿奖励 ${num(e.btc, 2)} BTC 被花费（共 ${ua.length} 笔未确认）。${v ? `AI 核实：${esc(v.verdict)}${v.verdict === '待定' ? '，每小时复查' : ''}` : 'Opus 正在核实，确认前视为未证实。'}</span>
+      <span class="x">${jst(e.ts)} 区块 #${num(e.h)}：区块 #${num(e.ph)} 的挖矿奖励 ${num(e.btc, 2)} BTC 被花费（共 ${ua.length} 笔未确认）。${v ? `AI 核实：${esc(v.verdict)}${v.verdict === '待定' ? '，7 天无动静自动结案' : ''}` : 'Opus 正在核实，确认前视为未证实。'}</span>
       <span class="grow"></span><button type="button" class="btn" data-go="old">查看详情</button><button type="button" class="btn warn" data-ack="1">已知晓</button></div>`;
   })() : '';
 }
@@ -649,8 +649,8 @@ function renderAI() {
 }
 function evHtml(e, idx) {
     const v = eventVerdict(e);
-    const c = v && v.verdict === '排除' ? C.mut : e.c === '🔴' ? C.red : e.c === '🟡' ? (e.code === 'H' ? C.vio : e.code === 'CAL' ? C.blu : C.yel) : C.mut;
-    const vt = v ? { '排除': ['已排除', 'n'], '待定': ['待定', 'y'], '属实': ['属实', 'r'] }[v.verdict] : null;
+    const c = v && ['排除', '结案'].includes(v.verdict) ? C.mut : e.c === '🔴' ? C.red : e.c === '🟡' ? (e.code === 'H' ? C.vio : e.code === 'CAL' ? C.blu : C.yel) : C.mut;
+    const vt = v ? { '排除': ['已排除', 'n'], '结案': ['已结案', 'n'], '待定': ['待定', 'y'], '属实': ['属实', 'r'] }[v.verdict] : null;
     const vtag = vt ? ' ' + chip(vt[1], 'AI ' + vt[0], v.note) : (e.c === '🔴' && e.issue ? ' ' + chip('b', 'AI 核实中') : '');
     const lk = e.tx ? ` <a href="https://mempool.space/tx/${esc(e.tx)}" target="_blank" rel="noopener noreferrer" class="small">交易 ↗</a>` : '';
     return `<div class="ev"><span class="t">${jst(e.ts)}</span><span class="d" style="background:${c};box-shadow:0 0 8px ${c}"></span><span class="et"${v && v.verdict === '排除' ? ' style="color:var(--mut)"' : ''}><span class="clamp" title="${esc(e.text)}">${esc(e.text)}</span>${vtag}${lk}${v && v.note ? `<div class="note">${esc(v.note)}</div>` : ''}</span>${idx != null ? `<button type="button" class="det" data-evd="${idx}">详情 ›</button>` : ''}</div>`;
@@ -811,7 +811,7 @@ function cardHtml(k) {
     return head('远古钱包', S.chain ? `链上扫描 #${num(S.chain.height)}` : '', chip(ot, os))
       + oldDest(e24)
       + `<div class="box2" style="margin:8px 0"><div><div class="k">24h 苏醒</div><div class="v" style="color:${e24.length ? C.yel : C.tx}">${num(e24.reduce((a, e) => a + e.btc, 0), 0)} BTC</div></div><div><div class="k">中本聪</div><div class="v" style="color:${ua.length ? C.red : C.live}">${ua.length ? '异动' : sat.length ? '已知晓' : '静默'}</div></div></div>`
-      + (last ? `<div class="item"><div class="meta"><span class="mono" style="color:var(--tx)">${jst(last.ts, true)}</span>${chip('y', num(last.btc, last.btc < 100 ? 2 : 0) + ' BTC')}${lv ? chip(lv.verdict === '排除' ? 'n' : 'y', 'AI ' + lv.verdict) : ''}<span class="grow"></span><a href="https://mempool.space/tx/${esc(last.txid)}" target="_blank" rel="noopener noreferrer">交易 ↗</a></div><div class="tx">最近一笔：区块 #${num(last.ph)}（${last.year} 年）的币被花费${lv && lv.note ? '。' + esc(lv.note) : ''}</div></div>` : '<div class="small muted">30 天内没有远古币被花费。</div>')
+      + (last ? `<div class="item"><div class="meta"><span class="mono" style="color:var(--tx)">${jst(last.ts, true)}</span>${chip('y', num(last.btc, last.btc < 100 ? 2 : 0) + ' BTC')}${lv ? chip(['排除', '结案'].includes(lv.verdict) ? 'n' : 'y', 'AI ' + lv.verdict) : ''}<span class="grow"></span><a href="https://mempool.space/tx/${esc(last.txid)}" target="_blank" rel="noopener noreferrer">交易 ↗</a></div><div class="tx">最近一笔：区块 #${num(last.ph)}（${last.year} 年）的币被花费${lv && lv.note ? '。' + esc(lv.note) : ''}</div></div>` : '<div class="small muted">30 天内没有远古币被花费。</div>')
       + '<button type="button" class="more" data-tab="old">打开远古钱包页签 ›</button>';
   }
   if (k === 'usg') {
