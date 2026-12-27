@@ -29,6 +29,7 @@ GitHub Pages（web/）◀── 浏览器直接读 raw.githubusercontent.com 上
 | 文件 | 作用 |
 |---|---|
 | `collector.py` | 抓数据、算指标、检测事件、写摘要和网页数据、开 🔴 Issue、触发核实（只用 Python 标准库） |
+| `timing.py` | 单次采集的时间上限与各来源耗时：单个来源默认最多 30 秒，全部来源合计 160 秒；超时的来源跳过、沿用上次数据，其余照常保存。慢的运行记在 `state.json` 的 `slow_runs`，日志有 `[time]` 一行 |
 | `whaletrack.py` | 大户 30 天战绩统计和纸面跟单账户（模拟，不动真钱） |
 | `chainscan.py` | 远古币扫描：逐块解析，识别 P2PK 花费；用 Patoshi 特征区分「疑似中本聪」和其他早期矿工 |
 | `config.json` | 支撑区、提醒价位、门槛和冷却时间、新闻源与人物、大户发现参数、美国政府地址、令牌到期日 |

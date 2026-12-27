@@ -166,6 +166,7 @@ def refresh_stats(state, whales, http_json, now_ts, cfg):
         if now_ts - (ws.get(a) or {}).get("ts", 0) < cfg["stats_max_age_min"] * 60:
             break
         done += 1
+        ws.setdefault(a, {})["ts"] = now_ts  # if the run is cut off here, the next one starts with others
         try:
             since = now_ts - cfg["stats_days"] * DAY
             fills, trunc = fetch_fills(http_json, a, since * 1000)

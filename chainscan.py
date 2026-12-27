@@ -30,6 +30,7 @@ RED_BTC = 1000.0
 PAT_RED_24H_BTC = 500.0         # Patoshi-like coins spent within 24 h before it becomes 🔴 (one spend = 50 BTC)
 MAX_BLOCKS_PER_RUN = 6
 MAX_LOOKUPS_PER_RUN = 40
+SCAN_SECS = 20                  # do not start another block after this (the collector stops the scan at 45 s)
 KEEP_DAYS = 30
 PENDING_DAYS = 7                # a 待定 verdict is closed after this many days if the coins have not moved again
 VERIFIED = os.path.join(ROOT, "data", "verified.json")
@@ -37,9 +38,9 @@ CLEARED = ("排除", "结案")       # verdicts that no longer count as an open 
 
 
 # ---------------------------------------------------------------- http
-def _get(path, binary=False, timeout=30):
+def _get(path, binary=False, timeout=10):
     last = None
-    for base in APIS:
+    for base in list(APIS):
         try:
             req = urllib.request.Request(base + path, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -47,6 +48,8 @@ def _get(path, binary=False, timeout=30):
             return data if binary else data.decode()
         except Exception as e:  # noqa: BLE001 - try the next provider
             last = e
+            if APIS[0] == base:  # slow or down: ask the other provider first from now on
+                APIS.append(APIS.pop(0))
     raise last
 
 
@@ -224,6 +227,19 @@ def year_of(height):
 
 
 # ---------------------------------------------------------------- run
+def _write(path, obj, **kw):
+    """Write via a temp file so that a stop halfway cannot leave a broken file."""
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, **kw)
+    os.replace(path + ".tmp", path)
+
+
+def close_stale_file(now_ts):
+    ver = load_verified()
+    if close_stale(ver, now_ts):
+        _write(VERIFIED, ver, indent=1)
+
+
 def load_verified():
     try:
         with open(VERIFIED, encoding="utf-8") as f:
@@ -272,11 +288,14 @@ def run(data_dir, now_ts=None, readonly=False):
         st["height"] = tip - MAX_BLOCKS_PER_RUN
 
     lookups = 0
+    began = time.monotonic()
     h = st["height"]
     while h < tip and h - st["height"] < MAX_BLOCKS_PER_RUN:
+        if time.monotonic() - began > SCAN_SECS:
+            break  # keep what is done; the next run continues from here
         nh = h + 1
         bhash = _get(f"/block-height/{nh}").strip()
-        raw = _get(f"/block/{bhash}/raw", binary=True, timeout=60)
+        raw = _get(f"/block/{bhash}/raw", binary=True, timeout=20)
         for txid, hits in parse_block(raw):
             for prev, vout in hits:
                 if lookups >= MAX_LOOKUPS_PER_RUN:
@@ -311,12 +330,7 @@ def run(data_dir, now_ts=None, readonly=False):
     st["updated"] = now_ts
     st["events"] = [e for e in st["events"] if e["ts"] >= now_ts - KEEP_DAYS * 86400]
     os.makedirs(data_dir, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(st, f, ensure_ascii=False, separators=(",", ":"))
-    ver = load_verified()
-    if close_stale(ver, now_ts):
-        with open(VERIFIED, "w", encoding="utf-8") as f:
-            json.dump(ver, f, ensure_ascii=False, indent=1)
+    _write(path, st, separators=(",", ":"))
     return summarize(st, now_ts, alerts)
 
 
