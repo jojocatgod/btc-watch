@@ -514,10 +514,10 @@ function healthItems() {
   const h = S.web && S.web.health; if (!h) return null;
   const now = Date.now() / 1000; const ago = (ts) => { if (!ts) return '无记录'; const m = Math.round((now - ts) / 60); return `${jst(ts)}（${m < 90 ? m + ' 分钟' : m < 2880 ? Math.round(m / 60) + ' 小时' : Math.round(m / 1440) + ' 天'}前）`; };
   const items = [];
-  const gap = (h.collect || {}).gap_min, errs = (h.collect || {}).errors || [];
+  const gap = (h.collect || {}).gap_min, errs = (h.collect || {}).errors || [], slow = (h.collect || {}).slow24 || [];
   const dataAge = (now - S.web.ts) / 60;
   items.push(['采集', dataAge > 30 || (gap || 0) >= 30 ? 'r' : errs.length ? 'y' : 'g',
-    `每 5 分钟 · 最近 ${jst(S.web.ts)}${gap != null ? ` · 上次间隔 ${gap} 分钟` : ''}${errs.length ? ` · 失败来源：${esc(errs.join(', '))}` : ' · 数据源全部正常'}`]);
+    `每 5 分钟 · 最近 ${jst(S.web.ts)}${slow.length ? ` · 24 小时内 ${slow.length} 次较慢${slow[slow.length - 1].stopped.length ? `（最近一次跳过 ${esc(slow[slow.length - 1].stopped.join(', '))}）` : ''}` : ''}${gap != null ? ` · 上次间隔 ${gap} 分钟` : ''}${errs.length ? ` · 失败来源：${esc(errs.join(', '))}` : ' · 数据源全部正常'}`]);
   const ai = h.ai || {}; const chk = ai.last_check;
   const aiTone = !chk || now - chk > 4 * 3600 ? 'r' : ai.last_ok === false || ai.today_fail ? 'y' : 'g';
   items.push(['AI 分析', aiTone, `最近检查 ${ago(chk)} · 最近调用模型 ${ago(ai.last_ai)}${ai.last_ok === false ? ' · 上次失败' : ''}`]);

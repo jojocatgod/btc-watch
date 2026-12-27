@@ -20,6 +20,7 @@ import urllib.error
 import chainscan
 import health
 import signals
+import timing
 import combos
 import extras
 import whaletrack
@@ -51,9 +52,14 @@ def http_json(url, data=None, timeout=20):
         return json.loads(r.read().decode())
 
 
-def safe(name, fn, errors):
+BUDGET = timing.Budget()  # restarted in main()
+SLOW_RUN = 60             # seconds; slower runs are kept in state["slow_runs"]
+
+
+def safe(name, fn, errors, limit=timing.LIMIT):
+    """limit=None: local computation, not subject to the time budget."""
     try:
-        return fn()
+        return BUDGET.call(name, fn, limit) if limit else BUDGET.local(name, fn)
     except Exception as e:  # noqa: BLE001 - record and continue
         errors.append(name)
         print(f"[warn] {name}: {type(e).__name__}: {e}", file=sys.stderr)
@@ -332,6 +338,11 @@ def translate_zh(text, budget):
         return ""
 
 
+def read_url(url, timeout=12):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read()
+
+
 def fetch_news(state):
     """Crypto-news RSS headlines, tagged by topic: people (OGs, CEOs, big miners), usdt, crypto
     (secp256k1 / quantum), old (Satoshi-era coins). Headlines are translated to Chinese once.
@@ -344,11 +355,10 @@ def fetch_news(state):
     ok = 0
     for url in cfg.get("feeds", []):
         try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=15) as r:
-                root = ET.fromstring(r.read())
+            root = ET.fromstring(BUDGET.call("news:" + url.split("/")[2], lambda: read_url(url), 12))
             ok += 1
-        except Exception:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
+            print(f"[warn] feed {url}: {type(e).__name__}: {e}", file=sys.stderr)
             continue
         src = url.split("/")[2].replace("www.", "")
         for it in root.iter("item"):
@@ -395,12 +405,12 @@ def fetch_news(state):
         raise RuntimeError("no news feed reachable")
     keep = time.time() - 7 * 86400
     out = sorted((v for v in items.values() if v["ts"] >= keep), key=lambda v: -v["ts"])[:150]
+    state["news"] = out  # stored before translating: a slow translator must not hold back the headlines
+    state.pop("voices", None)
     budget = [15]  # translations per run (free API quota)
     for v in out:
         if not v.get("zh"):
             v["zh"] = translate_zh(v["title"], budget)
-    state["news"] = out
-    state.pop("voices", None)
     return out
 
 
@@ -582,6 +592,9 @@ def calendar_reminders(cal, now_ts):
 
 
 def main():
+    global BUDGET
+    BUDGET = timing.Budget()
+    BUDGET.watch_hosts()
     now = datetime.now(timezone.utc)
     now_ts = int(now.timestamp())
     jst = now.astimezone(JST)
@@ -601,7 +614,7 @@ def main():
     c1h = safe("coinbase1h", fetch_candles_1h, errors) or []
     c1h_all = (safe("candles", lambda: candle_store(c1h), errors) or c1h) if c1h else []
     uh = safe("usdthist", fetch_usdt_hist, errors) or []
-    news = safe("news", lambda: fetch_news(st), errors) or st.get("news", [])
+    news = safe("news", lambda: fetch_news(st), errors, 45) or st.get("news", [])
     # CMC updates slowly; call at most every 30 min and keep the last good value
     cmc = st.get("cmc_last") or {}
     if now_ts - st.get("cmc_ts", 0) >= 1800:
@@ -611,7 +624,9 @@ def main():
         elif errors and errors[-1] == "cmcfg":
             errors.pop()  # a 429 here is routine; retry next run, don't flag the source as broken
             st["cmc_ts"] = now_ts - 1500  # retry in ~5 min
-    whales = safe("whales", lambda: fetch_whales(st, now_ts), errors)
+    # hourly leaderboard scan (150 lookups) on its own limit; when it is cut off the previous list stays
+    safe("whale_scan", lambda: discover_whales(st, now_ts), [], 75)
+    whales = safe("whales", lambda: fetch_whales(st, now_ts), errors, 45)
     usg = safe("usg", fetch_usg, errors)
     voices = [n for n in news if "voices" in n["topics"]]
 
@@ -771,8 +786,8 @@ def main():
     # whale track record + paper copy-trading (experiment, never alerts)
     whale_page = None
     try:
-        whale_page = whaletrack.run(st, whales if whales is not None else st.get("whales_last"), price, now_ts,
-                                    http_json, CFG.get("paper"))
+        whale_page = BUDGET.call("whaletrack", lambda: whaletrack.run(
+            st, whales if whales is not None else st.get("whales_last"), price, now_ts, http_json, CFG.get("paper")), 40)
     except Exception as e:  # noqa: BLE001
         errors.append("whaletrack")
         print(f"[warn] whaletrack: {type(e).__name__}: {e}", file=sys.stderr)
@@ -784,7 +799,9 @@ def main():
 
     # old-coin (P2PK) block scan
     old = safe("chainscan", lambda: chainscan.run(os.path.join(ROOT, "data"), now_ts,
-                                                readonly=bool(os.environ.get("BTCWATCH_NO_ALERTS"))), errors)
+                                                readonly=bool(os.environ.get("BTCWATCH_NO_ALERTS"))), errors, 45)
+    if not os.environ.get("BTCWATCH_NO_ALERTS"):  # separate call: must not cost the scan its alerts
+        safe("verdicts", lambda: chainscan.close_stale_file(now_ts), [])
     if old:
         for color, text, url in old["alerts"]:
             e = {"ts": now_ts, "code": "W", "text": text, "c": color, "tx": url.rsplit("/", 1)[-1]}
@@ -828,12 +845,12 @@ def main():
                              fund_pts=fund_pts)
     # recent Deribit funding (per 8h) from our own 5-minute samples: feeds the 多头拥挤 short module
     fund_pts = [(s_["ts"], s_["frd"]) for s_ in st["samples"] if s_.get("frd") is not None]
-    engine = safe("engine", _engine, errors)
+    engine = safe("engine", _engine, errors, None)
 
     def _pool_live():
         bt = json.load(open(os.path.join(DATA_DIR, "backtest.json"), encoding="utf-8"))
         return combos.evaluate_all(c1h_all, c1d, bt.get("pool"), fund_pts=fund_pts)
-    pool_live = safe("pool", _pool_live, errors) or {}
+    pool_live = safe("pool", _pool_live, errors, None) or {}
     if engine:
         up = {x["n"]: x["ok"] for x in engine["up"]}
         n_up = sum(1 for v in up.values() if v)
@@ -1016,7 +1033,11 @@ def main():
                    "如果显示 401，说明 GitHub 令牌过期或失效，需要重新生成并替换。\n\n"
                    "在这期间提醒和 AI 分析都会延迟。\n", labels=("alert",))
     web["events24h"] = [e for e in st["events"] if e["ts"] >= now_ts - 86400][-40:]
-    web["health"] = safe("health", lambda: health.build(st, st["events"], errors, now_ts), [])
+    tm = BUDGET.report()
+    print(f"[time] {json.dumps(tm, ensure_ascii=False)}")
+    if tm["total"] >= SLOW_RUN or tm["stopped"]:
+        st["slow_runs"] = (st.get("slow_runs") or [])[-49:] + [{"ts": now_ts, **tm}]
+    web["health"] = safe("health", lambda: health.build(st, st["events"], errors, now_ts), [], None)
     if not os.environ.get("BTCWATCH_NO_ALERTS"):
         with open(WEB_PATH, "w", encoding="utf-8") as f:
             json.dump(web, f, ensure_ascii=False, separators=(",", ":"))

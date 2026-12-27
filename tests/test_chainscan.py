@@ -82,3 +82,36 @@ def test_close_stale(monkeypatch):
     monkeypatch.setattr(cs, "_get", boom)
     ver = {tx: _pend(now - 8 * day)}
     assert not cs.close_stale(ver, now) and ver[tx]["verdict"] == "待定"
+
+
+def test_scan_stops_between_blocks_and_continues(tmp_path, monkeypatch):
+    import json
+    (tmp_path / "chain.json").write_text(json.dumps({"height": 100, "events": [], "gaps": []}))
+    clock = {"t": 0.0}
+    monkeypatch.setattr(cs.time, "monotonic", lambda: clock["t"])
+
+    def get(path, **k):
+        if "raw" in path:
+            clock["t"] += 15  # every block takes 15 s
+            return b""
+        return "104"
+    monkeypatch.setattr(cs, "_get", get)
+    monkeypatch.setattr(cs, "parse_block", lambda raw: [])
+    assert cs.run(str(tmp_path), 1_800_000_000)["height"] == 102
+    assert cs.run(str(tmp_path), 1_800_000_300)["height"] == 104
+
+
+def test_failing_provider_moves_to_the_end(monkeypatch):
+    monkeypatch.setattr(cs, "APIS", ["https://bad", "https://good"])
+
+    class R:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b"ok"
+
+    def urlopen(req, timeout):
+        if "bad" in req.full_url:
+            raise OSError("down")
+        return R()
+    monkeypatch.setattr(cs.urllib.request, "urlopen", urlopen)
+    assert cs._get("/x") == "ok" and cs.APIS[0] == "https://good"

@@ -84,7 +84,8 @@ def build(state, events, errors, now_ts):
         wf = (state.get("health_runs") or {}).get("wf") or {}
     return {
         "ts": now_ts,
-        "collect": {"gap_min": state.get("gap_min"), "errors": list(errors)},
+        "collect": {"gap_min": state.get("gap_min"), "errors": list(errors),
+                    "slow24": [r for r in state.get("slow_runs") or [] if r["ts"] >= now_ts - 86400][-10:]},
         "ai": dict(u, last_ok=la.get("ok"), last_kind=la.get("kind"), last_time=la.get("time")),
         "verify": {"backlog": backlog, "pending": pending},
         "backtest": {"updated": bt.get("updated")},
