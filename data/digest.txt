@@ -1,17 +1,17 @@
-#BTC v1 2026-12-28T17:50+09
-P 48255 h48314 l47781 1h+0.9 24h-3.1 7d+7.2
-P5m 47857,47968,47902,47934,47951,47965,48012,47931,47904,48035,48149,48255
-D 1226:o49873h50106l48620c49304 1227:o49304h50352l48890c49249 1228:o49249h49404l47646c48226
+#BTC v1 2026-12-28T17:55+09
+P 48216 h48314 l47851 1h+0.8 24h-3.1 7d+7.2
+P5m 47968,47902,47934,47951,47965,48012,47931,47904,48035,48149,48149,48216
+D 1226:o49873h50106l48620c49304 1227:o49304h50352l48890c49249 1228:o49249h49404l47646c48200
 LOW30 40788@12-05
-ZONE - dA+20.6
-FR dr+0.0142 hl+0.0062 OIdr1h+0.1 OIdr24h+0.7 OIhl1h-0.6
-DVOL 64.2 24h+3.2
+ZONE - dA+20.5
+FR dr+0.0140 hl+0.0058 OIdr1h+0.0 OIdr24h+0.7 OIhl1h-0.5
+DVOL 64.1 24h+3.1
 FG 13 cmc12
 USDT px0.9990 mc169.31B d1+0.00 d7-0.40
 CBP~ +0.020
-OLD scan#981972 24h n0 0.0BTC SAT30d n0 gaps2
+OLD scan#981973 24h n0 0.0BTC SAT30d n0 gaps2
 ENGINE up squeeze down2/6 up0/6 top=cb:1H|fut-short|vegas|vnode|breakdown|swing|half|none mtf=down/up/down
-WHALES 资金榜第 47 名（BobbyBigSize）: BTC 空 1,711.6 入46,744 爆57,711 30x｜资金榜第 142 名: BTC 多 1,479.6 入42,926 爆34,063 20x｜资金榜第 37 名: BTC 空 1,104.0 入54,012 爆82,681 40x｜资金榜第 146 名: BTC 空 922.6 入52,840 爆65,595 40x｜资金榜第 67 名: BTC 空 718.1 入46,020 爆62,644 20x｜资金榜第 42 名: BTC 空 400.0 入77,002 爆117,442 20x｜资金榜第 34 名: BTC 空 269.0 入49,274 爆96,287 20x｜资金榜第 128 名: BTC 空 250.0 入45,551 爆143,520 20x｜资金榜第 21 名: BTC 空 202.4 入48,460 爆190,468 20x｜资金榜第 70 名: BTC 空 128.5 入44,007 爆84,734 40x｜资金榜第 110 名: BTC 多 122.6 入50,063 爆0 39x｜资金榜第 149 名: BTC 空 44.7 入46,620 爆338,301 30x｜资金榜第 114 名: BTC 空 20.0 入78,955 爆1,181,555 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆76,557 20x｜资金榜第 127 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 69 名: BTC 空 14.3 入76,875 爆114,552 5x｜资金榜第 118 名: BTC 空 3.3 入48,190 爆515,430 40x｜资金榜第 20 名: BTC 多 0.1 入48,190 爆0 3x｜资金榜第 125 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 103 名: BTC 多 0.9 入64,656 爆0 20x
+WHALES 资金榜第 47 名（BobbyBigSize）: BTC 空 1,712.0 入46,744 爆57,723 30x｜资金榜第 142 名: BTC 多 1,479.6 入42,926 爆34,066 20x｜资金榜第 37 名: BTC 空 1,104.0 入54,012 爆82,752 40x｜资金榜第 146 名: BTC 空 922.6 入52,840 爆65,612 40x｜资金榜第 67 名: BTC 空 718.1 入46,020 爆62,656 20x｜资金榜第 42 名: BTC 空 400.0 入77,002 爆117,586 20x｜资金榜第 34 名: BTC 空 269.0 入49,274 爆96,272 20x｜资金榜第 128 名: BTC 空 250.0 入45,551 爆143,481 20x｜资金榜第 21 名: BTC 空 195.4 入48,458 爆195,809 20x｜资金榜第 70 名: BTC 空 128.5 入44,007 爆84,825 40x｜资金榜第 110 名: BTC 多 122.6 入50,063 爆0 39x｜资金榜第 149 名: BTC 空 44.7 入46,620 爆337,996 30x｜资金榜第 114 名: BTC 空 20.0 入78,955 爆1,182,829 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆76,564 20x｜资金榜第 127 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 69 名: BTC 空 14.3 入76,875 爆114,552 5x｜资金榜第 118 名: BTC 空 0.7 入48,190 爆2,236,669 40x｜资金榜第 20 名: BTC 空 2.4 入48,225 爆193,513 3x｜资金榜第 125 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 103 名: BTC 多 0.9 入64,656 爆0 20x
 USG 174,514BTC in 5 addr
 VOICES 16:54 Donald Trump: U.S. launches military strike on Cuba. Bitcoin and gold drop｜16:07 Donald Trump: Trump names America's most dangerous enemy, and it's the same one early bitcoiners fought｜13:04 Donald Trump: Bitcoin slips under $48,500 as Trump clears way for China chip curbs
 NEWS_OLD 17:35 Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity｜16:01 Mt. Gox moves $1.66 billion worth of bitcoin to fresh wallets after six-month pause｜14:08 Bitcoin mining difficulty heads for its first annual decline since its 2009 launch
