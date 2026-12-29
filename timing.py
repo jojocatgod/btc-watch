@@ -18,6 +18,37 @@ class SourceTimeout(BaseException):
     """BaseException, so the `except Exception: continue` loops inside a source cannot swallow it."""
 
 
+def limited(fn, limit):
+    """fn() stopped after `limit` seconds of wall time (TimeoutError), whatever it is waiting for.
+
+    urlopen's own timeout is not enough: it applies to every address tried and to every read.
+    Calls can be nested: the outer limit keeps running and also caps the inner one."""
+    # signals only work on the main thread of a POSIX system; elsewhere just run it
+    if not hasattr(signal, "setitimer") or threading.current_thread() is not threading.main_thread():
+        return fn()
+    start = time.monotonic()
+
+    def stop(*_):
+        raise SourceTimeout()
+    old = signal.signal(signal.SIGALRM, stop)
+    outer = signal.getitimer(signal.ITIMER_REAL)[0]
+    if outer:
+        limit = min(limit, outer)
+    try:
+        try:
+            signal.setitimer(signal.ITIMER_REAL, limit)
+            return fn()
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, old)
+            if outer:
+                signal.setitimer(signal.ITIMER_REAL, max(outer - (time.monotonic() - start), 0.01))
+    except SourceTimeout:
+        if outer and time.monotonic() - start >= outer - 0.02:
+            raise  # the outer limit is used up as well: stop that source too
+        raise TimeoutError(f"stopped after {limit:.0f}s") from None
+
+
 class Budget:
     def __init__(self, total=TOTAL):
         self.t0 = time.monotonic()
@@ -30,38 +61,21 @@ class Budget:
         return time.monotonic() - self.t0
 
     def call(self, name, fn, limit=LIMIT):
-        """fn() with a hard time limit. Raises TimeoutError when it was stopped or no time is left.
-        Calls can be nested: the outer limit keeps running and also caps the inner one."""
+        """limited() plus the total budget: raises TimeoutError when stopped or when no time is left."""
         limit = min(limit, self.total - self.elapsed())
         if limit <= 0:
             self.stopped.append(name)
             raise TimeoutError("skipped: run time budget used up")
         start = time.monotonic()
-        # signals only work on the main thread of a POSIX system; elsewhere just measure
-        hard = hasattr(signal, "setitimer") and threading.current_thread() is threading.main_thread()
-
-        def stop(*_):
-            raise SourceTimeout()
-        old = signal.signal(signal.SIGALRM, stop) if hard else None
-        outer = signal.getitimer(signal.ITIMER_REAL)[0] if hard else 0
-        if outer:
-            limit = min(limit, outer)
         try:
-            try:
-                if hard:
-                    signal.setitimer(signal.ITIMER_REAL, limit)
-                return fn()
-            finally:
-                if hard:
-                    signal.setitimer(signal.ITIMER_REAL, 0)
-                    signal.signal(signal.SIGALRM, old)
-                    if outer:
-                        signal.setitimer(signal.ITIMER_REAL, max(outer - (time.monotonic() - start), 0.01))
+            return limited(fn, limit)
         except SourceTimeout:
             self.stopped.append(name)
-            if outer and time.monotonic() - start >= outer - 0.02:
-                raise  # the outer limit is used up as well: stop that source too
-            raise TimeoutError(f"stopped after {limit:.0f}s") from None
+            raise
+        except TimeoutError:
+            if time.monotonic() - start >= limit - 0.05:  # not just one request inside fn that timed out
+                self.stopped.append(name)
+            raise
         finally:
             self.secs[name] = round(self.secs.get(name, 0) + time.monotonic() - start, 1)
 

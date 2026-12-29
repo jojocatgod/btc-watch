@@ -257,15 +257,7 @@ def fetch_usg():
     """Balances of known US-government seizure addresses (mempool.space, fallback blockstream)."""
     out = []
     for a in CFG.get("usg", []):
-        j = None
-        for base in ("https://mempool.space/api", "https://blockstream.info/api"):
-            try:
-                j = http_json(f"{base}/address/{a['addr']}")
-                break
-            except Exception:  # noqa: BLE001
-                continue
-        if j is None:
-            raise RuntimeError("usg address lookup failed")
+        j = json.loads(chainscan._get(f"/address/{a['addr']}"))  # switches provider when one does not answer
         cs, ms = j["chain_stats"], j.get("mempool_stats") or {}
         bal = (cs["funded_txo_sum"] - cs["spent_txo_sum"]) / 1e8
         pend = (ms.get("funded_txo_sum", 0) - ms.get("spent_txo_sum", 0)) / 1e8
@@ -949,7 +941,7 @@ def main():
                             ("cme", 12 * 3600, extras.cme)):
         # extras.inst (SEC EDGAR 8-K search) is not called: SEC answers 403 to GitHub Actions servers
         if now_ts - (xtr.get(name) or {}).get("ts", 0) >= every:
-            got = safe(name, fn, xerr)
+            got = safe(name, fn, xerr, 15)
             if got:
                 xtr[name] = {"ts": now_ts, "v": got}
             elif name in xtr:

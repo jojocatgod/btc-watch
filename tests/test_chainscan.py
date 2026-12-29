@@ -115,3 +115,25 @@ def test_failing_provider_moves_to_the_end(monkeypatch):
         return R()
     monkeypatch.setattr(cs.urllib.request, "urlopen", urlopen)
     assert cs._get("/x") == "ok" and cs.APIS[0] == "https://good"
+
+
+def test_hanging_provider_is_cut_off_and_replaced(monkeypatch):
+    """The usg balances and the block scan share _get: only the first request waits for a dead provider."""
+    import io, json, time
+    import collector as c
+    monkeypatch.setattr(cs, "APIS", ["https://hang", "https://good"])
+    monkeypatch.setitem(c.CFG, "usg", [{"addr": f"a{i}", "label": "x"} for i in range(5)])
+    asked = []
+
+    def urlopen(req, timeout):
+        asked.append(req.full_url.split("/")[2])
+        if "hang" in req.full_url:
+            time.sleep(30)  # ignores the socket timeout, as seen in production
+        return io.BytesIO(json.dumps({"chain_stats": {"funded_txo_sum": 3e8, "spent_txo_sum": 1e8}}).encode())
+    monkeypatch.setattr(cs.urllib.request, "urlopen", urlopen)
+    real = cs.timing.limited
+    monkeypatch.setattr(cs.timing, "limited", lambda fn, limit: real(fn, limit / 20))
+    t = time.monotonic()
+    out = c.fetch_usg()
+    assert time.monotonic() - t < 2 and [o["btc"] for o in out] == [2.0] * 5
+    assert asked == ["hang"] + ["good"] * 5
