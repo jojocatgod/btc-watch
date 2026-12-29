@@ -18,6 +18,8 @@ import sys
 import time
 import urllib.request
 
+import timing
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "btc-watch/1.0 (+github actions)"}
 APIS = ["https://mempool.space/api", "https://blockstream.info/api"]
@@ -38,18 +40,23 @@ CLEARED = ("排除", "结案")       # verdicts that no longer count as an open 
 
 
 # ---------------------------------------------------------------- http
-def _get(path, binary=False, timeout=10):
+def _get(path, binary=False, timeout=6):
+    """GET from the first provider; after `timeout` seconds in total (or an error) ask the other one."""
     last = None
     for base in list(APIS):
         try:
             req = urllib.request.Request(base + path, headers=UA)
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                data = r.read()
+
+            def fetch():
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    return r.read()
+            data = timing.limited(fetch, timeout)
             return data if binary else data.decode()
         except Exception as e:  # noqa: BLE001 - try the next provider
             last = e
             if APIS[0] == base:  # slow or down: ask the other provider first from now on
                 APIS.append(APIS.pop(0))
+                print(f"[info] {base.split('/')[2]}: {type(e).__name__}, switching to {APIS[0].split('/')[2]}", file=sys.stderr)
     raise last
 
 
@@ -201,7 +208,7 @@ def close_stale(ver, now_ts):
         if v.get("moved") or now_ts - v.get("ts", now_ts) < PENDING_DAYS * 86400:
             continue
         try:
-            outs = json.loads(_get(f"/tx/{txid}/outspends", timeout=10))
+            outs = json.loads(_get(f"/tx/{txid}/outspends"))
         except Exception as e:  # noqa: BLE001 - unknown is not "no movement": try again next run
             print(f"[warn] outspends {txid[:12]}: {type(e).__name__}", file=sys.stderr)
             continue
@@ -295,7 +302,7 @@ def run(data_dir, now_ts=None, readonly=False):
             break  # keep what is done; the next run continues from here
         nh = h + 1
         bhash = _get(f"/block-height/{nh}").strip()
-        raw = _get(f"/block/{bhash}/raw", binary=True, timeout=20)
+        raw = _get(f"/block/{bhash}/raw", binary=True, timeout=15)
         for txid, hits in parse_block(raw):
             for prev, vout in hits:
                 if lookups >= MAX_LOOKUPS_PER_RUN:
