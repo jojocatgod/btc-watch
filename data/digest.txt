@@ -1,20 +1,20 @@
-#BTC v1 2026-12-30T00:55+09
-P 48224 h48376 l47856 1h-0.2 24h-0.6 7d+0.5
-P5m 48267,48194,48148,48222,47976,48187,48066,48325,48145,48186,48220,48224
-D 1227:o49304h50352l48890c49249 1228:o49249h49404l47646c48965 1229:o48965h49240l47856c48155
+#BTC v1 2026-12-30T01:00+09
+P 48250 h48376 l47856 1h-0.2 24h-0.5 7d+0.6
+P5m 48267,48194,48148,48222,47976,48187,48066,48325,48145,48186,48220,48250
+D 1227:o49304h50352l48890c49249 1228:o49249h49404l47646c48965 1229:o48965h49240l47856c48182
 LOW30 40788@12-05
 ZONE - dA+20.6
-FR dr+0.0006 hl+0.0100 OIdr1h+1.4 OIdr24h-5.1 OIhl1h+0.3
-DVOL 60.3 24h-3.7
+FR dr+0.0006 hl+0.0100 OIdr1h+1.6 OIdr24h-5.0 OIhl1h+0.2
+DVOL 60.2 24h-2.5
 FG 12 cmc12
 USDT px0.9991 mc169.19B d1-0.07 d7-0.47
-CBP~ -0.051
+CBP~ +0.096
 OLD scan#982188 24h n0 0.0BTC SAT30d n0 gaps2
-ENGINE range down1/6 up0/6 top=cb:1H|fut-short|ema200|none|engulf|atr|r15|adx20 mtf=down/range/range
-WHALES 资金榜第 44 名（BobbyBigSize）: BTC 空 2,118.6 入47,061 爆55,530 30x｜资金榜第 143 名: BTC 多 1,479.6 入42,926 爆34,213 20x｜资金榜第 38 名: BTC 空 1,284.5 入53,211 爆77,060 40x｜资金榜第 64 名: BTC 空 769.8 入46,317 爆64,949 20x｜资金榜第 20 名: BTC 空 535.3 入48,495 爆98,953 20x｜资金榜第 45 名: BTC 空 400.0 入77,002 爆114,367 20x｜资金榜第 34 名: BTC 空 298.0 入49,126 爆91,285 20x｜资金榜第 125 名: BTC 空 250.0 入45,551 爆146,064 20x｜资金榜第 106 名: BTC 多 122.6 入50,063 爆0 39x｜资金榜第 68 名: BTC 空 103.2 入44,007 爆92,221 40x｜资金榜第 149 名: BTC 空 44.7 入46,620 爆333,240 30x｜资金榜第 117 名: BTC 空 20.0 入78,955 爆1,149,879 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆76,515 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 101 名: BTC 空 14.3 入76,875 爆116,575 5x｜资金榜第 21 名: BTC 空 7.7 入48,258 爆96,181 3x｜资金榜第 124 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 132 名: BTC 多 0.9 入64,656 爆0 20x｜资金榜第 103 名: BTC 多 0.0 入46,537 爆0 40x
+ENGINE range down2/6 up1/6 top=cb:1H|fut-short|ema200|none|engulf|atr|r15|adx20 mtf=down/range/range
+WHALES 资金榜第 44 名（BobbyBigSize）: BTC 空 2,121.5 入47,063 爆55,528 30x｜资金榜第 143 名: BTC 多 1,479.6 入42,926 爆34,206 20x｜资金榜第 38 名: BTC 空 1,285.1 入53,209 爆77,088 40x｜资金榜第 64 名: BTC 空 769.9 入46,317 爆64,973 20x｜资金榜第 20 名: BTC 空 541.0 入48,492 爆98,482 20x｜资金榜第 45 名: BTC 空 400.0 入77,002 爆114,444 20x｜资金榜第 34 名: BTC 空 298.0 入49,126 爆91,237 20x｜资金榜第 125 名: BTC 空 250.0 入45,551 爆146,087 20x｜资金榜第 106 名: BTC 多 122.6 入50,063 爆0 39x｜资金榜第 68 名: BTC 空 103.2 入44,007 爆92,201 40x｜资金榜第 149 名: BTC 空 44.7 入46,620 爆333,160 30x｜资金榜第 117 名: BTC 空 20.0 入78,955 爆1,150,525 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆76,537 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 101 名: BTC 空 14.3 入76,875 爆116,576 5x｜资金榜第 21 名: BTC 空 8.1 入48,263 爆94,036 3x｜资金榜第 124 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 132 名: BTC 多 0.9 入64,656 爆0 20x｜资金榜第 103 名: BTC 多 0.0 入46,537 爆0 40x
 USG 174,514BTC in 5 addr
 VOICES 20:00 Donald Trump: Crypto’s biggest market winners and losers of 2026
 NEWS_USDT 00:00 Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO｜22:46 Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card｜21:01 The Year in Crypto Policy 2026: Clarity Act Stalls as Washington Braces for Change｜20:15 USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin
 NEWS_CRYPTO 00:36 Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers
-MACRO 01-08 22:30 NFP 美国 12 月非农 (in 238h)｜01-13 22:30 CPI 美国 12 月 CPI (in 358h)｜01-22 12:00 BOJ 日银利率决议 (in 563h)
+MACRO 01-08 22:30 NFP 美国 12 月非农 (in 237h)｜01-13 22:30 CPI 美国 12 月 CPI (in 357h)｜01-22 12:00 BOJ 日银利率决议 (in 563h)
 ERR none
