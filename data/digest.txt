@@ -1,20 +1,20 @@
-#BTC v1 2026-12-30T00:05+09
-P 48331 h48588 l48120 1h+0.2 24h-0.6 7d+0.7
-P5m 48280,48252,48180,48249,48334,48492,48254,48266,48217,48374,48322,48331
-D 1227:o49304h50352l48890c49249 1228:o49249h49404l47646c48965 1229:o48965h49240l48067c48236
+#BTC v1 2026-12-30T00:10+09
+P 48179 h48588 l48120 1h-0.2 24h-0.8 7d+0.4
+P5m 48180,48249,48334,48492,48254,48266,48217,48374,48322,48267,48194,48179
+D 1227:o49304h50352l48890c49249 1228:o49249h49404l47646c48965 1229:o48965h49240l48067c48337
 LOW30 40788@12-05
-ZONE - dA+20.8
-FR dr+0.0008 hl+0.0100 OIdr1h-0.2 OIdr24h-6.3 OIhl1h+1.2
-DVOL na
+ZONE - dA+20.4
+FR dr+0.0008 hl+0.0100 OIdr1h-0.2 OIdr24h-6.3 OIhl1h+0.8
+DVOL 60.3 24h-3.7
 FG 12 cmc13
 USDT px0.9991 mc169.19B d1-0.07 d7-0.47
-CBP~ +0.142
-OLD scan#982185 24h n0 0.0BTC SAT30d n0 gaps2
-ENGINE range down2/6 up1/6 top=cb:1H|fut-short|ema200|none|engulf|atr|r15|adx20 mtf=down/range/range
-WHALES 资金榜第 46 名（BobbyBigSize）: BTC 空 2,055.9 入47,022 爆55,741 30x｜资金榜第 143 名: BTC 多 1,479.6 入42,926 爆34,170 20x｜资金榜第 38 名: BTC 空 1,282.8 入53,218 爆77,105 40x｜资金榜第 63 名: BTC 空 768.7 入46,308 爆64,979 20x｜资金榜第 20 名: BTC 空 574.7 入48,561 爆95,463 20x｜资金榜第 43 名: BTC 空 400.0 入77,002 爆114,881 20x｜资金榜第 34 名: BTC 空 292.0 入49,147 爆92,190 20x｜资金榜第 124 名: BTC 空 250.0 入45,551 爆145,059 20x｜资金榜第 106 名: BTC 多 122.6 入50,063 爆0 39x｜资金榜第 69 名: BTC 空 105.3 入44,007 爆91,693 40x｜资金榜第 150 名: BTC 空 44.7 入46,620 爆330,972 30x｜资金榜第 116 名: BTC 空 20.0 入78,955 爆1,150,344 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆76,504 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 100 名: BTC 空 14.3 入76,875 爆116,575 5x｜资金榜第 21 名: BTC 空 3.2 入48,351 爆166,598 3x｜资金榜第 117 名: 无 BTC 持仓｜资金榜第 125 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 132 名: BTC 多 0.9 入64,656 爆0 20x｜资金榜第 103 名: BTC 多 0.0 入46,537 爆0 40x
+CBP~ -0.103
+OLD scan#982187 24h n0 0.0BTC SAT30d n0 gaps2
+ENGINE range down1/6 up0/6 top=cb:1H|fut-short|ema200|none|engulf|atr|r15|adx20 mtf=down/range/range
+WHALES 资金榜第 46 名（BobbyBigSize）: BTC 空 2,065.8 入47,028 爆55,698 30x｜资金榜第 143 名: BTC 多 1,479.6 入42,926 爆34,162 20x｜资金榜第 38 名: BTC 空 1,282.8 入53,218 爆77,238 40x｜资金榜第 63 名: BTC 空 768.7 入46,308 爆65,013 20x｜资金榜第 20 名: BTC 空 571.8 入48,559 爆96,044 20x｜资金榜第 43 名: BTC 空 400.0 入77,002 爆115,325 20x｜资金榜第 34 名: BTC 空 292.0 入49,147 爆92,163 20x｜资金榜第 124 名: BTC 空 250.0 入45,551 爆145,163 20x｜资金榜第 106 名: BTC 多 122.6 入50,063 爆0 39x｜资金榜第 69 名: BTC 空 105.3 入44,007 爆91,924 40x｜资金榜第 150 名: BTC 空 44.7 入46,620 爆330,593 30x｜资金榜第 116 名: BTC 空 20.0 入78,955 爆1,153,972 20x｜资金榜第 32 名: BTC 空 18.5 入66,491 爆76,531 20x｜资金榜第 126 名: BTC 多 15.0 入49,813 爆0 40x｜资金榜第 100 名: BTC 空 14.3 入76,875 爆116,575 5x｜资金榜第 21 名: BTC 多 4.1 入48,242 爆0 3x｜资金榜第 117 名: 无 BTC 持仓｜资金榜第 125 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 132 名: BTC 多 0.9 入64,656 爆0 20x｜资金榜第 103 名: BTC 多 0.0 入46,537 爆0 40x
 USG 174,514BTC in 5 addr
 VOICES 20:00 Donald Trump: Crypto’s biggest market winners and losers of 2026
-NEWS_USDT 22:46 Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card｜21:01 The Year in Crypto Policy 2026: Clarity Act Stalls as Washington Braces for Change｜20:15 USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin
+NEWS_USDT 00:00 Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO｜22:46 Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card｜21:01 The Year in Crypto Policy 2026: Clarity Act Stalls as Washington Braces for Change｜20:15 USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin
 NEWS_CRYPTO 18:42 Lido plans January governance vote for post-quantum staking transition
 MACRO 01-08 22:30 NFP 美国 12 月非农 (in 238h)｜01-13 22:30 CPI 美国 12 月 CPI (in 358h)｜01-22 12:00 BOJ 日银利率决议 (in 564h)
-ERR dvol
+ERR none
