@@ -1,21 +1,23 @@
 {
- "time": "2026-12-29T09:34:00.730762+09:00",
- "ok": false,
- "kind": null,
+ "time": "2026-12-29T10:34:44.732249+09:00",
+ "ok": true,
+ "kind": "quiet",
  "runs": [
   {
    "model": "claude-sonnet-5-5",
    "mode": "hourly",
-   "rc": 1,
-   "seconds": 1,
-   "turns": 1,
-   "in": 0,
-   "cache_w": 0,
-   "cache_r": 0,
-   "out": 0,
-   "usd_equiv": 0
+   "rc": 0,
+   "seconds": 18,
+   "turns": 6,
+   "in": 8,
+   "cache_w": 24735,
+   "cache_r": 113851,
+   "out": 2812,
+   "usd_equiv": 0.1384611
   }
  ],
- "report_chars": 0,
- "context": "n/a"
+ "report_chars": 330,
+ "context": "n/a",
+ "reverify": [],
+ "card": "ok"
 }
