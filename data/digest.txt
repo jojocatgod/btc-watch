@@ -1,18 +1,18 @@
-#BTC v1 2026-12-31T07:25+09
-P 49713 h49946 l48483 1h+2.5 24h+3.1 7d+5.8
-P5m 48659,48914,48841,48964,49015,48784,48816,48930,49094,49698,49636,49713
-D 1228:o49249h49404l47646c48965 1229:o48965h49240l47676c48029 1230:o48029h49946l47640c49672
+#BTC v1 2026-12-31T07:28+09
+P 49658 h49946 l48624 1h+2.1 24h+3.1 7d+5.6
+P5m 48914,48841,48964,49015,48784,48816,48930,49094,49698,49636,49690,49658
+D 1228:o49249h49404l47646c48965 1229:o48965h49240l47676c48029 1230:o48029h49946l47640c49690
 LOW30 40788@12-05
-ZONE - dA+24.3
-FR dr+0.0022 hl+0.0100 OIdr1h+0.0 OIdr24h-2.1 OIhl1h-0.6
+ZONE - dA+24.1
+FR dr+0.0023 hl+0.0100 OIdr1h-0.0 OIdr24h-2.1 OIhl1h-0.6
 DVOL 60.0 24h-0.3
 FG 10 cmc13
 USDT px0.9990 mc169.20B d1+0.04 d7-0.31
-CBP~ +0.080
+CBP~ -0.044
 OLD scan#982366 24h n0 0.0BTC SAT30d n0 gaps2
-ENGINE range squeeze down2/6 up1/6 top=cb:1H|fut-short|ema200|none|engulf|atr|r15|adx20 mtf=down/range/range
+ENGINE range squeeze down1/6 up0/6 top=cb:1H|fut-short|ema200|none|engulf|atr|r15|adx20 mtf=down/range/range
 EVT1h 07:15🟡 资金榜第 102 名 BTC 多单减仓 -35%｜07:25🟡 资金榜第 131 名 BTC 由多翻空（现 200.9 BTC 空单，入场 49,617，杠杆 40x，爆仓价 127,771）
-WHALES 资金榜第 44 名（BobbyBigSize）: BTC 空 2,238.2 入47,146 爆56,016 30x｜资金榜第 138 名: BTC 多 1,479.6 入42,926 爆34,093 20x｜资金榜第 37 名: BTC 空 1,358.7 入52,949 爆74,303 40x｜资金榜第 21 名: BTC 空 1,061.4 入48,898 爆81,232 20x｜资金榜第 59 名: BTC 空 849.6 入46,662 爆62,927 20x｜资金榜第 42 名: BTC 空 400.0 入77,002 爆112,230 20x｜资金榜第 31 名: BTC 空 275.5 入49,016 爆94,170 20x｜资金榜第 127 名: BTC 空 250.0 入45,551 爆139,909 20x｜资金榜第 102 名: BTC 多 125.3 入49,247 爆0 39x｜资金榜第 114 名: BTC 空 20.0 入78,955 爆1,147,171 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆75,997 20x｜资金榜第 131 名: BTC 空 200.9 入49,617 爆127,771 40x｜资金榜第 71 名: BTC 空 14.3 入76,875 爆120,105 5x｜资金榜第 18 名: BTC 空 4.5 入49,789 爆134,588 3x｜资金榜第 118 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 105 名: BTC 多 0.0 入46,537 爆0 40x
+WHALES 资金榜第 44 名（BobbyBigSize）: BTC 空 2,238.2 入47,146 爆56,004 30x｜资金榜第 138 名: BTC 多 1,479.6 入42,926 爆34,098 20x｜资金榜第 37 名: BTC 空 1,365.8 入52,932 爆74,133 40x｜资金榜第 21 名: BTC 空 1,060.3 入48,903 爆81,251 20x｜资金榜第 59 名: BTC 空 849.6 入46,662 爆62,916 20x｜资金榜第 42 名: BTC 空 400.0 入77,002 爆112,181 20x｜资金榜第 31 名: BTC 空 275.0 入49,016 爆94,184 20x｜资金榜第 127 名: BTC 空 250.0 入45,551 爆139,889 20x｜资金榜第 102 名: BTC 多 125.3 入49,247 爆0 39x｜资金榜第 114 名: BTC 空 20.0 入78,955 爆1,146,866 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆75,980 20x｜资金榜第 131 名: BTC 空 200.9 入49,617 爆127,898 40x｜资金榜第 71 名: BTC 空 14.3 入76,875 爆120,105 5x｜资金榜第 18 名: BTC 多 0.3 入49,677 爆0 3x｜资金榜第 118 名: BTC 多 1.0 入77,490 爆0 20x｜资金榜第 105 名: BTC 多 0.0 入46,537 爆0 40x
 USG 174,514BTC in 5 addr
 VOICES 07:11 Donald Trump: Trump signs law banning war, death bets on US prediction markets: Report｜07:00 Vitalik Buterin: ‘All done behind the scenes’: Vitalik Buterin details Ethereum’s planned switch to quantum｜04:13 Peter Schiff/Donald Trump: Trump signs DEATH BETS Act, banning prediction market bets on war and assassination｜02:46 Elon Musk: SpaceX Stock Sinks After Musk’s Engineers Get Caught Secretly Using Claude to Train Grok
 NEWS_USDT 04:38 New York overhauls stablecoin rules ahead of GENIUS Act rollout｜02:22 New York regulator aligns stablecoin rules with GENIUS Act ahead of January rollout｜01:47 New York says new stablecoin regime meets GENIUS Act standards
