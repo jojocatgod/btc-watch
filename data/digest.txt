@@ -1,21 +1,21 @@
-#BTC v1 2027-01-01T04:00+09
-P 49108 h49173 l48985 1h+0.1 24h+1.7 7d-0.1
-P5m 49040,49083,49070,49090,49086,49031,49041,49050,49059,49025,49095,49108
-D 1229:o48965h49240l47676c48029 1230:o48029h50128l47640c49949 1231:o49950h51657l48800c49097
+#BTC v1 2027-01-01T04:05+09
+P 49117 h49173 l48985 1h+0.1 24h+1.8 7d-0.1
+P5m 49070,49090,49086,49031,49041,49050,49059,49025,49095,49057,49141,49117
+D 1229:o48965h49240l47676c48029 1230:o48029h50128l47640c49949 1231:o49950h51657l48800c49134
 LOW30 40788@12-05
 ZONE - dA+22.8
-FR dr+0.0098 hl+0.0100 OIdr1h+0.1 OIdr24h-4.7 OIhl1h+0.9
+FR dr+0.0097 hl+0.0100 OIdr1h+0.2 OIdr24h-4.9 OIhl1h+0.6
 DVOL 60.2 24h-0.3
 FG 19 cmc14
-USDT px0.9988 mc169.27B d1+0.06 d7-0.12
-CBP~ +0.076
+USDT px0.9989 mc169.28B d1+0.06 d7-0.12
+CBP~ -0.074
 OLD scan#982502 24h n0 0.0BTC SAT30d n0 gaps2
-ENGINE range down2/6 up1/6 top=cb:1H|fut-short|ema200|none|engulf|atr|r15|adx20 mtf=range/range/range
-WHALES 资金榜第 52 名（BobbyBigSize）: BTC 空 2,576.2 入47,495 爆56,248 30x｜资金榜第 132 名: BTC 多 1,479.6 入42,926 爆33,667 20x｜资金榜第 39 名: BTC 空 1,444.4 入52,763 爆74,930 40x｜资金榜第 67 名: BTC 空 1,139.7 入47,534 爆59,677 20x｜资金榜第 21 名: BTC 空 1,119.1 入49,812 爆77,175 20x｜资金榜第 149 名: BTC 空 908.4 入52,840 爆68,807 40x｜资金榜第 59 名: BTC 空 400.0 入77,002 爆107,365 20x｜资金榜第 37 名: BTC 空 377.2 入49,370 爆84,377 20x｜资金榜第 130 名: BTC 空 250.0 入45,551 爆138,102 20x｜资金榜第 134 名: BTC 空 200.9 入49,617 爆120,638 40x｜资金榜第 112 名: BTC 空 200.0 入51,153 爆184,385 20x｜资金榜第 104 名: BTC 多 156.2 入49,705 爆0 39x｜资金榜第 148 名: BTC 空 44.7 入46,620 爆343,141 30x｜资金榜第 116 名: BTC 空 20.0 入78,955 爆1,139,663 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆76,273 20x｜资金榜第 70 名: BTC 空 14.3 入76,875 爆120,819 5x｜资金榜第 122 名: BTC 多 9.0 入53,816 爆0 20x｜资金榜第 20 名: BTC 空 14.0 入49,158 爆77,272 3x｜资金榜第 102 名: BTC 多 0.0 入46,537 爆0 40x
+ENGINE range down1/6 up0/6 top=cb:1H|fut-short|ema200|none|engulf|atr|r15|adx20 mtf=range/range/range
+WHALES 资金榜第 52 名（BobbyBigSize）: BTC 空 2,577.4 入47,496 爆56,242 30x｜资金榜第 132 名: BTC 多 1,479.6 入42,926 爆33,685 20x｜资金榜第 39 名: BTC 空 1,444.4 入52,763 爆74,889 40x｜资金榜第 67 名: BTC 空 1,139.7 入47,534 爆59,678 20x｜资金榜第 21 名: BTC 空 1,112.0 入49,811 爆77,359 20x｜资金榜第 149 名: BTC 空 908.4 入52,840 爆68,797 40x｜资金榜第 59 名: BTC 空 400.0 入77,002 爆107,390 20x｜资金榜第 37 名: BTC 空 377.2 入49,370 爆89,624 20x｜资金榜第 130 名: BTC 空 250.0 入45,551 爆138,425 20x｜资金榜第 134 名: BTC 空 200.9 入49,617 爆121,026 40x｜资金榜第 112 名: BTC 空 200.0 入51,153 爆183,738 20x｜资金榜第 104 名: BTC 多 156.2 入49,705 爆0 39x｜资金榜第 148 名: BTC 空 44.7 入46,620 爆343,048 30x｜资金榜第 116 名: BTC 空 20.0 入78,955 爆1,139,399 20x｜资金榜第 33 名: BTC 空 18.5 入66,491 爆76,287 20x｜资金榜第 70 名: BTC 空 14.3 入76,875 爆120,819 5x｜资金榜第 122 名: BTC 多 9.0 入53,816 爆0 20x｜资金榜第 20 名: BTC 多 3.1 入49,213 爆0 3x｜资金榜第 102 名: BTC 多 0.0 入46,537 爆0 40x
 USG 174,514BTC in 5 addr
 VOICES 01:02 Donald Trump: 'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tari
 NEWS_USDT 03:00 Crypto’s New Year’s resolutions: What industry leaders want to see in 2027｜02:00 Ethereum Fell From 80% of RWA Volume to 14%. Here’s Who Took It
-NEWS_CRYPTO 03:00 Crypto’s New Year’s resolutions: What industry leaders want to see in 2027｜01:59 Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk｜01:01 How AI and Quantum Fears Crashed Bitcoin in 2026
+NEWS_CRYPTO 04:01 CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum deve｜03:00 Crypto’s New Year’s resolutions: What industry leaders want to see in 2027｜01:59 Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk｜01:01 How AI and Quantum Fears Crashed Bitcoin in 2026
 MACRO 01-08 22:30 NFP 美国 12 月非农 (in 186h)｜01-13 22:30 CPI 美国 12 月 CPI (in 306h)｜01-22 12:00 BOJ 日银利率决议 (in 512h)
 EVT24h 07:15🟡 资金榜第 102 名 BTC 多单减仓 -35%｜07:25🟡 资金榜第 131 名 BTC 由多翻空（现 200.9 BTC 空单，入场 49,617，杠杆 40x，爆仓价 127,771）｜10:15🟡 资金榜第 24 名 BTC 多单加仓 +100%｜11:30🟡 资金榜第 125 名（Penision Fund） BTC 空单加仓 +29%（现 87.6 BTC 空单，入场 50,871，杠杆 2x，爆仓价 140,458）｜11:55🟡 资金榜第 24 名 BTC 多单减仓 -32%｜12:40🟡 资金榜第 24 名 BTC 多单减仓 -25%｜13:25🟡 资金榜第 129 名 BTC 空单加仓 +100%（现 200.0 BTC 空单，入场 51,153，杠杆 20x，爆仓价 168,830）｜18:20🟡 资金榜第 123 名 BTC 多单加仓 +300%｜22:40🟡 资金榜第 23 名 BTC 多单减仓 -33%｜00:25🟡 资金榜第 125 名（Penision Fund） 平掉 BTC 空单 192.7 BTC
 ERR none
