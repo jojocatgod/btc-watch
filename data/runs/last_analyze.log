@@ -1,8 +1,8 @@
 ===== stderr_hourly.txt =====
 
 ===== fresh_collect (last lines) =====
-USG 174,514BTC in 5 addr
 NEWS_CRYPTO 01:01 Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check｜23:01 Crypto Crystal Ball 2027: Can Crypto Make a Comeback?
-MACRO 01-08 22:30 NFP 美国 12 月非农 (in 165h)｜01-13 22:30 CPI 美国 12 月 CPI (in 285h)｜01-22 12:00 BOJ 日银利率决议 (in 490h)
+NEWS_OLD 03:01 Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026
+MACRO 01-08 22:30 NFP 美国 12 月非农 (in 163h)｜01-13 22:30 CPI 美国 12 月 CPI (in 283h)｜01-22 12:00 BOJ 日银利率决议 (in 488h)
 EVT24h 10:40🟡 资金榜第 102 名 BTC 多单减仓 -51%｜13:40🟡 资金榜第 24 名 BTC 多单加仓 +200%｜15:05🟡 资金榜第 139 名 平掉 BTC 空单 0.4 BTC｜15:40⚪ Deribit 资金费率翻负（-0.0000%）｜19:25⚪ Deribit 资金费率翻正（+0.0000%）｜23:40🟡 资金榜第 141 名 BTC 多单减仓 -71%｜00:00🟡 资金榜第 24 名 BTC 多单加仓 +67%｜00:10🟡 资金榜第 141 名 BTC 空单减仓 -75%（现 0.8 BTC 空单，入场 49,076，杠杆 40x，爆仓价 1,305,094）｜00:35🟡 资金榜第 24 名 BTC 多单加仓 +40%
-ERR dvol,pool
+ERR pool
